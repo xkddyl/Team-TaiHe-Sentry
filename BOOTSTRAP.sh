@@ -24,6 +24,21 @@ EOF
   shift
 done
 
+if [[ -z "${ISAAC_SIM_ROOT:-}" ]]; then
+  for candidate in \
+    "$HOME/isaacsim" \
+    "$HOME/IsaacSim" \
+    "/opt/isaac-sim" \
+    "/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1"
+  do
+    if [[ -x "$candidate/env/bin/isaacsim" ]] \
+      || [[ -x "$candidate/isaac-sim.sh" ]]; then
+      export ISAAC_SIM_ROOT="$candidate"
+      break
+    fi
+  done
+fi
+
 "$ROOT/CHECK_ENVIRONMENT.sh" --pre-bootstrap
 
 if (( download_assets )); then

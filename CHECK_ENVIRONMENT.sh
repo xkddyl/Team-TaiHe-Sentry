@@ -4,6 +4,12 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 fail=0
 pre_bootstrap=0
 [[ "${1:-}" == "--pre-bootstrap" ]] && pre_bootstrap=1
+if [[ -f "$ROOT/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$ROOT/.env"
+  set +a
+fi
 if [[ -f /opt/ros/jazzy/setup.bash ]]; then
   set +u
   # shellcheck disable=SC1091

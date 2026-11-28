@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import struct
 import time
 from collections import deque
@@ -32,7 +33,9 @@ from tf2_msgs.msg import TFMessage
 from tf2_ros import Buffer, TransformException
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(
+    os.environ.get("SENTRY_PROJECT_ROOT", Path(__file__).resolve().parents[3])
+).resolve()
 
 
 def stamp_seconds(stamp):
