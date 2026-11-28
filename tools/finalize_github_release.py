@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -36,6 +37,26 @@ def git(*args):
     ).stdout.strip()
 
 
+def run_with_retries(command, attempts=3):
+    last = None
+    for attempt in range(attempts):
+        result = subprocess.run(
+            command,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode == 0:
+            return result
+        last = result
+        time.sleep(attempt + 1)
+    raise RuntimeError(
+        f"command failed after {attempts} attempts: {' '.join(command)}: "
+        f"{last.stderr if last else ''}"
+    )
+
+
 def main():
     release = json.loads(
         (ROOT / "GITHUB_RELEASE_RESPONSE.json").read_text(encoding="utf-8")
@@ -62,12 +83,24 @@ def main():
             remote_assets.get("REMOTE_RELEASE_SHA256SUMS.txt", {}).get("url")
         ),
     }
-    repository = gh_json(
-        "repo",
-        "view",
-        "--json",
-        "nameWithOwner,url,visibility,isPrivate,viewerPermission,defaultBranchRef",
-    )
+    repository_raw = run_with_retries(
+        ["gh", "api", f"repos/{REPO}"],
+    ).stdout
+    repository_raw = json.loads(repository_raw)
+    repository = {
+        "nameWithOwner": repository_raw["full_name"],
+        "url": repository_raw["html_url"],
+        "visibility": repository_raw["visibility"],
+        "isPrivate": repository_raw["private"],
+        "viewerPermission": (
+            "ADMIN"
+            if repository_raw.get("permissions", {}).get("admin")
+            else "UNKNOWN"
+        ),
+        "defaultBranchRef": {
+            "name": repository_raw["default_branch"]
+        },
+    }
     now = datetime.now(timezone.utc).isoformat()
     status = {
         "schema": "TAIHE-SENTRY-GITHUB-RELEASE-STATUS-001",

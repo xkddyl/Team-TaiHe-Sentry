@@ -4,7 +4,7 @@
 
 ## 结果
 
-current unique camera frames None Hz; inherited 11-probe mean 1.090389048951124 Hz; 5 Hz gate fails
+current unique camera frames 0.7999917416319918 Hz; inherited 11-probe mean 1.090389048951124 Hz; 5 Hz gate fails
 
 ## 证据
 

@@ -7,22 +7,22 @@
   "upload_assets": [
     {
       "name": "SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
-      "size_bytes": 77665628,
-      "sha256": "0a46f72bf88e1259895c74a950bedbe8d723b5f9ae13765e215b782b735ef5df",
+      "size_bytes": 36636064,
+      "sha256": "e7ccccbaf1150f1aa4c0a0ca97c98ede2414fa45a6d228131138c013b6d6c795",
       "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
       "reason": "Required for remote recovery or historical evidence"
     },
     {
       "name": "SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
-      "size_bytes": 18460778,
-      "sha256": "41b01930eb7335b37fef81959fc27ced00e17a61ecf3e80e891d93efd9a1006a",
+      "size_bytes": 18460780,
+      "sha256": "18597d697df9c7a7f28813cec78d3b98c6c8b092ef23705b5ac1b77ffea9de50",
       "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
       "reason": "Required for remote recovery or historical evidence"
     },
     {
       "name": "SENTRY_HISTORY_V013_V015_3.tar.zst",
-      "size_bytes": 360826088,
-      "sha256": "fc86c8046dcaa66439a880ce83b5a7c559df63181d9e1d6c949ea84758c1e373",
+      "size_bytes": 360881071,
+      "sha256": "cda38a45a1ff6c42f678deae8379ae1619311aa42a9ab0d8ee2158578e257423",
       "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_HISTORY_V013_V015_3.tar.zst",
       "reason": "Required for remote recovery or historical evidence"
     },
@@ -50,7 +50,7 @@
     {
       "name": "REMOTE_RELEASE_SHA256SUMS.txt",
       "size_bytes": 620,
-      "sha256": "05416d0c8aa4f08d006ccf5b587f968312d40302a44f88bc7741b41a26b32ff1",
+      "sha256": "1f9cad87f4ecec7b56f4e7734bfe3f7296601935574847b82ffe6e52bbd2c1fa",
       "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/REMOTE_RELEASE_SHA256SUMS.txt",
       "reason": "Release-wide SHA-256 verification"
     }

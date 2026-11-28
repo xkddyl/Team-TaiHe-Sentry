@@ -1,6 +1,6 @@
 # RoboMaster 2027 Sentinel V015.3 完整工程报告
 
-生成时间：`2026-11-28T07:28:21.356711+00:00`  
+生成时间：`2026-11-28T08:36:27.704542+00:00`  
 工程：`/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3`  
 冻结基线：`/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2`  
 总体结论：`V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION`
@@ -27,7 +27,7 @@ SLAM 保留帧级 ICP、IMU/轮速预测、真实扫描回环和 SE(2) 位姿图
 | 04 | 历史位姿图优化 | PASS_WITH_LIMITS | 150 keyframes; pre/post ATE 0.257064/0.256818 m | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/pose_graph_truth_eval/RESULT.json` |
 | 05 | 二维概率占据地图 | FAIL | 40 occupied, 304 free, 0.221739 coverage | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/occupancy_mapping/RESULT.json` |
 | 06 | 1.068 m/s 速度异常 | FAIL | 0.5 m/s average 0.5319789522657765 m/s; swerve timeout-stop gate fails | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/v014_1_speed/RESULT.json` |
-| 07 | 相机 writer 与吞吐 | FAIL | current unique camera frames None Hz; inherited 11-probe mean 1.090389048951124 Hz; 5 Hz gate fails | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/camera_performance/v015_3_during_soak.json` |
+| 07 | 相机 writer 与吞吐 | FAIL | current unique camera frames 0.7999917416319918 Hz; inherited 11-probe mean 1.090389048951124 Hz; 5 Hz gate fails | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/camera_performance/v015_3_during_soak.json` |
 | 08 | 动态雷视像素精度 | BLOCKED | strict products pass; independent dynamic pixel truth unavailable | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/runs/dynamic_projection_accuracy/RESULT.json` |
 | 09 | 物理遮挡点级验证 | PASS | precision 0.997196; recall 0.898905; leakage 0.015464 | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/occlusion/RESULT.json` |
 | 10 | 严格双时刻 TF | PASS_WITH_LIMITS | no approximate TF fallback; latest capture quality INTERPOLATED | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/tf_audit/RESULT.json` |
@@ -35,7 +35,7 @@ SLAM 保留帧级 ICP、IMU/轮速预测、真实扫描回环和 SE(2) 位姿图
 | 12 | 历史文件清理 | PASS | bounded cleanup reduced 2097578920 bytes; runtime logs archived and verified | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maintenance/RESOURCE_BEFORE_AFTER.json` |
 | 13 | 可迁移备份 | PASS | relocated backup verification: V015_3_RELOCATED_BUILD_AND_HEADLESS_SMOKE_PASS | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/portable_migration/RESULT.json` |
 | 14 | 综合验收 | FAIL | V015_2_600S_SEGMENTED_MOTION_SOAK_PASS | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/v015_2_motion_soak/RESULT.json` |
-| 15 | GitHub 归档 | BLOCKED | GITHUB_REMOTE_REQUIRED; no authorized remote | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/GITHUB_RELEASE_STATUS.json` |
+| 15 | GitHub 归档 | PASS_WITH_LIMITS | private handoff release published: https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.1 | `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/GITHUB_RELEASE_STATUS.json` |
 
 ## 建图和定位
 
@@ -174,7 +174,7 @@ OBJ、STL、USD 与轻量网格没有被称为原始 CAD。机械源文件仅本
 - 全场地区域覆盖率 `0.2217391304347826`，低于冻结 90%。
 - 时间匹配率 `4945/5591`，低于冻结 95%。
 - 相机独立新帧率本轮长测并发采样
-  `None` Hz；历史
+  `0.7999917416319918` Hz；历史
   11 次重启均值 `1.090389048951124` Hz，
   均低于 5 Hz。
 - 方向运动 `timeout_stop=false`。

@@ -1,7 +1,7 @@
 {
   "schema": "TAIHE-SENTRY-LARGE-FILE-AUDIT-001",
-  "generated_at": "2026-11-28T08:15:15.312745+00:00",
-  "repository_tracked_logical_bytes": 14684252,
+  "generated_at": "2026-11-28T08:36:30.150164+00:00",
+  "repository_tracked_logical_bytes": 14864349,
   "release_assets": [
     {
       "name": "assets",
@@ -13,15 +13,15 @@
     {
       "name": "portable",
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_PORTABLE.tar.zst",
-      "size_bytes": 129082969,
-      "sha256": "1db1810e4a70e18c6473ba57f925ba2ef45b866ed3f1b7ab798f096813c4dec9",
+      "size_bytes": 129097977,
+      "sha256": "e148ae5dbef8891a01b3c69fd309760b40a31f2d60a3161a7d92ea9220bb8e04",
       "recommended_transport": "GitHub Release"
     },
     {
       "name": "acceptance",
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ACCEPTANCE.tar.zst",
-      "size_bytes": 82423164,
-      "sha256": "e51bc559114fa2b74c69507b2a58324f3c519bcd4f279524c76959e853297614",
+      "size_bytes": 82423166,
+      "sha256": "92f8a64bee747e64fe40f288c2b50524fec3cb875be8f2a121e2bfd6c40f3366",
       "recommended_transport": "GitHub Release"
     }
   ],

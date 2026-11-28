@@ -147,7 +147,12 @@ def main():
             else "FAIL"
         ),
         "14_final_acceptance": "FAIL",
-        "15_github_release": "BLOCKED",
+        "15_github_release": (
+            "PASS_WITH_LIMITS"
+            if github_release.get("all_assets_present_with_matching_size")
+            and github_release.get("repository", {}).get("isPrivate")
+            else "BLOCKED"
+        ),
     }
     task_status["14_final_acceptance"] = (
         "PASS"
@@ -258,7 +263,10 @@ def main():
             f"relocated backup verification: {migration.get('status')}"
         ),
         "14_final_acceptance": soak.get("status", "NOT_TESTED"),
-        "15_github_release": "GITHUB_REMOTE_REQUIRED; no authorized remote",
+        "15_github_release": (
+            f"private handoff release published: "
+            f"{github_release.get('release_url')}"
+        ),
     }
     status = {
         "schema": "S-ROS-FUSION-01-V015-3-STATUS-001",

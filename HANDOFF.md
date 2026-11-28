@@ -1,40 +1,30 @@
 # V015.3 Handoff
 
-Classification: `DEVELOPMENT_HANDOFF_PRE_RELEASE_PARTIAL_ACCEPTANCE`.
-
-Overall technical state: `V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION`.
+Overall: `V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION`.
 
 The frozen V015.2 tree remains unchanged. V015.3 contains corrected occupancy
 rebuild behavior, current pose-graph truth evaluation, corrected physical
 occlusion evidence, LiDAR A/B evidence and a current real PhysX field run.
 
-## Restore on a new computer
+Start mapping:
 
 ```bash
-git clone https://github.com/xkddyl/Team-TaiHe-Sentry.git
-cd Team-TaiHe-Sentry
-./BOOTSTRAP.sh --download-assets
-./CHECK_ENVIRONMENT.sh
-./CHECK_PROJECT_STATE.sh
-```
-
-## Start mapping
-
-```bash
+cd /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3
 ./START_V015_3_HEADLESS_MAPPING.sh
 ```
 
-## Start fusion
+Start fusion:
 
 ```bash
 ./START_V015_3_HEADLESS_FUSION.sh
 ```
 
-## Stop safely
+Stop safely:
 
 ```bash
 ./STOP_V015_3_ALL.sh
 ./CHECK_V015_3_STATUS.sh
 ```
 
-The default next task is `P0-01` in `project_memory/TASK_QUEUE.json`.
+Do not claim release eligibility while `BLOCKERS.md` contains FAIL/BLOCKED
+items. GitHub has no authorized remote in this run.

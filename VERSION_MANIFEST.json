@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-VERSION-MANIFEST-001",
-  "generated_at": "2026-11-28T08:15:15.312745+00:00",
+  "generated_at": "2026-11-28T08:36:30.150164+00:00",
   "versions": [
     {
       "version": "V013",
@@ -101,8 +101,8 @@
     {
       "version": "V015.3",
       "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
-      "size_bytes": 480899398,
-      "git_commit": "6a99088d966d5945d9ceed6c476c2d2f0c8110bc",
+      "size_bytes": 481224611,
+      "git_commit": "d8e9e221ac9ce42bb64bd8c6a5018a1a8bdaa485",
       "git_branch": "main",
       "status": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
       "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V015_3_RMUL2027_3V3.usda",

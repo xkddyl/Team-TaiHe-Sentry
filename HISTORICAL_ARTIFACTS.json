@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-HISTORICAL-ARTIFACTS-001",
-  "generated_at": "2026-11-28T08:15:15.312745+00:00",
+  "generated_at": "2026-11-28T08:36:30.150164+00:00",
   "policy": "Git preserves runnable source and reports. A separate historical source archive references large assets instead of duplicating them.",
   "versions": [
     {
@@ -102,8 +102,8 @@
     {
       "version": "V015.3",
       "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
-      "size_bytes": 480899398,
-      "git_commit": "6a99088d966d5945d9ceed6c476c2d2f0c8110bc",
+      "size_bytes": 481224611,
+      "git_commit": "d8e9e221ac9ce42bb64bd8c6a5018a1a8bdaa485",
       "git_branch": "main",
       "status": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
       "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
@@ -120,32 +120,32 @@
     },
     "portable": {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_PORTABLE.tar.zst",
-      "size_bytes": 129082969,
-      "sha256": "1db1810e4a70e18c6473ba57f925ba2ef45b866ed3f1b7ab798f096813c4dec9",
-      "entry_count": 1581
+      "size_bytes": 129097977,
+      "sha256": "e148ae5dbef8891a01b3c69fd309760b40a31f2d60a3161a7d92ea9220bb8e04",
+      "entry_count": 1583
     },
     "acceptance": {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ACCEPTANCE.tar.zst",
-      "size_bytes": 82423164,
-      "sha256": "e51bc559114fa2b74c69507b2a58324f3c519bcd4f279524c76959e853297614",
+      "size_bytes": 82423166,
+      "sha256": "92f8a64bee747e64fe40f288c2b50524fec3cb875be8f2a121e2bfd6c40f3366",
       "entry_count": 929
     }
   },
   "reviewed_release_assets": {
     "robot_runtime": {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
-      "size_bytes": 77665627,
-      "sha256": "6f778081c3666b81fd9da7f46613b4333c6614def9a74d91410f21c7193aafa9",
-      "entry_count": 54,
-      "manifest_file_count": 26,
-      "manifest_total_bytes": 116193197,
-      "provenance": "Local SENTRY_ASSETS_BACKUP robot/upstream subset; vendor sources excluded; existing private asset repository remains source of reviewed CAD/STL/LFS files",
+      "size_bytes": 36636064,
+      "sha256": "e7ccccbaf1150f1aa4c0a0ca97c98ede2414fa45a6d228131138c013b6d6c795",
+      "entry_count": 36,
+      "manifest_file_count": 14,
+      "manifest_total_bytes": 53907837,
+      "provenance": "Local SENTRY_ASSETS_BACKUP upstream subset; robot CAD/STL and base USD are cloned from the existing private asset repository",
       "status": "PASS"
     },
     "opencalib_compat": {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
-      "size_bytes": 18460779,
-      "sha256": "73b7f678e2aa686ae4339d57438f27651472e5b672d42e30431e74c134971fb9",
+      "size_bytes": 18460780,
+      "sha256": "18597d697df9c7a7f28813cec78d3b98c6c8b092ef23705b5ac1b77ffea9de50",
       "entry_count": 607,
       "manifest_file_count": 570,
       "manifest_total_bytes": 29316973,
@@ -154,11 +154,11 @@
     },
     "history": {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_HISTORY_V013_V015_3.tar.zst",
-      "size_bytes": 360727987,
-      "sha256": "4ee679639d98091d4123aee3ecbb5d7dd86fb6fa1772d86a555a5bd506bf97c3",
+      "size_bytes": 360881071,
+      "sha256": "cda38a45a1ff6c42f678deae8379ae1619311aa42a9ab0d8ee2158578e257423",
       "entry_count": 4691,
       "manifest_file_count": 4135,
-      "manifest_total_bytes": 827407044,
+      "manifest_total_bytes": 827488452,
       "provenance": "Curated source/scene/config/report/map history from V013 through V015.3; large bags, videos, build/install and runtime logs use their existing referenced evidence stores",
       "status": "PASS"
     }

@@ -1,7 +1,7 @@
 {
   "schema": "TAIHE-SENTRY-TASK-QUEUE-001",
   "version": "V015.3",
-  "generated_at": "2026-11-28T08:15:15.307612+00:00",
+  "generated_at": "2026-11-28T08:36:30.144608+00:00",
   "priority_order": [
     "P0-01",
     "P0-02",

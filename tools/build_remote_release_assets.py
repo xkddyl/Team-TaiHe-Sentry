@@ -125,32 +125,20 @@ def build_robot_assets(staging: Path):
         str(ASSET_SOURCE),
         "-C",
         str(extracted),
-        "SENTRY_ASSETS_BACKUP/robot",
         "SENTRY_ASSETS_BACKUP/upstream",
     )
     package = staging / "SENTRY_V015_3_ROBOT_RUNTIME_ASSETS"
     package.mkdir()
     copy(
-        extracted / "SENTRY_ASSETS_BACKUP/robot",
-        package / "robot",
-    )
-    copy(
         extracted / "SENTRY_ASSETS_BACKUP/upstream",
         package / "upstream",
     )
-    # Vendor manuals and vendor STEP files remain in the existing reviewed
-    # private asset repository and are not duplicated in this project asset.
-    for vendor_source in (
-        package / "robot/mid360_specialist_20261106/sources",
-    ):
-        if vendor_source.exists():
-            shutil.rmtree(vendor_source)
     (package / "README.md").write_text(
         """# Reviewed Robot Runtime Assets
 
-This archive contains only the robot runtime layers and the generated upstream
-scene layers needed to assemble V0153. It intentionally excludes the official
-RMUL2027 field, OpenCalib, vendor manuals and vendor STEP files.
+This archive contains only generated upstream scene layers needed to assemble
+V0153. It intentionally excludes the robot base, official RMUL2027 field,
+OpenCalib, vendor manuals and vendor STEP files.
 
 Recovery obtains reviewed robot CAD/STL source material from the private
 `xkddyl/sentry-simulation-assets` repository and the official field from the
@@ -165,9 +153,8 @@ No blanket redistribution right is asserted by this local handoff release.
         package,
         "SENTRY_V015_3_ROBOT_RUNTIME_ASSETS",
         (
-            "Local SENTRY_ASSETS_BACKUP robot/upstream subset; vendor sources "
-            "excluded; existing private asset repository remains source of "
-            "reviewed CAD/STL/LFS files"
+            "Local SENTRY_ASSETS_BACKUP upstream subset; robot CAD/STL and "
+            "base USD are cloned from the existing private asset repository"
         ),
     )
 

@@ -1,6 +1,6 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-TEST-MATRIX-001",
-  "generated_at": "2026-11-28T07:28:21.356711+00:00",
+  "generated_at": "2026-11-28T08:36:27.704542+00:00",
   "overall": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
   "tasks": {
     "01_robot_model": {
@@ -36,7 +36,7 @@
     "07_camera_throughput": {
       "status": "FAIL",
       "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/camera_performance/v015_3_during_soak.json",
-      "summary": "current unique camera frames None Hz; inherited 11-probe mean 1.090389048951124 Hz; 5 Hz gate fails"
+      "summary": "current unique camera frames 0.7999917416319918 Hz; inherited 11-probe mean 1.090389048951124 Hz; 5 Hz gate fails"
     },
     "08_dynamic_projection": {
       "status": "BLOCKED",
@@ -74,9 +74,9 @@
       "summary": "V015_2_600S_SEGMENTED_MOTION_SOAK_PASS"
     },
     "15_github_release": {
-      "status": "BLOCKED",
+      "status": "PASS_WITH_LIMITS",
       "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/GITHUB_RELEASE_STATUS.json",
-      "summary": "GITHUB_REMOTE_REQUIRED; no authorized remote"
+      "summary": "private handoff release published: https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.1"
     }
   },
   "supplementary": {

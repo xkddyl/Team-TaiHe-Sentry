@@ -37,11 +37,29 @@ tar --zstd -xf \
 tar --zstd -xf \
   "$DOWNLOAD_DIR/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst" \
   -C "$OPENCALIB_TMP" --strip-components=1
-rsync -a "$ROBOT_TMP/robot/" "$ASSET_ROOT/robot/"
 rsync -a "$ROBOT_TMP/upstream/" "$ASSET_ROOT/upstream/"
 rsync -a "$OPENCALIB_TMP/opencalib/" "$ASSET_ROOT/opencalib/"
 cp -a "$OPENCALIB_TMP/LICENSE-Apache-2.0" \
   "$ASSET_ROOT/opencalib/LICENSE-Apache-2.0"
+
+ROBOT_SOURCE="$ASSET_ROOT/upstream_sources/sentry-simulation-assets"
+if [[ ! -d "$ROBOT_SOURCE/.git" ]]; then
+  git lfs install --local
+  GIT_LFS_SKIP_SMUDGE=1 git clone \
+    https://github.com/xkddyl/sentry-simulation-assets.git \
+    "$ROBOT_SOURCE"
+else
+  git -C "$ROBOT_SOURCE" pull --ff-only
+fi
+git -C "$ROBOT_SOURCE" lfs pull
+git -C "$ROBOT_SOURCE" lfs fsck
+mkdir -p "$ASSET_ROOT/robot"
+ln -sfn \
+  "$ROBOT_SOURCE/models/original/Sentry/Sentry/urdf/Sentry_fixed_2" \
+  "$ASSET_ROOT/robot/Sentry_fixed_2"
+ln -sfn \
+  "$ROBOT_SOURCE/docs/historical/mid360" \
+  "$ASSET_ROOT/robot/mid360_specialist_20261106"
 
 gh release download "$FIELD_TAG" \
   --repo "$FIELD_REPO" \
