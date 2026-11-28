@@ -2,7 +2,7 @@
   "schema": "S-ROS-FUSION-01-V015-3-NIGHT-RUN-PROGRESS-001",
   "version": "V015.3",
   "updated_at": "2026-11-28T07:24:30+00:00",
-  "current_stage": "FINAL_SEAL_AND_LOCAL_GIT_CHECKPOINT",
+  "current_stage": "FINAL_SEALED_PARTIAL_ACCEPTANCE",
   "overall": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
   "completed": [
     "occupancy keyframe-history root cause and rebuild fix",
@@ -22,7 +22,7 @@
     "relocated build and headless sensor smoke verification"
   ],
   "running": [],
-  "last_successful_checkpoint": "V015_3_RELOCATED_BUILD_AND_HEADLESS_SMOKE_PASS",
+  "last_successful_checkpoint": "V015_3_DELIVERY_SEALED_TRUTHFUL_PARTIAL_PASS",
   "current_failure": "Frozen coverage, time-match, camera-rate, dynamic-truth and timeout-stop gates remain open",
   "repair_attempts": {
     "occupancy_rebuild": 1,
@@ -41,7 +41,12 @@
   "resource": {
     "headless_runtime_logs_pending_archive": false,
     "runtime_log_archive": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst",
-    "runtime_log_archive_verified": true
+    "runtime_log_archive_verified": true,
+    "final_runtime": "STOPPED",
+    "gpu_only_xorg_memory_mib": 16,
+    "owned_processes_after": []
   },
-  "next_resume_command": "cd /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3 && ./CHECK_V015_3_STATUS.sh"
+  "next_resume_command": "cd /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3 && ./CHECK_V015_3_STATUS.sh",
+  "migration_verified": true,
+  "github_remote_authorized": false
 }

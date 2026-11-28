@@ -1,9 +1,9 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-ARTIFACT-MANIFEST-001",
-  "generated_at": "2026-11-28T07:29:03.521857+00:00",
+  "generated_at": "2026-11-28T07:29:22.381630+00:00",
   "project": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
   "artifact_count": 1133,
-  "total_size_bytes": 2529259054,
+  "total_size_bytes": 2529259216,
   "artifacts": [
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/README.md",
@@ -56,8 +56,8 @@
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/NIGHT_RUN_PROGRESS.json",
       "kind": "native",
-      "size_bytes": 1986,
-      "sha256": "afcd6ecad442047f586a9b457e3fe9a2b3bfb0b379fdbbb6975ee294f4521971"
+      "size_bytes": 2148,
+      "sha256": "7f0e4965e2738fa3e738a34d53b6465826bc2a43618cb51fb6f5d951b98bc88d"
     },
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/REPORT_INDEX.md",
