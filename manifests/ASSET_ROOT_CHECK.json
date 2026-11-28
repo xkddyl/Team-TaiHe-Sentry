@@ -45,6 +45,20 @@
       "expected_sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
       "hash_matches": true
     },
+    "official_field_scene": {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/assets/external/field/scenes/rmul2027_arena.usda",
+      "exists": true,
+      "sha256": "3a86dd661b1101ef4a74f47b69543ad43aef4f276ac4c051e021bc44add80a94",
+      "expected_sha256": null,
+      "hash_matches": true
+    },
+    "official_field_scene_raw_resolution": {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/assets/external/field/scenes/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+      "exists": true,
+      "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
+      "expected_sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
+      "hash_matches": true
+    },
     "opencalib_four_hole": {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/assets/external/opencalib/assets/joint_four_hole/joint_four_hole.usdc",
       "exists": true,

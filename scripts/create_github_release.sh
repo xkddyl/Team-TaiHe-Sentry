@@ -29,9 +29,14 @@ PY
 then
   python3 tools/build_release_manifest.py
 fi
+if git rev-parse --verify --quiet "refs/tags/$TAG" >/dev/null; then
+  tag_args=(--verify-tag)
+else
+  tag_args=(--target "$TARGET")
+fi
 gh release create "$TAG" \
   --repo "$REPO" \
-  --target "$TARGET" \
+  "${tag_args[@]}" \
   --prerelease \
   --title "V015.3 Development Handoff - Partial Acceptance" \
   --notes-file RELEASE_NOTES.md

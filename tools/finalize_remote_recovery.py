@@ -114,6 +114,9 @@ def main():
     map_dir = project / "maps/rmul2027_3v3_v015_3"
     keyframes = load(map_dir / "keyframes/keyframes.json")
     pose_graph = load(map_dir / "pose_graph.json")
+    restored_stage = load(
+        project / "runs/remote_recovery/STAGE_AUDIT.json"
+    )
     env = {}
     for line in (project / ".env").read_text(encoding="utf-8").splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
@@ -167,6 +170,10 @@ def main():
         "fusion_smoke_running": (
             fusion_stats.get("state") == "FUSION_OK"
             and int(fusion_stats.get("camera_visible_point_count", 0)) > 0
+        ),
+        "restored_stage_geometry": (
+            restored_stage.get("status") == "PASS"
+            and int(restored_stage.get("field_collision_count", 0)) >= 8
         ),
         "strict_tf": (
             fusion_stats.get("strict_temporal_mode") is True
@@ -271,6 +278,10 @@ def main():
         (rr / "fusion_snapshot.json", "FUSION_SNAPSHOT.json"),
         (rr / "fusion_snapshot_yaw.json", "FUSION_SNAPSHOT_YAW.json"),
         (rr / "final_stopped_status.json", "FINAL_STOPPED_STATUS.json"),
+        (
+            project / "runs/remote_recovery/STAGE_AUDIT.json",
+            "RESTORED_STAGE_AUDIT.json",
+        ),
     ):
         if source.is_file():
             shutil.copy2(source, OUTPUT / name)

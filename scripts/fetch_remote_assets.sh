@@ -114,6 +114,9 @@ else
 fi
 cp -a "$ROOT/assets/field/rmul2027_arena.usda" \
   "$ASSET_ROOT/field/scenes/rmul2027_arena.usda"
+# The official arena layer resolves its model as scenes/raw/... relative to
+# its own layer. Provide that layout without duplicating the 200 MB asset.
+ln -sfn ../raw "$ASSET_ROOT/field/scenes/raw"
 
 ACCEPTANCE_TMP="$DOWNLOAD_DIR/acceptance_extract_$$"
 mkdir -p "$ACCEPTANCE_TMP"

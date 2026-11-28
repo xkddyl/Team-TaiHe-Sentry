@@ -59,6 +59,16 @@ def main():
             "rm_map_equipment/arena/model.usdc",
             "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
         ),
+        "official_field_scene": (
+            ASSET_ROOT / "field/scenes/rmul2027_arena.usda",
+            None,
+        ),
+        "official_field_scene_raw_resolution": (
+            ASSET_ROOT
+            / "field/scenes/raw/simulators/rmul2027-3v3/"
+            "rm_map_equipment/arena/model.usdc",
+            "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
+        ),
         "opencalib_four_hole": (
             ASSET_ROOT
             / "opencalib/assets/joint_four_hole/joint_four_hole.usdc",

@@ -5,6 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RECOVERY_ROOT="${1:-}"
 REPO="${SENTRY_GITHUB_REPO:-xkddyl/Team-TaiHe-Sentry}"
 TAG="${SENTRY_RELEASE_TAG:-v015.3-handoff.2}"
+GIT_REF="${SENTRY_GIT_REF:-main}"
 ISAAC_SIM_ROOT="${ISAAC_SIM_ROOT:-}"
 
 if [[ -z "$RECOVERY_ROOT" || -z "$ISAAC_SIM_ROOT" ]]; then
@@ -25,7 +26,8 @@ clone_with_retry() {
   local attempt
   for attempt in 1 2 3 4 5; do
     rm -rf "$PROJECT.partial"
-    if git clone "https://github.com/$REPO.git" "$PROJECT.partial"; then
+    if git clone --branch "$GIT_REF" \
+      "https://github.com/$REPO.git" "$PROJECT.partial"; then
       mv "$PROJECT.partial" "$PROJECT"
       return 0
     fi
@@ -43,7 +45,8 @@ trap stop_owned_project EXIT
 
 clone_with_retry
 cd "$PROJECT"
-if ! git tag --points-at HEAD | grep -Fxq "$TAG"; then
+if [[ "$GIT_REF" == v* ]] \
+  && ! git tag --points-at HEAD | grep -Fxq "$GIT_REF"; then
   echo "Recovered HEAD is not tagged $TAG" >&2
   exit 4
 fi
@@ -61,10 +64,13 @@ for attempt in 1 2 3; do
   sleep $((attempt * 5))
 done
 
-./CHECK_ENVIRONMENT.sh | tee "$RECOVERY_ROOT/check_environment.log"
+./CHECK_ENVIRONMENT.sh --pre-bootstrap \
+  | tee "$RECOVERY_ROOT/check_environment_prebuild.log"
 ./CHECK_PROJECT_STATE.sh | tee "$RECOVERY_ROOT/check_project_state.log"
 python3 scripts/audit_portable_paths.py \
   | tee "$RECOVERY_ROOT/path_relocation_audit.log"
+python3 scripts/check_asset_root.py \
+  | tee "$RECOVERY_ROOT/asset_root_check.log"
 
 set +u
 # shellcheck disable=SC1091
@@ -75,6 +81,7 @@ colcon build --symlink-install \
   2>&1 | tee "$RECOVERY_ROOT/rebuild_after_root_fix.log"
 cp "$RECOVERY_ROOT/rebuild_after_root_fix.log" "$RECOVERY_ROOT/build.log"
 cd "$PROJECT"
+./CHECK_ENVIRONMENT.sh | tee "$RECOVERY_ROOT/check_environment_postbuild.log"
 
 timeout 480 ./START_V015_3_HEADLESS_MAPPING.sh \
   | tee "$RECOVERY_ROOT/mapping_start.log"
@@ -95,6 +102,11 @@ ros2 service call /sentry/slam/load_map \
 
 timeout 480 ./START_V015_3_HEADLESS_FUSION.sh \
   | tee "$RECOVERY_ROOT/headless_fusion_start.log"
+python3 tools/gui_link.py run-file \
+  --file tools/audit_recovered_stage.py \
+  --allow-remote-exec \
+  --timeout 120 \
+  | tee "$RECOVERY_ROOT/restored_stage_audit.log"
 python3 tools/hold_v015_display.py \
   > "$RECOVERY_ROOT/gimbal_hold.log" 2>&1 &
 GIMBAL_PID=$!
@@ -113,6 +125,7 @@ cp "$RECOVERY_ROOT/headless_fusion_start.log" \
   > "$RECOVERY_ROOT/final_stopped_status.json"
 
 SENTRY_RELEASE_TAG="$TAG" \
+SENTRY_GIT_REF="$GIT_REF" \
 SENTRY_ASSET_ROOT="$ASSET_ROOT" \
 python3 tools/finalize_remote_recovery.py \
   --recovery-root "$RECOVERY_ROOT" \
