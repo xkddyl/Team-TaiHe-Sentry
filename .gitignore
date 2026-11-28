@@ -26,6 +26,8 @@ runs/*
 !runs/remote_recovery/**
 !runs/timeout_stop/
 !runs/timeout_stop/**
+!runs/slam_realtime/
+!runs/slam_realtime/**
 maintenance/
 reports.zip
 reports/*_FULL_ENGINEERING_REPORT.html

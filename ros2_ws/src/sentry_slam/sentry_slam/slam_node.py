@@ -7,6 +7,7 @@ not claim point-wise deskew or a tightly coupled Point-LIO implementation.
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 import os
@@ -169,6 +170,7 @@ class SlamNode(Node):
             "max_accumulated_rotation_rad": 0.25,
             "imu_yaw_weight": 1.0,
             "enable_pose_graph": True,
+            "pose_graph_optimize_online": False,
             "pose_graph_robust_loss": "soft_l1",
             "pose_graph_max_iterations": 100,
             "occupancy_resolution_m": 0.10,
@@ -186,6 +188,10 @@ class SlamNode(Node):
             "occupancy_occupied_threshold": 0.62,
             "occupancy_free_threshold": -0.85,
             "minimum_overwrite_keyframes": 20,
+            "profile_enabled": True,
+            "profile_csv": (
+                str(PROJECT_ROOT / "runs/slam_realtime/live_profile.csv")
+            ),
             "map_directory": (
                 str(PROJECT_ROOT / "maps/rmul2027_3v3_v015_3")
             ),
@@ -227,6 +233,41 @@ class SlamNode(Node):
         self.closed_loop_candidates = set()
         self.pose_graph_edges = []
         self.pose_graph_history = []
+        self._pose_graph_dirty = False
+        self._last_backend_ms = 0.0
+        self._last_cloud_callback_wall = None
+        self._profile_stream = None
+        self._profile_writer = None
+        if bool(self.get_parameter("profile_enabled").value):
+            profile_path = Path(
+                self.get_parameter("profile_csv").value
+            )
+            profile_path.parent.mkdir(parents=True, exist_ok=True)
+            self._profile_stream = profile_path.open(
+                "w", encoding="utf-8", newline=""
+            )
+            self._profile_writer = csv.DictWriter(
+                self._profile_stream,
+                fieldnames=(
+                    "wall_s",
+                    "stamp_s",
+                    "callback_gap_s",
+                    "preprocess_ms",
+                    "predict_ms",
+                    "icp_ms",
+                    "keyframe_ms",
+                    "backend_ms",
+                    "map_update_ms",
+                    "occupancy_ms",
+                    "publish_ms",
+                    "total_ms",
+                    "scan_points",
+                    "keyframes",
+                    "pose_graph_edges",
+                ),
+                lineterminator="\n",
+            )
+            self._profile_writer.writeheader()
         self.occupancy_log_odds = None
         self.occupancy_observed = None
         self.path = NavPath()
@@ -817,6 +858,7 @@ class SlamNode(Node):
             )
         self.rebuild_map_from_keyframes()
         elapsed_ms = (time.monotonic() - started) * 1000.0
+        self._last_backend_ms = elapsed_ms
         event = {
             "status": "POSE_GRAPH_OPTIMIZED",
             "trigger": trigger,
@@ -1086,10 +1128,21 @@ class SlamNode(Node):
                         "ground_truth_used": False,
                     }
                 )
-                self.optimize_pose_graph("accepted_loop")
+                if bool(
+                    self.get_parameter("pose_graph_optimize_online").value
+                ):
+                    self.optimize_pose_graph("accepted_loop")
+                else:
+                    self._pose_graph_dirty = True
 
     def on_cloud(self, cloud):
         started = time.monotonic()
+        callback_gap = (
+            None
+            if self._last_cloud_callback_wall is None
+            else max(0.0, started - self._last_cloud_callback_wall)
+        )
+        self._last_cloud_callback_wall = started
         stamp_value = stamp_seconds(cloud.header.stamp)
         if (
             self.last_cloud_stamp is not None
@@ -1107,10 +1160,12 @@ class SlamNode(Node):
             source,
             float(self.get_parameter("voxel_size_m").value),
         )
+        preprocess_done = time.monotonic()
         if len(source) < 20:
             return
         self.last_scan = source
         predicted = self.predict()
+        predict_done = time.monotonic()
         if not self.initialized:
             estimated = predicted
             rmse = None
@@ -1164,6 +1219,7 @@ class SlamNode(Node):
             if not self.last_icp_correction["accepted"]:
                 self.icp_rejections += 1
                 estimated = predicted
+        icp_done = time.monotonic()
         candidate_map_to_odom = estimated @ inverse_transform(
             self.latest_odom_matrix
         )
@@ -1202,15 +1258,48 @@ class SlamNode(Node):
         self.map_to_odom[:3, 3] = filtered_translation
         self.pose = self.map_to_odom @ self.latest_odom_matrix
         self.register_keyframe(stamp_value, source)
+        keyframe_done = time.monotonic()
+        backend_ms = self._last_backend_ms
+        self._last_backend_ms = 0.0
         world_points = (
             self.pose[:3, :3] @ source.T
         ).T + self.pose[:3, 3]
         self.update_map(world_points)
+        map_done = time.monotonic()
         self.integrate_occupancy(world_points, self.pose[:3, 3])
+        occupancy_done = time.monotonic()
         self.frames += 1
         self.publish_map(cloud.header.stamp)
         self.publish_odometry(cloud.header.stamp, source)
-        elapsed_ms = (time.monotonic() - started) * 1000.0
+        publish_done = time.monotonic()
+        elapsed_ms = (publish_done - started) * 1000.0
+        if self._profile_writer is not None:
+            self._profile_writer.writerow(
+                {
+                    "wall_s": started,
+                    "stamp_s": stamp_value,
+                    "callback_gap_s": callback_gap,
+                    "preprocess_ms": (preprocess_done - started) * 1000.0,
+                    "predict_ms": (predict_done - preprocess_done) * 1000.0,
+                    "icp_ms": (icp_done - predict_done) * 1000.0,
+                    "keyframe_ms": (
+                        keyframe_done - icp_done
+                    ) * 1000.0,
+                    "backend_ms": backend_ms,
+                    "map_update_ms": (map_done - keyframe_done) * 1000.0,
+                    "occupancy_ms": (
+                        occupancy_done - map_done
+                    ) * 1000.0,
+                    "publish_ms": (
+                        publish_done - occupancy_done
+                    ) * 1000.0,
+                    "total_ms": elapsed_ms,
+                    "scan_points": int(len(source)),
+                    "keyframes": len(self.keyframes),
+                    "pose_graph_edges": len(self.pose_graph_edges),
+                }
+            )
+            self._profile_stream.flush()
         status = {
             "status": "OK" if self.frames > 1 else "INITIALIZED",
             "frames": self.frames,
@@ -1420,6 +1509,9 @@ class SlamNode(Node):
             return response
         directory.mkdir(parents=True, exist_ok=True)
         if self.keyframes and self.keyframe_scans:
+            if self._pose_graph_dirty:
+                self.optimize_pose_graph("map_save")
+                self._pose_graph_dirty = False
             # Persist a deterministic reconstruction from keyframe history,
             # rather than a mixture of old keyframes and uncommitted live
             # scans present only in the current process.
@@ -1614,6 +1706,14 @@ class SlamNode(Node):
             }
         )
         return response
+
+    def destroy_node(self):
+        if self._profile_stream is not None:
+            self._profile_stream.flush()
+            self._profile_stream.close()
+            self._profile_stream = None
+            self._profile_writer = None
+        super().destroy_node()
 
 
 def main(args=None):

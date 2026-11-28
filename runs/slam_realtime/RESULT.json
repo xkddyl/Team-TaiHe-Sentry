@@ -1,0 +1,142 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-SLAM-REALTIME-001",
+  "timestamp_utc": "2026-11-28T16:09:44.485807+00:00",
+  "status": "V015_4_SLAM_REALTIME_PROFILE_PASS_WITH_LIMITS",
+  "source": "runs/slam_realtime/live_profile_focused1.csv",
+  "samples": 221,
+  "simulation_span_s": 22.0,
+  "wall_span_from_monotonic_s": 44.456991889000165,
+  "derived_processing_hz_wall": 4.971096572430967,
+  "stage_ms": {
+    "preprocess": {
+      "count": 221,
+      "mean": 0.4940900859653837,
+      "p50": 0.5292049995659909,
+      "p95": 0.5992589999550546,
+      "p99": 0.667484599762247,
+      "max": 1.0222089999842865
+    },
+    "predict": {
+      "count": 221,
+      "mean": 0.03149304073476783,
+      "p50": 0.03250400004617404,
+      "p95": 0.04036000018459163,
+      "p99": 0.048762799906398875,
+      "max": 0.12410099998305668
+    },
+    "icp": {
+      "count": 221,
+      "mean": 4.535180520349771,
+      "p50": 4.265718999704404,
+      "p95": 7.529451999744197,
+      "p99": 9.29560760014283,
+      "max": 9.747308999976667
+    },
+    "keyframe": {
+      "count": 221,
+      "mean": 0.09979892309077336,
+      "p50": 0.08303300000989111,
+      "p95": 0.15027400013423176,
+      "p99": 0.18399639966446565,
+      "max": 0.29716200015172944
+    },
+    "backend": {
+      "count": 221,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "map_update": {
+      "count": 221,
+      "mean": 0.5288121493112368,
+      "p50": 0.516951000008703,
+      "p95": 0.9687579999990703,
+      "p99": 1.0852314000658225,
+      "max": 1.1338790000081644
+    },
+    "occupancy": {
+      "count": 221,
+      "mean": 5.164488669681831,
+      "p50": 4.1404389999115665,
+      "p95": 8.529797999926814,
+      "p99": 8.953172000019551,
+      "max": 10.036995000064053
+    },
+    "publish": {
+      "count": 221,
+      "mean": 1.5053437466237207,
+      "p50": 1.3527840001188451,
+      "p95": 2.6225370002066484,
+      "p99": 3.447097400203349,
+      "max": 4.177097000138019
+    },
+    "total": {
+      "count": 221,
+      "mean": 12.359207135757485,
+      "p50": 11.847695000142267,
+      "p95": 18.06088900002578,
+      "p99": 20.42636480036891,
+      "max": 22.308333000182756
+    }
+  },
+  "callback_gap_s": {
+    "count": 221,
+    "mean": 0.2020606317737557,
+    "p50": 0.197216871999899,
+    "p95": 0.24482538000029308,
+    "p99": 0.2616077983999276,
+    "max": 0.2648009640001874
+  },
+  "keyframe_growth": [
+    {
+      "keyframe_range": [
+        0,
+        9
+      ],
+      "samples": 221,
+      "total_ms": {
+        "count": 221,
+        "mean": 12.359207135757485,
+        "p50": 11.847695000142267,
+        "p95": 18.06088900002578,
+        "p99": 20.42636480036891,
+        "max": 22.308333000182756
+      },
+      "occupancy_ms": {
+        "count": 221,
+        "mean": 5.164488669681831,
+        "p50": 4.1404389999115665,
+        "p95": 8.529797999926814,
+        "p99": 8.953172000019551,
+        "max": 10.036995000064053
+      },
+      "map_update_ms": {
+        "count": 221,
+        "mean": 0.5288121493112368,
+        "p50": 0.516951000008703,
+        "p95": 0.9687579999990703,
+        "p99": 1.0852314000658225,
+        "max": 1.1338790000081644
+      }
+    }
+  ],
+  "checks": {
+    "profile_has_samples": true,
+    "p95_processing_below_100ms": true,
+    "no_infinite_backend_block_observed": true,
+    "callback_gap_p95_below_one_second": true,
+    "timestamps_monotonic": true
+  },
+  "limitations": [
+    "Bounded focused motion, not a full-field route.",
+    "ROS callback timing does not include Isaac sensor scheduling before callback entry.",
+    "Online pose-graph optimization is deferred to map save for this candidate."
+  ],
+  "algorithm_change": {
+    "pose_graph_optimize_online": false,
+    "backend_policy": "defer accepted-loop optimization to map save",
+    "online_algorithm_changes_to_pose_graph": "none"
+  }
+}
