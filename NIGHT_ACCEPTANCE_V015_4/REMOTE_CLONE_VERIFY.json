@@ -1,0 +1,11 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-REMOTE-VERIFY-001",
+  "remote_url": "https://github.com/xkddyl/Team-TaiHe-Sentry.git",
+  "branch": "dev/v015.4",
+  "commit": "7296f6d2215e650ffb88bceb41a84372c0a7f096",
+  "required_files_missing": [],
+  "pytest": "PASS",
+  "source_checkpoint_receipt_commit": "be481f1f8fb51b0be59d09cc94c123fdd5392c2b",
+  "status": "PASS",
+  "cross_device_recovery": "NOT_TESTED"
+}

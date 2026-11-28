@@ -6,5 +6,7 @@
   "remote_source_commit": "be481f1f8fb51b0be59d09cc94c123fdd5392c2b",
   "state": "SYNCED",
   "cross_device_recovery": "NOT_TESTED",
-  "note": "Documentation receipt commit follows the verified source checkpoint commit."
+  "note": "Documentation receipt commit follows the verified source checkpoint commit.",
+  "remote_verified_checkpoint_commit": "7296f6d2215e650ffb88bceb41a84372c0a7f096",
+  "remote_verify_result": "PASS"
 }

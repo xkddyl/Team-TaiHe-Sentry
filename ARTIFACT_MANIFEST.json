@@ -1,8 +1,8 @@
 {
-  "schema": "TAIHE-SENTRY-V0154-ARTIFACT-MANIFEST-001",
-  "generated_at": "2026-11-28T16:28:19.083762+00:00",
-  "artifact_count": 112,
-  "total_bytes": 37976118,
+  "schema": "TAIHE-SENTRY-V0154-ARTIFACT-MANIFEST-002",
+  "generated_at": "2026-11-28T16:29:41.176871+00:00",
+  "artifact_count": 114,
+  "total_bytes": 37974823,
   "artifacts": [
     {
       "path": "reports/V015_4_CAMERA_PIPELINE_PROFILE.md",
@@ -385,14 +385,24 @@
       "sha256": "cbd2d6bd058642aeb2163fd4eff57a23d439fb3b5bb1986a5a5099819593ab1e"
     },
     {
+      "path": "runs/shutdown_validation/V015_4_FINAL_STATE.json",
+      "size_bytes": 478,
+      "sha256": "3f57b3cf1cb570bc3d0ce74bb6259d8c63987b9a6d1b76d5544cbaaa875eb5a2"
+    },
+    {
       "path": "REMOTE_RECOVERY_RESULT.json",
       "size_bytes": 4533,
       "sha256": "4b554fa25395161d556e81668b538d5ee11b4f2e0b18bad8377f689735aae295"
     },
     {
       "path": "REMOTE_CHECKPOINT_INDEX.json",
-      "size_bytes": 2296,
-      "sha256": "674a436da4fe60fc70b721350d226c86cecd50d3f4deaf3e2fb15a7e34a3f888"
+      "size_bytes": 738,
+      "sha256": "fe976ef45ee59120bd88076131bf8a05b18ef602276861ce43e4e8731ec2ee5a"
+    },
+    {
+      "path": "CHECKPOINT_SYNC_STATUS.json",
+      "size_bytes": 426,
+      "sha256": "6671cc64650f44f798117749a6c31804a63f1699656cad0e0eefea15ed989e9c"
     },
     {
       "path": "HANDOFF3_RELEASE_STATUS.json",
@@ -461,8 +471,8 @@
     },
     {
       "path": "project_memory/CHECKPOINT.json",
-      "size_bytes": 1338,
-      "sha256": "7127190b704117a0b975da76f4dd2ab05f4a331afd36de0e4b58c4bfede09512"
+      "size_bytes": 697,
+      "sha256": "5d0424232d47bafd95328fa4a94db141d290c5fa86ff6a9b1ce94d5c6277c29a"
     },
     {
       "path": "project_memory/CURRENT_STATE.json",

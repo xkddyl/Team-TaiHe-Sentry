@@ -1,0 +1,9 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-FINAL-RESOURCE-STATE-001",
+  "timestamp_utc": "2026-11-28T16:29:32.238381+00:00",
+  "project_status": "STOPPED",
+  "project_processes": [],
+  "gpu": "0 %, 17 MiB, 8188 MiB, 45",
+  "free_h": "               total        used        free      shared  buff/cache   available\nMem:            30Gi       3.8Gi        11Gi       697Mi        14Gi        27Gi\nSwap:          8.0Gi          0B       8.0Gi\n",
+  "all_project_compute_stopped": true
+}

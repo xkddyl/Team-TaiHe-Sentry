@@ -1,7 +1,7 @@
 {
-  "schema": "TAIHE-SENTRY-V0154-NIGHT-MANIFEST-002",
-  "artifact_count": 18,
-  "total_bytes": 241413,
+  "schema": "TAIHE-SENTRY-V0154-NIGHT-MANIFEST-004",
+  "artifact_count": 20,
+  "total_bytes": 242407,
   "artifacts": [
     {
       "path": "BACKUP_INDEX.md",
@@ -20,8 +20,13 @@
     },
     {
       "path": "CHECKPOINT_SYNC_STATUS.json",
-      "size_bytes": 426,
-      "sha256": "6671cc64650f44f798117749a6c31804a63f1699656cad0e0eefea15ed989e9c"
+      "size_bytes": 543,
+      "sha256": "f2e4a480fcef99eea4c912695634bfc1c6e3bc4edccdf4c83eaf3c98ab965194"
+    },
+    {
+      "path": "FINAL_RESOURCE_STATE.json",
+      "size_bytes": 478,
+      "sha256": "3f57b3cf1cb570bc3d0ce74bb6259d8c63987b9a6d1b76d5544cbaaa875eb5a2"
     },
     {
       "path": "GITHUB_RELEASE_STATUS.json",
@@ -52,6 +57,11 @@
       "path": "REMOTE_CHECKPOINT_INDEX.json",
       "size_bytes": 738,
       "sha256": "fe976ef45ee59120bd88076131bf8a05b18ef602276861ce43e4e8731ec2ee5a"
+    },
+    {
+      "path": "REMOTE_CLONE_VERIFY.json",
+      "size_bytes": 399,
+      "sha256": "a757d7e8ff1e8d9ebf207a605e36076dbaa414976772df9e30a39c792f9fef9b"
     },
     {
       "path": "REPORT_INDEX.json",
