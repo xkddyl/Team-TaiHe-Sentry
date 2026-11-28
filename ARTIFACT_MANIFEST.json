@@ -467,7 +467,7 @@
     {
       "path": "SECRET_SCAN_RESULT.json",
       "size_bytes": 373,
-      "sha256": "4a6b76410cb33e0a4ff31413d6bda166759949827329912b0b2123f314665ac0"
+      "sha256": "cea9cd88f07b2a91abb3ca97c7d857ecddba66909371be4dd4c178f90286176a"
     },
     {
       "path": "project_memory/ACCEPTANCE_CRITERIA.json",
