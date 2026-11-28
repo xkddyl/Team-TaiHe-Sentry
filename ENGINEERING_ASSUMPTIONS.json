@@ -1,0 +1,12 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-ASSUMPTIONS-001",
+  "ground_truth_estimator_input": false,
+  "rtx_lidar_model": "ENGINEERING_ROTARY_SURROGATE",
+  "per_point_timestamp_available": false,
+  "pointwise_deskew_claimed": false,
+  "hardware_calibration_status": "BLOCKED",
+  "pose_graph_dimensions": "SE(2)",
+  "map_unknown_semantics": "UNOBSERVED_NEVER_FILLED_FROM_CAD",
+  "occlusion_truth": "Independent RTX distance_to_image_plane, orientation aligned to ROS pixels through independent RGB correlation",
+  "release_policy": "No tag or push without a separately authorized remote and all frozen acceptance gates"
+}

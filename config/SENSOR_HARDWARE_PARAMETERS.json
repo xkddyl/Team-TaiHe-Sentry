@@ -1,0 +1,80 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-HARDWARE-PARAMETERS-001",
+  "source_directory": "/home/xkddyl/RoboMaster/tool",
+  "sources": {
+    "camera_datasheet": {
+      "path": "/home/xkddyl/RoboMaster/tool/MV-CS016-10UMUC_20241104.pdf",
+      "sha256": "b7f7578333eac43a3c1c3eb6b35644d531cd396e1cff6fc9a534d7412d27484d"
+    },
+    "camera_manual": {
+      "path": "/home/xkddyl/RoboMaster/tool/海康机器人USB3.0工业面阵相机_用户手册_V3.0.4.PDF.PDF",
+      "sha256": "ee56a018abb66d88efd005dc9b0d3d4ed6fbffd07848fb33b97180d7f3f374ea"
+    },
+    "lidar_product_information": {
+      "path": "/home/xkddyl/RoboMaster/tool/Livox_Mid-360s_Product_Information.pdf",
+      "sha256": "c1fd4b09909f5b2cc99fcd0d134a5c78f3e54b6fe6e806b5484a453f7f867452"
+    },
+    "lidar_manual": {
+      "path": "/home/xkddyl/RoboMaster/tool/Livox_Mid-360s_User_Manual_zh-cn.pdf",
+      "sha256": "6c6a35991a292bde696cdf1fb1b43350980e8f1e5af94f8490ee346a0961e503"
+    }
+  },
+  "camera": {
+    "model_family": {
+      "value": "HIKROBOT MV-CS016-10UM/UC",
+      "class": "VENDOR_SPEC"
+    },
+    "exact_color_variant": {
+      "value": "UNKNOWN",
+      "class": "UNKNOWN",
+      "reason": "The supplied datasheet covers both MV-CS016-10UM monochrome and MV-CS016-10UC color variants; no serial label or purchase record was found."
+    },
+    "sensor": {"value": "Sony IMX273", "class": "VENDOR_SPEC"},
+    "shutter": {"value": "global", "class": "VENDOR_SPEC"},
+    "resolution": {"value": [1440, 1080], "class": "VENDOR_SPEC"},
+    "pixel_size_um": {"value": 3.45, "class": "VENDOR_SPEC"},
+    "max_frame_rate_fps": {"value": 249.1, "class": "VENDOR_SPEC"},
+    "interface": {"value": "USB3.0 Vision", "class": "VENDOR_SPEC"},
+    "lens_mount": {"value": "C-mount", "class": "VENDOR_SPEC"},
+    "lens_model": {"value": "UNKNOWN", "class": "UNKNOWN"},
+    "measured_intrinsics": {"value": null, "class": "UNKNOWN"},
+    "simulation_intrinsics_source": {
+      "value": "Isaac Sim live CameraInfo, ideal pinhole, D=0",
+      "class": "SIMULATION_GROUND_TRUTH"
+    }
+  },
+  "lidar": {
+    "model": {"value": "Livox Mid-360S", "class": "VENDOR_SPEC"},
+    "wavelength_nm": {"value": 905, "class": "VENDOR_SPEC"},
+    "horizontal_fov_deg": {"value": 360, "class": "VENDOR_SPEC"},
+    "vertical_fov_deg": {"value": 59, "class": "VENDOR_SPEC"},
+    "maximum_range_m": {
+      "value": 40,
+      "class": "VENDOR_SPEC",
+      "condition": "approximately 40 m at 10% reflectivity in the lowest vertical field region"
+    },
+    "effective_point_rate": {
+      "value": "UNKNOWN",
+      "class": "UNKNOWN",
+      "reason": "The supplied product sheet and manual do not provide an unambiguous single effective-return point rate."
+    },
+    "simulation_profile": {
+      "value": "RTX rotary engineering surrogate",
+      "class": "ENGINEERING_APPROXIMATION"
+    },
+    "non_repetitive_vendor_pattern": {
+      "value": "NOT_REPRODUCED",
+      "class": "ENGINEERING_APPROXIMATION"
+    }
+  },
+  "imu": {
+    "model": {"value": "Livox Mid-360S internal 3-axis IMU", "class": "VENDOR_SPEC"},
+    "vendor_output_rate_hz": {"value": 200, "class": "VENDOR_SPEC"},
+    "internal_position_lidar_frame_mm": {
+      "value": [11.0, 23.29, -44.12],
+      "class": "VENDOR_SPEC"
+    },
+    "noise_model": {"value": "UNKNOWN", "class": "UNKNOWN"},
+    "simulation_rate_hz": {"value": 30, "class": "SIMULATION_GROUND_TRUTH"}
+  }
+}

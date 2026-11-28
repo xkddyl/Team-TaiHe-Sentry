@@ -1,0 +1,200 @@
+#usda 1.0
+(
+    customLayerData = {
+        string schema = "S-ROS-FUSION-01-V015-3"
+        string robotSource = "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda"
+        string fieldSource = "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/scenes/rmul2027_arena.usda"
+        string fieldAsset = "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc"
+        string integrationMethod = "V014 sublayer plus isolated /World/Field3V3 reference"
+        string defaultTeam = "red"
+        string defaultSpawnZone = "red_start_side"
+        string lidarSurrogateTuning = "PATTERN_FIRING_RATE_10KHZ_NUM_RAYS_PER_LINE_500_ENGINEERING_APPROXIMATION"
+        string sensorInstallationChange = "NONE"
+    }
+    defaultPrim = "World"
+    framesPerSecond = 60
+    metersPerUnit = 1
+    subLayers = [
+        @/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "TestGround" (
+        active = false
+    )
+    {
+    }
+
+    over "TestField" (
+        active = false
+    )
+    {
+    }
+
+    def Xform "Field3V3" (
+        prepend references = @/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/scenes/rmul2027_arena.usda@</World/Field>
+        customData = {
+            string sourceAuthority = "RMUL2027 3V3 V1.0.0 official CAD asset"
+            string role = "competition field visual and static collision"
+        }
+    )
+    {
+    }
+
+    def Xform "Environment"
+    {
+        def Material "FieldFinish"
+        {
+            token outputs:surface.connect = </World/Environment/FieldFinish/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Environment/FieldFinish/Color.outputs:result>
+                float inputs:roughness = 0.75
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdPrimvarReader_float3"
+                float3 inputs:fallback = (0.45, 0.45, 0.45)
+                string inputs:varname = "displayColor"
+                float3 outputs:result
+            }
+        }
+
+        def Material "ContactMaterial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.5
+            float physics:restitution = 0.05
+            float physics:staticFriction = 0.65
+        }
+    }
+}
+
+over "Sentry"
+{
+    double3 xformOp:translate = (0, 0, 0)
+
+    over "Geometry"
+    {
+        over "base_link"
+        {
+            matrix4d xformOp:transform:M_PHY_world = (
+                (-1, 0, 0, 0),
+                (0, 0.0055523179548730983, -0.99998458576386473, 0),
+                (0, -0.99998458576386473, -0.0055523179548730983, 0),
+                (4.75, -2.3, 0.21926601746416831, 1)
+            )
+
+            over "steer_fl_Link"
+            {
+                matrix4d xformOp:transform:M_PHY_world = (
+                    (0.99996221912739469, 4.8263767047061706e-05, -0.0086924098169847593, 0),
+                    (0.0086925438059075998, -0.005552108183455781, 0.99994680547362269, 0),
+                    (0, -0.99998458576386473, -0.0055523179548730983, 0),
+                    (4.7410350000000001, -2.1531385199203892, 0.15997252513300148, 1)
+                )
+
+                over "wheel_fl_Link"
+                {
+                    matrix4d xformOp:transform:M_PHY_world = (
+                        (-1.0000000000000009, -2.5812417212210498e-10, -3.0876596203058298e-10, 0),
+                        (2.5983341825655127e-10, -0.99998460635029329, -0.0055486090553868578, 0),
+                        (-3.0732897997320929e-10, -0.0055486090553864831, 0.99998460635029396, 0),
+                        (4.7410350000000001, -2.1170390763743137, 0.16017296381117241, 1)
+                    )
+                }
+            }
+
+            over "steer_fr_Link"
+            {
+                matrix4d xformOp:transform:M_PHY_world = (
+                    (0.37360854956080392, -0.92757218308457035, -0.0051475103494419278, 0),
+                    (-7.3464102191201004e-06, -0.0055523179542781619, 0.99998458573688342, 0),
+                    (-0.92758646585701288, -0.37360275284459488, -0.0020812077833630535, 0),
+                    (5.0658000000000003, -2.1531872637197149, 0.16875138981142246, 1)
+                )
+
+                over "wheel_fr_Link"
+                {
+                    matrix4d xformOp:transform:M_PHY_world = (
+                        (-0.37351337037957311, 0.92721003246299682, 0.027736579595572911, 0),
+                        (-0.92758643490900539, -0.3736028498500828, -0.0020775843420999447, 0),
+                        (0.008436108136716889, -0.026504080513492789, 0.99961310805513237, 0),
+                        (5.0999815612668309, -2.1394200022773919, 0.16882808231823937, 1)
+                    )
+                }
+            }
+
+            over "steer_rl_Link"
+            {
+                matrix4d xformOp:transform:M_PHY_world = (
+                    (-0.69427808478100994, -0.71969575005504427, -0.0039960412310401381, 0),
+                    (-5.2872617416499701e-06, -0.0055472175817535413, 0.99998461405620942, 0),
+                    (-0.71970684376686167, 0.69426742378553841, 0.0038475063787185002, 0),
+                    (4.7418484999999997, -2.4770797842162917, 0.15749986212071548, 1)
+                )
+
+                over "wheel_rl_Link"
+                {
+                    matrix4d xformOp:transform:M_PHY_world = (
+                        (0.5385461530545772, 0.5617599433850522, -0.62800780810284507, 0),
+                        (-0.71970524537961944, 0.69426906488880624, 0.0038503651106485503, 0),
+                        (0.4381693745610008, 0.44990691431277924, 0.77819751197904496, 0),
+                        (4.7349057191521897, -2.4842767417168421, 0.1574599017084051, 1)
+                    )
+                }
+            }
+
+            over "steer_rr_Link"
+            {
+                matrix4d xformOp:transform:M_PHY_world = (
+                    (-0.025293587503239623, -0.99966465673214144, -0.0055505415794950925, 0),
+                    (-7.3440596822343094e-06, -0.0055521321402326055, 0.99998458676859758, 0),
+                    (-0.99968006600976134, 0.025293238410831261, 0.00013309174321726248, 0),
+                    (5.0658099999999999, -2.4770797842162917, 0.15749986212071548, 1)
+                )
+
+                over "wheel_rr_Link"
+                {
+                    matrix4d xformOp:transform:M_PHY_world = (
+                        (0.025168483409746312, 0.99524431201559738, -0.094102639938809837, 0),
+                        (-0.99968005678890526, 0.025293583581196061, 0.00013670461677630963, 0),
+                        (0.0025162474807762926, 0.094069091790135909, 0.99556249149332399, 0),
+                        (5.1018984503829525, -2.4779928701229226, 0.15749505750878534, 1)
+                    )
+                }
+            }
+
+            over "yaw1_Link"
+            {
+                matrix4d xformOp:transform:M_PHY_world = (
+                    (0.020194981172910742, 0.99978065030323715, 0.0055510372600278959, 0),
+                    (7.3464102055313609e-06, -0.0055523179547544762, 0.99998458573687987, 0),
+                    (0.99979606054507741, -0.020194629101960623, -0.00011947375533496231, 0),
+                    (5.0532199999999996, -2.2237065136325209, -0.15180609663482364, 1)
+                )
+
+                over "MID360_Mount"
+                {
+                    over "mid360_link"
+                    {
+                        over "MID360_RTX"
+                        {
+                            int[] omni:sensor:Core:numRaysPerLine = [500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+                            int omni:sensor:Core:patternFiringRateHz = 10000
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

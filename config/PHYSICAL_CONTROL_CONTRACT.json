@@ -1,0 +1,41 @@
+{
+  "schema": "SPFI-01-B-V003-PHYSX-ADAPTER-001",
+  "world": {
+    "up": [0.0, 0.0, 1.0],
+    "robot_forward_at_rest": [-0.0006634136894376857, -0.9999843312603384, 0.005558517436377946],
+    "robot_left_at_rest": [0.999997429704495, -0.0006513506992087436, 0.002171710540161335]
+  },
+  "wheel_order": ["fl", "fr", "rl", "rr"],
+  "wheel_joint_to_physical_rate_scale": {
+    "fl": 0.921486166800406,
+    "fr": 0.7984417950957339,
+    "rl": 0.9632381221389531,
+    "rr": 0.9633027540714576
+  },
+  "wheel_joint_direction": {
+    "fl": 1,
+    "fr": 1,
+    "rl": 1,
+    "rr": 1
+  },
+  "steer_joint_name": {
+    "fl": "steer_fl_joint",
+    "fr": "steer_fr_joint",
+    "rl": "steer_rl_joint",
+    "rr": "steer_rr_joint"
+  },
+  "wheel_joint_name": {
+    "fl": "wheel_fl_joint",
+    "fr": "wheel_fr_joint",
+    "rl": "wheel_rl_joint",
+    "rr": "wheel_rr_joint"
+  },
+  "active_dof_count": 10,
+  "gimbal_joint_names": ["yaw1_joint", "pitch_joint"],
+  "merged_visual_link": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link",
+  "disabled_secondary_yaw_joint": "yaw2_joint",
+  "rate_scale_source": "scenes/Sentry_Engineering_Swerve_GUI_v003_collider_axis_candidate04.usda routeB wheel metadata",
+  "rate_scale_definition": "source rolling radius / engineering support-envelope radius",
+  "source": "sentry_motion_sensor_validation_v001/config/swerve_geometry.json",
+  "scope": "Engineering joint adapter; support-envelope rate compensation is an engineering approximation. Motor polarity and tyre-material parameters remain unverified."
+}

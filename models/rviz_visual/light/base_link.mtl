@@ -1,0 +1,7 @@
+newmtl base_link_material
+Kd 0.720000 0.740000 0.780000
+Ka 0.05 0.05 0.05
+Ks 0.12 0.12 0.12
+Ns 24
+d 1.0
+illum 2

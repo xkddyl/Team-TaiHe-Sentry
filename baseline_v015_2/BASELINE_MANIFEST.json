@@ -1,0 +1,53 @@
+{
+  "source_project": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2",
+  "files": [
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/baseline_v015_2/receipts/FULL_FIELD_MAPPING_SUMMARY.json",
+      "relative": "receipts/FULL_FIELD_MAPPING_SUMMARY.json",
+      "size_bytes": 1319,
+      "sha256": "43e8a460b7ef9496a994cd784b68edf82de1dc6e99d473a3a6180fa0c5f79e54"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/baseline_v015_2/receipts/FULL_FIELD_MAPPING_TRAJECTORY.csv",
+      "relative": "receipts/FULL_FIELD_MAPPING_TRAJECTORY.csv",
+      "size_bytes": 802660,
+      "sha256": "a54ba4d51d09256e0be374cb7ca42a064c88e6a1749bfd3ed2eacee9d2970f0a"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/baseline_v015_2/receipts/RESULT.json",
+      "relative": "receipts/RESULT.json",
+      "size_bytes": 25976,
+      "sha256": "d0201f0a8500e307114d208dc235906b0b3bc66fc1506ac439f72ee228dba72f"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/baseline_v015_2/receipts/keyframes.json",
+      "relative": "receipts/keyframes.json",
+      "size_bytes": 91293,
+      "sha256": "336f121bf2637515ebbd9bc8e05609b253b2d474b1302347ec45badbf70e6f64"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/baseline_v015_2/receipts/map.pgm",
+      "relative": "receipts/map.pgm",
+      "size_bytes": 19215,
+      "sha256": "dede1d1d312af81f630f61a7971ea735e4044309ec44823851bec422646d43d3"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/baseline_v015_2/receipts/map.yaml",
+      "relative": "receipts/map.yaml",
+      "size_bytes": 164,
+      "sha256": "930b3eecf7181b936bf9ba8c26e55894a95137f4d23ecc53956d9e6964a80c07"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/baseline_v015_2/receipts/occupancy_probability.npy",
+      "relative": "receipts/occupancy_probability.npy",
+      "size_bytes": 76928,
+      "sha256": "bef4ce890f7eb198f02a064d2476491cd5403dcb72424107546a5a8e707e9814"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/baseline_v015_2/receipts/pose_graph.json",
+      "relative": "receipts/pose_graph.json",
+      "size_bytes": 8122498,
+      "sha256": "bad79767ed7f57c43ef3fce6ff979442e5ba0e03e7838a436178b2d15acfec6c"
+    }
+  ]
+}

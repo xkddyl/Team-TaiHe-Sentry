@@ -1,0 +1,44 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-1-ROUTE-EVALUATION-001",
+  "status": "V015_TRAJECTORY_TARGET_FAIL",
+  "route_status": "V015_MAPPING_ROUTE_PASS",
+  "samples": 282,
+  "source_samples": 282,
+  "time_match_coverage": 1.0,
+  "ate_rmse_m": 0.0702592823968844,
+  "ate_mean_m": 0.06474081360114199,
+  "ate_p95_m": 0.10592542965423248,
+  "ate_max_m": 0.10671693309969729,
+  "mean_heading_error_deg": 11.009077151295996,
+  "rpe_translation_rmse_m": 0.007769969200625023,
+  "rpe_planar_heading_rmse_rad": 0.24228702657465087,
+  "closure_error_m": 0.14924910274616415,
+  "estimated_length_m": 0.6347869307916991,
+  "ground_truth_length_m": 0.8945382033228348,
+  "alignment": {
+    "rigid_no_scale": true,
+    "rotation": [
+      [
+        0.01168105967024935,
+        -0.9999317614973966,
+        0.00015872521586008536
+      ],
+      [
+        0.999923653195101,
+        0.011681604400410328,
+        0.004028386723766651
+      ],
+      [
+        -0.004029965997868761,
+        0.00011165727200183862,
+        0.9999918734203342
+      ]
+    ],
+    "translation_m": [
+      4.726649772903639,
+      -2.1961553643500484,
+      0.21866736097209427
+    ],
+    "scale_diagnostic": 1.4391712302052706
+  }
+}

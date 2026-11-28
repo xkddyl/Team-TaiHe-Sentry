@@ -1,0 +1,20 @@
+schema: S-ROS-FUSION-01-V015-3-HARDWARE-MAPPING-001
+camera:
+  hardware_family: HIKROBOT MV-CS016-10UM/UC
+  color_variant: UNKNOWN
+  lens_model: UNKNOWN
+  simulation_model: IMX273-equivalent ideal pinhole
+  resolution: [1440, 1080]
+  source_class: SIMULATION_GROUND_TRUTH
+  measured_calibration_applied: false
+lidar:
+  hardware_model: Livox Mid-360S
+  simulation_model: RTX rotary surrogate
+  declared_fov_deg: [360, 59]
+  source_class: ENGINEERING_APPROXIMATION
+  non_repetitive_pattern_reproduced: false
+imu:
+  hardware_model: Livox Mid-360S internal IMU
+  vendor_rate_hz: 200
+  simulation_rate_hz: 30
+  source_class: VENDOR_SPEC_WITH_SIM_APPROXIMATION

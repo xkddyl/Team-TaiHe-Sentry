@@ -1,0 +1,61 @@
+schema: S-ROS-FUSION-01-V015-3-OPENCALIB-EXTRINSICS-001
+source_class: ACTUAL_SIMULATION_OPENCALIB_JOINT_CALIBRATION
+hardware_calibration_status: NOT_MEASURED
+frame_from: mid360_link
+frame_to: camera_optical_frame
+pose_context: robot_static_zero_yaw_zero_pitch
+training_samples: 16
+independent_validation_samples: 4
+translation_m:
+- -0.0018928915915714627
+- -0.0736476062821763
+- -0.13114260408251213
+quaternion_xyzw:
+- 0.5600985568195702
+- 0.5372783136687748
+- 0.4371529421959559
+- -0.45444353382933245
+matrix_column_vector_t_camera_from_lidar:
+- - 0.04045863758094397
+  - 0.9991802719431009
+  - 0.001372153039090448
+  - -0.0018928915915714627
+- - 0.20453496044191333
+  - -0.00962617644383866
+  - 0.9788119261041621
+  - -0.0736476062821763
+- - 0.9780227750941862
+  - -0.039320743710747216
+  - -0.20475675938034693
+  - -0.13114260408251213
+- - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+independent_validation_plane_rms_m: 0.004399480776840535
+ground_truth_comparison:
+  rotation_error_deg: 0.10416389641159181
+  translation_error_m: 0.0037265450684107397
+  delta_matrix:
+  - - 0.9999991969515007
+    - -0.00037490757701026667
+    - 0.0012105958412509943
+    - -0.0014347746813282158
+  - - 0.0003733292819871267
+    - 0.9999990804992241
+    - 0.0013036964057473706
+    - -0.0018351020339827397
+  - - -0.0012110834940836646
+    - -0.0013032434091952826
+    - 0.9999984174150858
+    - 0.0029087729862586967
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+notes:
+- Candidate points were initialized from the authored CAD extrinsic.
+- The initial extrinsic was deliberately perturbed before optimization.
+- Final parameters are constrained by actual LiDAR board planes and camera solvePnP
+  observations.
+- This is a simulation calibration, not physical hardware calibration.

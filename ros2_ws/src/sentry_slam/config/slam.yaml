@@ -1,0 +1,59 @@
+sentry_slam:
+  ros__parameters:
+    use_sim_time: true
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_link
+    lidar_frame: mid360_link
+    voxel_size_m: 0.12
+    icp_max_correspondence_m: 0.65
+    icp_iterations: 18
+    icp_min_points: 120
+    map_voxel_size_m: 0.10
+    map_max_points: 250000
+    keyframe_translation_m: 0.20
+    keyframe_rotation_rad: 0.30
+    loop_search_radius_m: 1.20
+    loop_min_age_s: 8.0
+    enable_loop_closure: true
+    loop_keyframe_voxel_size_m: 0.20
+    loop_rmse_max_m: 0.08
+    loop_min_correspondences: 100
+    loop_correction_max_translation_m: 0.20
+    loop_correction_max_rotation_rad: 0.20
+    constrain_planar: true
+    icp_correction_trust: 0.05
+    max_accumulated_translation_m: 0.25
+    max_accumulated_rotation_rad: 0.25
+    imu_yaw_weight: 1.0
+    enable_pose_graph: true
+    pose_graph_robust_loss: soft_l1
+    pose_graph_max_iterations: 100
+    occupancy_resolution_m: 0.10
+    occupancy_min_x_m: -8.0
+    occupancy_max_x_m: 8.0
+    occupancy_min_y_m: -6.0
+    occupancy_max_y_m: 6.0
+    occupancy_min_height_m: 0.12
+    occupancy_max_height_m: 1.50
+    occupancy_ray_stride: 3
+    occupancy_free_log_odds: -0.35
+    occupancy_occupied_log_odds: 0.75
+    occupancy_clamp_min: -4.0
+    occupancy_clamp_max: 4.0
+    occupancy_occupied_threshold: 0.62
+    occupancy_free_threshold: -0.85
+    map_directory: /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3
+
+sentry_slam_preprocess:
+  ros__parameters:
+    use_sim_time: true
+    input_topic: /sentry/lidar/points
+    output_topic: /sentry/slam/points_filtered
+    status_topic: /sentry/slam/preprocess_status
+    base_frame: base_link
+    minimum_range_m: 0.35
+    maximum_range_m: 25.0
+    voxel_size_m: 0.08
+    maximum_cloud_age_s: 0.50
+

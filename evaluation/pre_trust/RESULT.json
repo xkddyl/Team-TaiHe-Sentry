@@ -1,0 +1,51 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-1-TRAJECTORY-EVALUATION-001",
+  "status": "V015_TRAJECTORY_EVALUATION_COMPLETE",
+  "timestamp_utc": "2026-11-26T17:34:05.398347+00:00",
+  "estimated_samples": 696,
+  "ground_truth_samples": 5705,
+  "matched_samples": 679,
+  "match_coverage": 0.9755747126436781,
+  "ate": {
+    "rmse_m": 0.17319943728623372,
+    "mean_m": 0.08385027336892059,
+    "p95_m": 0.42708143466873394,
+    "max_m": 0.6330520761277911,
+    "samples": 679,
+    "time_match_max_delta_s": 0.2,
+    "alignment_scale_diagnostic_only": 1.1254878850041226,
+    "alignment_scale_applied": false
+  },
+  "rpe": {
+    "translation_rmse_m": 0.03954357253308212,
+    "rotation_rmse_rad": 0.003634496953358429,
+    "samples": 678
+  },
+  "alignment": {
+    "rigid_no_scale": true,
+    "rotation": [
+      [
+        -0.8959753115294075,
+        0.44405777946761155,
+        -0.00639762644081603
+      ],
+      [
+        0.44410386217189585,
+        0.8958832154681299,
+        -0.012846160768522196
+      ],
+      [
+        2.7088521608279717e-05,
+        -0.014351053507632962,
+        -0.9998970179620664
+      ]
+    ],
+    "translation_m": [
+      4.726491406049934,
+      -1.6711368000242963,
+      0.21634746115611933
+    ]
+  },
+  "trajectory_length_estimated_m": 4.260805399447344,
+  "trajectory_length_ground_truth_m": 3.118711112537943
+}

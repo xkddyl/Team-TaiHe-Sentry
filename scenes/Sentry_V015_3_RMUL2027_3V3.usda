@@ -1,0 +1,29 @@
+#usda 1.0
+(
+    customLayerData = {
+        string schema = "S-ROS-FUSION-01-V015-3"
+        string derivation = "V015_STABLE_WITH_HEADLESS_MODE_COMPOSITION"
+        string protectedScene = "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda"
+        string modificationPolicy = "V015.3_OVERLAYS_ONLY"
+    }
+    defaultPrim = "World"
+    framesPerSecond = 60
+    metersPerUnit = 1
+    subLayers = [
+        @/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "SRosFusion01"
+    {
+        over "ROS2Camera" (
+            active = true
+        )
+        {
+        }
+    }
+}

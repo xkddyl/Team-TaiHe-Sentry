@@ -1,0 +1,62 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-1-ROUTE-EVALUATION-001",
+  "status": "V015_TRAJECTORY_TARGET_PASS",
+  "route_status": "V015_MAPPING_ROUTE_PASS",
+  "samples": 299,
+  "source_samples": 299,
+  "time_match_coverage": 1.0,
+  "ate_rmse_m": 0.022858105141622797,
+  "ate_mean_m": 0.0191927976188823,
+  "ate_p95_m": 0.03578519071849515,
+  "ate_max_m": 0.03769163471621471,
+  "mean_heading_error_deg": 2.5125011396628594,
+  "displacement_weighted_heading_error_deg": 1.5320755708988412,
+  "phase_heading_errors": [
+    {
+      "phase": "FORWARD",
+      "path_m": 0.22436300305131937,
+      "heading_error_deg": 0.7477088235901949
+    },
+    {
+      "phase": "LATERAL",
+      "path_m": 0.20625034705819542,
+      "heading_error_deg": 2.3443763340199775
+    },
+    {
+      "phase": "HOLD_FOR_MAP",
+      "path_m": 0.12429576659217179,
+      "heading_error_deg": 1.6000228939810737
+    }
+  ],
+  "rpe_translation_rmse_m": 0.006024561609584579,
+  "rpe_planar_heading_rmse_rad": 0.06348501388807973,
+  "closure_error_m": 0.03821963930069953,
+  "estimated_length_m": 0.8999928023233188,
+  "ground_truth_length_m": 0.9910895807000106,
+  "alignment": {
+    "rigid_no_scale": true,
+    "rotation": [
+      [
+        -0.004758178072868269,
+        -0.9999886775606887,
+        6.702127632670935e-05
+      ],
+      [
+        0.999982648111708,
+        -0.004757916577458499,
+        0.0034735724172290866
+      ],
+      [
+        -0.0034732142062745223,
+        8.354798949118821e-05,
+        0.9999939648831941
+      ]
+    ],
+    "translation_m": [
+      4.754466813860085,
+      -2.265767832532889,
+      0.21891772155707273
+    ],
+    "scale_diagnostic": 1.0834947739819698
+  }
+}

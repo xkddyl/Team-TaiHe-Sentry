@@ -1,0 +1,23 @@
+{
+  "command_timeout_s": 0.25,
+  "feedback_timeout_s": 0.1,
+  "max_dt_s": 0.1,
+  "max_translation_m_s": 0.5,
+  "max_yaw_rate_rad_s": 0.5,
+  "max_accel_m_s2": 0.6,
+  "max_yaw_accel_rad_s2": 0.75,
+  "max_steer_rate_rad_s": 0.7,
+  "align_threshold_rad": 0.12,
+  "steer_not_converging_s": 0.8,
+  "steer_error_watch_rad": 0.25,
+  "gyro_rate_rad_s": 0.12,
+  "kp": 1.5,
+  "ki": 0.1,
+  "kd": 0.05,
+  "integral_limit": 0.3,
+  "follow_deadzone_rad": 0.02,
+  "wheel_feedback_abs_limit_rad_s": 10.5,
+  "max_wheel_accel_rad_s2": 8.0,
+  "wheel_slip_compensation": 1.0,
+  "wheel_slip_compensation_source": "V015.2_SPEED_RUN_GTPHYSICAL_FEEDBACK_RECALIBRATION"
+}

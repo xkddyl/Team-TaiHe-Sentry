@@ -1,0 +1,15 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-GITHUB-RELEASE-STATUS-001",
+  "generated_at": "2026-11-28T07:24:30+00:00",
+  "status": "GITHUB_REMOTE_REQUIRED",
+  "official_tag": null,
+  "official_release_eligible": false,
+  "reason": "No authorized remote is configured, and frozen coverage, time-match, camera-rate, dynamic-truth and timeout-stop gates remain open.",
+  "remote": null,
+  "branch": "main",
+  "local_commit": null,
+  "force_push_used": false,
+  "repository_visibility_changed": false,
+  "tag_created": false,
+  "push_attempted": false
+}

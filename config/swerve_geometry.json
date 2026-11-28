@@ -1,0 +1,417 @@
+{
+  "frame": {
+    "name": "chassis_control",
+    "origin_world": [
+      -0.1536233767401427,
+      0.015121339439872178,
+      -0.05833510797040755
+    ],
+    "rotation_columns_control_to_world": [
+      [
+        -0.0006634136894376857,
+        0.999997429704495,
+        -0.0021680559679755117
+      ],
+      [
+        -0.9999843312603384,
+        -0.0006513506992087436,
+        0.005559943891847408
+      ],
+      [
+        0.005558517436377946,
+        0.002171710540161335,
+        0.9999821931200772
+      ]
+    ],
+    "definition": "Forward from named front pair to rear pair, up from mean steering axis oriented toward world+Z, left=up cross forward; no claimed body COM or muzzle zero",
+    "base_link_world_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.005552317954873098,
+        -0.9999845857638647,
+        0.0
+      ],
+      [
+        0.0,
+        0.9999845857638647,
+        -0.005552317954873098,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "nominal_world_up": [
+      0,
+      0,
+      1
+    ]
+  },
+  "steer_feedback_solver_tolerance_rad": 0.02,
+  "wheels": [
+    {
+      "side": "fl",
+      "steer_body": "/Sentry/Geometry/base_link/steer_fl_Link",
+      "wheel_body": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link",
+      "steer_joint": "/Sentry/Physics/steer_fl_joint",
+      "wheel_joint": "/Sentry/Physics/wheel_fl_joint",
+      "fit": {
+        "center_local": [
+          -3.5430798099755116e-10,
+          0.0361500009894371,
+          8.622269261418514e-11
+        ],
+        "radius_m": 0.052499999990562485,
+        "tyre_width_m": 0.015000000596046448,
+        "outer_axis_local": [
+          -7.951611577842153e-15,
+          1.0,
+          3.774758283725532e-15
+        ],
+        "fit_max_m": 2.28603595081589e-09,
+        "outer_vertices": 94
+      },
+      "center_world": [
+        0.00896499963629904,
+        -0.14681147911622275,
+        -0.05929363578961678
+      ],
+      "pivot_world": [
+        0.008964999578893185,
+        -0.14686148242709865,
+        -0.05929349086804848
+      ],
+      "steer_axis_world": [
+        0.008692536558607966,
+        -0.005552108183804958,
+        -0.9999468055366209
+      ],
+      "wheel_axis_world": [
+        -2.598334182565512e-10,
+        0.9999846063502931,
+        -0.005548609055386857
+      ],
+      "lower_rad": -3.140000083257926,
+      "upper_rad": 3.140000083257926,
+      "center_control": [
+        0.1618170899246904,
+        0.16269135188589212,
+        -0.0022113488359664373
+      ],
+      "pivot_control": [
+        0.16186709325766455,
+        0.1626913847129056,
+        -0.0022114819324571544
+      ],
+      "steer_axis_control": [
+        -1.1967312507399179e-05,
+        0.006524535568583391,
+        -0.9999787149196716
+      ],
+      "wheel_axis_control": [
+        -0.9999997798918401,
+        -0.0006633909051458123,
+        1.1348052610411254e-05
+      ],
+      "positive_rolling_direction_control": [
+        -0.0006633909051885276,
+        0.9999997799562294,
+        0.0
+      ],
+      "zero_heading_rad": 1.5714597177487435,
+      "steer_direction_sign": -1.0,
+      "steer_tilt_deg": 0.3738316325452988,
+      "steering_offset_perpendicular_m": 5.0003344778302725e-05,
+      "radius_m": 0.052499999990562485,
+      "max_wheel_rate_rad_s": 10.5,
+      "wheel_joint_to_wheel_ratio": 1.0,
+      "motor_gear_ratio": null,
+      "confidence": {
+        "geometry": "Current composed USD + STL free circle fit",
+        "radius": "STL nominal, not compressed measured rolling radius",
+        "axes_sign": "Right-hand kinematic convention, not PhysX calibrated",
+        "joint_to_wheel_ratio": "1:1 because joint body1 is the actual wheel rigid body",
+        "motor_ratio": "UNKNOWN; no hardware conversion enabled"
+      }
+    },
+    {
+      "side": "fr",
+      "steer_body": "/Sentry/Geometry/base_link/steer_fr_Link",
+      "wheel_body": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link",
+      "steer_joint": "/Sentry/Physics/steer_fr_joint",
+      "wheel_joint": "/Sentry/Physics/wheel_fr_joint",
+      "fit": {
+        "center_local": [
+          -3.5430798099755116e-10,
+          0.0361500009894371,
+          8.622269261418514e-11
+        ],
+        "radius_m": 0.052499999990562485,
+        "tyre_width_m": 0.015000000596046448,
+        "outer_axis_local": [
+          -7.951611577842153e-15,
+          1.0,
+          3.774758283725532e-15
+        ],
+        "fit_max_m": 2.28603595081589e-09,
+        "outer_vertices": 94
+      },
+      "center_world": [
+        -0.3164493108601481,
+        -0.14707425400006793,
+        -0.05051303974558943
+      ],
+      "pivot_world": [
+        -0.3158000111579895,
+        -0.14681273864573116,
+        -0.0505146294239641
+      ],
+      "steer_axis_world": [
+        2.8304911329925133e-06,
+        -0.005562895589302921,
+        -0.9999845269726182
+      ],
+      "wheel_axis_world": [
+        0.9275864349090052,
+        0.37360284985008274,
+        -0.0020775843420999442
+      ],
+      "lower_rad": -3.140000083257926,
+      "upper_rad": 3.140000083257926,
+      "center_control": [
+        0.1623445520957191,
+        -0.16270288212803347,
+        0.007273146277367594
+      ],
+      "pivot_control": [
+        0.16208260124843243,
+        -0.16205375788529716,
+        0.007271602919902841
+      ],
+      "steer_axis_control": [
+        4.375118668151733e-06,
+        -0.00216522305743517,
+        -0.9999976558922377
+      ],
+      "wheel_axis_control": [
+        -0.37422391779213804,
+        0.927336192348471,
+        -0.0020113957698218803
+      ],
+      "positive_rolling_direction_control": [
+        0.9273380682221808,
+        0.37422467479570887,
+        -0.0
+      ],
+      "zero_heading_rad": 0.38356055719659116,
+      "steer_direction_sign": -1.0,
+      "steer_tilt_deg": 0.12405849308892013,
+      "steering_offset_perpendicular_m": 0.0006999877800112629,
+      "radius_m": 0.052499999990562485,
+      "max_wheel_rate_rad_s": 10.5,
+      "wheel_joint_to_wheel_ratio": 1.0,
+      "motor_gear_ratio": null,
+      "confidence": {
+        "geometry": "Current composed USD + STL free circle fit",
+        "radius": "STL nominal, not compressed measured rolling radius",
+        "axes_sign": "Right-hand kinematic convention, not PhysX calibrated",
+        "joint_to_wheel_ratio": "1:1 because joint body1 is the actual wheel rigid body",
+        "motor_ratio": "UNKNOWN; no hardware conversion enabled"
+      }
+    },
+    {
+      "side": "rl",
+      "steer_body": "/Sentry/Geometry/base_link/steer_rl_Link",
+      "wheel_body": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link",
+      "steer_joint": "/Sentry/Physics/steer_rl_joint",
+      "wheel_joint": "/Sentry/Physics/wheel_rl_joint",
+      "fit": {
+        "center_local": [
+          0.007756679773308554,
+          0.0008000012021511793,
+          0.006311413198542002
+        ],
+        "radius_m": 0.052499999841804194,
+        "tyre_width_m": 0.015000000596046448,
+        "outer_axis_local": [
+          -6.619183964944053e-16,
+          1.0,
+          0.0
+        ],
+        "fit_max_m": 3.2182033080085937e-09,
+        "outer_vertices": 94
+      },
+      "center_world": [
+        0.00872724788311554,
+        0.17652438520289598,
+        -0.06176276487346006
+      ],
+      "pivot_world": [
+        0.008151499554514885,
+        0.17707978941615926,
+        -0.06176615579480881
+      ],
+      "steer_axis_world": [
+        -1.5488984641101494e-05,
+        -0.005557792790883269,
+        -0.9999845552304221
+      ],
+      "wheel_axis_world": [
+        0.7197052453796191,
+        -0.6942690648888059,
+        0.0038503651106485486
+      ],
+      "lower_rad": -3.140000083257926,
+      "upper_rad": 3.140000083257926,
+      "center_control": [
+        -0.16152727509824452,
+        0.16223763346884096,
+        -0.0028821892293809347
+      ],
+      "pivot_control": [
+        -0.16208230749819635,
+        0.16166151749306137,
+        -0.002881243819485045
+      ],
+      "steer_axis_control": [
+        -7.156034775640183e-07,
+        -0.002183545871201887,
+        -0.9999976160606167
+      ],
+      "wheel_axis_control": [
+        0.693802126577032,
+        0.7201639700438106,
+        -0.0015701617513963267
+      ],
+      "positive_rolling_direction_control": [
+        0.7201648577944318,
+        -0.6938029818312442,
+        0.0
+      ],
+      "zero_heading_rad": -0.7667564224452749,
+      "steer_direction_sign": -1.0,
+      "steer_tilt_deg": 0.12510806892556112,
+      "steering_offset_perpendicular_m": 0.0007999821112983762,
+      "radius_m": 0.052499999841804194,
+      "max_wheel_rate_rad_s": 10.5,
+      "wheel_joint_to_wheel_ratio": 1.0,
+      "motor_gear_ratio": null,
+      "confidence": {
+        "geometry": "Current composed USD + STL free circle fit",
+        "radius": "STL nominal, not compressed measured rolling radius",
+        "axes_sign": "Right-hand kinematic convention, not PhysX calibrated",
+        "joint_to_wheel_ratio": "1:1 because joint body1 is the actual wheel rigid body",
+        "motor_ratio": "UNKNOWN; no hardware conversion enabled"
+      }
+    },
+    {
+      "side": "rr",
+      "steer_body": "/Sentry/Geometry/base_link/steer_rr_Link",
+      "wheel_body": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link",
+      "steer_joint": "/Sentry/Physics/steer_rr_joint",
+      "wheel_joint": "/Sentry/Physics/wheel_rr_joint",
+      "fit": {
+        "center_local": [
+          -3.5430798099755116e-10,
+          0.0361500009894371,
+          8.622269261418514e-11
+        ],
+        "radius_m": 0.052499999990562485,
+        "tyre_width_m": 0.015000000596046448,
+        "outer_axis_local": [
+          -7.951611577842153e-15,
+          1.0,
+          3.774758283725532e-15
+        ],
+        "fit_max_m": 2.28603595081589e-09,
+        "outer_vertices": 94
+      },
+      "center_world": [
+        -0.3157600153322125,
+        0.17707850739594821,
+        -0.061766017964169834
+      ],
+      "pivot_world": [
+        -0.3158099949359894,
+        0.17707978941615926,
+        -0.06176615579480881
+      ],
+      "steer_axis_world": [
+        -7.715722940595754e-06,
+        -0.0055668212113845214,
+        -0.9999845051009881
+      ],
+      "wheel_axis_world": [
+        0.9996800567889053,
+        -0.02529358358119606,
+        0.00013670461677630963
+      ],
+      "lower_rad": -3.140000083257926,
+      "upper_rad": 3.140000083257926,
+      "center_control": [
+        -0.16186613739879657,
+        -0.16224916371098227,
+        -0.0021788548263146834
+      ],
+      "pivot_control": [
+        -0.16186738700790065,
+        -0.16229914432066983,
+        -0.002178877167960641
+      ],
+      "steer_axis_control": [
+        8.307797316827077e-06,
+        -0.0021757666399463346,
+        -0.9999976329824533
+      ],
+      "wheel_axis_control": [
+        0.024630745702884198,
+        0.9996942591919572,
+        -0.0021712910362288737
+      ],
+      "positive_rolling_direction_control": [
+        0.9996966157319632,
+        -0.02463080376397347,
+        0.0
+      ],
+      "zero_heading_rad": -0.024633294932412314,
+      "steer_direction_sign": -1.0,
+      "steer_tilt_deg": 0.12466325279339359,
+      "steering_offset_perpendicular_m": 4.999606170018771e-05,
+      "radius_m": 0.052499999990562485,
+      "max_wheel_rate_rad_s": 10.5,
+      "wheel_joint_to_wheel_ratio": 1.0,
+      "motor_gear_ratio": null,
+      "confidence": {
+        "geometry": "Current composed USD + STL free circle fit",
+        "radius": "STL nominal, not compressed measured rolling radius",
+        "axes_sign": "Right-hand kinematic convention, not PhysX calibrated",
+        "joint_to_wheel_ratio": "1:1 because joint body1 is the actual wheel rigid body",
+        "motor_ratio": "UNKNOWN; no hardware conversion enabled"
+      }
+    }
+  ],
+  "source_usd_sha256": "e0467bba9fb436794b5f040558cd9ac4e99e778381f37233921413e352b0f87a",
+  "units": {
+    "linear": "m/s",
+    "angular": "rad/s",
+    "angles": "rad"
+  },
+  "planar_model": "Projected 3D measured steering axes and q-dependent wheel centres; no ideal square assumption",
+  "limits": {
+    "max_translation_m_s": 0.5,
+    "max_yaw_rate_rad_s": 0.5,
+    "max_accel_m_s2": 0.6,
+    "max_yaw_accel_rad_s2": 0.75,
+    "max_steer_rate_rad_s": 0.7,
+    "max_wheel_rate_rad_s": 10.5
+  }
+}

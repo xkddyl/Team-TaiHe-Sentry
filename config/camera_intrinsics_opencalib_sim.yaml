@@ -1,0 +1,52 @@
+schema: S-ROS-FUSION-01-V015-3-OPENCALIB-CAMERA-INTRINSICS-001
+source_class: ACTUAL_SIMULATION_IMAGE_OPENCV_CALIBRATION
+hardware_calibration_status: NOT_MEASURED
+selected_model: ideal_zero_distortion
+distortion_model: plumb_bob
+width: 1440
+height: 1080
+frame_id: camera_optical_frame
+training_samples: 26
+independent_validation_samples: 6
+fx: 1099.98826709795
+fy: 1100.0751482119642
+cx: 719.222148186272
+cy: 540.2898369874051
+d:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+k:
+- - 1099.98826709795
+  - 0.0
+  - 719.222148186272
+- - 0.0
+  - 1100.0751482119642
+  - 540.2898369874051
+- - 0.0
+  - 0.0
+  - 1.0
+authoring_truth:
+  k:
+  - - 1100.275297150387
+    - 0.0
+    - 720.0
+  - - 0.0
+    - 1100.275297150387
+    - 540.0
+  - - 0.0
+    - 0.0
+    - 1.0
+  d:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+independent_validation:
+  rms_px: 0.0655766811162061
+  mean_px: 0.055376261535529346
+  p95_px: 0.11891866810619829
+  max_px: 0.24229773879051208

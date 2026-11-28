@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="Sentry_V014">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.48 0.38 0.10" />
+      </geometry>
+      <material name="base_link_material">
+        <color rgba="0.72 0.76 0.82 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="steer_fl_Link">
+    <visual>
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.11" />
+      </geometry>
+      <material name="steer_fl_Link_material">
+        <color rgba="0.72 0.76 0.82 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="steer_fr_Link">
+    <visual>
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.11" />
+      </geometry>
+      <material name="steer_fr_Link_material">
+        <color rgba="0.72 0.76 0.82 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="steer_rl_Link">
+    <visual>
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.11" />
+      </geometry>
+      <material name="steer_rl_Link_material">
+        <color rgba="0.72 0.76 0.82 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="steer_rr_Link">
+    <visual>
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.055 0.055 0.11" />
+      </geometry>
+      <material name="steer_rr_Link_material">
+        <color rgba="0.72 0.76 0.82 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="wheel_fl_Link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.0525" length="0.015" />
+      </geometry>
+      <material name="wheel_fl_Link_material">
+        <color rgba="0.25 0.65 0.95 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="wheel_fr_Link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.0525" length="0.015" />
+      </geometry>
+      <material name="wheel_fr_Link_material">
+        <color rgba="0.25 0.65 0.95 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="wheel_rl_Link">
+    <visual>
+      <origin xyz="0.0077566798 0.0008 0.0063114134" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.0525" length="0.015" />
+      </geometry>
+      <material name="wheel_rl_Link_material">
+        <color rgba="0.25 0.65 0.95 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="wheel_rr_Link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.0525" length="0.015" />
+      </geometry>
+      <material name="wheel_rr_Link_material">
+        <color rgba="0.25 0.65 0.95 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="yaw1_Link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.095" length="0.32" />
+      </geometry>
+      <material name="yaw1_Link_material">
+        <color rgba="0.72 0.76 0.82 1.0" />
+      </material>
+    </visual>
+  </link>
+  <link name="pitch_Link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.28 0.16 0.13" />
+      </geometry>
+      <material name="pitch_Link_material">
+        <color rgba="0.72 0.76 0.82 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="steer_fl_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="-3.13048775085 -0.00869251928421 3.141544388" />
+    <parent link="base_link" />
+    <child link="steer_fl_Link" />
+    <axis xyz="-5.2037134492e-08 -1 6.1235738702e-16" />
+    <limit lower="-3.14159265359" upper="3.14159265359" effort="8.0" velocity="5.0" />
+  </joint>
+  <joint name="wheel_fl_joint" type="continuous">
+    <origin xyz="0 0 0" rpy="1.58189752058 0.00869251954574 -3.14154438831" />
+    <parent link="steer_fl_Link" />
+    <child link="wheel_fl_Link" />
+    <axis xyz="1.4237156965e-16 1 -1.55883986275e-13" />
+  </joint>
+  <joint name="steer_fr_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="-3.13396588457 0.00515762415243 1.95369792821" />
+    <parent link="base_link" />
+    <child link="steer_fr_Link" />
+    <axis xyz="-1.36139999231e-05 -0.999999999892 5.48800017278e-06" />
+    <limit lower="-3.14159265359" upper="3.14159265359" effort="8.0" velocity="5.0" />
+  </joint>
+  <joint name="wheel_fr_joint" type="continuous">
+    <origin xyz="0 0 0" rpy="1.58216396164 -1.18279485679 1.97089381198" />
+    <parent link="steer_fr_Link" />
+    <child link="wheel_fr_Link" />
+    <axis xyz="6.19377596087e-16 1 -1.73038666729e-16" />
+  </joint>
+  <joint name="steer_rl_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="-3.13990030064 0.00400133908851 0.803372257777" />
+    <parent link="base_link" />
+    <child link="steer_rl_Link" />
+    <axis xyz="-1.46939999817e-05 -0.999999999892 -2.0852243543e-13" />
+    <limit lower="-3.14159265359" upper="3.14159265359" effort="8.0" velocity="5.0" />
+  </joint>
+  <joint name="wheel_rl_joint" type="continuous">
+    <origin xyz="0 0 0" rpy="-1.55731383735 -0.80403342906 -3.02691451141" />
+    <parent link="steer_rl_Link" />
+    <child link="wheel_rl_Link" />
+    <axis xyz="1.09634523682e-15 1 1.18394877235e-16" />
+  </joint>
+  <joint name="steer_rr_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="-3.13618093313 0.00555791414044 1.54549965073" />
+    <parent link="base_link" />
+    <child link="steer_rr_Link" />
+    <axis xyz="-1.46939988757e-05 -0.999999999892 5.72611402738e-13" />
+    <limit lower="-3.14159265359" upper="3.14159265359" effort="8.0" velocity="5.0" />
+  </joint>
+  <joint name="wheel_rr_joint" type="continuous">
+    <origin xyz="0 0 0" rpy="-1.53080443998 -1.55099763535 -1.73031621267" />
+    <parent link="steer_rr_Link" />
+    <child link="wheel_rr_Link" />
+    <axis xyz="2.11546478577e-16 1 7.48912650644e-17" />
+  </joint>
+  <joint name="yaw1_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="-3.13592817642 -0.00555856053946 -1.59099299299" />
+    <parent link="base_link" />
+    <child link="yaw1_Link" />
+    <axis xyz="0.00326745411804 0.999978796483 -0.00563296794975" />
+    <limit lower="-3.14159265359" upper="3.14159265359" effort="8.0" velocity="5.0" />
+  </joint>
+  <joint name="pitch_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0.213714748192 0.00967239917078 1.53113056413" />
+    <parent link="yaw1_Link" />
+    <child link="pitch_Link" />
+    <axis xyz="-0.999801994613 -0.00412477778143 -0.0194668378616" />
+    <limit lower="-3.14159265359" upper="3.14159265359" effort="8.0" velocity="5.0" />
+  </joint>
+</robot>

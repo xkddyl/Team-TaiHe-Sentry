@@ -1,0 +1,38 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-2-FULL-FIELD-MAPPING-001",
+  "timestamp_utc": "2026-11-27T18:12:24.121109+00:00",
+  "status": "V015_2_FULL_FIELD_MAPPING_FAIL",
+  "phase_count": 13,
+  "sample_count": 5588,
+  "time_matched_samples": 4964,
+  "truth_path_m": 38.32769367433425,
+  "slam_path_m": 38.315625585218335,
+  "ate_rmse_m": 0.12427582970693295,
+  "ate_p95_m": 0.18147069759838988,
+  "criteria": {
+    "minimum_true_path_m": 30.0,
+    "maximum_true_path_m": 60.0,
+    "ate_rmse_max_m": 0.1,
+    "evaluable_region": {
+      "frame": "world",
+      "min_x_m": 3.5,
+      "max_x_m": 5.8,
+      "min_y_m": -3.5,
+      "max_y_m": 0.5
+    },
+    "known_cell_coverage_min": 0.9,
+    "map_resolution_m": 0.1
+  },
+  "checks": {
+    "true_path_30_to_60m": true,
+    "trajectory_time_match_at_least_95pct": false,
+    "ate_rmse_at_most_0p10": false,
+    "regional_coverage_at_least_90pct": false,
+    "all_four_wheel_contact": true,
+    "pose_graph_optimized_history": true,
+    "map_saved": true,
+    "final_zero_command": true
+  },
+  "source_receipt": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/runs/full_field_mapping/RESULT.json",
+  "full_receipt_sha256": "2393bc3cd16a46801b11a4fe43b9f1b542d4e1c95bc557c1596a0473b3c2eec7"
+}

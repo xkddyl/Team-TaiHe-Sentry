@@ -1,0 +1,20 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-LIDAR-CAMERA-METADATA-001",
+  "calibration_version": "sim-v001",
+  "simulation_ground_truth": true,
+  "measured_hardware_calibration": false,
+  "camera_model": "HIKROBOT MV-CS016-10UM/UC family, exact color variant UNKNOWN",
+  "camera_sensor": "Sony IMX273 vendor specification",
+  "camera_lens": "UNKNOWN",
+  "lidar_model": "Livox Mid-360S",
+  "lidar_simulation_fidelity": "rotary RTX surrogate, non-repetitive vendor scan not reproduced",
+  "intrinsics_file": "config/camera_intrinsics_sim.yaml",
+  "extrinsics_file": "config/lidar_camera_extrinsics_sim.yaml",
+  "tf_chain_file": "config/lidar_camera_tf_chain.yaml",
+  "projection_image_topic": "/sentry/fusion/lidar_projection/image",
+  "projection_stats_topic": "/sentry/fusion/lidar_projection/stats",
+  "colored_cloud_topic": "/sentry/fusion/colored_points",
+  "occlusion_method": "LiDAR projection Z-buffer approximation",
+  "per_point_timestamp_available": false,
+  "deskew_status": "DESKEW_PENDING_POINT_TIMESTAMPS"
+}

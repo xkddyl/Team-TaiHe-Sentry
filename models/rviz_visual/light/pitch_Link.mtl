@@ -1,0 +1,7 @@
+newmtl pitch_Link_material
+Kd 0.780000 0.800000 0.840000
+Ka 0.05 0.05 0.05
+Ks 0.12 0.12 0.12
+Ns 24
+d 1.0
+illum 2

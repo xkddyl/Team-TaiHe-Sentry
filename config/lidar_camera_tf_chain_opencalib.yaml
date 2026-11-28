@@ -1,0 +1,23 @@
+schema: S-ROS-FUSION-01-V015-3-LIDAR-CAMERA-TF-CHAIN-002
+static_edges:
+- parent: yaw1_Link
+  child: mid360_link
+- parent: pitch_Link
+  child: camera_link
+- parent: camera_link
+  child: camera_optical_frame
+- parent: mid360_link
+  child: imu_link
+dynamic_edges:
+- parent: base_link
+  child: yaw1_Link
+  joint: yaw1_joint
+- parent: yaw1_Link
+  child: pitch_Link
+  joint: pitch_joint
+dynamic_transform_rule: lookup T_world_from_camera_optical(t_image) and T_world_from_mid360(t_lidar),
+  then compose T_camera(t_image)_from_lidar(t_lidar)
+tf_authority:
+  world_to_base_link: /tf
+  static_sensor_mounts: /tf_static
+  duplicate_publishers_allowed: false

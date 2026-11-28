@@ -1,0 +1,47 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-NIGHT-RUN-PROGRESS-001",
+  "version": "V015.3",
+  "updated_at": "2026-11-28T07:24:30+00:00",
+  "current_stage": "FINAL_SEAL_AND_LOCAL_GIT_CHECKPOINT",
+  "overall": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
+  "completed": [
+    "occupancy keyframe-history root cause and rebuild fix",
+    "pose-graph pre/post synchronized Ground Truth evaluation",
+    "physical occlusion orientation correction and evaluation",
+    "same-pose LiDAR scan-property A/B",
+    "current real PhysX 38.35 m field route",
+    "speed steps and swerve dynamic regression",
+    "map save and relocalization",
+    "original STEP source inventory and protected-backup membership check",
+    "V015.3 data-replay videos",
+    "600-second segmented motion soak",
+    "SLAM motion matrix",
+    "camera monitor graceful close",
+    "formal-map overwrite protection",
+    "bounded runtime-log archive and cache cleanup",
+    "relocated build and headless sensor smoke verification"
+  ],
+  "running": [],
+  "last_successful_checkpoint": "V015_3_RELOCATED_BUILD_AND_HEADLESS_SMOKE_PASS",
+  "current_failure": "Frozen coverage, time-match, camera-rate, dynamic-truth and timeout-stop gates remain open",
+  "repair_attempts": {
+    "occupancy_rebuild": 1,
+    "occlusion_orientation_association": 2,
+    "lidar_scan_property_ab": 1
+  },
+  "process_ownership": {
+    "version": "V015.3",
+    "manager": "tools/v015_3_manager.sh",
+    "pid_files": [
+      "runtime/isaac.pid",
+      "runtime/ros2_launch.pid",
+      "runtime/motion_watch.pid"
+    ]
+  },
+  "resource": {
+    "headless_runtime_logs_pending_archive": false,
+    "runtime_log_archive": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst",
+    "runtime_log_archive_verified": true
+  },
+  "next_resume_command": "cd /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3 && ./CHECK_V015_3_STATUS.sh"
+}

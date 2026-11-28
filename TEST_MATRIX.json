@@ -1,0 +1,89 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-TEST-MATRIX-001",
+  "generated_at": "2026-11-28T07:26:13.003197+00:00",
+  "overall": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
+  "tasks": {
+    "01_robot_model": {
+      "status": "PASS_WITH_LIMITS",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/runs/robot_model/MODEL_VERIFY.json",
+      "summary": "11 links / 10 joints; inherited high and light URDF verification"
+    },
+    "02_lidar_geometry": {
+      "status": "PASS_WITH_LIMITS",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/lidar_scan_ab/RESULT.json",
+      "summary": "raw XYZ/TF pass; live density-property A/B has no material effect"
+    },
+    "03_full_field_mapping": {
+      "status": "FAIL",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/full_field_mapping/RESULT.json",
+      "summary": "38.340811 m; ATE 0.107961 m; 4945/5591 time-matched; coverage gate remains open"
+    },
+    "04_pose_graph": {
+      "status": "PASS_WITH_LIMITS",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/pose_graph_truth_eval/RESULT.json",
+      "summary": "150 keyframes; pre/post ATE 0.257064/0.256818 m"
+    },
+    "05_occupancy": {
+      "status": "FAIL",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/occupancy_mapping/RESULT.json",
+      "summary": "40 occupied, 304 free, 0.221739 coverage"
+    },
+    "06_speed_spike": {
+      "status": "FAIL",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/v014_1_speed/RESULT.json",
+      "summary": "0.5 m/s average 0.5319789522657765 m/s; swerve timeout-stop gate fails"
+    },
+    "07_camera_throughput": {
+      "status": "FAIL",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/camera_performance/v015_3_during_soak.json",
+      "summary": "current unique camera frames None Hz; inherited 11-probe mean 1.090389048951124 Hz; 5 Hz gate fails"
+    },
+    "08_dynamic_projection": {
+      "status": "BLOCKED",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/runs/dynamic_projection_accuracy/RESULT.json",
+      "summary": "strict products pass; independent dynamic pixel truth unavailable"
+    },
+    "09_physical_occlusion": {
+      "status": "PASS",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/occlusion/RESULT.json",
+      "summary": "precision 0.997196; recall 0.898905; leakage 0.015464"
+    },
+    "10_strict_temporal_alignment": {
+      "status": "PASS_WITH_LIMITS",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/tf_audit/RESULT.json",
+      "summary": "no approximate TF fallback; latest capture quality INTERPOLATED"
+    },
+    "11_process_management": {
+      "status": "PASS",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/shutdown_validation/RESULT.json",
+      "summary": "project-owned stop, intentional STOPPED state and GPU release verified; map safety V015_3_FORMAL_MAP_OVERWRITE_PROTECTION_PASS"
+    },
+    "12_storage_cleanup": {
+      "status": "PASS",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maintenance/RESOURCE_BEFORE_AFTER.json",
+      "summary": "bounded cleanup reduced 2097578920 bytes; runtime logs archived and verified"
+    },
+    "13_portable_backup": {
+      "status": "PASS",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/portable_migration/RESULT.json",
+      "summary": "relocated backup verification: V015_3_RELOCATED_BUILD_AND_HEADLESS_SMOKE_PASS"
+    },
+    "14_final_acceptance": {
+      "status": "FAIL",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/v015_2_motion_soak/RESULT.json",
+      "summary": "V015_2_600S_SEGMENTED_MOTION_SOAK_PASS"
+    },
+    "15_github_release": {
+      "status": "BLOCKED",
+      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/GITHUB_RELEASE_STATUS.json",
+      "summary": "GITHUB_REMOTE_REQUIRED; no authorized remote"
+    }
+  },
+  "supplementary": {
+    "A_occupancy_root_cause": "V015_3_OCCUPANCY_ROOT_CAUSE_IDENTIFIED",
+    "B_occlusion_orientation_corrected": "V015_3_OCCLUSION_ROOT_CAUSE_AND_FIX_VALIDATED",
+    "C_pose_graph_ground_truth": "V015_3_POSE_GRAPH_PRE_POST_GT_PASS",
+    "D_lidar_scan_ab": "V015_3_LIDAR_SCAN_AB_INCONCLUSIVE_PROPERTY_NO_EFFECT",
+    "E_source_cad": "V015_3_ORIGINAL_CAD_SOURCE_FOUND_BACKED_UP"
+  }
+}

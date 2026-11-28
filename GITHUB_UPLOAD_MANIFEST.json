@@ -1,0 +1,20 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-GITHUB-UPLOAD-MANIFEST-001",
+  "status": "NOT_UPLOADED",
+  "authorized_remote": false,
+  "release_gate_pass": false,
+  "candidate_lightweight_paths": [
+    "README.md",
+    "AGENTS.md",
+    "ros2_ws/src/",
+    "tools/",
+    "config/",
+    "scenes/"
+  ],
+  "excluded": [
+    "private CAD and hardware documents",
+    "third-party arena/OpenCalib assets without explicit rights",
+    "large maps, videos, runtime logs and rosbags",
+    "credentials, tokens, .env files and Codex state"
+  ]
+}

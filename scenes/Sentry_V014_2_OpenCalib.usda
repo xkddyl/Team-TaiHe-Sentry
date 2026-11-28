@@ -1,0 +1,87 @@
+#usda 1.0
+(
+    customLayerData = {
+        string schema = "S-ROS-FUSION-01-V015-3-OPENCALIB"
+        string robotSource = "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda"
+        string openCalibPackage = "/home/xkddyl/RoboMaster/OpenCalib_Isaac"
+        string purpose = "SIMULATION_INTRINSIC_AND_LIDAR_CAMERA_CALIBRATION"
+        string modifiedSensorInstallation = "false"
+    }
+    defaultPrim = "World"
+    framesPerSecond = 60
+    metersPerUnit = 1
+    subLayers = [
+        @/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V014_2_RMUL2027_3V3.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Field3V3" (
+        active = true
+    )
+    {
+    }
+
+    over "TestGround" (
+        active = false
+    )
+    {
+        over "Mesh"
+        {
+            double3 xformOp:translate = (0, 0, 0.053)
+            float3 xformOp:scale = (20, 20, 0.1)
+        }
+    }
+
+    over "TestField" (
+        active = false
+    )
+    {
+    }
+
+    def Xform "CalibrationBoards"
+    {
+        def Xform "Intrinsic100" (
+            prepend references = @/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/intrinsic_100/intrinsic_100.usdc@
+            active = false
+        )
+        {
+            double3 xformOp:translate = (4.89637, 0.1, 0)
+            double3 xformOp:rotateXYZ = (0, 0, -90)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Xform "Intrinsic50" (
+            prepend references = @/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/intrinsic_50/intrinsic_50.usdc@
+            active = false
+        )
+        {
+            double3 xformOp:translate = (4.89637, 0.1, 0)
+            double3 xformOp:rotateXYZ = (0, 0, -90)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Xform "JointFourHole" (
+            prepend references = @/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/joint_four_hole/joint_four_hole.usdc@
+            active = false
+        )
+        {
+            double3 xformOp:translate = (4.89637, 0.1, 0)
+            double3 xformOp:rotateXYZ = (0, 0, -90)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+
+        def Xform "FactoryFiveHole" (
+            prepend references = @/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/factory_five_hole/factory_five_hole.usdc@
+            active = false
+        )
+        {
+            double3 xformOp:translate = (4.89637, 0.1, 0)
+            double3 xformOp:rotateXYZ = (0, 0, -90)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+        }
+    }
+}

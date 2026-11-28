@@ -1,0 +1,1625 @@
+"""Frame-level LiDAR odometry fused with IMU/wheel predictions.
+
+This is intentionally named a frame-level scan-to-map baseline. The RTX
+LiDAR surrogate has no trustworthy per-point timestamps, so this node does
+not claim point-wise deskew or a tightly coupled Point-LIO implementation.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import time
+from collections import deque
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import rclpy
+from geometry_msgs.msg import Point, TransformStamped
+from nav_msgs.msg import OccupancyGrid, Odometry, Path as NavPath
+from visualization_msgs.msg import Marker, MarkerArray
+from rclpy.node import Node
+from rclpy.qos import (
+    QoSDurabilityPolicy,
+    QoSHistoryPolicy,
+    QoSProfile,
+    QoSReliabilityPolicy,
+)
+from scipy.spatial import cKDTree
+from scipy.spatial.transform import Rotation
+from scipy.optimize import least_squares
+from sensor_msgs.msg import PointCloud2, PointField
+from sensor_msgs_py import point_cloud2
+from sensor_msgs.msg import Imu
+from std_msgs.msg import String
+from std_srvs.srv import Trigger
+from tf2_ros import TransformBroadcaster
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+def stamp_seconds(stamp):
+    return float(stamp.sec) + float(stamp.nanosec) * 1.0e-9
+
+
+def transform_matrix(position, quaternion):
+    x, y, z, w = (float(value) for value in quaternion)
+    norm = math.sqrt(x * x + y * y + z * z + w * w)
+    x, y, z, w = x / norm, y / norm, z / norm, w / norm
+    rotation = np.array(
+        [
+            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+        ]
+    )
+    matrix = np.eye(4)
+    matrix[:3, :3] = rotation
+    matrix[:3, 3] = np.asarray(position, dtype=float)
+    return matrix
+
+
+def inverse_transform(matrix):
+    result = np.eye(4)
+    result[:3, :3] = matrix[:3, :3].T
+    result[:3, 3] = -result[:3, :3] @ matrix[:3, 3]
+    return result
+
+
+def quaternion_from_matrix(matrix):
+    q = np.empty(4)
+    trace = np.trace(matrix[:3, :3])
+    if trace > 0:
+        s = math.sqrt(trace + 1.0) * 2.0
+        q[3] = 0.25 * s
+        q[0] = (matrix[2, 1] - matrix[1, 2]) / s
+        q[1] = (matrix[0, 2] - matrix[2, 0]) / s
+        q[2] = (matrix[1, 0] - matrix[0, 1]) / s
+    else:
+        index = int(np.argmax(np.diag(matrix[:3, :3])))
+        if index == 0:
+            s = math.sqrt(
+                1.0 + matrix[0, 0] - matrix[1, 1] - matrix[2, 2]
+            ) * 2.0
+            q[3] = (matrix[2, 1] - matrix[1, 2]) / s
+            q[0] = 0.25 * s
+            q[1] = (matrix[0, 1] + matrix[1, 0]) / s
+            q[2] = (matrix[0, 2] + matrix[2, 0]) / s
+        elif index == 1:
+            s = math.sqrt(
+                1.0 + matrix[1, 1] - matrix[0, 0] - matrix[2, 2]
+            ) * 2.0
+            q[3] = (matrix[0, 2] - matrix[2, 0]) / s
+            q[0] = (matrix[0, 1] + matrix[1, 0]) / s
+            q[1] = 0.25 * s
+            q[2] = (matrix[1, 2] + matrix[2, 1]) / s
+        else:
+            s = math.sqrt(
+                1.0 + matrix[2, 2] - matrix[0, 0] - matrix[1, 1]
+            ) * 2.0
+            q[3] = (matrix[1, 0] - matrix[0, 1]) / s
+            q[0] = (matrix[0, 2] + matrix[2, 0]) / s
+            q[1] = (matrix[1, 2] + matrix[2, 1]) / s
+            q[2] = 0.25 * s
+    return q / np.linalg.norm(q)
+
+
+def voxel_downsample(points, voxel_size):
+    if len(points) == 0:
+        return points
+    keys = np.floor(points / voxel_size).astype(np.int64)
+    _, indices = np.unique(keys, axis=0, return_index=True)
+    return points[indices]
+
+
+def make_cloud(frame_id, stamp, points):
+    cloud = PointCloud2()
+    cloud.header.frame_id = frame_id
+    cloud.header.stamp = stamp
+    cloud.height = 1
+    cloud.width = int(len(points))
+    cloud.fields = [
+        PointField(name="x", offset=0, datatype=PointField.FLOAT32, count=1),
+        PointField(name="y", offset=4, datatype=PointField.FLOAT32, count=1),
+        PointField(name="z", offset=8, datatype=PointField.FLOAT32, count=1),
+    ]
+    cloud.is_bigendian = False
+    cloud.point_step = 12
+    cloud.row_step = cloud.point_step * cloud.width
+    cloud.data = np.asarray(points, dtype="<f4").tobytes()
+    cloud.is_dense = False
+    return cloud
+
+
+def yaw_angle(matrix):
+    return math.atan2(matrix[1, 0], matrix[0, 0])
+
+
+class SlamNode(Node):
+    def __init__(self):
+        super().__init__("sentry_slam")
+        defaults = {
+            "map_frame": "map",
+            "odom_frame": "odom",
+            "base_frame": "base_link",
+            "voxel_size_m": 0.12,
+            "icp_max_correspondence_m": 0.65,
+            "icp_iterations": 18,
+            "icp_min_points": 120,
+            "map_voxel_size_m": 0.10,
+            "map_max_points": 250000,
+            "keyframe_translation_m": 0.60,
+            "keyframe_rotation_rad": 0.30,
+            "loop_search_radius_m": 1.20,
+            "loop_min_age_s": 8.0,
+            "enable_loop_closure": True,
+            "loop_keyframe_voxel_size_m": 0.20,
+            "loop_rmse_max_m": 0.08,
+            "loop_min_correspondences": 100,
+            "loop_correction_max_translation_m": 0.20,
+            "loop_correction_max_rotation_rad": 0.20,
+            "constrain_planar": True,
+            "icp_correction_trust": 0.05,
+            "max_accumulated_translation_m": 0.25,
+            "max_accumulated_rotation_rad": 0.25,
+            "imu_yaw_weight": 1.0,
+            "enable_pose_graph": True,
+            "pose_graph_robust_loss": "soft_l1",
+            "pose_graph_max_iterations": 100,
+            "occupancy_resolution_m": 0.10,
+            "occupancy_min_x_m": -8.0,
+            "occupancy_max_x_m": 8.0,
+            "occupancy_min_y_m": -6.0,
+            "occupancy_max_y_m": 6.0,
+            "occupancy_min_height_m": 0.12,
+            "occupancy_max_height_m": 1.50,
+            "occupancy_ray_stride": 3,
+            "occupancy_free_log_odds": -0.35,
+            "occupancy_occupied_log_odds": 0.75,
+            "occupancy_clamp_min": -4.0,
+            "occupancy_clamp_max": 4.0,
+            "occupancy_occupied_threshold": 0.62,
+            "occupancy_free_threshold": -0.85,
+            "minimum_overwrite_keyframes": 20,
+            "map_directory": (
+                str(PROJECT_ROOT / "maps/rmul2027_3v3_v015_3")
+            ),
+        }
+        for name, value in defaults.items():
+            self.declare_parameter(name, value)
+        sensor_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.BEST_EFFORT,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=3,
+        )
+        reliable = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=50,
+        )
+        self.map_points = np.empty((0, 3), dtype=np.float64)
+        self.map_tree = None
+        self.pose = np.eye(4)
+        self.map_to_odom = np.eye(4)
+        self.latest_odom_matrix = None
+        self.latest_odom_stamp = None
+        self.imu_yaw = None
+        self.imu_stamp = None
+        self.imu_yaw_offset = None
+        self.imu_last_stamp = None
+        self.imu_relative_yaw = 0.0
+        self.last_cloud_stamp = None
+        self.initialized = False
+        self.frames = 0
+        self.rejected = 0
+        self.icp_rejections = 0
+        self.last_icp_correction = None
+        self.last_scan = None
+        self.keyframes = []
+        self.keyframe_scans = []
+        self.loop_candidates = []
+        self.loop_closures = []
+        self.closed_loop_candidates = set()
+        self.pose_graph_edges = []
+        self.pose_graph_history = []
+        self.occupancy_log_odds = None
+        self.occupancy_observed = None
+        self.path = NavPath()
+        self.path.header.frame_id = self.get_parameter("map_frame").value
+        self.cloud_subscription = self.create_subscription(
+            PointCloud2,
+            "/sentry/slam/points_filtered",
+            self.on_cloud,
+            sensor_qos,
+        )
+        self.create_subscription(
+            Odometry, "/sentry/odom", self.on_odom, reliable
+        )
+        self.create_subscription(Imu, "/sentry/imu", self.on_imu, sensor_qos)
+        self.map_publisher = self.create_publisher(
+            PointCloud2, "/sentry/slam/map_points", 2
+        )
+        self.local_map_publisher = self.create_publisher(
+            PointCloud2, "/sentry/slam/local_map", 2
+        )
+        self.keyframe_publisher = self.create_publisher(
+            PointCloud2, "/sentry/slam/keyframes", 2
+        )
+        self.odom_publisher = self.create_publisher(
+            Odometry, "/sentry/slam/odom", reliable
+        )
+        self.path_publisher = self.create_publisher(
+            NavPath, "/sentry/slam/path", reliable
+        )
+        self.status_publisher = self.create_publisher(
+            String, "/sentry/slam/status", 10
+        )
+        self.diagnostics_publisher = self.create_publisher(
+            String, "/sentry/slam/diagnostics", 10
+        )
+        self.loop_publisher = self.create_publisher(
+            String, "/sentry/slam/loop_closures", 10
+        )
+        marker_qos = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            durability=QoSDurabilityPolicy.TRANSIENT_LOCAL,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=1,
+        )
+        self.loop_marker_publisher = self.create_publisher(
+            MarkerArray, "/sentry/slam/loop_markers", marker_qos
+        )
+        self.occupancy_publisher = self.create_publisher(
+            OccupancyGrid, "/map", 2
+        )
+        self.tf_broadcaster = TransformBroadcaster(self)
+        self.create_service(Trigger, "/sentry/slam/save_map", self.save_map)
+        self.create_service(Trigger, "/sentry/slam/load_map", self.load_map)
+        self.create_service(
+            Trigger, "/sentry/slam/relocalize", self.relocalize
+        )
+        self.create_service(Trigger, "/sentry/slam/reset", self.reset_slam)
+
+    def clear_slam_state(self):
+        self.map_points = np.empty((0, 3), dtype=np.float64)
+        self.map_tree = None
+        self.pose = np.eye(4)
+        self.map_to_odom = np.eye(4)
+        self.latest_odom_matrix = None
+        self.latest_odom_stamp = None
+        self.imu_yaw = None
+        self.imu_stamp = None
+        self.imu_yaw_offset = None
+        self.imu_last_stamp = None
+        self.imu_relative_yaw = 0.0
+        self.last_cloud_stamp = None
+        self.last_scan = None
+        self.initialized = False
+        self.frames = 0
+        self.rejected = 0
+        self.icp_rejections = 0
+        self.last_icp_correction = None
+        self.keyframes = []
+        self.keyframe_scans = []
+        self.loop_candidates = []
+        self.loop_closures = []
+        self.closed_loop_candidates = set()
+        self.pose_graph_edges = []
+        self.pose_graph_history = []
+        self.occupancy_log_odds = None
+        self.occupancy_observed = None
+        self.path.poses = []
+        clear_marker = Marker()
+        clear_marker.header.frame_id = self.get_parameter("map_frame").value
+        clear_marker.action = Marker.DELETEALL
+        self.loop_marker_publisher.publish(MarkerArray(markers=[clear_marker]))
+
+    def reset_slam(self, _request, response):
+        self.clear_slam_state()
+        response.success = True
+        response.message = "SLAM map, pose, keyframes and loop state cleared"
+        return response
+
+    def on_odom(self, message):
+        position = message.pose.pose.position
+        rotation = message.pose.pose.orientation
+        self.latest_odom_stamp = stamp_seconds(message.header.stamp)
+        self.latest_odom_matrix = transform_matrix(
+            [position.x, position.y, position.z],
+            [rotation.x, rotation.y, rotation.z, rotation.w],
+        )
+        # Publish the same transform owners at wheel-odometry cadence so
+        # time-stamped fusion lookups do not have to wait for the next LiDAR
+        # scan. This still uses only the estimated/SLAM-owned transforms.
+        if self.initialized:
+            self.publish_transform(
+                self.get_parameter("map_frame").value,
+                self.get_parameter("odom_frame").value,
+                self.map_to_odom,
+                message.header.stamp,
+            )
+        self.publish_transform(
+            self.get_parameter("odom_frame").value,
+            self.get_parameter("base_frame").value,
+            self.latest_odom_matrix,
+            message.header.stamp,
+        )
+
+    def on_imu(self, message):
+        stamp_value = stamp_seconds(message.header.stamp)
+        if self.imu_last_stamp is not None:
+            dt = stamp_value - self.imu_last_stamp
+            if 0.0 < dt <= 0.20 and math.isfinite(
+                float(message.angular_velocity.z)
+            ):
+                delta = -float(message.angular_velocity.z) * dt
+                self.imu_relative_yaw = math.atan2(
+                    math.sin(self.imu_relative_yaw + delta),
+                    math.cos(self.imu_relative_yaw + delta),
+                )
+        self.imu_last_stamp = stamp_value
+        self.imu_yaw = self.imu_relative_yaw
+        self.imu_stamp = stamp_value
+        if self.imu_yaw_offset is None and self.latest_odom_matrix is not None:
+            odom_yaw = yaw_angle(self.latest_odom_matrix)
+            self.imu_yaw_offset = odom_yaw - self.imu_yaw
+
+    def predict(self):
+        if self.latest_odom_matrix is None:
+            return self.pose.copy()
+        predicted = self.map_to_odom @ self.latest_odom_matrix
+        if self.imu_yaw is not None and self.imu_yaw_offset is not None:
+            wheel_yaw = yaw_angle(predicted)
+            imu_target = self.imu_yaw + self.imu_yaw_offset
+            delta = math.atan2(
+                math.sin(imu_target - wheel_yaw),
+                math.cos(imu_target - wheel_yaw),
+            )
+            fused_yaw = wheel_yaw + float(
+                self.get_parameter("imu_yaw_weight").value
+            ) * delta
+            predicted[:3, :3] = np.array(
+                [
+                    [math.cos(fused_yaw), -math.sin(fused_yaw), 0.0],
+                    [math.sin(fused_yaw), math.cos(fused_yaw), 0.0],
+                    [0.0, 0.0, 1.0],
+                ]
+            )
+        return predicted
+
+    def icp(self, source, initial_pose):
+        if self.map_tree is None or len(source) < 8:
+            return initial_pose.copy(), None, 0, []
+        current = initial_pose.copy()
+        max_distance = float(
+            self.get_parameter("icp_max_correspondence_m").value
+        )
+        history = []
+        for _ in range(int(self.get_parameter("icp_iterations").value)):
+            transformed = (
+                current[:3, :3] @ source.T
+            ).T + current[:3, 3]
+            distances, indices = self.map_tree.query(transformed, k=1)
+            mask = np.isfinite(distances) & (distances < max_distance)
+            if mask.sum() < int(self.get_parameter("icp_min_points").value):
+                return current, None, int(mask.sum()), history
+            selected_distances = distances[mask]
+            trim = float(np.percentile(selected_distances, 85))
+            mask &= distances <= trim
+            current_points = transformed[mask]
+            target_points = self.map_points[indices[mask]]
+            if len(current_points) < 20:
+                return current, None, int(mask.sum()), history
+            source_mean = current_points.mean(axis=0)
+            target_mean = target_points.mean(axis=0)
+            covariance = (
+                (current_points - source_mean).T
+                @ (target_points - target_mean)
+            )
+            u, _, vt = np.linalg.svd(covariance)
+            rotation = vt.T @ u.T
+            if np.linalg.det(rotation) < 0:
+                vt[-1, :] *= -1
+                rotation = vt.T @ u.T
+            translation = target_mean - rotation @ source_mean
+            delta = np.eye(4)
+            delta[:3, :3] = rotation
+            delta[:3, 3] = translation
+            current = delta @ current
+            rmse = float(
+                np.sqrt(
+                    np.mean(
+                        np.minimum(selected_distances, trim) ** 2
+                    )
+                )
+            )
+            history.append(
+                {
+                    "iteration": len(history) + 1,
+                    "correspondences": int(mask.sum()),
+                    "rmse_m": rmse,
+                }
+            )
+            if (
+                np.linalg.norm(rotation - np.eye(3)) < 1.0e-5
+                and np.linalg.norm(translation) < 1.0e-5
+            ):
+                break
+        transformed = (
+            current[:3, :3] @ source.T
+        ).T + current[:3, 3]
+        distances, _ = self.map_tree.query(transformed, k=1)
+        rmse = float(np.sqrt(np.mean(np.minimum(distances, max_distance) ** 2)))
+        return current, rmse, int(
+            (distances < max_distance).sum()
+        ), history
+
+    def update_map(self, world_points):
+        if len(self.map_points) == 0:
+            combined = world_points
+        else:
+            combined = np.vstack((self.map_points, world_points))
+        combined = voxel_downsample(
+            combined,
+            float(self.get_parameter("map_voxel_size_m").value),
+        )
+        maximum = int(self.get_parameter("map_max_points").value)
+        if len(combined) > maximum:
+            stride = max(1, math.ceil(len(combined) / maximum))
+            combined = combined[::stride]
+        self.map_points = combined
+        self.map_tree = cKDTree(self.map_points)
+
+    def icp_to_keyframe(self, source, target_points, initial_pose):
+        target_tree = cKDTree(target_points)
+        current = initial_pose.copy()
+        max_distance = float(
+            self.get_parameter("icp_max_correspondence_m").value
+        )
+        minimum = int(self.get_parameter("loop_min_correspondences").value)
+        for _ in range(int(self.get_parameter("icp_iterations").value)):
+            transformed = (
+                current[:3, :3] @ source.T
+            ).T + current[:3, 3]
+            distances, indices = target_tree.query(transformed, k=1)
+            mask = np.isfinite(distances) & (distances < max_distance)
+            if mask.sum() < minimum:
+                return current, None, int(mask.sum())
+            trim = float(np.percentile(distances[mask], 85))
+            mask &= distances <= trim
+            current_points = transformed[mask]
+            target_matches = target_points[indices[mask]]
+            if len(current_points) < minimum:
+                return current, None, int(mask.sum())
+            source_mean = current_points.mean(axis=0)
+            target_mean = target_matches.mean(axis=0)
+            covariance = (
+                (current_points - source_mean).T
+                @ (target_matches - target_mean)
+            )
+            u, _, vt = np.linalg.svd(covariance)
+            rotation = vt.T @ u.T
+            if np.linalg.det(rotation) < 0:
+                vt[-1, :] *= -1
+                rotation = vt.T @ u.T
+            translation = target_mean - rotation @ source_mean
+            delta = np.eye(4)
+            delta[:3, :3] = rotation
+            delta[:3, 3] = translation
+            current = delta @ current
+            if (
+                np.linalg.norm(rotation - np.eye(3)) < 1.0e-5
+                and np.linalg.norm(translation) < 1.0e-5
+            ):
+                break
+        transformed = (
+            current[:3, :3] @ source.T
+        ).T + current[:3, 3]
+        distances, _ = target_tree.query(transformed, k=1)
+        valid = np.isfinite(distances) & (distances < max_distance)
+        if valid.sum() == 0:
+            return current, None, 0
+        trim = float(np.percentile(distances[valid], 85))
+        inliers = valid & (distances <= trim)
+        if inliers.sum() == 0:
+            return current, None, 0
+        rmse = float(
+            np.sqrt(
+                np.mean(
+                    distances[inliers] ** 2
+                )
+            )
+        )
+        return current, rmse, int(inliers.sum())
+
+    def verify_loop_candidate(self, stamp_value, source, initial_pose):
+        if source is None or not self.keyframes or self.keyframe_scans is None:
+            return None
+        age_min = float(self.get_parameter("loop_min_age_s").value)
+        radius = float(self.get_parameter("loop_search_radius_m").value)
+        candidates = []
+        for index, candidate in enumerate(self.keyframes):
+            age = stamp_value - float(candidate["stamp_s"])
+            distance = float(
+                np.linalg.norm(
+                    initial_pose[:3, 3]
+                    - np.asarray(candidate["position"], dtype=float)
+                )
+            )
+            if age >= age_min and distance <= radius:
+                candidates.append((distance, age, index, candidate))
+        if not candidates:
+            return None
+        _, _, index, candidate = min(candidates, key=lambda row: row[0])
+        identity = (int(candidate["stamp_s"] * 1e9), self.frames)
+        if index >= len(self.keyframe_scans):
+            return None
+        if index in self.closed_loop_candidates:
+            return None
+        candidate_scan = self.keyframe_scans[index]
+        if len(candidate_scan) < int(
+            self.get_parameter("loop_min_correspondences").value
+        ):
+            return None
+        candidate_pose = np.asarray(candidate["pose"], dtype=float)
+        target_points = (
+            candidate_pose[:3, :3] @ candidate_scan.T
+        ).T + candidate_pose[:3, 3]
+        refined, rmse, correspondences = self.icp_to_keyframe(
+            source, target_points, initial_pose
+        )
+        correction = inverse_transform(initial_pose) @ refined
+        translation = float(np.linalg.norm(correction[:3, 3]))
+        rotation = float(
+            np.linalg.norm(
+                Rotation.from_matrix(correction[:3, :3]).as_rotvec()
+            )
+        )
+        accepted = (
+            rmse is not None
+            and rmse <= float(self.get_parameter("loop_rmse_max_m").value)
+            and correspondences
+            >= int(self.get_parameter("loop_min_correspondences").value)
+            and translation
+            <= float(
+                self.get_parameter(
+                    "loop_correction_max_translation_m"
+                ).value
+            )
+            and rotation
+            <= float(
+                self.get_parameter(
+                    "loop_correction_max_rotation_rad"
+                ).value
+            )
+        )
+        event = {
+            "status": "ACCEPTED" if accepted else "REJECTED",
+            "stamp_s": float(stamp_value),
+            "candidate_stamp_s": float(candidate["stamp_s"]),
+            "candidate_index": index,
+            "age_s": float(stamp_value - candidate["stamp_s"]),
+            "distance_m": float(
+                np.linalg.norm(
+                    initial_pose[:3, 3]
+                    - candidate_pose[:3, 3]
+                )
+            ),
+            "correspondences": int(correspondences),
+            "rmse_m": rmse,
+            "correction_translation_m": translation,
+            "correction_rotation_rad": rotation,
+            "method": "REAL_SCAN_TO_KEYFRAME_ICP",
+            "ground_truth_used": False,
+            "pose_graph_optimization": False,
+            "identity": identity,
+        }
+        self.loop_candidates.append(event)
+        if accepted:
+            self.closed_loop_candidates.add(index)
+            self.loop_closures.append(event)
+            self.pose = refined
+            if self.latest_odom_matrix is not None:
+                self.map_to_odom = refined @ inverse_transform(
+                    self.latest_odom_matrix
+                )
+            marker = Marker()
+            marker.header.frame_id = self.get_parameter("map_frame").value
+            marker.header.stamp = self.get_clock().now().to_msg()
+            marker.ns = "v015_loop_closure"
+            marker.id = len(self.loop_closures)
+            marker.type = Marker.LINE_STRIP
+            marker.action = Marker.ADD
+            marker.scale.x = 0.035
+            marker.color.r = 0.95
+            marker.color.g = 0.15
+            marker.color.b = 0.95
+            marker.color.a = 1.0
+            marker.pose.orientation.w = 1.0
+            marker.points.extend(
+                [
+                    Point(
+                        x=float(candidate_pose[0, 3]),
+                        y=float(candidate_pose[1, 3]),
+                        z=float(candidate_pose[2, 3]) + 0.04,
+                    ),
+                    Point(
+                        x=float(refined[0, 3]),
+                        y=float(refined[1, 3]),
+                        z=float(refined[2, 3]) + 0.04,
+                    ),
+                ]
+            )
+            self.loop_marker_publisher.publish(MarkerArray(markers=[marker]))
+        self.loop_publisher.publish(String(data=json.dumps(event)))
+        return event
+
+    @staticmethod
+    def relative_pose(parent, child):
+        return inverse_transform(parent) @ child
+
+    @staticmethod
+    def relative_pose_xyyaw(parent, child):
+        relative = inverse_transform(parent) @ child
+        return np.array(
+            [
+                relative[0, 3],
+                relative[1, 3],
+                yaw_angle(relative),
+            ],
+            dtype=np.float64,
+        )
+
+    @staticmethod
+    def pose_from_xyyaw(values, z=0.0):
+        x, y, theta = (float(value) for value in values)
+        matrix = np.eye(4)
+        matrix[:3, :3] = Rotation.from_euler(
+            "z", theta
+        ).as_matrix()
+        matrix[:2, 3] = [x, y]
+        matrix[2, 3] = z
+        return matrix
+
+    def optimize_pose_graph(self, trigger="accepted_loop"):
+        if (
+            not bool(self.get_parameter("enable_pose_graph").value)
+            or len(self.keyframes) < 2
+            or not self.pose_graph_edges
+        ):
+            return None
+        started = time.monotonic()
+        before_poses = [
+            np.asarray(row["pose"], dtype=np.float64).copy()
+            for row in self.keyframes
+        ]
+        initial = np.asarray(
+            [
+                [pose[0, 3], pose[1, 3], yaw_angle(pose)]
+                for pose in before_poses
+            ],
+            dtype=np.float64,
+        )
+        free = initial[1:].reshape(-1)
+        edges = []
+        for edge in self.pose_graph_edges:
+            source = int(edge["source"])
+            target = int(edge["target"])
+            if 0 <= source < len(initial) and 0 <= target < len(initial):
+                edges.append(
+                    {
+                        **edge,
+                        "measurement_xyyaw": self.relative_pose_xyyaw(
+                            before_poses[source], before_poses[target]
+                        )
+                        if edge["measurement"] is None
+                        else np.asarray(
+                            edge["measurement"], dtype=np.float64
+                        ),
+                    }
+                )
+
+        def unpack(values):
+            poses = np.vstack((initial[0], values.reshape(-1, 3)))
+            return poses
+
+        def residual(values):
+            poses = unpack(values)
+            residuals = []
+            for edge in edges:
+                source = int(edge["source"])
+                target = int(edge["target"])
+                delta_world = poses[target, :2] - poses[source, :2]
+                source_yaw = poses[source, 2]
+                predicted = np.array(
+                    [
+                        math.cos(source_yaw) * delta_world[0]
+                        + math.sin(source_yaw) * delta_world[1],
+                        -math.sin(source_yaw) * delta_world[0]
+                        + math.cos(source_yaw) * delta_world[1],
+                        math.atan2(
+                            math.sin(
+                                poses[target, 2] - poses[source, 2]
+                            ),
+                            math.cos(
+                                poses[target, 2] - poses[source, 2]
+                            ),
+                        ),
+                    ]
+                )
+                measurement = edge["measurement_xyyaw"]
+                delta = predicted - measurement
+                delta[2] = math.atan2(
+                    math.sin(delta[2]), math.cos(delta[2])
+                )
+                weight = math.sqrt(float(edge.get("weight", 1.0)))
+                residuals.extend((weight * delta).tolist())
+            return np.asarray(residuals, dtype=np.float64)
+
+        cost_before = float(np.sum(residual(free) ** 2))
+        optimization = least_squares(
+            residual,
+            free,
+            loss=str(self.get_parameter("pose_graph_robust_loss").value),
+            max_nfev=int(
+                self.get_parameter("pose_graph_max_iterations").value
+            ),
+            xtol=1.0e-10,
+            ftol=1.0e-10,
+            gtol=1.0e-10,
+        )
+        optimized = unpack(optimization.x)
+        cost_after = float(np.sum(residual(optimization.x) ** 2))
+        updates = [
+            {
+                "keyframe": index,
+                "before_pose": before_poses[index].tolist(),
+                "after_pose": self.pose_from_xyyaw(
+                    optimized[index], before_poses[index][2, 3]
+                ).tolist(),
+                "translation_change_m": float(
+                    np.linalg.norm(
+                        optimized[index, :2]
+                        - initial[index, :2]
+                    )
+                ),
+                "rotation_change_rad": float(
+                    abs(
+                        math.atan2(
+                            math.sin(optimized[index, 2] - initial[index, 2]),
+                            math.cos(optimized[index, 2] - initial[index, 2]),
+                        )
+                    )
+                ),
+            }
+            for index in range(len(initial))
+        ]
+        for index, row in enumerate(self.keyframes):
+            row["pose"] = self.pose_from_xyyaw(
+                optimized[index], before_poses[index][2, 3]
+            ).tolist()
+            row["position"] = [
+                float(optimized[index, 0]),
+                float(optimized[index, 1]),
+                float(before_poses[index][2, 3]),
+            ]
+            row["yaw_rad"] = float(optimized[index, 2])
+            row["optimized"] = True
+        self.pose = np.asarray(self.keyframes[-1]["pose"], dtype=np.float64)
+        if self.latest_odom_matrix is not None:
+            self.map_to_odom = self.pose @ inverse_transform(
+                self.latest_odom_matrix
+            )
+        self.rebuild_map_from_keyframes()
+        elapsed_ms = (time.monotonic() - started) * 1000.0
+        event = {
+            "status": "POSE_GRAPH_OPTIMIZED",
+            "trigger": trigger,
+            "keyframe_count": len(self.keyframes),
+            "edge_count": len(edges),
+            "odometry_edge_count": sum(
+                edge["type"] == "odometry" for edge in edges
+            ),
+            "loop_edge_count": sum(
+                edge["type"] == "loop_closure" for edge in edges
+            ),
+            "cost_before": cost_before,
+            "cost_after": cost_after,
+            "iterations": int(optimization.nfev),
+            "success": bool(optimization.success),
+            "optimization_time_ms": elapsed_ms,
+            "updates": updates,
+            "ground_truth_used": False,
+        }
+        self.pose_graph_history.append(event)
+        self.loop_publisher.publish(String(data=json.dumps(event)))
+        return event
+
+    def rebuild_map_from_keyframes(self):
+        clouds = []
+        for keyframe, scan in zip(
+            self.keyframes, self.keyframe_scans, strict=False
+        ):
+            if scan is None or len(scan) == 0:
+                continue
+            pose = np.asarray(keyframe["pose"], dtype=np.float64)
+            clouds.append(scan @ pose[:3, :3].T + pose[:3, 3])
+        if clouds:
+            combined = voxel_downsample(
+                np.vstack(clouds),
+                float(self.get_parameter("map_voxel_size_m").value),
+            )
+            self.map_points = combined
+            self.map_tree = cKDTree(combined)
+        self.rebuild_occupancy_from_keyframes()
+
+    def occupancy_arrays(self):
+        resolution = float(
+            self.get_parameter("occupancy_resolution_m").value
+        )
+        minimum = np.array(
+            [
+                float(self.get_parameter("occupancy_min_x_m").value),
+                float(self.get_parameter("occupancy_min_y_m").value),
+            ]
+        )
+        maximum = np.array(
+            [
+                float(self.get_parameter("occupancy_max_x_m").value),
+                float(self.get_parameter("occupancy_max_y_m").value),
+            ]
+        )
+        width, height = np.maximum(
+            np.ceil((maximum - minimum) / resolution).astype(int), 1
+        )
+        if (
+            self.occupancy_log_odds is None
+            or self.occupancy_log_odds.shape != (height, width)
+        ):
+            self.occupancy_log_odds = np.zeros(
+                (height, width), dtype=np.float32
+            )
+            self.occupancy_observed = np.zeros(
+                (height, width), dtype=bool
+            )
+        return minimum, resolution, width, height
+
+    @staticmethod
+    def bresenham(start, end):
+        x0, y0 = int(start[0]), int(start[1])
+        x1, y1 = int(end[0]), int(end[1])
+        dx = abs(x1 - x0)
+        sx = 1 if x0 < x1 else -1
+        dy = -abs(y1 - y0)
+        sy = 1 if y0 < y1 else -1
+        error = dx + dy
+        points = []
+        while True:
+            points.append((x0, y0))
+            if x0 == x1 and y0 == y1:
+                break
+            twice = 2 * error
+            if twice >= dy:
+                error += dy
+                x0 += sx
+            if twice <= dx:
+                error += dx
+                y0 += sy
+        return points
+
+    def integrate_occupancy(self, points_world, sensor_origin):
+        minimum, resolution, width, height = self.occupancy_arrays()
+        min_z = float(self.get_parameter("occupancy_min_height_m").value)
+        max_z = float(self.get_parameter("occupancy_max_height_m").value)
+        # A floor return is still a valid 3D ray through the robot's 2D
+        # workspace. Integrate free cells along every finite return below the
+        # obstacle slab's ceiling, but mark the endpoint OCCUPIED only when
+        # that endpoint lies inside the configured obstacle height band.
+        # This avoids both discarding floor rays and turning the floor into a
+        # false obstacle.
+        valid = (
+            np.isfinite(points_world).all(axis=1)
+            & (points_world[:, 2] <= max_z)
+        )
+        selected = np.flatnonzero(valid)
+        stride = max(
+            1, int(self.get_parameter("occupancy_ray_stride").value)
+        )
+        selected = selected[::stride]
+        origin_cell = np.floor(
+            (sensor_origin[:2] - minimum) / resolution
+        ).astype(int)
+        free_delta = float(
+            self.get_parameter("occupancy_free_log_odds").value
+        )
+        occupied_delta = float(
+            self.get_parameter("occupancy_occupied_log_odds").value
+        )
+        clamp_min = float(
+            self.get_parameter("occupancy_clamp_min").value
+        )
+        clamp_max = float(
+            self.get_parameter("occupancy_clamp_max").value
+        )
+        for index in selected:
+            endpoint = np.floor(
+                (points_world[index, :2] - minimum) / resolution
+            ).astype(int)
+            if not (
+                0 <= endpoint[0] < width and 0 <= endpoint[1] < height
+            ):
+                continue
+            ray = self.bresenham(origin_cell, endpoint)
+            for cell in ray[:-1]:
+                x, y = cell
+                if 0 <= x < width and 0 <= y < height:
+                    self.occupancy_log_odds[y, x] = np.clip(
+                        self.occupancy_log_odds[y, x] + free_delta,
+                        clamp_min,
+                        clamp_max,
+                    )
+                    self.occupancy_observed[y, x] = True
+            if points_world[index, 2] >= min_z:
+                x, y = endpoint
+                self.occupancy_log_odds[y, x] = np.clip(
+                    self.occupancy_log_odds[y, x] + occupied_delta,
+                    clamp_min,
+                    clamp_max,
+                )
+                self.occupancy_observed[y, x] = True
+
+    def rebuild_occupancy_from_keyframes(self):
+        self.occupancy_log_odds = None
+        self.occupancy_observed = None
+        for keyframe, scan in zip(
+            self.keyframes, self.keyframe_scans, strict=False
+        ):
+            if scan is None or len(scan) == 0:
+                continue
+            pose = np.asarray(keyframe["pose"], dtype=np.float64)
+            world = scan @ pose[:3, :3].T + pose[:3, 3]
+            self.integrate_occupancy(world, pose[:3, 3])
+
+    def register_keyframe(self, stamp_value, source=None):
+        position = self.pose[:3, 3]
+        current_yaw = yaw_angle(self.pose)
+        previous_index = len(self.keyframes) - 1
+        predicted_pose = self.pose.copy()
+        odometry_measurement = (
+            self.relative_pose_xyyaw(
+                np.asarray(self.keyframes[-1]["pose"], dtype=np.float64),
+                predicted_pose,
+            )
+            if self.keyframes
+            else None
+        )
+        should_add = not self.keyframes
+        if self.keyframes:
+            last = self.keyframes[-1]
+            translation = float(
+                np.linalg.norm(position - np.asarray(last["position"]))
+            )
+            angle = abs(
+                math.atan2(
+                    math.sin(current_yaw - last["yaw_rad"]),
+                    math.cos(current_yaw - last["yaw_rad"]),
+                )
+            )
+            should_add = (
+                translation
+                >= float(self.get_parameter("keyframe_translation_m").value)
+                or angle
+                >= float(self.get_parameter("keyframe_rotation_rad").value)
+            )
+        if should_add and bool(
+            self.get_parameter("enable_loop_closure").value
+        ):
+            loop_event = self.verify_loop_candidate(
+                stamp_value, source, self.pose.copy()
+            )
+            position = self.pose[:3, 3]
+            current_yaw = yaw_angle(self.pose)
+        else:
+            loop_event = None
+        if should_add:
+            self.keyframes.append(
+                {
+                    "stamp_s": float(stamp_value),
+                    "position": position.tolist(),
+                    "yaw_rad": float(current_yaw),
+                    "pose": self.pose.tolist(),
+                }
+            )
+            if source is not None:
+                self.keyframe_scans.append(
+                    voxel_downsample(
+                        source,
+                        float(
+                            self.get_parameter(
+                                "loop_keyframe_voxel_size_m"
+                            ).value
+                        ),
+                    )
+                )
+            current_index = len(self.keyframes) - 1
+            if previous_index >= 0:
+                self.pose_graph_edges.append(
+                    {
+                        "source": previous_index,
+                        "target": current_index,
+                        "type": "odometry",
+                        "method": "ODOMETRY_PREDICTED_RELATIVE_POSE",
+                        "measurement": (
+                            odometry_measurement.tolist()
+                            if odometry_measurement is not None
+                            else None
+                        ),
+                        "weight": 5.0,
+                        "ground_truth_used": False,
+                    }
+                )
+            if loop_event is not None and loop_event["status"] == "ACCEPTED":
+                source_index = int(loop_event["candidate_index"])
+                self.pose_graph_edges.append(
+                    {
+                        "source": source_index,
+                        "target": current_index,
+                        "type": "loop_closure",
+                        "method": loop_event["method"],
+                        "measurement": self.relative_pose_xyyaw(
+                            np.asarray(
+                                self.keyframes[source_index]["pose"],
+                                dtype=np.float64,
+                            ),
+                            np.asarray(
+                                self.keyframes[current_index]["pose"],
+                                dtype=np.float64,
+                            ),
+                        ).tolist(),
+                        "weight": 2.0,
+                        "rmse_m": loop_event["rmse_m"],
+                        "ground_truth_used": False,
+                    }
+                )
+                self.optimize_pose_graph("accepted_loop")
+
+    def on_cloud(self, cloud):
+        started = time.monotonic()
+        stamp_value = stamp_seconds(cloud.header.stamp)
+        if (
+            self.last_cloud_stamp is not None
+            and stamp_value + 0.5 < self.last_cloud_stamp
+        ):
+            self.clear_slam_state()
+            return
+        self.last_cloud_stamp = stamp_value
+        if self.latest_odom_matrix is None:
+            return
+        source = point_cloud2.read_points_numpy(
+            cloud, field_names=("x", "y", "z"), skip_nans=True
+        ).astype(np.float64)
+        source = voxel_downsample(
+            source,
+            float(self.get_parameter("voxel_size_m").value),
+        )
+        if len(source) < 20:
+            return
+        self.last_scan = source
+        predicted = self.predict()
+        if not self.initialized:
+            estimated = predicted
+            rmse = None
+            correspondences = 0
+            history = []
+            self.initialized = True
+        else:
+            estimated, rmse, correspondences, history = self.icp(
+                source, predicted
+            )
+            if (
+                rmse is None
+                or correspondences
+                < int(self.get_parameter("icp_min_points").value)
+            ):
+                self.rejected += 1
+                estimated = predicted
+            if bool(self.get_parameter("constrain_planar").value):
+                current_yaw = math.atan2(
+                    estimated[1, 0], estimated[0, 0]
+                )
+                cos_yaw = math.cos(current_yaw)
+                sin_yaw = math.sin(current_yaw)
+                estimated[:3, :3] = np.array(
+                    [
+                        [cos_yaw, -sin_yaw, 0.0],
+                        [sin_yaw, cos_yaw, 0.0],
+                        [0.0, 0.0, 1.0],
+                    ]
+                )
+                estimated[2, 3] = predicted[2, 3]
+            correction = inverse_transform(predicted) @ estimated
+            correction_translation = float(
+                np.linalg.norm(correction[:3, 3])
+            )
+            correction_rotation = float(
+                np.linalg.norm(
+                    Rotation.from_matrix(
+                        correction[:3, :3]
+                    ).as_rotvec()
+                )
+            )
+            self.last_icp_correction = {
+                "translation_m": correction_translation,
+                "rotation_rad": correction_rotation,
+                "accepted": (
+                    correction_translation <= 0.25
+                    and correction_rotation <= 0.20
+                ),
+            }
+            if not self.last_icp_correction["accepted"]:
+                self.icp_rejections += 1
+                estimated = predicted
+        candidate_map_to_odom = estimated @ inverse_transform(
+            self.latest_odom_matrix
+        )
+        trust = float(self.get_parameter("icp_correction_trust").value)
+        candidate_translation = candidate_map_to_odom[:3, 3]
+        filtered_translation = self.map_to_odom[:3, 3] + trust * (
+            candidate_translation - self.map_to_odom[:3, 3]
+        )
+        translation_limit = float(
+            self.get_parameter("max_accumulated_translation_m").value
+        )
+        translation_norm = float(np.linalg.norm(filtered_translation))
+        if translation_norm > translation_limit:
+            filtered_translation *= translation_limit / translation_norm
+
+        relative_rotation = (
+            self.map_to_odom[:3, :3].T
+            @ candidate_map_to_odom[:3, :3]
+        )
+        rotation_delta = Rotation.from_matrix(
+            relative_rotation
+        ).as_rotvec()
+        rotation_delta *= trust
+        rotation_limit = float(
+            self.get_parameter("max_accumulated_rotation_rad").value
+        )
+        delta_norm = float(np.linalg.norm(rotation_delta))
+        if delta_norm > rotation_limit:
+            rotation_delta *= rotation_limit / delta_norm
+        filtered_rotation = (
+            self.map_to_odom[:3, :3]
+            @ Rotation.from_rotvec(rotation_delta).as_matrix()
+        )
+        self.map_to_odom = np.eye(4)
+        self.map_to_odom[:3, :3] = filtered_rotation
+        self.map_to_odom[:3, 3] = filtered_translation
+        self.pose = self.map_to_odom @ self.latest_odom_matrix
+        self.register_keyframe(stamp_value, source)
+        world_points = (
+            self.pose[:3, :3] @ source.T
+        ).T + self.pose[:3, 3]
+        self.update_map(world_points)
+        self.integrate_occupancy(world_points, self.pose[:3, 3])
+        self.frames += 1
+        self.publish_map(cloud.header.stamp)
+        self.publish_odometry(cloud.header.stamp, source)
+        elapsed_ms = (time.monotonic() - started) * 1000.0
+        status = {
+            "status": "OK" if self.frames > 1 else "INITIALIZED",
+            "frames": self.frames,
+            "rejected_frames": self.rejected,
+            "icp_rejections": self.icp_rejections,
+            "last_icp_correction": self.last_icp_correction,
+            "stamp_s": stamp_value,
+            "scan_points": int(len(source)),
+            "map_points": int(len(self.map_points)),
+            "correspondences": int(correspondences),
+            "icp_rmse_m": rmse,
+            "processing_ms": elapsed_ms,
+            "keyframes": len(self.keyframes),
+            "loop_candidates": len(self.loop_candidates),
+            "loop_closures": len(self.loop_closures),
+            "pose_graph_edges": len(self.pose_graph_edges),
+            "pose_graph_optimizations": len(self.pose_graph_history),
+            "last_pose_graph_optimization": (
+                self.pose_graph_history[-1]
+                if self.pose_graph_history
+                else None
+            ),
+            "occupancy_observed_cells": (
+                int(self.occupancy_observed.sum())
+                if self.occupancy_observed is not None
+                else 0
+            ),
+            "last_loop": (
+                self.loop_candidates[-1] if self.loop_candidates else None
+            ),
+            "pose": self.pose.tolist(),
+            "point_timing": "FRAME_LEVEL_ONLY",
+            "deskew": "NOT_APPLIED_NO_POINT_TIMESTAMPS",
+            "algorithm": "FRAME_LEVEL_LIDAR_ICP_WITH_IMU_WHEEL_PREDICTION",
+            "planar_constraint": bool(
+                self.get_parameter("constrain_planar").value
+            ),
+            "imu_yaw_rad": self.imu_yaw,
+            "imu_stamp_s": self.imu_stamp,
+            "imu_yaw_weight": float(
+                self.get_parameter("imu_yaw_weight").value
+            ),
+            "icp_history": history,
+        }
+        self.status_publisher.publish(String(data=json.dumps(status)))
+        self.diagnostics_publisher.publish(
+            String(
+                data=json.dumps(
+                    {
+                        "map_to_odom": self.map_to_odom.tolist(),
+                        "latest_odom_stamp_s": self.latest_odom_stamp,
+                        "scan_stamp_s": stamp_value,
+                        "loop_candidates": self.loop_candidates,
+                        "loop_closures": self.loop_closures,
+                    }
+                )
+            )
+        )
+
+    def publish_map(self, stamp_value):
+        map_frame = self.get_parameter("map_frame").value
+        self.map_publisher.publish(
+            make_cloud(map_frame, stamp_value, self.map_points)
+        )
+        if self.pose is not None and len(self.map_points):
+            center = self.pose[:3, 3]
+            local = self.map_points[
+                np.linalg.norm(self.map_points[:, :2] - center[:2], axis=1)
+                < 4.0
+            ]
+        else:
+            local = self.map_points
+        self.local_map_publisher.publish(
+            make_cloud(map_frame, stamp_value, local)
+        )
+        if self.keyframes:
+            keyframe_points = np.asarray(
+                [row["position"] for row in self.keyframes], dtype=float
+            )
+            self.keyframe_publisher.publish(
+                make_cloud(map_frame, stamp_value, keyframe_points)
+            )
+
+    def publish_odometry(self, stamp_value, source):
+        map_frame = self.get_parameter("map_frame").value
+        odom_frame = self.get_parameter("odom_frame").value
+        base_frame = self.get_parameter("base_frame").value
+        message = Odometry()
+        message.header.stamp = stamp_value
+        message.header.frame_id = map_frame
+        message.child_frame_id = base_frame
+        message.pose.pose.position.x = float(self.pose[0, 3])
+        message.pose.pose.position.y = float(self.pose[1, 3])
+        message.pose.pose.position.z = float(self.pose[2, 3])
+        q = quaternion_from_matrix(self.pose)
+        message.pose.pose.orientation.x = float(q[0])
+        message.pose.pose.orientation.y = float(q[1])
+        message.pose.pose.orientation.z = float(q[2])
+        message.pose.pose.orientation.w = float(q[3])
+        for index in range(6):
+            message.pose.covariance[index * 6 + index] = 0.02
+            message.twist.covariance[index * 6 + index] = 0.05
+        self.odom_publisher.publish(message)
+        pose_stamped = message.pose
+        from geometry_msgs.msg import PoseStamped
+
+        stamped = PoseStamped()
+        stamped.header = message.header
+        stamped.pose = pose_stamped.pose
+        self.path.header.stamp = stamp_value
+        self.path.poses.append(stamped)
+        self.path.poses = self.path.poses[-5000:]
+        self.path_publisher.publish(self.path)
+        self.publish_transform(map_frame, odom_frame, self.map_to_odom, stamp_value)
+        if self.latest_odom_matrix is not None:
+            self.publish_transform(
+                odom_frame,
+                base_frame,
+                self.latest_odom_matrix,
+                stamp_value,
+            )
+        self.publish_occupancy(stamp_value)
+
+    def publish_transform(self, parent, child, matrix, stamp_value):
+        message = TransformStamped()
+        message.header.stamp = stamp_value
+        message.header.frame_id = parent
+        message.child_frame_id = child
+        message.transform.translation.x = float(matrix[0, 3])
+        message.transform.translation.y = float(matrix[1, 3])
+        message.transform.translation.z = float(matrix[2, 3])
+        q = quaternion_from_matrix(matrix)
+        message.transform.rotation.x = float(q[0])
+        message.transform.rotation.y = float(q[1])
+        message.transform.rotation.z = float(q[2])
+        message.transform.rotation.w = float(q[3])
+        self.tf_broadcaster.sendTransform(message)
+
+    def publish_occupancy(self, stamp_value, force=False):
+        if self.occupancy_log_odds is None:
+            return
+        now = time.monotonic()
+        if (
+            not force
+            and hasattr(self, "_last_occupancy_wall")
+            and now - self._last_occupancy_wall < 1.0
+        ):
+            return
+        self._last_occupancy_wall = now
+        minimum, resolution, width, height = self.occupancy_arrays()
+        occupied_threshold = float(
+            self.get_parameter("occupancy_occupied_threshold").value
+        )
+        free_threshold = float(
+            self.get_parameter("occupancy_free_threshold").value
+        )
+        grid = np.full((height, width), -1, dtype=np.int8)
+        observed = self.occupancy_observed
+        values = self.occupancy_log_odds
+        grid[observed & (values <= free_threshold)] = 0
+        grid[observed & (values >= occupied_threshold)] = 100
+        message = OccupancyGrid()
+        message.header.stamp = self.get_clock().now().to_msg()
+        message.header.frame_id = self.get_parameter("map_frame").value
+        message.info.resolution = resolution
+        message.info.width = int(width)
+        message.info.height = int(height)
+        message.info.origin.position.x = float(minimum[0])
+        message.info.origin.position.y = float(minimum[1])
+        message.info.origin.orientation.w = 1.0
+        message.data = grid.reshape(-1).tolist()
+        self.occupancy_publisher.publish(message)
+        probability = 1.0 / (1.0 + np.exp(-values))
+        self._last_occupancy = (
+            grid,
+            probability.astype(np.float32),
+            minimum,
+            resolution,
+        )
+
+    def save_map(self, _request, response):
+        directory = Path(self.get_parameter("map_directory").value)
+        existing_keyframe_file = directory / "keyframes/keyframes.json"
+        existing_keyframe_count = 0
+        if existing_keyframe_file.is_file():
+            try:
+                existing_keyframe_count = len(
+                    json.loads(
+                        existing_keyframe_file.read_text(encoding="utf-8")
+                    )
+                )
+            except (OSError, ValueError, TypeError):
+                existing_keyframe_count = 0
+        minimum_overwrite = int(
+            self.get_parameter("minimum_overwrite_keyframes").value
+        )
+        if (
+            existing_keyframe_count > len(self.keyframes)
+            and len(self.keyframes) < minimum_overwrite
+        ):
+            response.success = False
+            response.message = (
+                "refused to overwrite "
+                f"{existing_keyframe_count} historical keyframes with "
+                f"{len(self.keyframes)} live keyframes"
+            )
+            return response
+        directory.mkdir(parents=True, exist_ok=True)
+        if self.keyframes and self.keyframe_scans:
+            # Persist a deterministic reconstruction from keyframe history,
+            # rather than a mixture of old keyframes and uncommitted live
+            # scans present only in the current process.
+            self.rebuild_map_from_keyframes()
+            self.publish_occupancy(
+                self.get_clock().now().nanoseconds * 1.0e-9,
+                force=True,
+            )
+        if len(self.map_points) == 0:
+            response.success = False
+            response.message = "map is empty"
+            return response
+        np.save(directory / "global_map.npy", self.map_points)
+        with (directory / "global_map.pcd").open("w", encoding="utf-8") as stream:
+            stream.write("# .PCD v0.7\nVERSION 0.7\nFIELDS x y z\n")
+            stream.write("SIZE 4 4 4\nTYPE F F F\nCOUNT 1 1 1\n")
+            stream.write(f"WIDTH {len(self.map_points)}\nHEIGHT 1\n")
+            stream.write("VIEWPOINT 0 0 0 1 0 0 0\n")
+            stream.write(f"POINTS {len(self.map_points)}\nDATA ascii\n")
+            for point in self.map_points:
+                stream.write(
+                    f"{point[0]:.6f} {point[1]:.6f} {point[2]:.6f}\n"
+                )
+        with (directory / "global_map.ply").open("w", encoding="utf-8") as stream:
+            stream.write("ply\nformat ascii 1.0\n")
+            stream.write(f"element vertex {len(self.map_points)}\n")
+            stream.write("property float x\nproperty float y\nproperty float z\nend_header\n")
+            for point in self.map_points:
+                stream.write(
+                    f"{point[0]:.6f} {point[1]:.6f} {point[2]:.6f}\n"
+                )
+        if hasattr(self, "_last_occupancy"):
+            grid, probability, minimum, resolution = self._last_occupancy
+            pixels = np.full(grid.shape, 205, dtype=np.uint8)
+            pixels[grid == 100] = 0
+            pixels[grid == 0] = 254
+            pgm = directory / "map.pgm"
+            with pgm.open("wb") as stream:
+                stream.write(f"P5\n{grid.shape[1]} {grid.shape[0]}\n255\n".encode())
+                stream.write(np.flipud(pixels).tobytes())
+            (directory / "map.yaml").write_text(
+                "image: map.pgm\n"
+                f"resolution: {resolution}\n"
+                f"origin: [{minimum[0]}, {minimum[1]}, 0.0]\n"
+                "negate: 0\noccupied_thresh: 0.65\nfree_thresh: 0.196\n"
+                "note: log-odds sensor-ray occupancy; unknown remains -1\n",
+                encoding="utf-8",
+            )
+            np.save(directory / "occupancy_probability.npy", probability)
+        keyframe_dir = directory / "keyframes"
+        keyframe_dir.mkdir(exist_ok=True)
+        (keyframe_dir / "keyframes.json").write_text(
+            json.dumps(self.keyframes, indent=2) + "\n", encoding="utf-8"
+        )
+        if self.keyframe_scans:
+            scan_rows = np.empty(len(self.keyframe_scans), dtype=object)
+            for index, scan in enumerate(self.keyframe_scans):
+                scan_rows[index] = np.asarray(scan, dtype=np.float32)
+            np.savez_compressed(
+                keyframe_dir / "keyframe_scans.npz",
+                scans=scan_rows,
+            )
+        (directory / "pose_graph.json").write_text(
+            json.dumps(
+                {
+                    "edges": self.pose_graph_edges,
+                    "optimizations": self.pose_graph_history,
+                    "poses": [row["pose"] for row in self.keyframes],
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        metadata = {
+            "algorithm": "frame_level_lidar_icp_imu_wheel_prediction",
+            "coordinate_frame": "map",
+            "voxel_size_m": float(self.get_parameter("map_voxel_size_m").value),
+            "point_count": int(len(self.map_points)),
+            "keyframe_count": len(self.keyframes),
+            "loop_candidates": self.loop_candidates,
+            "loop_closures": self.loop_closures,
+            "loop_closure_method": "REAL_SCAN_TO_KEYFRAME_ICP",
+            "pose_graph_optimization": bool(self.pose_graph_history),
+            "pose_graph_edges": self.pose_graph_edges,
+            "pose_graph_optimization_history": self.pose_graph_history,
+            "ground_truth_used_for_loop_closure": False,
+            "saved_utc": datetime.now(timezone.utc).isoformat(),
+            "calibration_version": "V014.2 OpenCalib + authored sim truth comparison",
+            "occupancy_semantics": (
+                "log-odds sensor-ray integration; FREE=0, OCCUPIED=100, "
+                "UNKNOWN=-1"
+            ),
+            "occupancy_resolution_m": float(
+                self.get_parameter("occupancy_resolution_m").value
+            ),
+            "occupancy_height_range_m": [
+                float(
+                    self.get_parameter("occupancy_min_height_m").value
+                ),
+                float(
+                    self.get_parameter("occupancy_max_height_m").value
+                ),
+            ],
+            "occupancy_occupied_threshold_log_odds": float(
+                self.get_parameter("occupancy_occupied_threshold").value
+            ),
+            "occupancy_free_threshold_log_odds": float(
+                self.get_parameter("occupancy_free_threshold").value
+            ),
+        }
+        (directory / "map_metadata.yaml").write_text(
+            json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
+        )
+        response.success = True
+        response.message = str(directory)
+        return response
+
+    def load_map(self, _request, response):
+        directory = Path(self.get_parameter("map_directory").value)
+        map_file = directory / "global_map.npy"
+        if not map_file.is_file():
+            response.success = False
+            response.message = "global_map.npy missing"
+            return response
+        self.map_points = np.load(map_file).astype(np.float64)
+        self.map_tree = cKDTree(self.map_points)
+        keyframe_file = directory / "keyframes/keyframes.json"
+        if keyframe_file.is_file():
+            self.keyframes = json.loads(
+                keyframe_file.read_text(encoding="utf-8")
+            )
+        scans_file = directory / "keyframes/keyframe_scans.npz"
+        if scans_file.is_file():
+            with np.load(scans_file, allow_pickle=True) as payload:
+                self.keyframe_scans = [
+                    np.asarray(scan, dtype=np.float64)
+                    for scan in payload["scans"]
+                ]
+        graph_file = directory / "pose_graph.json"
+        if graph_file.is_file():
+            graph = json.loads(graph_file.read_text(encoding="utf-8"))
+            self.pose_graph_edges = graph.get("edges", [])
+            self.pose_graph_history = graph.get("optimizations", [])
+        if self.keyframes and self.keyframe_scans:
+            # Loading metadata is not enough. Rebuild both products from the
+            # persisted optimized keyframes so a subsequent Stop/save cannot
+            # overwrite the map with occupancy from only the new live session.
+            self.pose = np.asarray(
+                self.keyframes[-1]["pose"], dtype=np.float64
+            )
+            self.rebuild_map_from_keyframes()
+            self.publish_occupancy(
+                self.get_clock().now().nanoseconds * 1.0e-9,
+                force=True,
+            )
+        response.success = True
+        response.message = (
+            f"loaded {len(self.map_points)} points, "
+            f"{len(self.keyframes)} keyframes, "
+            f"{len(self.pose_graph_edges)} pose-graph edges; "
+            f"rebuilt {int(self.occupancy_observed.sum())} known cells"
+        )
+        return response
+
+    def relocalize(self, _request, response):
+        if self.last_scan is None or self.map_tree is None:
+            response.success = False
+            response.message = "need loaded map and one live scan"
+            return response
+        initial = np.eye(4)
+        estimated, rmse, correspondences, history = self.icp(
+            self.last_scan, initial
+        )
+        if rmse is None or correspondences < int(
+            self.get_parameter("icp_min_points").value
+        ):
+            response.success = False
+            response.message = "ICP relocalization rejected"
+            return response
+        self.pose = estimated
+        self.map_to_odom = self.pose @ inverse_transform(
+            self.latest_odom_matrix
+        )
+        response.success = True
+        response.message = json.dumps(
+            {
+                "rmse_m": rmse,
+                "correspondences": correspondences,
+                "iterations": history,
+                "pose": self.pose.tolist(),
+            }
+        )
+        return response
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SlamNode()
+    try:
+        rclpy.spin(node)
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+

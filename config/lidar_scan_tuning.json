@@ -1,0 +1,27 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-LIDAR-SCAN-TUNING-001",
+  "baseline_v014_3v3": {
+    "num_rays_per_line": 500,
+    "num_lines": 40,
+    "emitter_rays_per_frame": 20000,
+    "tick_rate_hz": 10.0
+  },
+  "candidate_v014_1": {
+    "num_rays_per_line": 500,
+    "num_lines": 40,
+    "pattern_firing_rate_hz": 10000,
+    "emitter_rays_per_frame": 20000,
+    "horizontal_fov_deg": 360.0,
+    "vertical_fov_deg": 59.0,
+    "tick_rate_hz": 10.0
+  },
+  "selection_status": "SELECTED_PATTERN_FIRING_RATE_10KHZ_BALANCED_COVERAGE_AND_RATE",
+  "measured_same_pose": {
+    "baseline_mean_returns": 4924.040540540541,
+    "optimized_mean_returns": 9900.760563380281,
+    "baseline_mean_visible_projection_points": 4.896551724137931,
+    "optimized_mean_visible_projection_points": 10.450980392156863,
+    "pattern_firing_20khz_mean_returns": 19739.716417910447,
+    "pattern_firing_20khz_mean_visible_projection_points": 21.24561403508772
+  }
+}

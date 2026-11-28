@@ -1,0 +1,35 @@
+# Runtime and generated data
+headless_runs/
+gui_runs/
+log/
+tmp/
+runtime/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+ros2_ws/ros2_ws/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large or externally licensed local artifacts
+models/rviz_visual/high/
+models/rviz_visual/light/*.obj
+maps/
+videos/*.mp4
+calibration/datasets/
+runs/
+maintenance/
+reports.zip
+reports/*_FULL_ENGINEERING_REPORT.html
+
+# Local-only secrets and environment
+.env
+*.key
+*.pem
+id_rsa
+id_ed25519
+
+# Codex/local state
+.codex/
+.video_tools
