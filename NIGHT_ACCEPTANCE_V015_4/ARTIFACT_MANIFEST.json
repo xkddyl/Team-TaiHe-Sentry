@@ -1,7 +1,7 @@
 {
-  "schema": "TAIHE-SENTRY-V0154-NIGHT-MANIFEST-001",
-  "artifact_count": 17,
-  "total_bytes": 242545,
+  "schema": "TAIHE-SENTRY-V0154-NIGHT-MANIFEST-002",
+  "artifact_count": 18,
+  "total_bytes": 241413,
   "artifacts": [
     {
       "path": "BACKUP_INDEX.md",
@@ -17,6 +17,11 @@
       "path": "CALIBRATION_INDEX.md",
       "size_bytes": 1478,
       "sha256": "d2196969b903f1644e1c9e7d0fc213854a8447c668ae823e349a8e1fe9dd6806"
+    },
+    {
+      "path": "CHECKPOINT_SYNC_STATUS.json",
+      "size_bytes": 426,
+      "sha256": "6671cc64650f44f798117749a6c31804a63f1699656cad0e0eefea15ed989e9c"
     },
     {
       "path": "GITHUB_RELEASE_STATUS.json",
@@ -45,8 +50,8 @@
     },
     {
       "path": "REMOTE_CHECKPOINT_INDEX.json",
-      "size_bytes": 2296,
-      "sha256": "674a436da4fe60fc70b721350d226c86cecd50d3f4deaf3e2fb15a7e34a3f888"
+      "size_bytes": 738,
+      "sha256": "fe976ef45ee59120bd88076131bf8a05b18ef602276861ce43e4e8731ec2ee5a"
     },
     {
       "path": "REPORT_INDEX.json",

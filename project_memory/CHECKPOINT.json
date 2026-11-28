@@ -1,35 +1,25 @@
 {
-  "schema": "TAIHE-SENTRY-CHECKPOINT-001",
-  "updated_at": "2026-11-28T16:22:18.416626+00:00",
-  "version": "V015.3",
-  "git_commit": "73f9d25f111a267ea5a3f60602d2ec1999977596",
-  "scene_hashes": {
-    "fusion": "ccab580f126ae1cdf967893e846fc82e144bb08cc0355c27f52df7bb093ccb2e",
-    "mapping": "67c2311c1f2e453ac5cc686d86ffab7f51d240be237c1fd334715f57773b1cf9"
-  },
-  "task_id": "P1-07",
-  "completed": [
-    "V015.3 partial acceptance evidence",
-    "portable same-host migration",
-    "remote handoff context"
-  ],
-  "next_task": "P0-01",
-  "next_action": "Start P0 multi-region mapping safety review",
-  "unsynced": true,
-  "git_dirty": true,
-  "task_status": "BLOCKED",
+  "schema": "TAIHE-SENTRY-CHECKPOINT-002",
+  "updated_at": "2026-11-28T16:28:50.428194+00:00",
+  "version": "V015.4",
+  "git_commit": "be481f1f8fb51b0be59d09cc94c123fdd5392c2b",
+  "branch": "dev/v015.4",
+  "task_id": "V4-06",
+  "task_status": "FAIL",
   "completed_steps": [
-    "same-host remote recovery G01-G20 PASS",
-    "handoff.3 asset reference prepared",
-    "timeout transition verified three times",
-    "zero wheel targets and actual-stop thresholds passed",
-    "SLAM stage profiling recorded",
-    "online graph optimization deferred to map save",
-    "occupancy height-band integration fixed",
-    "focused observation density improved 3.07x",
-    "full-field 90pct coverage still requires multi-region route",
-    "two independent occlusion scenes evaluated",
-    "one independent occlusion scene passed, one failed generalization",
-    "RViz dynamic screenshots and strict TF pass recorded"
-  ]
+    "remote recovery",
+    "handoff.3",
+    "timeout-stop",
+    "SLAM profiling",
+    "LIDAR observability",
+    "occupancy semantics fix",
+    "independent occlusion scenes",
+    "RViz dynamic check",
+    "pose graph review",
+    "camera bottleneck measurement"
+  ],
+  "next_task": "V4-06",
+  "next_action": "Re-plan safer multi-region route and re-evaluate occupancy coverage.",
+  "synced": true,
+  "unsynced": false
 }

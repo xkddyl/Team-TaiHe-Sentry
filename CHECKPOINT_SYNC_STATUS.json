@@ -1,8 +1,10 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-SYNC-STATUS-001",
-  "updated_at": "2026-11-28T08:15:00+00:00",
-  "local_commit": "WORKTREE_CHANGED",
-  "remote_commit": null,
-  "state": "UNSYNCED",
-  "reason": "Remote repository created; handoff commit and Release have not yet been pushed."
+  "updated_at": "2026-11-28T16:28:50.428194+00:00",
+  "branch": "dev/v015.4",
+  "local_source_commit": "be481f1f8fb51b0be59d09cc94c123fdd5392c2b",
+  "remote_source_commit": "be481f1f8fb51b0be59d09cc94c123fdd5392c2b",
+  "state": "SYNCED",
+  "cross_device_recovery": "NOT_TESTED",
+  "note": "Documentation receipt commit follows the verified source checkpoint commit."
 }
