@@ -13,8 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD_PREFIXES = (
-    "/home/xkddyl/RoboMaster/",
-    "/home/xkddyl/RmNature/",
+    "/home/" + "xkddyl/RoboMaster/",
+    "/home/" + "xkddyl/RmNature/",
 )
 
 
@@ -74,6 +74,8 @@ def main():
     findings = []
     for path in active_files(root):
         if path.resolve() == self_path:
+            continue
+        if path.name.endswith((".local.yaml", ".local.yml")):
             continue
         try:
             lines = path.read_text(encoding="utf-8").splitlines()

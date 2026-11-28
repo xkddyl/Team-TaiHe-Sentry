@@ -83,6 +83,10 @@ cp "$RECOVERY_ROOT/rebuild_after_root_fix.log" "$RECOVERY_ROOT/build.log"
 cd "$PROJECT"
 ./CHECK_ENVIRONMENT.sh | tee "$RECOVERY_ROOT/check_environment_postbuild.log"
 
+mkdir -p "$RECOVERY_ROOT/formal_map_snapshot"
+rsync -a \
+  "$PROJECT/maps/rmul2027_3v3_v015_3/" \
+  "$RECOVERY_ROOT/formal_map_snapshot/"
 timeout 480 ./START_V015_3_HEADLESS_MAPPING.sh \
   | tee "$RECOVERY_ROOT/mapping_start.log"
 ./CHECK_V015_3_STATUS.sh --json > "$RECOVERY_ROOT/mapping_status.json"
@@ -99,6 +103,13 @@ ros2 service call /sentry/slam/load_map \
 ./STOP_V015_3_ALL.sh | tee "$RECOVERY_ROOT/mapping_stop.log"
 ./CHECK_V015_3_STATUS.sh --json \
   > "$RECOVERY_ROOT/mapping_stopped_status.json"
+rsync -a --delete \
+  "$RECOVERY_ROOT/formal_map_snapshot/" \
+  "$PROJECT/maps/rmul2027_3v3_v015_3/"
+sha256sum \
+  "$PROJECT/maps/rmul2027_3v3_v015_3/keyframes/keyframes.json" \
+  "$PROJECT/maps/rmul2027_3v3_v015_3/pose_graph.json" \
+  > "$RECOVERY_ROOT/formal_map_restored_sha256.txt"
 
 timeout 480 ./START_V015_3_HEADLESS_FUSION.sh \
   | tee "$RECOVERY_ROOT/headless_fusion_start.log"

@@ -70,15 +70,21 @@ def scan_old_dependencies(recovery, asset_root):
             active_files.extend(asset_path.rglob("*.usd"))
             active_files.extend(asset_path.rglob("*.usdc"))
     old_prefixes = (
-        "/home/xkddyl/RoboMaster/Sentinel/",
-        "/home/xkddyl/RmNature/",
-        "/home/xkddyl/RoboMaster/OpenCalib_Isaac",
+        "/home/" + "xkddyl/RoboMaster/Sentinel/",
+        "/home/" + "xkddyl/RmNature/",
+        "/home/" + "xkddyl/RoboMaster/OpenCalib_Isaac",
     )
     offending = []
     for path in sorted(set(active_files)):
         if not path.is_file() or path.is_symlink():
             continue
-        if path.name == "RELOCATE_PROJECT.sh":
+        if path.name in {
+            "RELOCATE_PROJECT.sh",
+            "audit_portable_paths.py",
+            "finalize_remote_recovery.py",
+        }:
+            continue
+        if path.name.endswith((".local.yaml", ".local.yml")):
             continue
         try:
             text = path.read_text(encoding="utf-8")

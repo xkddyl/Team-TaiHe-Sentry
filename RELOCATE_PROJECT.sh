@@ -57,7 +57,11 @@ changed = []
 for path in project.rglob("*"):
     if not path.is_file() or path.suffix.lower() not in extensions:
         continue
-    if path.name == "RELOCATE_PROJECT.sh":
+    if path.name in {
+        "RELOCATE_PROJECT.sh",
+        "audit_portable_paths.py",
+        "finalize_remote_recovery.py",
+    }:
         continue
     if "ros2_ws/build" in path.parts or "ros2_ws/install" in path.parts:
         continue
