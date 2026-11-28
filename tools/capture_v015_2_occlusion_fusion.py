@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import math
 import time
 from datetime import datetime, timezone
@@ -30,7 +31,22 @@ from tf2_ros import Buffer
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "runs/occlusion/measurement"
+VARIANT_FILE = ROOT / "runs/occlusion_independent/VARIANT.json"
+VARIANT = (
+    json.loads(VARIANT_FILE.read_text(encoding="utf-8"))
+    if VARIANT_FILE.is_file()
+    else {}
+)
+OUTPUT = Path(
+    os.environ.get(
+        "SENTRY_OCCLUSION_ROOT",
+        (
+            VARIANT_FILE.parent / VARIANT.get("output_subdir", ".")
+            if VARIANT
+            else ROOT / "runs/occlusion"
+        ),
+    )
+).resolve() / "measurement"
 CALIBRATION = ROOT / "config/lidar_camera_extrinsics_opencalib_sim.yaml"
 
 

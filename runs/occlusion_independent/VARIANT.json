@@ -1,0 +1,10 @@
+{
+  "variant_id": "ind_02_mid_left",
+  "output_subdir": "ind_02_mid_left",
+  "occluder_distance_m": 0.65,
+  "occluder_width_m": 0.50,
+  "occluder_height_m": 0.30,
+  "occluder_x_m": -0.18,
+  "occluder_y_m": 0.12,
+  "background_distance_m": 3.00
+}

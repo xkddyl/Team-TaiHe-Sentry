@@ -1,0 +1,82 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-PHYSICAL-OCCLUSION-001",
+  "timestamp_utc": "2026-11-28T16:18:24.655027+00:00",
+  "status": "V015_3_PHYSICAL_OCCLUSION_FAIL",
+  "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/occlusion_independent/ind_02_mid_left/SCENE.json",
+  "capture": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/occlusion_independent/ind_02_mid_left/measurement/RESULT.json",
+  "depth_tolerance_m": 0.18,
+  "counts": {
+    "raw_points": 10708,
+    "visible_fusion_points": 330,
+    "unknown_fusion_points": 15,
+    "evaluated_points": 632,
+    "tp": 322,
+    "fp": 0,
+    "tn": 0,
+    "fn": 310
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.509493670886076,
+    "occlusion_leakage_rate": null,
+    "visible_retention_rate": 0.509493670886076,
+    "unknown_ratio": 0.023183925811437404
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      310,
+      322
+    ]
+  ],
+  "checks": {
+    "independent_depth_present": true,
+    "foreground_and_background": true,
+    "enough_evaluated_points": true,
+    "both_visibility_truth_classes_present": false,
+    "orientation_selected_from_independent_rgb": true,
+    "foreground_mirror_centroid_agrees": true,
+    "unknown_ratio_not_all_points": true,
+    "visible_points_not_all_rejected": true,
+    "precision_at_least_0p95": true,
+    "recall_at_least_0p80": false,
+    "occlusion_leakage_at_most_0p05": false
+  },
+  "truth_source": "RTX distance_to_image_plane annotator",
+  "ground_truth_used_as_fusion_input": false,
+  "depth_association": {
+    "image_stamp_s": 95.4,
+    "lidar_stamp_s": 95.2,
+    "image_lidar_delta_s": 0.20000000000000284,
+    "camera_info_dimensions": [
+      1440,
+      1080
+    ],
+    "depth_dimensions": [
+      1080,
+      1440
+    ],
+    "depth_minimum_m": 0.6347225308418274,
+    "depth_maximum_m": null,
+    "finite_depth_ratio": 0.9264306841563786,
+    "camera_from_lidar_orthonormal_error": 1.6828760607268123e-12,
+    "coordinate_convention": "camera optical frame +Z forward; distance_to_image_plane compared to camera-frame Z",
+    "rtx_rgb_to_ros_pixel_orientation": "IDENTITY",
+    "rtx_rgb_to_ros_correlations": {
+      "IDENTITY": 0.9783109343183544,
+      "VERTICAL_FLIP": -0.059115745871239925,
+      "HORIZONTAL_FLIP": 0.03908230952654911,
+      "ROTATE_180": 0.271913108666066
+    },
+    "foreground_centroid_evidence": {
+      "ros_x_px": 407.4831883648021,
+      "rtx_x_px": 418.37197511899757,
+      "mirrored_rtx_x_px": 1020.6280248810024,
+      "oriented_rtx_x_px": 418.37197511899757,
+      "error_px": 10.88878675419545
+    }
+  }
+}

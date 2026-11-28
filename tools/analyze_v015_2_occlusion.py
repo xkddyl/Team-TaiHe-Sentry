@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import json
+import math
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -12,12 +14,28 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MEASUREMENT = ROOT / "runs/occlusion/measurement"
-SCENE = ROOT / "runs/occlusion/SCENE.json"
-DEPTH_FILE = ROOT / "runs/occlusion/camera_depth_m.npy"
-RGB_FILE = ROOT / "runs/occlusion/camera_rgb.npy"
+VARIANT_FILE = ROOT / "runs/occlusion_independent/VARIANT.json"
+VARIANT = (
+    json.loads(VARIANT_FILE.read_text(encoding="utf-8"))
+    if VARIANT_FILE.is_file()
+    else {}
+)
+OCCLUSION_ROOT = Path(
+    os.environ.get(
+        "SENTRY_OCCLUSION_ROOT",
+        (
+            VARIANT_FILE.parent / VARIANT.get("output_subdir", ".")
+            if VARIANT
+            else ROOT / "runs/occlusion"
+        ),
+    )
+).resolve()
+MEASUREMENT = OCCLUSION_ROOT / "measurement"
+SCENE = OCCLUSION_ROOT / "SCENE.json"
+DEPTH_FILE = OCCLUSION_ROOT / "camera_depth_m.npy"
+RGB_FILE = OCCLUSION_ROOT / "camera_rgb.npy"
 ROS_IMAGE_FILE = MEASUREMENT / "raw.png"
-OUTPUT = ROOT / "runs/occlusion/RESULT.json"
+OUTPUT = OCCLUSION_ROOT / "RESULT.json"
 
 
 def xyz_keys(points):
@@ -61,6 +79,16 @@ def red_centroid_x_bgr(image):
     return float(np.mean(xs))
 
 
+def json_finite(value):
+    if isinstance(value, dict):
+        return {key: json_finite(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [json_finite(item) for item in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
+
+
 def main():
     capture = json.loads(
         (MEASUREMENT / "RESULT.json").read_text(encoding="utf-8")
@@ -88,9 +116,11 @@ def main():
         cv2.cvtColor(rtx_rgb, cv2.COLOR_RGB2BGR)
     )
     mirrored_rtx_red_x = ros_image.shape[1] - 1.0 - rtx_red_x
-    foreground_centroid_error_px = abs(
-        ros_red_x - mirrored_rtx_red_x
+    oriented_rtx = orientation_variants(rtx_rgb)[selected_orientation]
+    oriented_rtx_red_x = red_centroid_x_bgr(
+        cv2.cvtColor(oriented_rtx, cv2.COLOR_RGB2BGR)
     )
+    foreground_centroid_error_px = abs(ros_red_x - oriented_rtx_red_x)
     depth_by_orientation = orientation_variants(depth)
     depth = depth_by_orientation[selected_orientation]
     raw = np.load(MEASUREMENT / "colored_xyz.npy")
@@ -166,10 +196,17 @@ def main():
     fp = int(np.count_nonzero(~truth & predicted))
     tn = int(np.count_nonzero(~truth & ~predicted))
     fn = int(np.count_nonzero(truth & ~predicted))
-    precision = tp / max(1, tp + fp)
-    recall = tp / max(1, tp + fn)
-    leakage = fp / max(1, fp + tn)
-    retention = tp / max(1, tp + fn)
+    def ratio(numerator, denominator):
+        return (
+            float(numerator) / float(denominator)
+            if denominator
+            else None
+        )
+
+    precision = ratio(tp, tp + fp)
+    recall = ratio(tp, tp + fn)
+    leakage = ratio(fp, fp + tn)
+    retention = ratio(tp, tp + fn)
     unknown_ratio = float(
         np.count_nonzero(in_image & predicted_unknown)
         / max(1, np.count_nonzero(in_image))
@@ -196,10 +233,14 @@ def main():
         )
     import csv
 
-    with (ROOT / "runs/occlusion/points.csv").open(
+    with (OCCLUSION_ROOT / "points.csv").open(
         "w", encoding="utf-8", newline=""
     ) as stream:
-        writer = csv.DictWriter(stream, fieldnames=per_point[0].keys())
+        writer = csv.DictWriter(
+            stream,
+            fieldnames=per_point[0].keys(),
+            lineterminator="\n",
+        )
         writer.writeheader()
         writer.writerows(per_point)
     checks = {
@@ -224,9 +265,13 @@ def main():
         ),
         "unknown_ratio_not_all_points": unknown_ratio < 0.8,
         "visible_points_not_all_rejected": int(predicted.sum()) > 0,
-        "precision_at_least_0p95": precision >= 0.95,
-        "recall_at_least_0p80": recall >= 0.80,
-        "occlusion_leakage_at_most_0p05": leakage <= 0.05,
+        "precision_at_least_0p95": (
+            precision is not None and precision >= 0.95
+        ),
+        "recall_at_least_0p80": recall is not None and recall >= 0.80,
+        "occlusion_leakage_at_most_0p05": (
+            leakage is not None and leakage <= 0.05
+        ),
     }
     result = {
         "schema": "S-ROS-FUSION-01-V015-3-PHYSICAL-OCCLUSION-001",
@@ -292,16 +337,17 @@ def main():
                 "ros_x_px": ros_red_x,
                 "rtx_x_px": rtx_red_x,
                 "mirrored_rtx_x_px": mirrored_rtx_red_x,
+                "oriented_rtx_x_px": oriented_rtx_red_x,
                 "error_px": foreground_centroid_error_px,
             },
         },
     }
     (OUTPUT.parent).mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(
-        json.dumps(result, indent=2, allow_nan=False) + "\n",
+        json.dumps(json_finite(result), indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps(result))
+    print(json.dumps(json_finite(result)))
 
 
 if __name__ == "__main__":

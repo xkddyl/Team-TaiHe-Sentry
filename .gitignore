@@ -36,6 +36,12 @@ runs/slam_realtime/live_profile.csv
 !runs/lidar_observability/**
 !runs/camera_performance/
 !runs/camera_performance/**
+!runs/occlusion_independent/
+!runs/occlusion_independent/**
+!runs/rviz_dynamic/
+!runs/rviz_dynamic/**
+!runs/strict_tf/
+!runs/strict_tf/**
 maintenance/
 reports.zip
 reports/*_FULL_ENGINEERING_REPORT.html

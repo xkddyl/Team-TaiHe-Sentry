@@ -1,0 +1,55 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-TF-AUDIT-001",
+  "status": "V015_TF_AUDIT_PASS",
+  "timestamp_utc": "2026-11-28T16:21:49.851960+00:00",
+  "frames_yaml": "steer_fr_Link: \n  parent: 'base_link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nbase_link: \n  parent: 'odom'\n  broadcaster: 'v015_audit'\n  rate: 69.701\n  most_recent_transform: 197.637500\n  oldest_transform: 192.200000\n  buffer_length: 5.437\nsteer_fl_Link: \n  parent: 'base_link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nsteer_rl_Link: \n  parent: 'base_link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nsteer_rr_Link: \n  parent: 'base_link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nyaw1_Link: \n  parent: 'base_link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nwheel_fr_Link: \n  parent: 'steer_fr_Link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nwheel_fl_Link: \n  parent: 'steer_fl_Link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nwheel_rl_Link: \n  parent: 'steer_rl_Link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nwheel_rr_Link: \n  parent: 'steer_rr_Link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\npitch_Link: \n  parent: 'yaw1_Link'\n  broadcaster: 'v015_audit'\n  rate: 80.121\n  most_recent_transform: 197.637500\n  oldest_transform: 192.120833\n  buffer_length: 5.517\nodom: \n  parent: 'map'\n  broadcaster: 'v015_audit'\n  rate: 69.701\n  most_recent_transform: 197.637500\n  oldest_transform: 192.200000\n  buffer_length: 5.437\nmid360_link: \n  parent: 'yaw1_Link'\n  broadcaster: 'v015_audit_static'\n  rate: 10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length: 0.000\nimu_link: \n  parent: 'mid360_link'\n  broadcaster: 'v015_audit_static'\n  rate: 10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length: 0.000\ncamera_optical_frame: \n  parent: 'camera_link'\n  broadcaster: 'v015_audit_static'\n  rate: 10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length: 0.000\ncamera_link: \n  parent: 'pitch_Link'\n  broadcaster: 'v015_audit_static'\n  rate: 10000.000\n  most_recent_transform: 0.000000\n  oldest_transform: 0.000000\n  buffer_length: 0.000\n",
+  "lookups": {
+    "map<-odom": {
+      "available": true,
+      "stamp": {
+        "sec": 197,
+        "nanosec": 637499999
+      }
+    },
+    "odom<-base_link": {
+      "available": true,
+      "stamp": {
+        "sec": 197,
+        "nanosec": 637499999
+      }
+    },
+    "base_link<-mid360_link": {
+      "available": true,
+      "stamp": {
+        "sec": 197,
+        "nanosec": 637500000
+      }
+    },
+    "base_link<-camera_optical_frame": {
+      "available": true,
+      "stamp": {
+        "sec": 197,
+        "nanosec": 637500000
+      }
+    },
+    "base_link<-imu_link": {
+      "available": true,
+      "stamp": {
+        "sec": 197,
+        "nanosec": 637500000
+      }
+    }
+  },
+  "checks": {
+    "map_frame_present": true,
+    "odom_frame_present": true,
+    "base_frame_present": true,
+    "lookups_available": true
+  },
+  "ownership": {
+    "map_to_odom": "/sentry_slam",
+    "odom_to_base_link": "/sentry_slam",
+    "mechanical_tree": "/sentry_tf_timestamp_bridge and Isaac tf_static",
+    "ground_truth_world_to_base": "/tf_ground_truth only"
+  }
+}

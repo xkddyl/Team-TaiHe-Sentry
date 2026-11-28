@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,23 @@ import omni.timeline
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "runs/occlusion/camera_depth.json"
+VARIANT_FILE = ROOT / "runs/occlusion_independent/VARIANT.json"
+VARIANT = (
+    json.loads(VARIANT_FILE.read_text(encoding="utf-8"))
+    if VARIANT_FILE.is_file()
+    else {}
+)
+OUTPUT_ROOT = Path(
+    os.environ.get(
+        "SENTRY_OCCLUSION_ROOT",
+        (
+            VARIANT_FILE.parent / VARIANT.get("output_subdir", ".")
+            if VARIANT
+            else ROOT / "runs/occlusion"
+        ),
+    )
+).resolve()
+OUTPUT = OUTPUT_ROOT / "camera_depth.json"
 CAMERA = (
     "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/"
     "camera_link/camera_optical"

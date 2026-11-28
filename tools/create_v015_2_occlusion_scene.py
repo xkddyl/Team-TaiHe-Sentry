@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +14,23 @@ from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "runs/occlusion/SCENE.json"
+VARIANT_FILE = ROOT / "runs/occlusion_independent/VARIANT.json"
+VARIANT = (
+    json.loads(VARIANT_FILE.read_text(encoding="utf-8"))
+    if VARIANT_FILE.is_file()
+    else {}
+)
+OUTPUT_ROOT = Path(
+    os.environ.get(
+        "SENTRY_OCCLUSION_ROOT",
+        (
+            VARIANT_FILE.parent / VARIANT.get("output_subdir", ".")
+            if VARIANT
+            else ROOT / "runs/occlusion"
+        ),
+    )
+).resolve()
+OUTPUT = OUTPUT_ROOT / "SCENE.json"
 CAMERA = (
     "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/"
     "camera_link/camera_optical"
@@ -53,8 +70,40 @@ async def main():
             # Use an off-axis partial occluder so both camera-visible
             # background and camera-occluded background rays exist in one
             # independent RTX depth frame.
-            ("foreground", 0.35, 0.30, 0.20, (0.85, 0.08, 0.06)),
-            ("background", 2.35, 3.50, 2.80, (0.18, 0.55, 0.18)),
+            (
+                "foreground",
+                float(
+                    os.environ.get(
+                        "SENTRY_OCCLUDER_DISTANCE_M",
+                        VARIANT.get("occluder_distance_m", 0.35),
+                    )
+                ),
+                float(
+                    os.environ.get(
+                        "SENTRY_OCCLUDER_WIDTH_M",
+                        VARIANT.get("occluder_width_m", 0.30),
+                    )
+                ),
+                float(
+                    os.environ.get(
+                        "SENTRY_OCCLUDER_HEIGHT_M",
+                        VARIANT.get("occluder_height_m", 0.20),
+                    )
+                ),
+                (0.85, 0.08, 0.06),
+            ),
+            (
+                "background",
+                float(
+                    os.environ.get(
+                        "SENTRY_BACKGROUND_DISTANCE_M",
+                        VARIANT.get("background_distance_m", 2.35),
+                    )
+                ),
+                3.50,
+                2.80,
+                (0.18, 0.55, 0.18),
+            ),
         ):
             path = f"{ROOT_PATH}/{name}"
             cube = UsdGeom.Cube.Define(stage, path)
@@ -62,8 +111,22 @@ async def main():
             xformable = UsdGeom.Xformable(cube)
             xformable.AddTranslateOp().Set(
                 Gf.Vec3d(
-                    0.08 if name == "foreground" else 0.0,
-                    -0.02 if name == "foreground" else 0.0,
+                    float(
+                        os.environ.get(
+                            "SENTRY_OCCLUDER_X_M",
+                            VARIANT.get("occluder_x_m", 0.08),
+                        )
+                    )
+                    if name == "foreground"
+                    else 0.0,
+                    float(
+                        os.environ.get(
+                            "SENTRY_OCCLUDER_Y_M",
+                            VARIANT.get("occluder_y_m", -0.02),
+                        )
+                    )
+                    if name == "foreground"
+                    else 0.0,
                     -distance,
                 )
             )
@@ -77,8 +140,22 @@ async def main():
                 "distance_from_camera_m": distance,
                 "camera_local_size_m": [sx, sy, 0.03],
                 "camera_local_translation_m": [
-                    0.08 if name == "foreground" else 0.0,
-                    -0.02 if name == "foreground" else 0.0,
+                    float(
+                        os.environ.get(
+                            "SENTRY_OCCLUDER_X_M",
+                            VARIANT.get("occluder_x_m", 0.08),
+                        )
+                    )
+                    if name == "foreground"
+                    else 0.0,
+                    float(
+                        os.environ.get(
+                            "SENTRY_OCCLUDER_Y_M",
+                            VARIANT.get("occluder_y_m", -0.02),
+                        )
+                    )
+                    if name == "foreground"
+                    else 0.0,
                     -distance,
                 ],
             }

@@ -1,23 +1,23 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-001",
-  "updated_at": "2026-11-28T16:12:32.895359+00:00",
+  "updated_at": "2026-11-28T16:22:18.416626+00:00",
   "version": "V015.3",
-  "git_commit": "c2bd86bfd2c3ff35029fc4c0c947574eef411075",
+  "git_commit": "73f9d25f111a267ea5a3f60602d2ec1999977596",
   "scene_hashes": {
     "fusion": "ccab580f126ae1cdf967893e846fc82e144bb08cc0355c27f52df7bb093ccb2e",
     "mapping": "67c2311c1f2e453ac5cc686d86ffab7f51d240be237c1fd334715f57773b1cf9"
   },
-  "task_id": "P0-03",
+  "task_id": "P1-07",
   "completed": [
     "V015.3 partial acceptance evidence",
     "portable same-host migration",
     "remote handoff context"
   ],
   "next_task": "P0-01",
-  "next_action": "Start P0-05 lidar observability analysis",
+  "next_action": "Start P0 multi-region mapping safety review",
   "unsynced": true,
   "git_dirty": true,
-  "task_status": "FAIL",
+  "task_status": "BLOCKED",
   "completed_steps": [
     "same-host remote recovery G01-G20 PASS",
     "handoff.3 asset reference prepared",
@@ -27,6 +27,9 @@
     "online graph optimization deferred to map save",
     "occupancy height-band integration fixed",
     "focused observation density improved 3.07x",
-    "full-field 90pct coverage still requires multi-region route"
+    "full-field 90pct coverage still requires multi-region route",
+    "two independent occlusion scenes evaluated",
+    "one independent occlusion scene passed, one failed generalization",
+    "RViz dynamic screenshots and strict TF pass recorded"
   ]
 }
