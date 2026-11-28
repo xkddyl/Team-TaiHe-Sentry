@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "prims": [
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/camera_link",
+      "type": "Xform",
+      "active": true,
+      "attributes": {
+        "visibility": "inherited"
+      },
+      "api_schemas": []
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/camera_link/camera_optical_frame",
+      "type": "Xform",
+      "active": true,
+      "attributes": {
+        "visibility": "inherited"
+      },
+      "api_schemas": []
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/camera_link/camera_optical",
+      "type": "Camera",
+      "active": true,
+      "attributes": {
+        "omni:sensor:tickRate": "10.0",
+        "visibility": "invisible"
+      },
+      "api_schemas": [
+        "OmniSensorAPI",
+        "OmniRtxCameraAutoExposureAPI_1",
+        "OmniRtxCameraExposureAPI_1"
+      ]
+    },
+    {
+      "path": "/World/SRosFusion01/CameraAudit",
+      "type": "Xform",
+      "active": true,
+      "attributes": {
+        "visibility": "inherited"
+      },
+      "api_schemas": []
+    },
+    {
+      "path": "/World/SRosFusion01/CameraAudit/HousingEnvelope",
+      "type": "Cube",
+      "active": true,
+      "attributes": {
+        "visibility": "invisible"
+      },
+      "api_schemas": []
+    },
+    {
+      "path": "/World/SRosFusion01/CameraAudit/OpticalAxis",
+      "type": "BasisCurves",
+      "active": true,
+      "attributes": {
+        "visibility": "invisible"
+      },
+      "api_schemas": []
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Camera/CameraPublisher",
+      "type": "OmniGraphNode",
+      "active": true,
+      "attributes": {},
+      "api_schemas": []
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Camera/CameraInfoPublisher",
+      "type": "OmniGraphNode",
+      "active": true,
+      "attributes": {},
+      "api_schemas": []
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2CameraOpticalTFV003/CameraMountPublisher",
+      "type": "OmniGraphNode",
+      "active": true,
+      "attributes": {},
+      "api_schemas": []
+    },
+    {
+      "path": "/Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0",
+      "type": "RenderProduct",
+      "active": true,
+      "attributes": {
+        "resolution": "(1280, 720)"
+      },
+      "api_schemas": [
+        "OmniRtxSettingsCommonAdvancedAPI_1",
+        "OmniRtxSettingsRtAdvancedAPI_1",
+        "OmniRtxSettingsRtAPI_1",
+        "OmniRtxSettingsCommonAPI_1",
+        "OmniRtxSettingsPtAdvancedAPI_1",
+        "OmniRtxSettingsPtAPI_1",
+        "OmniRtxPostColorGradingAPI_1",
+        "OmniRtxPostChromaticAberrationAPI_1",
+        "OmniRtxPostBloomPhysicalAPI_1",
+        "OmniRtxPostMatteObjectAPI_1",
+        "OmniRtxPostCompositingAPI_1",
+        "OmniRtxPostDofAPI_1",
+        "OmniRtxPostMotionBlurAPI_1",
+        "OmniRtxPostTvNoiseAPI_1",
+        "OmniRtxPostTonemapIrayReinhardAPI_1",
+        "OmniRtxPostTonemapAPI_1",
+        "OmniRtxPostDebugSettingsAPI_1",
+        "OmniRtxDebugSettingsAPI_1"
+      ]
+    },
+    {
+      "path": "/Render/OmniverseKit/HydraTextures/Replicator",
+      "type": "RenderProduct",
+      "active": true,
+      "attributes": {
+        "resolution": "(64, 64)"
+      },
+      "api_schemas": [
+        "OmniRtxSettingsCommonAdvancedAPI_1",
+        "OmniRtxSettingsRtAdvancedAPI_1",
+        "OmniRtxSettingsRtAPI_1",
+        "OmniRtxSettingsCommonAPI_1",
+        "OmniRtxSettingsPtAdvancedAPI_1",
+        "OmniRtxSettingsPtAPI_1",
+        "OmniRtxPostColorGradingAPI_1",
+        "OmniRtxPostChromaticAberrationAPI_1",
+        "OmniRtxPostBloomPhysicalAPI_1",
+        "OmniRtxPostMatteObjectAPI_1",
+        "OmniRtxPostCompositingAPI_1",
+        "OmniRtxPostDofAPI_1",
+        "OmniRtxPostMotionBlurAPI_1",
+        "OmniRtxPostTvNoiseAPI_1",
+        "OmniRtxPostTonemapIrayReinhardAPI_1",
+        "OmniRtxPostTonemapAPI_1",
+        "OmniRtxPostDebugSettingsAPI_1",
+        "OmniRtxDebugSettingsAPI_1"
+      ]
+    },
+    {
+      "path": "/Render/OmniverseKit/HydraTextures/Replicator_01",
+      "type": "RenderProduct",
+      "active": true,
+      "attributes": {
+        "resolution": "(1440, 1080)"
+      },
+      "api_schemas": [
+        "OmniRtxSettingsCommonAdvancedAPI_1",
+        "OmniRtxSettingsRtAdvancedAPI_1",
+        "OmniRtxSettingsRtAPI_1",
+        "OmniRtxSettingsCommonAPI_1",
+        "OmniRtxSettingsPtAdvancedAPI_1",
+        "OmniRtxSettingsPtAPI_1",
+        "OmniRtxPostColorGradingAPI_1",
+        "OmniRtxPostChromaticAberrationAPI_1",
+        "OmniRtxPostBloomPhysicalAPI_1",
+        "OmniRtxPostMatteObjectAPI_1",
+        "OmniRtxPostCompositingAPI_1",
+        "OmniRtxPostDofAPI_1",
+        "OmniRtxPostMotionBlurAPI_1",
+        "OmniRtxPostTvNoiseAPI_1",
+        "OmniRtxPostTonemapIrayReinhardAPI_1",
+        "OmniRtxPostTonemapAPI_1",
+        "OmniRtxPostDebugSettingsAPI_1",
+        "OmniRtxDebugSettingsAPI_1"
+      ]
+    }
+  ]
+}
