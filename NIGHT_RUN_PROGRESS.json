@@ -1,8 +1,8 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-NIGHT-RUN-PROGRESS-001",
   "version": "V015.3",
-  "updated_at": "2026-11-28T07:24:30+00:00",
-  "current_stage": "FINAL_SEALED_PARTIAL_ACCEPTANCE",
+  "updated_at": "2026-11-28T08:40:00+00:00",
+  "current_stage": "REMOTE_DISASTER_RECOVERY_VALIDATION",
   "overall": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
   "completed": [
     "occupancy keyframe-history root cause and rebuild fix",
@@ -22,7 +22,7 @@
     "relocated build and headless sensor smoke verification"
   ],
   "running": [],
-  "last_successful_checkpoint": "V015_3_DELIVERY_SEALED_TRUTHFUL_PARTIAL_PASS",
+  "last_successful_checkpoint": "V015_3_PRIVATE_RELEASE_AND_FIRST_REMOTE_RECOVERY",
   "current_failure": "Frozen coverage, time-match, camera-rate, dynamic-truth and timeout-stop gates remain open",
   "repair_attempts": {
     "occupancy_rebuild": 1,
@@ -48,5 +48,8 @@
   },
   "next_resume_command": "cd /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3 && ./CHECK_V015_3_STATUS.sh",
   "migration_verified": true,
-  "github_remote_authorized": false
+  "github_remote_authorized": true,
+  "remote_repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
+  "release_tag": "v015.3-handoff.1",
+  "cross_device_recovery": "NOT_TESTED"
 }

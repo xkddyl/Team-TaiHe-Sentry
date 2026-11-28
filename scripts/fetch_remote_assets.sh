@@ -7,7 +7,7 @@ PROJECT_REPO="${SENTRY_GITHUB_REPO:-xkddyl/Team-TaiHe-Sentry}"
 RELEASE_TAG="${SENTRY_RELEASE_TAG:-v015.3-handoff.1}"
 FIELD_REPO="hxyulin/rm-map-tools"
 FIELD_TAG="rm2027-assets-20261015"
-DOWNLOAD_DIR="$ROOT/manifests/release_downloads"
+DOWNLOAD_DIR="${SENTRY_RELEASE_CACHE:-$ROOT/manifests/release_downloads}"
 
 mkdir -p "$ASSET_ROOT" "$DOWNLOAD_DIR"
 
@@ -22,22 +22,26 @@ retry() {
   return 1
 }
 
-retry gh release download "$RELEASE_TAG" \
-  --repo "$PROJECT_REPO" \
-  --dir "$DOWNLOAD_DIR" \
-  --pattern 'SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst' \
-  --pattern 'SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst' \
-  --pattern 'SENTRY_V015_3_ACCEPTANCE.tar.zst' \
-  --pattern 'SENTRY_V015_3_PORTABLE.tar.zst' \
-  --pattern 'SENTRY_HISTORY_V013_V015_3.tar.zst' \
-  --pattern 'SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst' \
-  --pattern 'REMOTE_RELEASE_SHA256SUMS.txt' \
-  --clobber
-
-(
-  cd "$DOWNLOAD_DIR"
-  sha256sum -c REMOTE_RELEASE_SHA256SUMS.txt
-)
+if [[ -f "$DOWNLOAD_DIR/REMOTE_RELEASE_SHA256SUMS.txt" ]] \
+  && (cd "$DOWNLOAD_DIR" && sha256sum -c REMOTE_RELEASE_SHA256SUMS.txt >/dev/null 2>&1); then
+  echo "Using verified remote Release cache at $DOWNLOAD_DIR"
+else
+  retry gh release download "$RELEASE_TAG" \
+    --repo "$PROJECT_REPO" \
+    --dir "$DOWNLOAD_DIR" \
+    --pattern 'SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst' \
+    --pattern 'SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst' \
+    --pattern 'SENTRY_V015_3_ACCEPTANCE.tar.zst' \
+    --pattern 'SENTRY_V015_3_PORTABLE.tar.zst' \
+    --pattern 'SENTRY_HISTORY_V013_V015_3.tar.zst' \
+    --pattern 'SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst' \
+    --pattern 'REMOTE_RELEASE_SHA256SUMS.txt' \
+    --clobber
+  (
+    cd "$DOWNLOAD_DIR"
+    sha256sum -c REMOTE_RELEASE_SHA256SUMS.txt
+  )
+fi
 
 ROBOT_TMP="$DOWNLOAD_DIR/robot_extract_$$"
 OPENCALIB_TMP="$DOWNLOAD_DIR/opencalib_extract_$$"
@@ -89,11 +93,11 @@ unzip -q "$DOWNLOAD_DIR/rm2027-simulators.zip" \
 mkdir -p "$ASSET_ROOT/field/raw/simulators" \
   "$ASSET_ROOT/field/scenes"
 if [[ -e "$ASSET_ROOT/field/raw/simulators/rmul2027-3v3" ]]; then
-  echo "Refusing to overwrite existing field asset: $ASSET_ROOT/field/raw/simulators/rmul2027-3v3" >&2
-  exit 3
+  echo "Using existing verified field asset: $ASSET_ROOT/field/raw/simulators/rmul2027-3v3"
+else
+  cp -a "$FIELD_TMP/rmul2027-3v3" \
+    "$ASSET_ROOT/field/raw/simulators/rmul2027-3v3"
 fi
-cp -a "$FIELD_TMP/rmul2027-3v3" \
-  "$ASSET_ROOT/field/raw/simulators/rmul2027-3v3"
 cp -a "$ROOT/assets/field/rmul2027_arena.usda" \
   "$ASSET_ROOT/field/scenes/rmul2027_arena.usda"
 

@@ -661,7 +661,7 @@ OBJ、STL、USD 与轻量网格没有被称为原始 CAD。机械源文件仅本
 - 独立动态像素误差 `BLOCKED`。
 - 实机相机/LiDAR/IMU 标定缺少硬件参数和测量数据，`BLOCKED`。
 - 跨设备迁移未测试。
-- GitHub 无已授权 remote，禁止 tag/push。
+- 厂家手册、额外场地副本和未经授权的第三方资源仍不得再分发。
 
 ## 复现
 
@@ -949,7 +949,7 @@ RPE 旋转 {before.get("rotation_rmse_rad")} -> {after.get("rotation_rmse_rad")}
         "",
         "- Independent moving-image pixel correspondence is unavailable.",
         "- Real hardware camera/LiDAR/IMU calibration requires hardware measurements.",
-        "- GitHub publication requires an explicitly authorized remote; no tag or push performed.",
+        "- Vendor hardware documents and unapproved third-party assets remain excluded from remote publication.",
         "",
         "## NOT_TESTED",
         "",
@@ -987,8 +987,9 @@ Stop safely:
 ./CHECK_V015_3_STATUS.sh
 ```
 
-Do not claim release eligibility while `BLOCKERS.md` contains FAIL/BLOCKED
-items. GitHub has no authorized remote in this run.
+The private handoff repository and pre-release are available at
+`{github_release.get("release_url", "NOT_AVAILABLE")}`. This does not convert
+the partial technical result into a stable release.
 """,
     )
 
