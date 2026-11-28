@@ -226,7 +226,7 @@ def main():
         ),
         "07_camera_throughput": (
             f"current unique camera frames "
-            f"{current_camera.get('camera', {}).get('new_frame_hz_wall')} Hz; "
+            f"{current_camera.get('topics', {}).get('camera', {}).get('new_frame_hz_wall')} Hz; "
             f"inherited 11-probe mean "
             f"{camera.get('camera_new_frame_hz', {}).get('mean')} Hz; "
             "5 Hz gate fails"
@@ -646,7 +646,7 @@ OBJ、STL、USD 与轻量网格没有被称为原始 CAD。机械源文件仅本
 - 全场地区域覆盖率 `{occupancy.get("regional_coverage_fraction")}`，低于冻结 90%。
 - 时间匹配率 `{mapping.get("time_matched_samples")}/{mapping.get("sample_count")}`，低于冻结 95%。
 - 相机独立新帧率本轮长测并发采样
-  `{current_camera.get("camera", {}).get("new_frame_hz_wall")}` Hz；历史
+  `{current_camera.get("topics", {}).get("camera", {}).get("new_frame_hz_wall")}` Hz；历史
   11 次重启均值 `{camera.get("camera_new_frame_hz", {}).get("mean")}` Hz，
   均低于 5 Hz。
 - 方向运动 `timeout_stop=false`。

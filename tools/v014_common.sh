@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 
-V014_ROOT="/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3"
-V013_ROOT="/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01"
+V014_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ -f "$V014_ROOT/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$V014_ROOT/.env"
+  set +a
+fi
+V013_ROOT="${SENTRY_V013_ASSET_ROOT:-${SENTRY_ASSET_ROOT:-$V014_ROOT/assets/external}/upstream/S-ROS-FUSION-01}"
 V014_ROS_SETUP="/opt/ros/jazzy/setup.bash"
 V014_WS_SETUP="$V014_ROOT/ros2_ws/install/setup.bash"
 V014_RUNTIME="$V014_ROOT/runtime"

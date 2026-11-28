@@ -1,0 +1,108 @@
+{
+  "schema": "TAIHE-SENTRY-PATH-MANIFEST-001",
+  "project_root": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
+  "portable_root": ".",
+  "asset_root_variable": "${SENTRY_ASSET_ROOT}",
+  "environment_variables": {
+    "SENTRY_PROJECT_ROOT": "portable project root",
+    "SENTRY_ASSET_ROOT": "downloaded asset root",
+    "ISAAC_SIM_ROOT": "Isaac Sim installation root",
+    "ROS_DOMAIN_ID": "default 57",
+    "RMW_IMPLEMENTATION": "default rmw_fastrtps_cpp"
+  },
+  "mappings": {
+    "robot_upstream": {
+      "old_prefix": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/",
+      "new": "${SENTRY_ASSET_ROOT}/upstream/",
+      "source": "SENTRY_V015_3_ROBOT_RUNTIME_ASSETS Release archive"
+    },
+    "field": {
+      "old_prefix": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL",
+      "new": "${SENTRY_ASSET_ROOT}/field/",
+      "source": "https://github.com/hxyulin/rm-map-tools/releases/download/rm2027-assets-20261015/rm2027-simulators.zip"
+    },
+    "opencalib": {
+      "old_prefix": "/home/xkddyl/RoboMaster/OpenCalib_Isaac",
+      "new": "${SENTRY_ASSET_ROOT}/opencalib/",
+      "source": "SENTRY_OPENCALIB_COMPAT Release archive"
+    },
+    "isaac_toolchain": {
+      "old_prefix": "/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1",
+      "new": "${ISAAC_SIM_ROOT}",
+      "source": "operator-provided compatible Isaac Sim installation"
+    }
+  },
+  "required_files": [
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/README.md",
+      "exists": true,
+      "size_bytes": 1352,
+      "sha256": "b6528747ad5730cf2363f20ec2762c7fe20c1bee0cd679deaf0094b184f87917",
+      "recovery": "Git tree"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/AGENTS.md",
+      "exists": true,
+      "size_bytes": 3062,
+      "sha256": "014bd703cd9fe67f230b63215c4912632e6a6cbc8eeffc752ead15c965a8d56e",
+      "recovery": "Git tree"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/STATUS.json",
+      "exists": true,
+      "size_bytes": 7267,
+      "sha256": "bf40a3f44d2236845927fbd102a4eafc9f4ee17824224bdf0fb4aede7d829b98",
+      "recovery": "Git tree"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/TEST_MATRIX.json",
+      "exists": true,
+      "size_bytes": 5738,
+      "sha256": "3f1ca754e3d77cc29ae86162de14df05aecd4da19f119bce66c71a4fe45e914d",
+      "recovery": "Git tree"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/BLOCKERS.md",
+      "exists": true,
+      "size_bytes": 690,
+      "sha256": "e6425588c28824fdb1bf8706acf5d446fae5a20e5de93e0bc5e95feaea9ca43f",
+      "recovery": "Git tree"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/HANDOFF.md",
+      "exists": true,
+      "size_bytes": 869,
+      "sha256": "bfbcb67fae7b448b44aaa533068aaee16cfb71ef11314deab76c9e83d2357194",
+      "recovery": "Git tree"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_FULL_ENGINEERING_REPORT.md",
+      "exists": true,
+      "size_bytes": 12749,
+      "sha256": "8d393d7469c13086c38a5ed9a616d0ddc5a80b2fb2006f1ed15ed0c573941997",
+      "recovery": "Git tree"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_FULL_ENGINEERING_REPORT.pdf",
+      "exists": true,
+      "size_bytes": 356170,
+      "sha256": "96c925270add88ab55a04579e4adaddfc511113cecc3d0e7fb5c0fc165ff8113",
+      "recovery": "Git tree"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3/keyframes/keyframes.json",
+      "exists": true,
+      "size_bytes": 91819,
+      "sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75",
+      "recovery": "Release acceptance archive"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3/pose_graph.json",
+      "exists": true,
+      "size_bytes": 6725016,
+      "sha256": "45d5fa97da21336559d8d8df9f5be01698293ad6f9f1b40f6ac858e05b50d839",
+      "recovery": "Release acceptance archive"
+    }
+  ],
+  "path_resolution": "RELOCATE_PROJECT.sh performs a bounded textual replacement in a cloned project. BOOTSTRAP.sh invokes it after asset restore."
+}

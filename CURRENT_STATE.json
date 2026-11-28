@@ -1,0 +1,46 @@
+{
+  "schema": "TAIHE-SENTRY-CURRENT-STATE-001",
+  "generated_at": "2026-11-28T08:15:15.312745+00:00",
+  "version": "V015.3",
+  "handoff_classification": "DEVELOPMENT_HANDOFF_PRE_RELEASE_PARTIAL_ACCEPTANCE",
+  "git_commit": "6a99088d966d5945d9ceed6c476c2d2f0c8110bc",
+  "git_branch": "main",
+  "remote": "https://github.com/xkddyl/Team-TaiHe-Sentry.git",
+  "overall_status": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
+  "official_release_eligible": false,
+  "v015_4_started": false,
+  "runtime": {
+    "status": "STOPPED",
+    "gpu_after": {
+      "memory_used_mib": 16.0,
+      "memory_total_mib": 8188.0,
+      "utilization_pct": 2.0,
+      "temperature_c": 44.0
+    },
+    "owned_processes_after": []
+  },
+  "key_metrics": {
+    "truth_path_m": 38.340811171520954,
+    "ate_rmse_m": 0.10796059700578198,
+    "time_matched_samples": 4945,
+    "sample_count": 5591,
+    "occupancy_coverage": 0.2217391304347826,
+    "occlusion_precision": 0.997196261682243,
+    "occlusion_recall": 0.8989048020219039,
+    "occlusion_leakage": 0.015463917525773196,
+    "soak_status": "V015_2_600S_SEGMENTED_MOTION_SOAK_PASS",
+    "soak_wall_duration_s": 601.5104356970041
+  },
+  "open_failures": [
+    "full-field occupancy coverage",
+    "full-field time synchronization",
+    "camera writer/new-frame throughput",
+    "swerve timeout-stop"
+  ],
+  "blocked": [
+    "independent dynamic pixel correspondence",
+    "real hardware calibration",
+    "native SolidWorks source absent",
+    "cross-device verification absent"
+  ]
+}

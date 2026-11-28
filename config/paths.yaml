@@ -1,0 +1,7 @@
+project_root: ${SENTRY_PROJECT_ROOT:-.}
+asset_root: ${SENTRY_ASSET_ROOT:-./assets/external}
+isaac_sim_root: ${ISAAC_SIM_ROOT:-/opt/isaac-sim}
+robot_asset_root: ${SENTRY_ASSET_ROOT:-./assets/external}/robot
+upstream_asset_root: ${SENTRY_ASSET_ROOT:-./assets/external}/upstream
+field_asset_root: ${SENTRY_ASSET_ROOT:-./assets/external}/field
+opencalib_asset_root: ${SENTRY_ASSET_ROOT:-./assets/external}/opencalib

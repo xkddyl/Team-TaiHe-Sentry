@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3"
-ISAAC_BIN="/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim"
-ISAAC_ROS_LIB="/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/jazzy/lib"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ -f "$ROOT/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source "$ROOT/.env"
+  set +a
+fi
+ISAAC_SIM_ROOT="${ISAAC_SIM_ROOT:-/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1}"
+ISAAC_BIN="${ISAAC_BIN:-$ISAAC_SIM_ROOT/env/bin/isaacsim}"
+ISAAC_ROS_LIB="${ISAAC_ROS_LIB:-$ISAAC_SIM_ROOT/env/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/jazzy/lib}"
 LOG_ROOT="$ROOT/headless_runs"
 
 [[ -x "$ISAAC_BIN" ]] || {

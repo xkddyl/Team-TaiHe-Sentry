@@ -1,0 +1,54 @@
+{
+  "schema": "TAIHE-SENTRY-ACCEPTANCE-CRITERIA-001",
+  "source": "config/V015_2_ACCEPTANCE_CRITERIA.json",
+  "frozen": {
+    "schema": "S-ROS-FUSION-01-V015-3-ACCEPTANCE-CRITERIA-001",
+    "frozen_before_formal_runs": true,
+    "full_field_mapping": {
+      "minimum_true_path_m": 30.0,
+      "maximum_true_path_m": 60.0,
+      "ate_rmse_max_m": 0.1,
+      "evaluable_region": {
+        "frame": "world",
+        "min_x_m": 3.5,
+        "max_x_m": 5.8,
+        "min_y_m": -3.5,
+        "max_y_m": 0.5
+      },
+      "known_cell_coverage_min": 0.9,
+      "map_resolution_m": 0.1
+    },
+    "motion": {
+      "maximum_command_planar_speed_m_s": 0.5,
+      "steady_speed_acceptance_min_m_s": 0.45,
+      "steady_speed_acceptance_max_m_s": 0.55,
+      "stop_distance_envelope_m": 0.4,
+      "maximum_tilt_deg": 5.0,
+      "minimum_four_wheel_contact_fraction": 0.8
+    },
+    "pose_graph": {
+      "require_historical_keyframe_update": true,
+      "require_loop_edge": true,
+      "require_map_rebuild": true,
+      "ground_truth_constraints_allowed": false
+    },
+    "occupancy": {
+      "require_free": true,
+      "require_occupied": true,
+      "require_unknown": true,
+      "occupied_threshold_log_odds": 0.62,
+      "free_threshold_log_odds": -0.85
+    },
+    "projection": {
+      "strict_fallback_allowed": false,
+      "maximum_sync_delta_s": 0.12,
+      "dynamic_pixel_rms_requires_independent_truth": true
+    },
+    "soak": {
+      "minimum_wall_duration_s": 600.0,
+      "minimum_motion_time_s": 120.0,
+      "require_segmented_motion": true
+    }
+  },
+  "rule": "Never lower these thresholds after observing a failure."
+}

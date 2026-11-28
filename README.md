@@ -1,11 +1,32 @@
-# S-ROS-FUSION-01 V015.3
+# Team TaiHe Sentinel V015.3
 
-Headless-first V015.3 derivative of the frozen V015.2 tree. This candidate
-contains corrected keyframe-history occupancy rebuilds, ground-truth-isolated
-pose-graph evaluation, corrected physical-occlusion association, LiDAR scan
-A/B evidence, real PhysX field motion and portable migration tooling.
+This is a private-development handoff and disaster-recovery repository for the
+RoboMaster 2027 autonomous sentry simulation.
 
-Current result: `V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION`.
+Classification: **Development Handoff / Pre-release / Partial Acceptance**.
+It is not a stable release.
+
+## New developer or AI agent
+
+Read, in order:
+
+1. `AGENTS.md`
+2. `project_memory/PROJECT_CONTEXT.md`
+3. `project_memory/CURRENT_STATE.json`
+4. `project_memory/TASK_QUEUE.json`
+5. `project_memory/CHECKPOINT.json`
+6. `project_memory/NEXT_ACTION.md`
+
+Then run:
+
+```bash
+./BOOTSTRAP.sh --download-assets
+./CHECK_ENVIRONMENT.sh
+./CHECK_PROJECT_STATE.sh
+./RESUME_DEVELOPMENT.sh
+```
+
+## Runtime
 
 Mapping:
 
@@ -13,19 +34,31 @@ Mapping:
 ./START_V015_3_HEADLESS_MAPPING.sh
 ```
 
-Fusion:
+Camera/LiDAR fusion:
 
 ```bash
 ./START_V015_3_HEADLESS_FUSION.sh
+./OPEN_V015_3_CAMERA_MONITOR.sh
 ```
 
-Safe stop:
+Status and safe stop:
 
 ```bash
-./STOP_V015_3_ALL.sh
 ./CHECK_V015_3_STATUS.sh
+./STOP_V015_3_ALL.sh
 ```
 
-Review `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`,
-`reports/V015_3_FULL_ENGINEERING_REPORT.md` and
-`../NIGHT_ACCEPTANCE_V015_3/MORNING_ACCEPTANCE.md`.
+## Current truth
+
+- V015.3 overall: `V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION`
+- Full-field coverage: FAIL
+- Full-field timestamp matching: FAIL
+- Camera writer/new-frame throughput: FAIL
+- Swerve timeout stop: FAIL
+- Independent dynamic pixel accuracy: BLOCKED
+- Real hardware calibration: BLOCKED
+- V015.4 development: not started
+
+See `BLOCKERS.md`, `TEST_MATRIX.json`,
+`reports/V015_3_FULL_ENGINEERING_REPORT.pdf`, and
+`project_memory/KNOWN_ISSUES.md`.

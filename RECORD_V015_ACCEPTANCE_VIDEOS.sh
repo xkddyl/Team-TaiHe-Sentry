@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RECORDER="/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/tools/record_desktop_scrot_mp4.sh"
 mkdir -p "$ROOT/videos"
 xdg-screensaver reset

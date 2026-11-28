@@ -1,0 +1,44 @@
+{
+  "schema": "TAIHE-SENTRY-DEPENDENCY-MANIFEST-001",
+  "generated_at": "2026-11-28T08:15:15.312745+00:00",
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "ros_distro": "jazzy",
+  "rmw_implementation": "rmw_fastrtps_cpp",
+  "ros_domain_id": 57,
+  "isaac_sim": {
+    "version": "6.0.1-rc.7+release.42383.32955d8d.gl",
+    "toolchain_root_at_last_run": "/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1",
+    "location_is_relocatable": true,
+    "required_environment_variable": "ISAAC_SIM_ROOT"
+  },
+  "nvidia_driver": "595.99.02",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8188 MiB",
+  "requirements_file": "requirements.lock",
+  "ros_packages": [
+    "rclpy",
+    "sensor_msgs",
+    "tf2_ros",
+    "tf2_msgs",
+    "nav_msgs",
+    "geometry_msgs",
+    "visualization_msgs",
+    "rosgraph_msgs",
+    "std_msgs",
+    "std_srvs"
+  ],
+  "system_tools": [
+    "git",
+    "gh",
+    "git-lfs",
+    "colcon",
+    "cmake",
+    "gcc",
+    "ffmpeg",
+    "pdftoppm",
+    "pdfinfo",
+    "unzip",
+    "zstd",
+    "rsync"
+  ]
+}

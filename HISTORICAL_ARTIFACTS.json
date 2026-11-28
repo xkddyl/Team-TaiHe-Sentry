@@ -1,0 +1,166 @@
+{
+  "schema": "TAIHE-SENTRY-HISTORICAL-ARTIFACTS-001",
+  "generated_at": "2026-11-28T08:15:15.312745+00:00",
+  "policy": "Git preserves runnable source and reports. A separate historical source archive references large assets instead of duplicating them.",
+  "versions": [
+    {
+      "version": "V013",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01",
+      "size_bytes": 5514973919,
+      "git_commit": null,
+      "git_branch": null,
+      "status": "V013_ENGINEERING_FUSION_PASS_STARTUP_RECOVERY_PASS_HARDWARE_SELECTION_PENDING",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v013.usda",
+      "scene_sha256": "1d6d14967f11dca7f5fe15c0df0b12d10a8ebcf3076c858db77a0637491686ef",
+      "report_count": 11,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    },
+    {
+      "version": "V014",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014",
+      "size_bytes": 260379605,
+      "git_commit": null,
+      "git_branch": null,
+      "status": "V014_ENGINEERING_CONTROL_AND_ROBOT_MODEL_PASS",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+      "scene_sha256": "31c37de358d2bb8acedaddca08a527b9ce602e226267054f51eabec1af9ee4dd",
+      "report_count": 1,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    },
+    {
+      "version": "V014.1",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-1",
+      "size_bytes": 34233016116,
+      "git_commit": null,
+      "git_branch": null,
+      "status": "V014_1_SIM_FUNCTIONAL_PASS_WITH_PERFORMANCE_AND_RECORDING_LIMITS",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-1/scenes/Sentry_V014_1_RMUL2027_3V3.usda",
+      "scene_sha256": "fe41f800381f3e657ae6506ed29bf07894eb3e96a66397b3fc4915133563c817",
+      "report_count": 26,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    },
+    {
+      "version": "V014.2",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2",
+      "size_bytes": 4389104787,
+      "git_commit": null,
+      "git_branch": null,
+      "status": "V014_2_KEY_GATES_PASS_WITH_PERFORMANCE_AND_TERRAIN_LIMITS",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+      "scene_sha256": "d608d5597f7e9083ba499b58f0ef872ecea109473997fd80895c4e9202d8db74",
+      "report_count": 42,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    },
+    {
+      "version": "V014-3V3",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-3V3",
+      "size_bytes": 22623376759,
+      "git_commit": null,
+      "git_branch": null,
+      "status": "SIM_FUNCTIONAL_PASS_WITH_HARDWARE_CALIBRATION_BLOCKED",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-3V3/scenes/Sentry_V014_RMUL2027_3V3.usda",
+      "scene_sha256": "5d08710fca9611080ea01e7e6b2032e5a98c29c566fecceb02758ca1641f39a4",
+      "report_count": 17,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    },
+    {
+      "version": "V015",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015",
+      "size_bytes": 3006962586,
+      "git_commit": null,
+      "git_branch": null,
+      "status": "V015_FRAME_LEVEL_SLAM_KEY_GATES_PASS_WITH_DOCUMENTED_LIMITS",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+      "scene_sha256": "6e488f0c9bdaa94aa940d4fc2e26be02e147e727f8f53efb4d1d8b83a9879bdf",
+      "report_count": 45,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    },
+    {
+      "version": "V015.1",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-1",
+      "size_bytes": 145997896,
+      "git_commit": null,
+      "git_branch": null,
+      "status": "V015_1_HEADLESS_FUSION_SLAM_ACCEPTED_WITH_DOCUMENTED_LIMITS",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-1/scenes/Sentry_V015_1_RMUL2027_3V3.usda",
+      "scene_sha256": "63fd0f9fcce3fdeb06401df702bdd7f95b3ff1138975402082b25b176dfe3ca3",
+      "report_count": 50,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    },
+    {
+      "version": "V015.2",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2",
+      "size_bytes": 990250320,
+      "git_commit": "b71d280dc677616af25d764943fd59c64f364ddb",
+      "git_branch": "v015.2-night-checkpoint",
+      "status": "V015_2_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/scenes/Sentry_V015_2_RMUL2027_3V3.usda",
+      "scene_sha256": "f741b48dde8940a56fd095b0a4c5208d62232630ded0851af6f63599380add87",
+      "report_count": 66,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    },
+    {
+      "version": "V015.3",
+      "directory": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
+      "size_bytes": 480899398,
+      "git_commit": "6a99088d966d5945d9ceed6c476c2d2f0c8110bc",
+      "git_branch": "main",
+      "status": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
+      "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
+      "scene_sha256": "8b176c6b814a0c856a8c464cad8ead03e0090843d898a9c89299cacf78c87048",
+      "report_count": 88,
+      "restore_entry": "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+    }
+  ],
+  "release_assets": {
+    "assets": {
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_ASSETS_BACKUP.tar.zst",
+      "size_bytes": 1479609977,
+      "sha256": "847b95ab71f9b98704cf8d4430c016647f646bfd4c1b4f4aaa8b171047df3e7f"
+    },
+    "portable": {
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_PORTABLE.tar.zst",
+      "size_bytes": 129082969,
+      "sha256": "1db1810e4a70e18c6473ba57f925ba2ef45b866ed3f1b7ab798f096813c4dec9",
+      "entry_count": 1581
+    },
+    "acceptance": {
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ACCEPTANCE.tar.zst",
+      "size_bytes": 82423164,
+      "sha256": "e51bc559114fa2b74c69507b2a58324f3c519bcd4f279524c76959e853297614",
+      "entry_count": 929
+    }
+  },
+  "reviewed_release_assets": {
+    "robot_runtime": {
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
+      "size_bytes": 77665627,
+      "sha256": "6f778081c3666b81fd9da7f46613b4333c6614def9a74d91410f21c7193aafa9",
+      "entry_count": 54,
+      "manifest_file_count": 26,
+      "manifest_total_bytes": 116193197,
+      "provenance": "Local SENTRY_ASSETS_BACKUP robot/upstream subset; vendor sources excluded; existing private asset repository remains source of reviewed CAD/STL/LFS files",
+      "status": "PASS"
+    },
+    "opencalib_compat": {
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
+      "size_bytes": 18460779,
+      "sha256": "73b7f678e2aa686ae4339d57438f27651472e5b672d42e30431e74c134971fb9",
+      "entry_count": 607,
+      "manifest_file_count": 570,
+      "manifest_total_bytes": 29316973,
+      "provenance": "Apache-2.0 upstream SensorsCalibration plus project-generated USD",
+      "status": "PASS"
+    },
+    "history": {
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_HISTORY_V013_V015_3.tar.zst",
+      "size_bytes": 360727987,
+      "sha256": "4ee679639d98091d4123aee3ecbb5d7dd86fb6fa1772d86a555a5bd506bf97c3",
+      "entry_count": 4691,
+      "manifest_file_count": 4135,
+      "manifest_total_bytes": 827407044,
+      "provenance": "Curated source/scene/config/report/map history from V013 through V015.3; large bags, videos, build/install and runtime logs use their existing referenced evidence stores",
+      "status": "PASS"
+    }
+  }
+}

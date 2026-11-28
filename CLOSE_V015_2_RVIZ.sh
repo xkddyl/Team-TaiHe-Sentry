@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$ROOT/tools/v015_3_common.sh"
 if v0152_pid_alive "$V0152_RUNTIME/rviz.pid"; then
   pid="$(tr -dc '0-9' < "$V0152_RUNTIME/rviz.pid")"

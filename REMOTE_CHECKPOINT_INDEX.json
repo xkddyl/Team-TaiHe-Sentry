@@ -1,0 +1,9 @@
+{
+  "schema": "TAIHE-SENTRY-REMOTE-CHECKPOINT-INDEX-001",
+  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
+  "branch": "main",
+  "release_tag": null,
+  "remote_commit": null,
+  "status": "PENDING_PUSH",
+  "checkpoints": []
+}

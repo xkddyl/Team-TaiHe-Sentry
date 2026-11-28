@@ -1,56 +1,68 @@
-# V015.3 Engineering Rules
+# V015.3 Engineering and Remote Recovery Rules
 
-This project is an isolated derivative of V015.2. Preserve all earlier
-candidate trees, original robot CAD, the RMUL2027 arena source assets, and
-OpenCalib source assets. Do not write through shared hard links into a frozen
-baseline.
+This project is an isolated derivative of V015.2. Preserve every earlier
+candidate tree, original robot CAD, RMUL2027 arena source, and OpenCalib source.
+Never write through shared hard links into a frozen baseline.
+
+## New agent entry sequence
+
+1. Read `README.md`, `project_memory/PROJECT_CONTEXT.md`,
+   `project_memory/CURRENT_STATE.json`, `project_memory/TASK_QUEUE.json`,
+   `project_memory/CHECKPOINT.json`, and `project_memory/NEXT_ACTION.md`.
+2. Run `git status --short --branch`.
+3. Run `CHECK_ENVIRONMENT.sh` and `CHECK_PROJECT_STATE.sh`.
+4. Confirm local assets, release assets, and the task dependency graph.
+5. Continue the highest-priority unfinished task without rebuilding completed
+   work.
 
 ## Runtime
 
-- Default to `HEADLESS_MAPPING` for localization and mapping work.
-- Use `HEADLESS_FUSION` when camera, LiDAR projection, sparse depth, or
-  colored point-cloud outputs are part of the gate.
-- Use `HEADLESS_ACCEPTANCE` for automated physical and sensor regression.
+- Default to `HEADLESS_MAPPING`.
+- Use `HEADLESS_FUSION` for camera, LiDAR projection, sparse-depth, or colored
+  point-cloud acceptance.
+- Use `HEADLESS_ACCEPTANCE` for automated regression.
 - Use `GUI_INSPECTION` only for visual inspection or dedicated recording.
-- Never run two full Isaac instances for this project.
-- Before stopping or changing modes, send zero planar velocity, zero yaw
+- Never run two full Isaac Sim instances for this project.
+- Before stopping or changing modes, command zero linear velocity, zero yaw
   rate, and verify zero wheel targets.
-- Stop only processes whose project ownership is proven by PID, cwd, command,
-  or the V015.3 PID files.
+- Stop only processes whose ownership is proven by PID, cwd, command line, or
+  V015.3 PID files.
 
 ## Truthfulness
 
 - Motion evidence must come from PhysX and simulation-time Ground Truth.
-- Never set the robot world pose during a motion test to manufacture motion.
-- Keep Ground Truth out of estimator input, mapping, and loop closure.
-- RTX MID-360S is an engineering rotary surrogate unless a verified Livox
-  scan model is separately proven. It has no trustworthy per-point timestamp;
-  do not claim point-wise deskew.
-- Dynamic pixel RMS requires independent point or image correspondence. If it
-  does not exist, report `BLOCKED`.
-- Real camera/LiDAR/IMU hardware calibration remains `BLOCKED` until hardware
-  model and measurement data are supplied.
+- Never set a robot world pose during a motion test to manufacture motion.
+- Keep Ground Truth out of estimator input, mapping, loop closure, pose-graph
+  constraints, and relocalization.
+- RTX MID-360S is an engineering rotary surrogate. No Livox non-repetitive
+  path or point-wise deskew may be claimed without independent proof.
+- Dynamic pixel RMS requires independent point or image correspondence.
+- Real camera/LiDAR/IMU calibration remains `BLOCKED` until hardware data is
+  supplied.
 
-## Reporting
+## Preservation and reporting
 
-Every acceptance claim must cite a machine-readable result generated from the
-actual run. Preserve failures and rejected candidates. Never replace a failed
-threshold, delete anomalous samples, or rewrite a receipt to obtain `PASS`.
-Distinguish simulation time, wall time, sensor sampling rate, video container
-FPS, and algorithm processing frequency.
+- Preserve all FAIL, BLOCKED, NOT_TESTED, and PASS_WITH_LIMITS receipts.
+- Never lower a frozen threshold or rewrite a receipt to obtain PASS.
+- Every acceptance claim cites a machine-readable receipt from an actual run.
+- Every formal module has a complete Chinese engineering report.
+- Distinguish wall time, simulation time, source sensor rate, algorithm rate,
+  and video container FPS.
+- Update project memory, task queue, and checkpoint at the end of every stage.
+- Follow `ENGINEERING_REPORT_POLICY.md`.
 
-Follow `ENGINEERING_REPORT_POLICY.md` for evidence retention, artifact
-manifests, cleanup, hashes, and handoff requirements.
+## Remote and asset rules
 
-## V015.3 Focus
+- Do not depend on one computer, username, developer, AI account, or chat
+  history.
+- Use the reviewed private robot asset repository and official public field
+  release listed in `project_memory/RECOVERY_GUIDE.md`.
+- Never upload credentials, private CAD beyond the approved subset, vendor
+  documents, arena copies, or third-party assets without explicit rights.
+- Never force-push or delete remote history.
 
-- Diagnose the occupancy update chain per keyframe before extending routes or
-  changing thresholds.
-- Re-audit RTX depth units, timestamps, intrinsics, pixel coordinates and
-  product association before tuning occlusion rejection.
-- Save pre- and post-optimization poses plus independent synchronized Ground
-  Truth for the same historical keyframes.
-- A/B-test scan configurations without silently changing the installed LiDAR.
-- Search authorized local engineering directories for original mechanical
-  source formats. Never describe exported meshes as source CAD.
-- Preserve every prior FAIL, BLOCKED and NOT_TESTED receipt.
+## Release classification
+
+V015.3 is `DEVELOPMENT_HANDOFF_PRE_RELEASE_PARTIAL_ACCEPTANCE`. It is not a
+stable release. V015.4 algorithm development must not start in this handoff
+round.

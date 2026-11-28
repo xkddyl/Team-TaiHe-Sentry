@@ -1,20 +1,87 @@
 {
-  "schema": "S-ROS-FUSION-01-V015-3-GITHUB-UPLOAD-MANIFEST-001",
-  "status": "NOT_UPLOADED",
-  "authorized_remote": false,
-  "release_gate_pass": false,
-  "candidate_lightweight_paths": [
-    "README.md",
-    "AGENTS.md",
-    "ros2_ws/src/",
-    "tools/",
-    "config/",
-    "scenes/"
+  "schema": "TAIHE-SENTRY-GITHUB-UPLOAD-MANIFEST-001",
+  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
+  "target_visibility": "PRIVATE",
+  "tag": "v015.3-handoff.1",
+  "release_class": "PRE_RELEASE_PARTIAL_ACCEPTANCE",
+  "upload_assets": [
+    {
+      "name": "SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
+      "size_bytes": 77665627,
+      "sha256": "6f778081c3666b81fd9da7f46613b4333c6614def9a74d91410f21c7193aafa9",
+      "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
+      "reason": "Required for remote recovery or historical evidence"
+    },
+    {
+      "name": "SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
+      "size_bytes": 18460779,
+      "sha256": "73b7f678e2aa686ae4339d57438f27651472e5b672d42e30431e74c134971fb9",
+      "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
+      "reason": "Required for remote recovery or historical evidence"
+    },
+    {
+      "name": "SENTRY_HISTORY_V013_V015_3.tar.zst",
+      "size_bytes": 360727987,
+      "sha256": "4ee679639d98091d4123aee3ecbb5d7dd86fb6fa1772d86a555a5bd506bf97c3",
+      "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_HISTORY_V013_V015_3.tar.zst",
+      "reason": "Required for remote recovery or historical evidence"
+    },
+    {
+      "name": "SENTRY_V015_3_PORTABLE.tar.zst",
+      "size_bytes": 129082969,
+      "sha256": "1db1810e4a70e18c6473ba57f925ba2ef45b866ed3f1b7ab798f096813c4dec9",
+      "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_PORTABLE.tar.zst",
+      "reason": "Required for remote recovery or historical evidence"
+    },
+    {
+      "name": "SENTRY_V015_3_ACCEPTANCE.tar.zst",
+      "size_bytes": 82423164,
+      "sha256": "e51bc559114fa2b74c69507b2a58324f3c519bcd4f279524c76959e853297614",
+      "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ACCEPTANCE.tar.zst",
+      "reason": "Required for remote recovery or historical evidence"
+    },
+    {
+      "name": "SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst",
+      "size_bytes": 5178263,
+      "sha256": "1f1ec1b5000b1dc924162aafc3b93a7b985331da94e25b1d658a3d70f493cc7b",
+      "source": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst",
+      "reason": "Required for remote recovery or historical evidence"
+    },
+    {
+      "name": "REMOTE_RELEASE_SHA256SUMS.txt",
+      "size_bytes": 620,
+      "sha256": "1b0ba795904055c274e56ca8f8ed075a8aa988bc489541d6ff9e2261164ae2ec",
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/REMOTE_RELEASE_SHA256SUMS.txt",
+      "reason": "Release-wide SHA-256 verification"
+    }
   ],
-  "excluded": [
-    "private CAD and hardware documents",
-    "third-party arena/OpenCalib assets without explicit rights",
-    "large maps, videos, runtime logs and rosbags",
-    "credentials, tokens, .env files and Codex state"
-  ]
+  "tracked_git_scope": {
+    "include": [
+      "source",
+      "config",
+      "scenes",
+      "models",
+      "reports",
+      "project_memory",
+      "manifests",
+      "docs",
+      "scripts",
+      "tools",
+      "tests",
+      "calibration/index files"
+    ],
+    "exclude": [
+      "credentials",
+      "private CAD beyond approved subset",
+      "vendor manuals",
+      "arena copies",
+      "large maps",
+      "videos",
+      "runtime logs",
+      "rosbags",
+      "build/install",
+      "virtual environments",
+      "Codex/chat state"
+    ]
+  }
 }

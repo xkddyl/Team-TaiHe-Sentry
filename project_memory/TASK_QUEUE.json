@@ -1,0 +1,385 @@
+{
+  "schema": "TAIHE-SENTRY-TASK-QUEUE-001",
+  "version": "V015.3",
+  "generated_at": "2026-11-28T08:15:15.307612+00:00",
+  "priority_order": [
+    "P0-01",
+    "P0-02",
+    "P0-03",
+    "P0-04",
+    "P0-08",
+    "P1-05",
+    "P1-06",
+    "P1-07",
+    "P2-09",
+    "P2-10",
+    "P2-11",
+    "P2-12",
+    "P2-13",
+    "P2-14"
+  ],
+  "tasks": [
+    {
+      "id": "P0-01",
+      "title": "底盘超时停车机制修复",
+      "priority": "P0",
+      "status": "FAIL",
+      "background": "Swerve dynamic test reports timeout_stop=false.",
+      "depends_on": [],
+      "source": [
+        "tools/v014_motion_runtime.py",
+        "tools/run_v014_1_swerve_dynamic_test.py"
+      ],
+      "reports": [
+        "reports/V015_3_TASK_06_SPEED_SPIKE_ROOT_CAUSE.md"
+      ],
+      "evidence": [
+        "runs/v014_1_dynamic/RESULT.json"
+      ],
+      "acceptance": "Timeout produces zero wheel targets and verified stop.",
+      "reproduce": "python3 tools/run_v014_1_swerve_dynamic_test.py",
+      "deliverables": [
+        "code fix",
+        "focused regression",
+        "Chinese report"
+      ],
+      "blocker": null,
+      "completion": "All swerve dynamic checks true and repeated three times."
+    },
+    {
+      "id": "P0-02",
+      "title": "SLAM处理积压与实时性优化",
+      "priority": "P0",
+      "status": "FAIL",
+      "background": "Timestamp matching and processing lag remain below frozen route gates.",
+      "depends_on": [],
+      "source": [
+        "ros2_ws/src/sentry_slam",
+        "ros2_ws/src/sentry_fusion"
+      ],
+      "reports": [
+        "reports/V015_3_TASK_03_FULL_FIELD_MAPPING.md"
+      ],
+      "evidence": [
+        "runs/full_field_mapping/RESULT.json"
+      ],
+      "acceptance": "At least 95% synchronized route samples; bounded queues.",
+      "reproduce": "./START_V015_3_HEADLESS_MAPPING.sh && python3 tools/run_v015_2_full_mapping.py",
+      "deliverables": [
+        "latency profile",
+        "queue fix",
+        "full regression"
+      ],
+      "blocker": null,
+      "completion": "Frozen time-match gate passes without reducing route."
+    },
+    {
+      "id": "P0-03",
+      "title": "概率占据地图覆盖率及正确性",
+      "priority": "P0",
+      "status": "FAIL",
+      "background": "Known-cell coverage is 22.17%, below 90%.",
+      "depends_on": [
+        "P0-02"
+      ],
+      "source": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
+      ],
+      "reports": [
+        "reports/V015_3_OCCUPANCY_ROOT_CAUSE.md"
+      ],
+      "evidence": [
+        "runs/occupancy_mapping/RESULT.json"
+      ],
+      "acceptance": "Frozen region coverage >= 0.90 with FREE/OCCUPIED/UNKNOWN.",
+      "reproduce": "python3 tools/analyze_v015_2_occupancy.py",
+      "deliverables": [
+        "sensor/route improvement",
+        "map",
+        "independent geometry check"
+      ],
+      "blocker": null,
+      "completion": "Coverage and correctness gates pass using real observations."
+    },
+    {
+      "id": "P0-04",
+      "title": "轨迹评价及位姿图优化验证",
+      "priority": "P0",
+      "status": "PASS_WITH_LIMITS",
+      "background": "Pre/post metrics exist; optimization does not materially improve absolute ATE.",
+      "depends_on": [
+        "P0-02"
+      ],
+      "source": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "tools/evaluate_v015_3_pose_graph_truth.py"
+      ],
+      "reports": [
+        "reports/V015_3_POSE_GRAPH_PREPOST_GROUND_TRUTH.md"
+      ],
+      "evidence": [
+        "runs/pose_graph_truth_eval/RESULT.json"
+      ],
+      "acceptance": "Historical optimization improves graph without degrading evaluated ATE.",
+      "reproduce": "python3 tools/evaluate_v015_3_pose_graph_truth.py",
+      "deliverables": [
+        "algorithm review",
+        "robustness and covariance study"
+      ],
+      "blocker": "Current graph change is technically valid but only marginal.",
+      "completion": "Repeatable accuracy improvement and robust loop rejection."
+    },
+    {
+      "id": "P1-05",
+      "title": "相机writer与真实图像吞吐优化",
+      "priority": "P1",
+      "status": "FAIL",
+      "background": "Wall-clock unique-new-frame throughput remains below 5 Hz.",
+      "depends_on": [],
+      "source": [
+        "config/S_ROS_FUSION_01_V014_2.json",
+        "tools/run_v015_2_camera_throughput.py"
+      ],
+      "reports": [
+        "reports/V015_3_TASK_07_CAMERA_WRITER_AND_THROUGHPUT.md"
+      ],
+      "evidence": [
+        "runs/camera_performance/v015_3_during_soak.json"
+      ],
+      "acceptance": "Three cold starts and restarts sustain >=5 Hz real new frames.",
+      "reproduce": "python3 tools/run_v015_2_camera_throughput.py --duration 30 --label review",
+      "deliverables": [
+        "profiling",
+        "writer fix",
+        "three cold starts"
+      ],
+      "blocker": null,
+      "completion": "5 Hz gate passes without reusing frames."
+    },
+    {
+      "id": "P1-06",
+      "title": "独立遮挡样本复测",
+      "priority": "P1",
+      "status": "PASS",
+      "background": "Corrected pixel orientation and LiDAR-only silhouette classifier pass frozen metrics.",
+      "depends_on": [],
+      "source": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py",
+        "tools/analyze_v015_2_occlusion.py"
+      ],
+      "reports": [
+        "reports/V015_3_PHYSICAL_OCCLUSION.md"
+      ],
+      "evidence": [
+        "runs/occlusion/RESULT.json"
+      ],
+      "acceptance": "Precision >=0.95, recall >=0.80, leakage <=0.05.",
+      "reproduce": "python3 tools/analyze_v015_2_occlusion.py",
+      "deliverables": [
+        "additional layouts",
+        "robustness regression"
+      ],
+      "blocker": null,
+      "completion": "Repeated across distances/layouts without threshold relaxation."
+    },
+    {
+      "id": "P1-07",
+      "title": "动态雷视投影独立评价",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "background": "No independent moving-image correspondence.",
+      "depends_on": [
+        "P1-05"
+      ],
+      "source": [
+        "tools/run_v014_2_dynamic_fusion_test.py",
+        "ros2_ws/src/sentry_fusion"
+      ],
+      "reports": [
+        "reports/V015_2_DYNAMIC_PROJECTION_ACCURACY.md"
+      ],
+      "evidence": [
+        "../S-ROS-FUSION-01-V015-2/runs/dynamic_projection_accuracy/RESULT.json"
+      ],
+      "acceptance": "Independent RMS/P95/max for static and dynamic cases.",
+      "reproduce": "See report; independent correspondence must be captured first.",
+      "deliverables": [
+        "independent truth",
+        "strict synchronization",
+        "report"
+      ],
+      "blocker": "No trustworthy independent pixel correspondence.",
+      "completion": "Independent truth and all motion states pass."
+    },
+    {
+      "id": "P0-08",
+      "title": "正式地图保护及综合回归",
+      "priority": "P0",
+      "status": "PASS",
+      "background": "Formal map overwrite was reproduced and fixed.",
+      "depends_on": [],
+      "source": [
+        "tools/v015_3_manager.sh",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
+      ],
+      "reports": [
+        "reports/V015_3_MAP_SAVE_OVERWRITE_PROTECTION.md"
+      ],
+      "evidence": [
+        "runs/map_save_safety/RESULT.json"
+      ],
+      "acceptance": "Fusion stop never overwrites larger formal keyframe history.",
+      "reproduce": "python3 tools/audit_v015_3_map_save_safety.py",
+      "deliverables": [
+        "ongoing regression in full acceptance"
+      ],
+      "blocker": null,
+      "completion": "Regression remains green after later map changes."
+    },
+    {
+      "id": "P2-09",
+      "title": "真正多区域建图",
+      "priority": "P2",
+      "status": "NOT_TESTED",
+      "depends_on": [
+        "P0-02",
+        "P0-03"
+      ],
+      "source": [
+        "tools/run_v015_2_full_mapping.py"
+      ],
+      "reports": [
+        "reports/V015_3_TASK_03_FULL_FIELD_MAPPING.md"
+      ],
+      "evidence": [
+        "runs/full_field_mapping/RESULT.json"
+      ],
+      "acceptance": "Cover multiple independently observable field regions.",
+      "reproduce": "Design and validate a new physically safe route first.",
+      "deliverables": [
+        "route safety case",
+        "full map",
+        "coverage report"
+      ],
+      "blocker": "Only narrow corridor proven physically safe.",
+      "completion": "Multi-region truth and coverage gates pass."
+    },
+    {
+      "id": "P2-10",
+      "title": "RViz完整机械模型动态验收",
+      "priority": "P2",
+      "status": "PASS_WITH_LIMITS",
+      "depends_on": [],
+      "source": [
+        "models/Sentry_V015_2_RobotModel_high.urdf",
+        "models/Sentry_V015_2_RobotModel_light.urdf"
+      ],
+      "reports": [
+        "reports/V015_3_TASK_01_ROBOT_MODEL_RECONSTRUCTION.md"
+      ],
+      "evidence": [
+        "../S-ROS-FUSION-01-V015-2/runs/robot_model/MODEL_VERIFY.json"
+      ],
+      "acceptance": "All links/joints match live PhysX across full motion.",
+      "reproduce": "Run GUI inspection and joint sweep matrix.",
+      "deliverables": [
+        "dynamic all-link visual comparison"
+      ],
+      "blocker": null,
+      "completion": "Per-link geometry and dynamic joints independently pass."
+    },
+    {
+      "id": "P2-11",
+      "title": "Headless启动根因调查",
+      "priority": "P2",
+      "status": "PASS_WITH_LIMITS",
+      "depends_on": [],
+      "source": [
+        "tools/launch_headless.sh",
+        "tools/open_v015_2_headless_scene.py"
+      ],
+      "reports": [
+        "reports/V015_1_HEADLESS_RUNTIME.md"
+      ],
+      "evidence": [
+        "runs/portable_migration/RESULT.json"
+      ],
+      "acceptance": "Repeated headless cold start and mode switch without duplicate processes.",
+      "reproduce": "Run backup verifier and mode-switch regression.",
+      "deliverables": [
+        "stress matrix over repeated starts"
+      ],
+      "blocker": null,
+      "completion": "Repeated starts remain within resource budget."
+    },
+    {
+      "id": "P2-12",
+      "title": "跨设备运行验证",
+      "priority": "P2",
+      "status": "NOT_TESTED",
+      "depends_on": [],
+      "source": [
+        "BOOTSTRAP.sh"
+      ],
+      "reports": [
+        "reports/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.md"
+      ],
+      "evidence": [
+        "REMOTE_RECOVERY_RESULT.json"
+      ],
+      "acceptance": "Second physical computer restores and runs.",
+      "reproduce": "Follow RECOVERY_GUIDE on another host.",
+      "deliverables": [
+        "cross-device result"
+      ],
+      "blocker": "No second physical computer available.",
+      "completion": "Cross-device clone, download and smoke test pass."
+    },
+    {
+      "id": "P2-13",
+      "title": "真实硬件参数收集",
+      "priority": "P2",
+      "status": "BLOCKED",
+      "depends_on": [],
+      "source": [
+        "config/SENSOR_HARDWARE_PARAMETERS.json"
+      ],
+      "reports": [
+        "reports/SENSOR_HARDWARE_AND_SIM_AUDIT.md"
+      ],
+      "evidence": [
+        "STATUS.json"
+      ],
+      "acceptance": "Exact camera/lens model and measured calibration provided.",
+      "reproduce": "Hardware owner supplies serial/model and calibration data.",
+      "deliverables": [
+        "hardware calibration package"
+      ],
+      "blocker": "Physical measurements unavailable.",
+      "completion": "Measured K/D/extrinsics imported and validated."
+    },
+    {
+      "id": "P2-14",
+      "title": "原始SolidWorks图纸缺项",
+      "priority": "P2",
+      "status": "BLOCKED",
+      "depends_on": [],
+      "source": [
+        "runs/cad_inventory/RESULT.json"
+      ],
+      "reports": [
+        "reports/V015_3_CAD_SOURCE_BACKUP.md"
+      ],
+      "evidence": [
+        "runs/cad_inventory/RESULT.json"
+      ],
+      "acceptance": "Authorized SLDASM/SLDPRT source exists and is protected.",
+      "reproduce": "Search authorized team storage when files are supplied.",
+      "deliverables": [
+        "source CAD backup"
+      ],
+      "blocker": "SLDASM/SLDPRT are NOT_PRESENT.",
+      "completion": "Authorized native source CAD is archived remotely."
+    }
+  ]
+}

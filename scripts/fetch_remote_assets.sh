@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ASSET_ROOT="${SENTRY_ASSET_ROOT:-$ROOT/assets/external}"
+PROJECT_REPO="${SENTRY_GITHUB_REPO:-xkddyl/Team-TaiHe-Sentry}"
+RELEASE_TAG="${SENTRY_RELEASE_TAG:-v015.3-handoff.1}"
+FIELD_REPO="hxyulin/rm-map-tools"
+FIELD_TAG="rm2027-assets-20261015"
+DOWNLOAD_DIR="$ROOT/manifests/release_downloads"
+
+mkdir -p "$ASSET_ROOT" "$DOWNLOAD_DIR"
+
+gh release download "$RELEASE_TAG" \
+  --repo "$PROJECT_REPO" \
+  --dir "$DOWNLOAD_DIR" \
+  --pattern 'SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst' \
+  --pattern 'SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst' \
+  --pattern 'SENTRY_V015_3_ACCEPTANCE.tar.zst' \
+  --pattern 'SENTRY_V015_3_PORTABLE.tar.zst' \
+  --pattern 'SENTRY_HISTORY_V013_V015_3.tar.zst' \
+  --pattern 'SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst' \
+  --pattern 'REMOTE_RELEASE_SHA256SUMS.txt' \
+  --clobber
+
+(
+  cd "$DOWNLOAD_DIR"
+  sha256sum -c REMOTE_RELEASE_SHA256SUMS.txt
+)
+
+ROBOT_TMP="$DOWNLOAD_DIR/robot_extract_$$"
+OPENCALIB_TMP="$DOWNLOAD_DIR/opencalib_extract_$$"
+mkdir -p "$ROBOT_TMP" "$OPENCALIB_TMP"
+tar --zstd -xf \
+  "$DOWNLOAD_DIR/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst" \
+  -C "$ROBOT_TMP" --strip-components=1
+tar --zstd -xf \
+  "$DOWNLOAD_DIR/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst" \
+  -C "$OPENCALIB_TMP" --strip-components=1
+rsync -a "$ROBOT_TMP/robot/" "$ASSET_ROOT/robot/"
+rsync -a "$ROBOT_TMP/upstream/" "$ASSET_ROOT/upstream/"
+rsync -a "$OPENCALIB_TMP/opencalib/" "$ASSET_ROOT/opencalib/"
+cp -a "$OPENCALIB_TMP/LICENSE-Apache-2.0" \
+  "$ASSET_ROOT/opencalib/LICENSE-Apache-2.0"
+
+gh release download "$FIELD_TAG" \
+  --repo "$FIELD_REPO" \
+  --dir "$DOWNLOAD_DIR" \
+  --pattern 'rm2027-simulators.zip' \
+  --pattern 'SHA256SUMS.txt' \
+  --clobber
+grep 'rm2027-simulators.zip' "$DOWNLOAD_DIR/SHA256SUMS.txt" \
+  | (cd "$DOWNLOAD_DIR" && sha256sum -c -)
+
+FIELD_TMP="$DOWNLOAD_DIR/field_extract"
+FIELD_TMP="${FIELD_TMP}_$$"
+mkdir -p "$FIELD_TMP"
+unzip -q "$DOWNLOAD_DIR/rm2027-simulators.zip" \
+  'rmul2027-3v3/*' -d "$FIELD_TMP"
+mkdir -p "$ASSET_ROOT/field/raw/simulators" \
+  "$ASSET_ROOT/field/scenes"
+if [[ -e "$ASSET_ROOT/field/raw/simulators/rmul2027-3v3" ]]; then
+  echo "Refusing to overwrite existing field asset: $ASSET_ROOT/field/raw/simulators/rmul2027-3v3" >&2
+  exit 3
+fi
+cp -a "$FIELD_TMP/rmul2027-3v3" \
+  "$ASSET_ROOT/field/raw/simulators/rmul2027-3v3"
+cp -a "$ROOT/assets/field/rmul2027_arena.usda" \
+  "$ASSET_ROOT/field/scenes/rmul2027_arena.usda"
+
+ACCEPTANCE_TMP="$DOWNLOAD_DIR/acceptance_extract_$$"
+mkdir -p "$ACCEPTANCE_TMP"
+tar --zstd -xf \
+  "$DOWNLOAD_DIR/SENTRY_V015_3_ACCEPTANCE.tar.zst" \
+  -C "$ACCEPTANCE_TMP" --strip-components=1
+for directory in maps calibration reports videos runs/final; do
+  if [[ -d "$ACCEPTANCE_TMP/$directory" ]]; then
+    mkdir -p "$ROOT/$directory"
+    rsync -a "$ACCEPTANCE_TMP/$directory/" "$ROOT/$directory/"
+  fi
+done
+
+"$ROOT/RELOCATE_PROJECT.sh" "$ROOT" "$ASSET_ROOT"
+
+cat > "$ROOT/config/paths.yaml" <<PATHS
+project_root: $ROOT
+asset_root: $ASSET_ROOT
+isaac_sim_root: ${ISAAC_SIM_ROOT:-/opt/isaac-sim}
+robot_asset_root: $ASSET_ROOT/robot
+upstream_asset_root: $ASSET_ROOT/upstream
+field_asset_root: $ASSET_ROOT/field
+opencalib_asset_root: $ASSET_ROOT/opencalib
+release_tag: $RELEASE_TAG
+project_repository: $PROJECT_REPO
+PATHS
+cat > "$ROOT/.env" <<ENV
+SENTRY_PROJECT_ROOT=$ROOT
+SENTRY_ASSET_ROOT=$ASSET_ROOT
+ISAAC_SIM_ROOT=${ISAAC_SIM_ROOT:-/opt/isaac-sim}
+ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-57}
+RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+SENTRY_GITHUB_REPO=$PROJECT_REPO
+SENTRY_RELEASE_TAG=$RELEASE_TAG
+ENV
+chmod 600 "$ROOT/.env"
+
+echo "Remote assets restored to $ASSET_ROOT"
+echo "Run ./SETUP_ENVIRONMENT.sh to rebuild ROS 2."

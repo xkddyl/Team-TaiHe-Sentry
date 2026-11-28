@@ -1,0 +1,8 @@
+{
+  "schema": "TAIHE-SENTRY-CHECKPOINT-SYNC-STATUS-001",
+  "updated_at": "2026-11-28T08:15:00+00:00",
+  "local_commit": "WORKTREE_CHANGED",
+  "remote_commit": null,
+  "state": "UNSYNCED",
+  "reason": "Remote repository created; handoff commit and Release have not yet been pushed."
+}

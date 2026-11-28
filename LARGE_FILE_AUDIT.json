@@ -1,0 +1,39 @@
+{
+  "schema": "TAIHE-SENTRY-LARGE-FILE-AUDIT-001",
+  "generated_at": "2026-11-28T08:15:15.312745+00:00",
+  "repository_tracked_logical_bytes": 14684252,
+  "release_assets": [
+    {
+      "name": "assets",
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_ASSETS_BACKUP.tar.zst",
+      "size_bytes": 1479609977,
+      "sha256": "847b95ab71f9b98704cf8d4430c016647f646bfd4c1b4f4aaa8b171047df3e7f",
+      "recommended_transport": "GitHub Release"
+    },
+    {
+      "name": "portable",
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_PORTABLE.tar.zst",
+      "size_bytes": 129082969,
+      "sha256": "1db1810e4a70e18c6473ba57f925ba2ef45b866ed3f1b7ab798f096813c4dec9",
+      "recommended_transport": "GitHub Release"
+    },
+    {
+      "name": "acceptance",
+      "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ACCEPTANCE.tar.zst",
+      "size_bytes": 82423164,
+      "sha256": "e51bc559114fa2b74c69507b2a58324f3c519bcd4f279524c76959e853297614",
+      "recommended_transport": "GitHub Release"
+    }
+  ],
+  "excluded_from_ordinary_git": [
+    "maps/",
+    "videos/*.mp4",
+    "runs/",
+    "headless_runs/",
+    "gui_runs/",
+    "ros2_ws/build/",
+    "ros2_ws/install/",
+    "ros2_ws/log/",
+    "Engineering_Backups/"
+  ]
+}

@@ -3,6 +3,9 @@ headless_runs/
 gui_runs/
 log/
 tmp/
+assets/external/
+manifests/release_downloads/
+.venv/
 runtime/
 ros2_ws/build/
 ros2_ws/install/
