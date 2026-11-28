@@ -1,0 +1,75 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-LIDAR-OBSERVABILITY-001",
+  "timestamp_utc": "2026-11-28T16:13:43.144780+00:00",
+  "status": "V015_4_LIDAR_OCCLUSION_AND_PROFILE_LIMITATION_IDENTIFIED",
+  "frames": 40,
+  "aggregate_points": 395987,
+  "mean_points_per_frame": 9899.675,
+  "aggregate": {
+    "points": 395987,
+    "finite": 395987,
+    "near_self_0p7m": 18101,
+    "range_p05_m": 0.7015888250453775,
+    "range_p50_m": 0.9132964212002033,
+    "range_p95_m": 1.7419189724051134,
+    "range_max_m": 7.023896057673262,
+    "x_min_m": -1.8302489519119263,
+    "x_max_m": 6.366330623626709,
+    "y_min_m": -4.15134334564209,
+    "y_max_m": 1.1591293811798096,
+    "z_min_m": 0.0,
+    "z_max_m": 0.5781410932540894,
+    "horizontal_unique_2deg": 159,
+    "horizontal_coverage_fraction": 0.8833333333333333,
+    "vertical_unique_2deg": 27,
+    "vertical_coverage_fraction": 0.3,
+    "elevation_p05_deg": 7.784465089463831,
+    "elevation_p50_deg": 36.763734361105506,
+    "elevation_p95_deg": 50.57560572210058,
+    "below_horizon_fraction": 0.0,
+    "above_horizon_fraction": 0.9993686661430805
+  },
+  "frame_summary": {
+    "horizontal_coverage_fraction": {
+      "mean": 0.8229166666666666
+    },
+    "vertical_coverage_fraction": {
+      "mean": 0.3
+    },
+    "near_self_fraction": 0.045711459611207476
+  },
+  "historical_num_rays_ab": {
+    "baseline_500_mean_points": 10003.276923076923,
+    "candidate_1000_mean_points": 10003.25,
+    "candidate_2000_mean_points": 10020.716417910447,
+    "conclusion": "changing numRaysPerLine did not materially change the loaded RTX surrogate scan profile"
+  },
+  "interpretation": "The RTX sensor is a rotary engineering surrogate. Its actual angular sampling profile, not the editable numRaysPerLine attribute, limits the observable footprint. No installation transform was changed.",
+  "frame_csv": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/lidar_observability/FRAME_STATS.csv",
+  "live_prim_profile": {
+    "model": "Mid-360S_RTX_SURROGATE",
+    "scanType": "ROTARY",
+    "numberOfChannels": 40,
+    "numLines": 40,
+    "numRaysPerLine": 500,
+    "patternFiringRateHz": 10000,
+    "scanRateBaseHz": 10,
+    "elevation_min_deg": -7.0,
+    "elevation_max_deg": 52.0,
+    "range_m": [
+      0.1,
+      40.0
+    ],
+    "outputFrameOfReference": "SENSOR",
+    "outputMotionCompensationState": "NONCOMPENSATED",
+    "rayType": "IDEALIZED"
+  },
+  "checks": {
+    "live_prim_profile_captured": true,
+    "raw_point_cloud_nonempty": true,
+    "installation_transform_modified": false,
+    "num_rays_ab_reproducible": true,
+    "vertical_coverage_limited": true,
+    "rtx_not_livox_exact": true
+  }
+}
