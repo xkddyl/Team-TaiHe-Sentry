@@ -11,7 +11,18 @@ DOWNLOAD_DIR="$ROOT/manifests/release_downloads"
 
 mkdir -p "$ASSET_ROOT" "$DOWNLOAD_DIR"
 
-gh release download "$RELEASE_TAG" \
+retry() {
+  local attempt
+  for attempt in 1 2 3; do
+    if "$@"; then
+      return 0
+    fi
+    sleep $((attempt * 3))
+  done
+  return 1
+}
+
+retry gh release download "$RELEASE_TAG" \
   --repo "$PROJECT_REPO" \
   --dir "$DOWNLOAD_DIR" \
   --pattern 'SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst' \
@@ -45,13 +56,13 @@ cp -a "$OPENCALIB_TMP/LICENSE-Apache-2.0" \
 ROBOT_SOURCE="$ASSET_ROOT/upstream_sources/sentry-simulation-assets"
 if [[ ! -d "$ROBOT_SOURCE/.git" ]]; then
   git lfs install --local
-  GIT_LFS_SKIP_SMUDGE=1 git clone \
+  retry env GIT_LFS_SKIP_SMUDGE=1 git clone \
     https://github.com/xkddyl/sentry-simulation-assets.git \
     "$ROBOT_SOURCE"
 else
-  git -C "$ROBOT_SOURCE" pull --ff-only
+  retry git -C "$ROBOT_SOURCE" pull --ff-only
 fi
-git -C "$ROBOT_SOURCE" lfs pull
+retry git -C "$ROBOT_SOURCE" lfs pull
 git -C "$ROBOT_SOURCE" lfs fsck
 mkdir -p "$ASSET_ROOT/robot"
 ln -sfn \
@@ -61,7 +72,7 @@ ln -sfn \
   "$ROBOT_SOURCE/docs/historical/mid360" \
   "$ASSET_ROOT/robot/mid360_specialist_20261106"
 
-gh release download "$FIELD_TAG" \
+retry gh release download "$FIELD_TAG" \
   --repo "$FIELD_REPO" \
   --dir "$DOWNLOAD_DIR" \
   --pattern 'rm2027-simulators.zip' \
