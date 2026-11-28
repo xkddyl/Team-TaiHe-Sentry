@@ -24,6 +24,8 @@ calibration/datasets/
 runs/*
 !runs/remote_recovery/
 !runs/remote_recovery/**
+!runs/timeout_stop/
+!runs/timeout_stop/**
 maintenance/
 reports.zip
 reports/*_FULL_ENGINEERING_REPORT.html

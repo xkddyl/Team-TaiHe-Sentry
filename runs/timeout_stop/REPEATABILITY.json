@@ -1,0 +1,66 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-TIMEOUT-REPEATABILITY-001",
+  "runs": [
+    {
+      "run": 1,
+      "status": "V015_4_TIMEOUT_STOP_PASS",
+      "age_s": 0.9333333340000003,
+      "wall_s": 2.203351704999932,
+      "final_wheel_targets": {
+        "fl": 0.0,
+        "fr": 0.0,
+        "rl": 0.0,
+        "rr": 0.0
+      },
+      "final_speed": 0.0019886143425379235,
+      "checks": {
+        "normal_zero_stop": true,
+        "timeout_state_reached": true,
+        "timeout_targets_zero": true,
+        "actual_motion_stopped": true,
+        "emergency_stop": true
+      }
+    },
+    {
+      "run": 2,
+      "status": "V015_4_TIMEOUT_STOP_PASS",
+      "age_s": 0.9333333339999967,
+      "wall_s": 2.3582291409998106,
+      "final_wheel_targets": {
+        "fl": 0.0,
+        "fr": 0.0,
+        "rl": 0.0,
+        "rr": 0.0
+      },
+      "final_speed": 0.0007883292832998065,
+      "checks": {
+        "normal_zero_stop": true,
+        "timeout_state_reached": true,
+        "timeout_targets_zero": true,
+        "actual_motion_stopped": true,
+        "emergency_stop": true
+      }
+    },
+    {
+      "run": 3,
+      "status": "V015_4_TIMEOUT_STOP_PASS",
+      "age_s": 0.9333333339999967,
+      "wall_s": 2.3565584190000664,
+      "final_wheel_targets": {
+        "fl": 0.0,
+        "fr": 0.0,
+        "rl": 0.0,
+        "rr": 0.0
+      },
+      "final_speed": 0.000465648794141529,
+      "checks": {
+        "normal_zero_stop": true,
+        "timeout_state_reached": true,
+        "timeout_targets_zero": true,
+        "actual_motion_stopped": true,
+        "emergency_stop": true
+      }
+    }
+  ],
+  "status": "PASS"
+}
