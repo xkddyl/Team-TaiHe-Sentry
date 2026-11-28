@@ -24,5 +24,28 @@
     "keyframe_sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75",
     "pose_graph_sha256": "45d5fa97da21336559d8d8df9f5be01698293ad6f9f1b40f6ac858e05b50d839"
   },
-  "checkpoint_role": "Authoritative same-host, new-directory recovery from GitHub source and Release assets."
+  "checkpoint_role": "Authoritative same-host, new-directory recovery from GitHub source and Release assets.",
+  "checkpoint_release_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.3",
+  "checkpoint_release_assets": [
+    {
+      "name": "GITHUB_HANDOFF3_ASSETS_REFERENCE.json",
+      "size_bytes": 2625,
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.3/GITHUB_HANDOFF3_ASSETS_REFERENCE.json"
+    },
+    {
+      "name": "NEW_COMPUTER_CODEX_PROMPT.md",
+      "size_bytes": 1993,
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.3/NEW_COMPUTER_CODEX_PROMPT.md"
+    },
+    {
+      "name": "REMOTE_RECOVERY_RESULT.json",
+      "size_bytes": 4533,
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.3/REMOTE_RECOVERY_RESULT.json"
+    },
+    {
+      "name": "V015_3_GITHUB_DISASTER_RECOVERY_REPORT.pdf",
+      "size_bytes": 257847,
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.3/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.pdf"
+    }
+  ]
 }

@@ -1,0 +1,32 @@
+{
+  "schema": "TAIHE-SENTRY-HANDOFF3-RELEASE-STATUS-001",
+  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
+  "tag": "v015.3-handoff.3",
+  "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.3",
+  "is_prerelease": true,
+  "target_commitish": "main",
+  "assets": [
+    {
+      "name": "GITHUB_HANDOFF3_ASSETS_REFERENCE.json",
+      "size_bytes": 2625,
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.3/GITHUB_HANDOFF3_ASSETS_REFERENCE.json"
+    },
+    {
+      "name": "NEW_COMPUTER_CODEX_PROMPT.md",
+      "size_bytes": 1993,
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.3/NEW_COMPUTER_CODEX_PROMPT.md"
+    },
+    {
+      "name": "REMOTE_RECOVERY_RESULT.json",
+      "size_bytes": 4533,
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.3/REMOTE_RECOVERY_RESULT.json"
+    },
+    {
+      "name": "V015_3_GITHUB_DISASTER_RECOVERY_REPORT.pdf",
+      "size_bytes": 257847,
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.3/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.pdf"
+    }
+  ],
+  "large_assets_reused_from": "v015.3-handoff.2",
+  "stable_release": false
+}
