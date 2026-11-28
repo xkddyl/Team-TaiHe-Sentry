@@ -1,9 +1,9 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-ARTIFACT-MANIFEST-001",
-  "generated_at": "2026-11-28T07:29:22.381630+00:00",
+  "generated_at": "2026-11-28T07:30:51.603006+00:00",
   "project": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
   "artifact_count": 1133,
-  "total_size_bytes": 2529259216,
+  "total_size_bytes": 2529381623,
   "artifacts": [
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/README.md",
@@ -6668,8 +6668,8 @@
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/portable_migration/RESULT.json",
       "kind": "native",
-      "size_bytes": 5764,
-      "sha256": "bc2639a584da85a105c79c01c388be146aaaf3c453f423d77fe3e4335497c2de"
+      "size_bytes": 6241,
+      "sha256": "74c0e5b5e9209fd416565e85a234d156f47ea27be3242ce09924caf37714f8b5"
     },
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/runs/robot_model/MODEL_VERIFY.json",
@@ -6776,26 +6776,26 @@
     {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ACCEPTANCE.tar.zst",
       "kind": "protected_backup",
-      "size_bytes": 82405038,
-      "sha256": "d6ba4818ba2eda036cbcd2bbe07529f55ff2486fc78ffc5fe33f8dad1f94129b"
+      "size_bytes": 82426807,
+      "sha256": "8163c41939344144dc4eff27be7950f683620aecff4a86db919ded94805d276f"
     },
     {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ACCEPTANCE.tar.zst.sha256",
       "kind": "protected_backup",
       "size_bytes": 99,
-      "sha256": "52b2bcfee72e2ae25a3cf4397e9531d27cb332c3ed9e4ae72a0cdfaec429ce1d"
+      "sha256": "20cbbd302095eff857bbd87baf6482bf4516d41d8ba6c0652caf9aec1a446b63"
     },
     {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_PORTABLE.tar.zst",
       "kind": "protected_backup",
-      "size_bytes": 128547122,
-      "sha256": "e610972f93996b410c62db94fa896781fd140be51c88a334a838f9ae9424312c"
+      "size_bytes": 128647283,
+      "sha256": "1b85ee18400a48d942e08f1d0ae353c6ca2a1908a9b89c1e929c954a3a7904fa"
     },
     {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_PORTABLE.tar.zst.sha256",
       "kind": "protected_backup",
       "size_bytes": 97,
-      "sha256": "f7fc3a5e2ca436ed7d63694661f5dd8a640a772160cf2273f889a37109912fa9"
+      "sha256": "d58723ff032d10417fa8661eca8863ad1095a7ff94b74f68379aa8f3a5217428"
     },
     {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst",
