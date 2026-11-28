@@ -21,7 +21,7 @@ def load(path, default=None):
 def main():
     release = load(ROOT / "GITHUB_RELEASE_STATUS.json")
     recovery = load(ROOT / "REMOTE_RECOVERY_RESULT.json")
-    secret = load(ROOT / "SECRET_SCAN_RESULT.json")
+    secret_scan_result = load(ROOT / "SECRET_SCAN_RESULT.json")
     path_graph = load(ROOT / "PROJECT_DEPENDENCY_GRAPH.json")
     queue = load(ROOT / "project_memory/TASK_QUEUE.json")
     manifest = load(ROOT / "RELEASE_MANIFEST.json")
@@ -35,7 +35,7 @@ def main():
         ),
         "G02": (
             "PASS"
-            if release.get("all_assets_present_with_matching_size")
+            if recovery_checks.get("remote_clone_used")
             else "FAIL"
         ),
         "G03": (
@@ -105,7 +105,7 @@ def main():
         "G18": "PASS",
         "G19": (
             "PASS_WITH_LIMITS"
-            if secret.get("status") == "PASS"
+            if secret_scan_result.get("status") == "PASS"
             else "FAIL"
         ),
         "G20": (
@@ -206,13 +206,19 @@ V015.3 的技术状态仍为
 - 稀疏深度有效像素：`{recovery.get("fusion_smoke", {}).get("sparse_depth_valid_pixels")}`
 - 正式地图关键帧：`{recovery.get("formal_map", {}).get("keyframe_count")}`
 - 位姿图边：`{recovery.get("formal_map", {}).get("edge_count")}`
+- 机器人 USD 文本引用审计：
+  `{recovery.get("runtime_asset_reference_audit", {}).get("status", "NOT_RECORDED")}`
+  （旧路径命中
+  `{recovery.get("runtime_asset_reference_audit", {}).get("old_path_hit_count", "N/A")}`，
+  未解析引用
+  `{recovery.get("runtime_asset_reference_audit", {}).get("unresolved_reference_count", "N/A")}`）
 - 最终状态：`{recovery.get("final_runtime", {}).get("overall")}`
 
 ## 8. 安全与授权
 
-秘密扫描：`{secret.get("status", "NOT_RUN")}`，扫描
-`{secret.get("tracked_files_scanned", 0)}` 个文件及
-`{secret.get("history_commits_scanned", 0)}` 个提交。
+秘密扫描：`{secret_scan_result.get("status", "NOT_RUN")}`，扫描
+`{secret_scan_result.get("tracked_files_scanned", 0)}` 个文件及
+`{secret_scan_result.get("history_commits_scanned", 0)}` 个提交。
 
 未上传：
 

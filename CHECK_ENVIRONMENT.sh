@@ -19,7 +19,21 @@ fi
 for command in python3 ros2 colcon git gh git-lfs rsync zstd; do
   command -v "$command" >/dev/null || { echo "MISSING $command"; fail=1; }
 done
-ISAAC_SIM_ROOT="${ISAAC_SIM_ROOT:-/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1}"
+if [[ -z "${ISAAC_SIM_ROOT:-}" ]]; then
+  for candidate in \
+    "$HOME/isaacsim" \
+    "$HOME/IsaacSim" \
+    "$HOME/isaac-sim" \
+    "/opt/isaac-sim"
+  do
+    if [[ -x "$candidate/env/bin/isaacsim" ]] \
+      || [[ -x "$candidate/isaac-sim.sh" ]]; then
+      ISAAC_SIM_ROOT="$candidate"
+      break
+    fi
+  done
+fi
+ISAAC_SIM_ROOT="${ISAAC_SIM_ROOT:-NOT_CONFIGURED}"
 ISAAC_BIN="${ISAAC_BIN:-$ISAAC_SIM_ROOT/env/bin/isaacsim}"
 if [[ -x "$ISAAC_BIN" ]]; then
   echo "PASS isaacsim: $ISAAC_BIN"

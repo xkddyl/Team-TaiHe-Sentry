@@ -122,6 +122,9 @@ def main():
     asset_root = Path(
         os.environ.get("SENTRY_ASSET_ROOT", env.get("SENTRY_ASSET_ROOT", ""))
     ).resolve()
+    runtime_asset_audit = load(
+        asset_root / "upstream/RUNTIME_REFERENCE_AUDIT.json"
+    )
     old_dependencies = scan_old_dependencies(project, asset_root)
     commit = subprocess.run(
         ["git", "rev-parse", "HEAD"],
@@ -144,6 +147,13 @@ def main():
         ),
         "release_assets_hash_verified": "OK" in bootstrap_log
         and "FAILED" not in bootstrap_log,
+        "runtime_asset_reference_audit": (
+            runtime_asset_audit.get("status") == "PASS"
+            and int(runtime_asset_audit.get("old_path_hit_count", -1)) == 0
+            and int(
+                runtime_asset_audit.get("unresolved_reference_count", -1)
+            ) == 0
+        ),
         "robot_lfs_verified": "Git LFS fsck OK" in bootstrap_log,
         "official_field_hash_verified": "rm2027-simulators.zip: OK" in bootstrap_log,
         "ros_workspace_rebuilt": (
@@ -190,6 +200,7 @@ def main():
             ),
             "pose_graph_sha256": sha256(map_dir / "pose_graph.json"),
         },
+        "runtime_asset_reference_audit": runtime_asset_audit,
         "mapping_smoke": mapping_status,
         "fusion_smoke": {
             "state": fusion_stats.get("state"),
@@ -223,6 +234,31 @@ def main():
     }
     (OUTPUT / "RESULT.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    (ROOT / "REMOTE_RECOVERY_RESULT.json").write_text(
+        json.dumps(result, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    checkpoint = {
+        "schema": "TAIHE-SENTRY-REMOTE-CHECKPOINT-INDEX-001",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "repository": remote,
+        "release_tag": os.environ.get(
+            "SENTRY_RELEASE_TAG", "v015.3-handoff.2"
+        ),
+        "tested_remote_commit": commit,
+        "recovery_status": result["status"],
+        "cross_device_recovery": "NOT_TESTED",
+        "runtime_asset_reference_audit": runtime_asset_audit,
+        "formal_map": result["formal_map"],
+        "checkpoint_role": (
+            "Authoritative same-host, new-directory recovery from GitHub "
+            "source and Release assets."
+        ),
+    }
+    (ROOT / "REMOTE_CHECKPOINT_INDEX.json").write_text(
+        json.dumps(checkpoint, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )
     for source, name in (

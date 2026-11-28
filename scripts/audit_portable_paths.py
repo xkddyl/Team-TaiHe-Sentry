@@ -70,8 +70,11 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
+    self_path = Path(__file__).resolve()
     findings = []
     for path in active_files(root):
+        if path.resolve() == self_path:
+            continue
         try:
             lines = path.read_text(encoding="utf-8").splitlines()
         except (OSError, UnicodeDecodeError):

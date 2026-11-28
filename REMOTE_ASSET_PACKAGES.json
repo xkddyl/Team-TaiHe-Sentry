@@ -1,21 +1,21 @@
 {
   "schema": "TAIHE-SENTRY-REMOTE-ASSET-MANIFEST-001",
-  "created_at": "2026-11-28T08:29:48.129175+00:00",
+  "created_at": "2026-11-28T09:19:02.159975+00:00",
   "assets": {
     "robot_runtime": {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
-      "size_bytes": 36636064,
-      "sha256": "e7ccccbaf1150f1aa4c0a0ca97c98ede2414fa45a6d228131138c013b6d6c795",
-      "entry_count": 36,
-      "manifest_file_count": 14,
-      "manifest_total_bytes": 53907837,
+      "size_bytes": 36782162,
+      "sha256": "f9c373158cd1eedce51c106946a37c3de643f91410c80f5aec9b847e0b0e6774",
+      "entry_count": 37,
+      "manifest_file_count": 15,
+      "manifest_total_bytes": 53905446,
       "provenance": "Local SENTRY_ASSETS_BACKUP upstream subset; robot CAD/STL and base USD are cloned from the existing private asset repository",
       "status": "PASS"
     },
     "opencalib_compat": {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
       "size_bytes": 18460780,
-      "sha256": "18597d697df9c7a7f28813cec78d3b98c6c8b092ef23705b5ac1b77ffea9de50",
+      "sha256": "5917f319dc35ffb42090e9bc7146a1c1c02e3a21c8728ae523aa50b33cb3c7ef",
       "entry_count": 607,
       "manifest_file_count": 570,
       "manifest_total_bytes": 29316973,
@@ -24,11 +24,11 @@
     },
     "history": {
       "path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_HISTORY_V013_V015_3.tar.zst",
-      "size_bytes": 360881071,
-      "sha256": "cda38a45a1ff6c42f678deae8379ae1619311aa42a9ab0d8ee2158578e257423",
-      "entry_count": 4691,
-      "manifest_file_count": 4135,
-      "manifest_total_bytes": 827488452,
+      "size_bytes": 360936383,
+      "sha256": "4cf2976671c3dc68ad8b4223059fe59a70193980a1c3cafdb3d7c2b5c365eac8",
+      "entry_count": 4697,
+      "manifest_file_count": 4141,
+      "manifest_total_bytes": 827552619,
       "provenance": "Curated source/scene/config/report/map history from V013 through V015.3; large bags, videos, build/install and runtime logs use their existing referenced evidence stores",
       "status": "PASS"
     }

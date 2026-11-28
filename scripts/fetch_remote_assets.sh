@@ -4,12 +4,24 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ASSET_ROOT="${SENTRY_ASSET_ROOT:-$ROOT/assets/external}"
 PROJECT_REPO="${SENTRY_GITHUB_REPO:-xkddyl/Team-TaiHe-Sentry}"
-RELEASE_TAG="${SENTRY_RELEASE_TAG:-v015.3-handoff.1}"
+RELEASE_TAG="${SENTRY_RELEASE_TAG:-v015.3-handoff.2}"
 FIELD_REPO="hxyulin/rm-map-tools"
 FIELD_TAG="rm2027-assets-20261015"
 DOWNLOAD_DIR="${SENTRY_RELEASE_CACHE:-$ROOT/manifests/release_downloads}"
 
 mkdir -p "$ASSET_ROOT" "$DOWNLOAD_DIR"
+ASSET_LINK="$ROOT/assets/external"
+mkdir -p "$ROOT/assets"
+if [[ "$ASSET_ROOT" != "$ASSET_LINK" ]]; then
+  if [[ -L "$ASSET_LINK" ]]; then
+    ln -sfn "$ASSET_ROOT" "$ASSET_LINK"
+  elif [[ -e "$ASSET_LINK" ]]; then
+    echo "Refusing to replace non-symlink $ASSET_LINK" >&2
+    exit 3
+  else
+    ln -s "$ASSET_ROOT" "$ASSET_LINK"
+  fi
+fi
 
 retry() {
   local attempt
@@ -53,6 +65,8 @@ tar --zstd -xf \
   "$DOWNLOAD_DIR/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst" \
   -C "$OPENCALIB_TMP" --strip-components=1
 rsync -a "$ROBOT_TMP/upstream/" "$ASSET_ROOT/upstream/"
+cp -a "$ROBOT_TMP/RUNTIME_REFERENCE_AUDIT.json" \
+  "$ASSET_ROOT/upstream/RUNTIME_REFERENCE_AUDIT.json"
 rsync -a "$OPENCALIB_TMP/opencalib/" "$ASSET_ROOT/opencalib/"
 cp -a "$OPENCALIB_TMP/LICENSE-Apache-2.0" \
   "$ASSET_ROOT/opencalib/LICENSE-Apache-2.0"
@@ -115,7 +129,7 @@ done
 
 "$ROOT/RELOCATE_PROJECT.sh" "$ROOT" "$ASSET_ROOT"
 
-cat > "$ROOT/config/paths.yaml" <<PATHS
+cat > "$ROOT/config/paths.local.yaml" <<PATHS
 project_root: $ROOT
 asset_root: $ASSET_ROOT
 isaac_sim_root: ${ISAAC_SIM_ROOT:-/opt/isaac-sim}
@@ -134,6 +148,7 @@ ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-57}
 RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
 SENTRY_GITHUB_REPO=$PROJECT_REPO
 SENTRY_RELEASE_TAG=$RELEASE_TAG
+SENTRY_HARDWARE_DOCS_ROOT=${SENTRY_HARDWARE_DOCS_ROOT:-NOT_AVAILABLE}
 ENV
 chmod 600 "$ROOT/.env"
 

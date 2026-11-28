@@ -6,10 +6,21 @@ The frozen V015.2 tree remains unchanged. V015.3 contains corrected occupancy
 rebuild behavior, current pose-graph truth evaluation, corrected physical
 occlusion evidence, LiDAR A/B evidence and a current real PhysX field run.
 
+Repository and recovery entry:
+
+```bash
+git clone https://github.com/xkddyl/Team-TaiHe-Sentry.git
+cd Team-TaiHe-Sentry
+export ISAAC_SIM_ROOT=/path/to/compatible/isaac-sim
+./BOOTSTRAP.sh --download-assets
+```
+
+The handoff Release is `v015.3-handoff.2` and remains a private
+pre-release/development handoff. It is not a stable release.
+
 Start mapping:
 
 ```bash
-cd /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3
 ./START_V015_3_HEADLESS_MAPPING.sh
 ```
 
@@ -26,5 +37,6 @@ Stop safely:
 ./CHECK_V015_3_STATUS.sh
 ```
 
-Do not claim release eligibility while `BLOCKERS.md` contains FAIL/BLOCKED
-items. GitHub has no authorized remote in this run.
+Do not claim technical acceptance while `BLOCKERS.md` contains FAIL/BLOCKED
+items. The remote handoff preserves those open items rather than relabeling
+them.

@@ -36,8 +36,8 @@
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/README.md",
       "exists": true,
-      "size_bytes": 733,
-      "sha256": "305392ed1c1be13a223ef148d7683b886a5fe380f90a622c2e51f25912d9e165",
+      "size_bytes": 1179,
+      "sha256": "03a24321f809b71937ca41f8d786eef9bca5575356e8889db8a68c8b98e139e1",
       "recovery": "Git tree"
     },
     {
@@ -51,7 +51,7 @@
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/STATUS.json",
       "exists": true,
       "size_bytes": 9641,
-      "sha256": "917ef5e83f4f96f1d81e4d89a0e881f9f4bbe33c852cc50314ae894608e448ae",
+      "sha256": "4afe4834e770be389a460e49f215503fa0be9249153c7026353a891e1f9ce195",
       "recovery": "Git tree"
     },
     {
@@ -71,8 +71,8 @@
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/HANDOFF.md",
       "exists": true,
-      "size_bytes": 770,
-      "sha256": "2f12fb7f6b081c173a9ce7a26a53e96b4dd23f6c1efa95c805e2bb2f7161f3a9",
+      "size_bytes": 996,
+      "sha256": "9e920bd2b8a77bc134026e0e77fc4b4c5e30cb0977d8fb4c2deb83e61b36b3d5",
       "recovery": "Git tree"
     },
     {

@@ -89,13 +89,18 @@ if config_path.is_file():
         json.dumps(payload, indent=2) + "\n",
         encoding="utf-8",
     )
-(project / "config/paths.yaml").write_text(
-    "project_root: {}\\nasset_root: {}\\n".format(target, assets),
+(project / "config/paths.local.yaml").write_text(
+    "\n".join([
+        f"project_root: {target}",
+        f"asset_root: {assets}",
+    ]) + "\n",
     encoding="utf-8",
 )
-(project / ".env.example").write_text(
-    f"SENTRY_PROJECT_ROOT={target}\\nSENTRY_ASSET_ROOT={assets}\\n"
-    "ROS_DOMAIN_ID=57\\nRMW_IMPLEMENTATION=rmw_fastrtps_cpp\\n",
+(project / ".env.local.example").write_text(
+    f"SENTRY_PROJECT_ROOT={target}\nSENTRY_ASSET_ROOT={assets}\n"
+    "ROS_DOMAIN_ID=57\nRMW_IMPLEMENTATION=rmw_fastrtps_cpp\n"
+    "SENTRY_RELEASE_TAG=v015.3-handoff.2\n"
+    "SENTRY_HARDWARE_DOCS_ROOT=/path/to/authorized/hardware-documents\n",
     encoding="utf-8",
 )
 print(json.dumps({"status": "RELOCATED", "root": str(target), "assets": str(assets), "changed_files": len(changed)}))

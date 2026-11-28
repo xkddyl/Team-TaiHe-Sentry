@@ -1,21 +1,21 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-HARDWARE-PARAMETERS-001",
-  "source_directory": "/home/xkddyl/RoboMaster/tool",
+  "source_directory": "${SENTRY_HARDWARE_DOCS_ROOT:-NOT_AVAILABLE}",
   "sources": {
     "camera_datasheet": {
-      "path": "/home/xkddyl/RoboMaster/tool/MV-CS016-10UMUC_20241104.pdf",
+      "path": "${SENTRY_HARDWARE_DOCS_ROOT:-NOT_AVAILABLE}/MV-CS016-10UMUC_20241104.pdf",
       "sha256": "b7f7578333eac43a3c1c3eb6b35644d531cd396e1cff6fc9a534d7412d27484d"
     },
     "camera_manual": {
-      "path": "/home/xkddyl/RoboMaster/tool/海康机器人USB3.0工业面阵相机_用户手册_V3.0.4.PDF.PDF",
+      "path": "${SENTRY_HARDWARE_DOCS_ROOT:-NOT_AVAILABLE}/海康机器人USB3.0工业面阵相机_用户手册_V3.0.4.PDF.PDF",
       "sha256": "ee56a018abb66d88efd005dc9b0d3d4ed6fbffd07848fb33b97180d7f3f374ea"
     },
     "lidar_product_information": {
-      "path": "/home/xkddyl/RoboMaster/tool/Livox_Mid-360s_Product_Information.pdf",
+      "path": "${SENTRY_HARDWARE_DOCS_ROOT:-NOT_AVAILABLE}/Livox_Mid-360s_Product_Information.pdf",
       "sha256": "c1fd4b09909f5b2cc99fcd0d134a5c78f3e54b6fe6e806b5484a453f7f867452"
     },
     "lidar_manual": {
-      "path": "/home/xkddyl/RoboMaster/tool/Livox_Mid-360s_User_Manual_zh-cn.pdf",
+      "path": "${SENTRY_HARDWARE_DOCS_ROOT:-NOT_AVAILABLE}/Livox_Mid-360s_User_Manual_zh-cn.pdf",
       "sha256": "6c6a35991a292bde696cdf1fb1b43350980e8f1e5af94f8490ee346a0961e503"
     }
   },

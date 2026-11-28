@@ -3,7 +3,7 @@
     customLayerData = {
         string schema = "S-ROS-FUSION-01-V015-3"
         string derivation = "REFERENCE_ONLY_FROM_V014_2_PASSING_FIELD"
-        string v014_2_scene = "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda"
+string v014_2_scene = "../assets/external/upstream/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda"
         string purpose = "V015 LiDAR-IMU-wheeled SLAM on the accepted 2027 3V3 field"
         string modificationPolicy = "DO_NOT_MODIFY_ORIGINAL_FIELD_OR_ROBOT"
     }
@@ -11,7 +11,7 @@
     framesPerSecond = 60
     metersPerUnit = 1
     subLayers = [
-        @/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda@
+        @../assets/external/upstream/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda@
     ]
     timeCodesPerSecond = 60
     upAxis = "Z"

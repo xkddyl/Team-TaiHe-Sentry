@@ -2,9 +2,9 @@
 (
     customLayerData = {
         string schema = "S-ROS-FUSION-01-V015-3"
-        string robotSource = "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda"
-        string fieldSource = "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/scenes/rmul2027_arena.usda"
-        string fieldAsset = "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc"
+string robotSource = "../assets/external/upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda"
+string fieldSource = "../assets/external/field/scenes/rmul2027_arena.usda"
+string fieldAsset = "../assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc"
         string integrationMethod = "V014 sublayer plus isolated /World/Field3V3 reference"
         string defaultTeam = "red"
         string defaultSpawnZone = "red_start_side"
@@ -15,7 +15,7 @@
     framesPerSecond = 60
     metersPerUnit = 1
     subLayers = [
-        @/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda@
+        @../assets/external/upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda@
     ]
     timeCodesPerSecond = 60
     upAxis = "Z"
@@ -36,7 +36,7 @@ over "World"
     }
 
     def Xform "Field3V3" (
-        prepend references = @/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/scenes/rmul2027_arena.usda@</World/Field>
+        prepend references = @../assets/external/field/scenes/rmul2027_arena.usda@</World/Field>
         customData = {
             string sourceAuthority = "RMUL2027 3V3 V1.0.0 official CAD asset"
             string role = "competition field visual and static collision"

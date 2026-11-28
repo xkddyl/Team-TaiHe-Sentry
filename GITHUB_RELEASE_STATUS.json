@@ -1,6 +1,7 @@
 {
   "schema": "TAIHE-SENTRY-GITHUB-RELEASE-STATUS-001",
-  "generated_at": "2026-11-28T08:36:14.607911+00:00",
+  "generated_at": "2026-11-28T09:19:40Z",
+  "status": "RELEASE_PENDING",
   "repository": {
     "nameWithOwner": "xkddyl/Team-TaiHe-Sentry",
     "url": "https://github.com/xkddyl/Team-TaiHe-Sentry",
@@ -11,55 +12,15 @@
       "name": "main"
     }
   },
-  "tag": "v015.3-handoff.1",
-  "release_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.1",
-  "is_draft": false,
+  "tag": "v015.3-handoff.2",
+  "release_url": null,
+  "is_draft": null,
   "is_prerelease": true,
   "classification": "DEVELOPMENT_HANDOFF_PRE_RELEASE_PARTIAL_ACCEPTANCE",
-  "assets": {
-    "robot_runtime": {
-      "present": true,
-      "size_matches": true,
-      "sha256_expected": "e7ccccbaf1150f1aa4c0a0ca97c98ede2414fa45a6d228131138c013b6d6c795",
-      "remote_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst"
-    },
-    "opencalib_compat": {
-      "present": true,
-      "size_matches": true,
-      "sha256_expected": "18597d697df9c7a7f28813cec78d3b98c6c8b092ef23705b5ac1b77ffea9de50",
-      "remote_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst"
-    },
-    "history": {
-      "present": true,
-      "size_matches": true,
-      "sha256_expected": "cda38a45a1ff6c42f678deae8379ae1619311aa42a9ab0d8ee2158578e257423",
-      "remote_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_HISTORY_V013_V015_3.tar.zst"
-    },
-    "portable": {
-      "present": true,
-      "size_matches": true,
-      "sha256_expected": "e148ae5dbef8891a01b3c69fd309760b40a31f2d60a3161a7d92ea9220bb8e04",
-      "remote_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_PORTABLE.tar.zst"
-    },
-    "acceptance": {
-      "present": true,
-      "size_matches": true,
-      "sha256_expected": "92f8a64bee747e64fe40f288c2b50524fec3cb875be8f2a121e2bfd6c40f3366",
-      "remote_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_ACCEPTANCE.tar.zst"
-    },
-    "runtime_logs": {
-      "present": true,
-      "size_matches": true,
-      "sha256_expected": "1f1ec1b5000b1dc924162aafc3b93a7b985331da94e25b1d658a3d70f493cc7b",
-      "remote_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst"
-    },
-    "checksum_manifest": {
-      "present": true,
-      "remote_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/REMOTE_RELEASE_SHA256SUMS.txt"
-    }
-  },
-  "all_assets_present_with_matching_size": true,
+  "assets": {},
+  "all_assets_present_with_matching_size": false,
   "force_push_used": false,
   "repository_visibility_changed": false,
-  "stable_release_created": false
+  "stable_release_created": false,
+  "reason": "Remote release verification runs after the frozen commit is pushed."
 }

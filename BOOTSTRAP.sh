@@ -28,8 +28,8 @@ if [[ -z "${ISAAC_SIM_ROOT:-}" ]]; then
   for candidate in \
     "$HOME/isaacsim" \
     "$HOME/IsaacSim" \
-    "/opt/isaac-sim" \
-    "/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1"
+    "$HOME/isaac-sim" \
+    "/opt/isaac-sim"
   do
     if [[ -x "$candidate/env/bin/isaacsim" ]] \
       || [[ -x "$candidate/isaac-sim.sh" ]]; then

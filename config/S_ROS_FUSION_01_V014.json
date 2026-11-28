@@ -1,10 +1,10 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-RUNTIME-CONTRACT-001",
-  "v014_root": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
-  "v013_root": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01",
-  "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+  "v014_root": ".",
+  "v013_root": "${SENTRY_ASSET_ROOT}/upstream/S-ROS-FUSION-01",
+  "scene": "scenes/Sentry_V014_2_RMUL2027_3V3.usda",
   "scene_sha256": "31c37de358d2bb8acedaddca08a527b9ce602e226267054f51eabec1af9ee4dd",
-  "source_v013_scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v013.usda",
+  "source_v013_scene": "${SENTRY_ASSET_ROOT}/upstream/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v013.usda",
   "source_v013_sha256": "1d6d14967f11dca7f5fe15c0df0b12d10a8ebcf3076c858db77a0637491686ef",
   "robot_root": "/Sentry",
   "base_link": "/Sentry/Geometry/base_link",
@@ -87,8 +87,8 @@
     "note": "The odom frame is statically anchored to world. /tf remains V013 world->base_link to avoid a second parent for base_link. Pose is integrated only from wheel feedback. The small wheel-rate deadband suppresses zero-command sensor noise."
   },
   "robot_model": {
-    "urdf": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/models/Sentry_V014_2_RobotModel.urdf",
-    "rviz_config": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/config/S_ROS_FUSION_01_V014_2.rviz",
+    "urdf": "models/Sentry_V014_2_RobotModel.urdf",
+    "rviz_config": "config/S_ROS_FUSION_01_V014_2.rviz",
     "visual_scope": "ACTUAL_JOINT_FRAMES_WITH_SIMPLIFIED_DISPLAY_PRIMITIVES"
   }
 }

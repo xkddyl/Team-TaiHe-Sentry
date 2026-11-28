@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -20,7 +21,13 @@ BACKUPS = Path("/home/xkddyl/RoboMaster/Engineering_Backups")
 ASSET_SOURCE = BACKUPS / "SENTRY_ASSETS_BACKUP.tar.zst"
 OPENCALIB_SOURCE = Path("/home/xkddyl/RoboMaster/OpenCalib_Isaac")
 OPENCALIB_LICENSE = Path("/tmp/v0153_opencalib_license/LICENSE")
-OUT = BACKUPS
+FIELD_SOURCE = Path(
+    "/home/xkddyl/RmNature/project/"
+    "RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL"
+)
+OUT = Path(
+    os.environ.get("SENTRY_RELEASE_ASSET_OUT", str(BACKUPS))
+).resolve()
 
 
 def sha256(path: Path):
@@ -116,6 +123,91 @@ def archive(staging: Path, root: Path, name: str, provenance: str):
     return result
 
 
+def runtime_reference_audit(package: Path, staging: Path):
+    """Validate that all text USD references resolve in the recovered layout."""
+    virtual_root = staging / "_runtime_reference_root"
+    virtual_root.mkdir()
+    for name, target in (
+        ("upstream", package / "upstream"),
+        ("field", FIELD_SOURCE),
+        ("opencalib", OPENCALIB_SOURCE),
+    ):
+        if target.exists():
+            (virtual_root / name).symlink_to(target, target_is_directory=True)
+    old_prefixes = (
+        "/home/xkddyl/RoboMaster/Sentinel/",
+        "/home/xkddyl/RmNature/",
+        "/home/xkddyl/RoboMaster/OpenCalib_Isaac",
+    )
+    unresolved = []
+    old_path_hits = []
+    reference_count = 0
+    for layer in sorted((package / "upstream").rglob("*.usda")):
+        text = layer.read_text(encoding="utf-8")
+        for prefix in old_prefixes:
+            if prefix in text:
+                old_path_hits.append(
+                    {
+                        "layer": str(layer.relative_to(package)),
+                        "prefix": prefix,
+                    }
+                )
+        virtual_layer = (
+            virtual_root
+            / "upstream"
+            / layer.relative_to(package / "upstream")
+        )
+        for reference in re.findall(r"@([^@]+)@", text):
+            reference_count += 1
+            if reference.startswith("/"):
+                resolved = Path(reference)
+            else:
+                # Do not resolve the upstream symlink before appending the
+                # reference. The released archive contains a real directory,
+                # while this audit uses a symlink to avoid duplicating data.
+                resolved = Path(
+                    os.path.normpath(virtual_layer.parent / reference)
+                )
+            if not resolved.exists():
+                unresolved.append(
+                    {
+                        "layer": str(layer.relative_to(package)),
+                        "reference": reference,
+                        "resolved": str(resolved),
+                    }
+                )
+    result = {
+        "schema": "TAIHE-SENTRY-RUNTIME-REFERENCE-AUDIT-001",
+        "status": (
+            "PASS"
+            if not old_path_hits and not unresolved
+            else "FAIL"
+        ),
+        "reference_count": reference_count,
+        "old_path_hit_count": len(old_path_hits),
+        "unresolved_reference_count": len(unresolved),
+        "old_path_hits": old_path_hits,
+        "unresolved_references": unresolved,
+        "scope": (
+            "Text USD references are resolved in an equivalent recovered "
+            "asset-root layout. Binary USDC payloads are hash-verified but "
+            "opaque to this text-reference audit."
+        ),
+    }
+    (package / "RUNTIME_REFERENCE_AUDIT.json").write_text(
+        json.dumps(result, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    if result["status"] != "PASS":
+        raise RuntimeError(
+            "robot runtime asset reference audit failed: "
+            f"{len(old_path_hits)} old-path hits, "
+            f"{len(unresolved)} unresolved references: "
+            f"{json.dumps(unresolved, ensure_ascii=False)}"
+        )
+    return result
+
+
 def build_robot_assets(staging: Path):
     extracted = staging / "_asset_extract"
     extracted.mkdir()
@@ -138,10 +230,9 @@ def build_robot_assets(staging: Path):
         "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/"
         "Sentry_fixed_2/mid360_specialist_20261106/generated/"
     )
-    field_old = (
-        "/home/xkddyl/RmNature/project/"
-        "RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/"
-    )
+    field_old = str(FIELD_SOURCE) + "/"
+    opencalib_old = str(OPENCALIB_SOURCE)
+    virtual_asset_root = staging / "_runtime_reference_root"
     for layer in sorted((package / "upstream").rglob("*.usda")):
         text = layer.read_text(encoding="utf-8")
         changed = text
@@ -151,8 +242,13 @@ def build_robot_assets(staging: Path):
             reverse=True,
         ):
             relative = old_path[len(generated_prefix):]
-            target = package / "upstream" / relative
-            replacement = os.path.relpath(target, layer.parent)
+            virtual_layer = (
+                virtual_asset_root
+                / "upstream"
+                / layer.relative_to(package / "upstream")
+            )
+            target = virtual_asset_root / "upstream" / relative
+            replacement = os.path.relpath(target, virtual_layer.parent)
             changed = changed.replace(old_path, replacement)
         for old_path in sorted(
             set(re.findall(re.escape(field_old) + r"[^@\s\"]+", text)),
@@ -161,13 +257,51 @@ def build_robot_assets(staging: Path):
         ):
             relative = old_path[len(field_old):]
             if relative == "scenes/rmul2027_arena.usda":
-                target = staging / "field/scenes/rmul2027_arena.usda"
+                target = (
+                    virtual_asset_root
+                    / "field/scenes/rmul2027_arena.usda"
+                )
             else:
-                target = staging / "field" / relative.removeprefix("assets/field/")
-            replacement = os.path.relpath(target, layer.parent)
+                target = (
+                    virtual_asset_root
+                    / "field"
+                    / relative.removeprefix("assets/field/")
+                )
+            virtual_layer = (
+                virtual_asset_root
+                / "upstream"
+                / layer.relative_to(package / "upstream")
+            )
+            replacement = os.path.relpath(target, virtual_layer.parent)
             changed = changed.replace(old_path, replacement)
+        for old_path in sorted(
+            set(re.findall(re.escape(opencalib_old) + r"[^@\s\"]+", text)),
+            key=len,
+            reverse=True,
+        ):
+            relative = old_path[len(opencalib_old):].lstrip("/")
+            virtual_layer = (
+                virtual_asset_root
+                / "upstream"
+                / layer.relative_to(package / "upstream")
+            )
+            target = virtual_asset_root / "opencalib" / relative
+            replacement = os.path.relpath(target, virtual_layer.parent)
+            changed = changed.replace(old_path, replacement)
+        changed = changed.replace(
+            opencalib_old,
+            os.path.relpath(
+                virtual_asset_root / "opencalib",
+                (
+                    virtual_asset_root
+                    / "upstream"
+                    / layer.relative_to(package / "upstream")
+                ).parent,
+            ),
+        )
         if changed != text:
             layer.write_text(changed, encoding="utf-8")
+    runtime_reference_audit(package, staging)
     (package / "README.md").write_text(
         """# Reviewed Robot Runtime Assets
 
@@ -317,22 +451,29 @@ def build_history(staging: Path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--only",
+        choices=("all", "robot", "opencalib", "history"),
+        default="all",
+    )
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if not ASSET_SOURCE.is_file():
         raise RuntimeError("local protected assets archive is missing")
+    assets = {}
     with tempfile.TemporaryDirectory(prefix="v0153_release_") as directory:
         staging = Path(directory)
-        robot = build_robot_assets(staging)
-        opencalib = build_opencalib(staging)
-        history = build_history(staging)
+        if args.only in ("all", "robot"):
+            assets["robot_runtime"] = build_robot_assets(staging)
+        if args.only in ("all", "opencalib"):
+            assets["opencalib_compat"] = build_opencalib(staging)
+        if args.only in ("all", "history"):
+            assets["history"] = build_history(staging)
     payload = {
         "schema": "TAIHE-SENTRY-REMOTE-ASSET-MANIFEST-001",
         "created_at": datetime.now(timezone.utc).isoformat(),
-        "assets": {
-            "robot_runtime": robot,
-            "opencalib_compat": opencalib,
-            "history": history,
-        },
+        "assets": assets,
         "not_uploaded": {
             "combined_asset_archive": {
                 "path": str(ASSET_SOURCE),
@@ -348,10 +489,11 @@ def main():
             ),
         },
     }
-    (ROOT / "REMOTE_ASSET_PACKAGES.json").write_text(
-        json.dumps(payload, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    if args.only == "all":
+        (ROOT / "REMOTE_ASSET_PACKAGES.json").write_text(
+            json.dumps(payload, indent=2) + "\n",
+            encoding="utf-8",
+        )
     print(json.dumps(payload))
 
 

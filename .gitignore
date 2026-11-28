@@ -28,6 +28,8 @@ reports/*_FULL_ENGINEERING_REPORT.html
 
 # Local-only secrets and environment
 .env
+config/paths.local.yaml
+.env.local.example
 *.key
 *.pem
 id_rsa

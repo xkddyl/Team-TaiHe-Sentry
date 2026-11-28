@@ -2,8 +2,8 @@
 (
     customLayerData = {
         string schema = "S-ROS-FUSION-01-V015-3-OPENCALIB"
-        string robotSource = "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda"
-        string openCalibPackage = "/home/xkddyl/RoboMaster/OpenCalib_Isaac"
+string robotSource = "../assets/external/upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda"
+string openCalibPackage = "../assets/external/opencalib"
         string purpose = "SIMULATION_INTRINSIC_AND_LIDAR_CAMERA_CALIBRATION"
         string modifiedSensorInstallation = "false"
     }
@@ -11,7 +11,7 @@
     framesPerSecond = 60
     metersPerUnit = 1
     subLayers = [
-        @/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V014_2_RMUL2027_3V3.usda@
+        @Sentry_V014_2_RMUL2027_3V3.usda@
     ]
     timeCodesPerSecond = 60
     upAxis = "Z"
@@ -45,7 +45,7 @@ over "World"
     def Xform "CalibrationBoards"
     {
         def Xform "Intrinsic100" (
-            prepend references = @/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/intrinsic_100/intrinsic_100.usdc@
+            prepend references = @../assets/external/opencalib/assets/intrinsic_100/intrinsic_100.usdc@
             active = false
         )
         {
@@ -55,7 +55,7 @@ over "World"
         }
 
         def Xform "Intrinsic50" (
-            prepend references = @/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/intrinsic_50/intrinsic_50.usdc@
+            prepend references = @../assets/external/opencalib/assets/intrinsic_50/intrinsic_50.usdc@
             active = false
         )
         {
@@ -65,7 +65,7 @@ over "World"
         }
 
         def Xform "JointFourHole" (
-            prepend references = @/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/joint_four_hole/joint_four_hole.usdc@
+            prepend references = @../assets/external/opencalib/assets/joint_four_hole/joint_four_hole.usdc@
             active = false
         )
         {
@@ -75,7 +75,7 @@ over "World"
         }
 
         def Xform "FactoryFiveHole" (
-            prepend references = @/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/factory_five_hole/factory_five_hole.usdc@
+            prepend references = @../assets/external/opencalib/assets/factory_five_hole/factory_five_hole.usdc@
             active = false
         )
         {

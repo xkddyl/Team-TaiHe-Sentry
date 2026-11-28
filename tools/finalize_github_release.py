@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -13,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "xkddyl/Team-TaiHe-Sentry"
-TAG = "v015.3-handoff.1"
+TAG = os.environ.get("SENTRY_RELEASE_TAG", "v015.3-handoff.2")
 
 
 def gh_json(*args):
