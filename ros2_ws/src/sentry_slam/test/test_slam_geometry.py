@@ -1,4 +1,5 @@
 import numpy as np
+from types import SimpleNamespace
 
 from sentry_slam.slam_node import (
     SlamNode,
@@ -62,4 +63,43 @@ def test_bresenham_connects_grid_endpoints():
     assert all(
         abs(x1 - x0) <= 1 and abs(y1 - y0) <= 1
         for (x0, y0), (x1, y1) in zip(cells, cells[1:])
+    )
+
+
+def test_occupancy_integrates_only_the_height_band_segment():
+    params = {
+        "occupancy_resolution_m": 1.0,
+        "occupancy_min_x_m": -2.0,
+        "occupancy_max_x_m": 3.0,
+        "occupancy_min_y_m": -2.0,
+        "occupancy_max_y_m": 3.0,
+        "occupancy_min_height_m": 0.12,
+        "occupancy_max_height_m": 1.50,
+        "occupancy_ray_stride": 1,
+        "occupancy_free_log_odds": -0.35,
+        "occupancy_occupied_log_odds": 0.75,
+        "occupancy_clamp_min": -4.0,
+        "occupancy_clamp_max": 4.0,
+    }
+    node = SlamNode.__new__(SlamNode)
+    node.get_parameter = lambda name: SimpleNamespace(value=params[name])
+    node.occupancy_log_odds = np.zeros((5, 5), dtype=np.float32)
+    node.occupancy_observed = np.zeros((5, 5), dtype=bool)
+    points = np.asarray(
+        [
+            [1.0, 0.0, 0.8],   # wall return inside obstacle band
+            [0.0, 1.0, 2.0],   # high return: only slab segment is integrated
+            [0.0, -1.0, -0.5], # low return: never marks an obstacle endpoint
+        ]
+    )
+    node.integrate_occupancy(points, np.asarray([0.0, 0.0, 0.6]))
+    wall = node.occupancy_log_odds[2, 3]
+    assert wall >= params["occupancy_occupied_log_odds"]
+    assert node.occupancy_observed[2, 2]
+    assert not node.occupancy_observed[4, 4]
+    # The floor/ceiling rays contribute free observations. They must not
+    # create occupied endpoints outside the configured band.
+    assert np.all(
+        node.occupancy_log_odds[node.occupancy_observed]
+        <= params["occupancy_occupied_log_odds"] + 1e-6
     )

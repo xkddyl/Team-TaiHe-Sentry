@@ -31,6 +31,7 @@ runs/*
 !runs/timeout_stop/**
 !runs/slam_realtime/
 !runs/slam_realtime/**
+runs/slam_realtime/live_profile.csv
 maintenance/
 reports.zip
 reports/*_FULL_ENGINEERING_REPORT.html

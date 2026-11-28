@@ -159,7 +159,7 @@ class SlamNode(Node):
             "loop_search_radius_m": 1.20,
             "loop_min_age_s": 8.0,
             "enable_loop_closure": True,
-            "loop_keyframe_voxel_size_m": 0.20,
+            "loop_keyframe_voxel_size_m": 0.10,
             "loop_rmse_max_m": 0.08,
             "loop_min_correspondences": 100,
             "loop_correction_max_translation_m": 0.20,
@@ -180,7 +180,7 @@ class SlamNode(Node):
             "occupancy_max_y_m": 6.0,
             "occupancy_min_height_m": 0.12,
             "occupancy_max_height_m": 1.50,
-            "occupancy_ray_stride": 3,
+            "occupancy_ray_stride": 1,
             "occupancy_free_log_odds": -0.35,
             "occupancy_occupied_log_odds": 0.75,
             "occupancy_clamp_min": -4.0,
@@ -958,24 +958,13 @@ class SlamNode(Node):
         minimum, resolution, width, height = self.occupancy_arrays()
         min_z = float(self.get_parameter("occupancy_min_height_m").value)
         max_z = float(self.get_parameter("occupancy_max_height_m").value)
-        # A floor return is still a valid 3D ray through the robot's 2D
-        # workspace. Integrate free cells along every finite return below the
-        # obstacle slab's ceiling, but mark the endpoint OCCUPIED only when
-        # that endpoint lies inside the configured obstacle height band.
-        # This avoids both discarding floor rays and turning the floor into a
-        # false obstacle.
-        valid = (
-            np.isfinite(points_world).all(axis=1)
-            & (points_world[:, 2] <= max_z)
-        )
+        valid = np.isfinite(points_world).all(axis=1)
         selected = np.flatnonzero(valid)
         stride = max(
             1, int(self.get_parameter("occupancy_ray_stride").value)
         )
         selected = selected[::stride]
-        origin_cell = np.floor(
-            (sensor_origin[:2] - minimum) / resolution
-        ).astype(int)
+        origin = np.asarray(sensor_origin, dtype=float)
         free_delta = float(
             self.get_parameter("occupancy_free_log_odds").value
         )
@@ -989,15 +978,38 @@ class SlamNode(Node):
             self.get_parameter("occupancy_clamp_max").value
         )
         for index in selected:
+            endpoint_world = points_world[index]
+            delta = endpoint_world - origin
+            if abs(delta[2]) < 1.0e-12:
+                if origin[2] < min_z or origin[2] > max_z:
+                    continue
+                enter_t, exit_t = 0.0, 1.0
+            else:
+                low_t = (min_z - origin[2]) / delta[2]
+                high_t = (max_z - origin[2]) / delta[2]
+                enter_t = max(0.0, min(low_t, high_t))
+                exit_t = min(1.0, max(low_t, high_t))
+            if enter_t >= exit_t:
+                continue
+            entry_world = origin + enter_t * delta
+            exit_world = origin + exit_t * delta
+            origin_cell = np.floor(
+                (entry_world[:2] - minimum) / resolution
+            ).astype(int)
             endpoint = np.floor(
-                (points_world[index, :2] - minimum) / resolution
+                (exit_world[:2] - minimum) / resolution
             ).astype(int)
             if not (
                 0 <= endpoint[0] < width and 0 <= endpoint[1] < height
             ):
                 continue
+            endpoint_is_occupied = (
+                exit_t >= 1.0 - 1.0e-9
+                and min_z <= endpoint_world[2] <= max_z
+            )
             ray = self.bresenham(origin_cell, endpoint)
-            for cell in ray[:-1]:
+            free_cells = ray[:-1] if endpoint_is_occupied else ray
+            for cell in free_cells:
                 x, y = cell
                 if 0 <= x < width and 0 <= y < height:
                     self.occupancy_log_odds[y, x] = np.clip(
@@ -1006,7 +1018,7 @@ class SlamNode(Node):
                         clamp_max,
                     )
                     self.occupancy_observed[y, x] = True
-            if points_world[index, 2] >= min_z:
+            if endpoint_is_occupied:
                 x, y = endpoint
                 self.occupancy_log_odds[y, x] = np.clip(
                     self.occupancy_log_odds[y, x] + occupied_delta,

@@ -1,29 +1,32 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-001",
-  "updated_at": "2026-11-28T16:09:59.874299+00:00",
+  "updated_at": "2026-11-28T16:12:32.895359+00:00",
   "version": "V015.3",
-  "git_commit": "6f7d4607b0446bbda4c43761f8ca09172c9e225d",
+  "git_commit": "c2bd86bfd2c3ff35029fc4c0c947574eef411075",
   "scene_hashes": {
     "fusion": "ccab580f126ae1cdf967893e846fc82e144bb08cc0355c27f52df7bb093ccb2e",
     "mapping": "67c2311c1f2e453ac5cc686d86ffab7f51d240be237c1fd334715f57773b1cf9"
   },
-  "task_id": "P0-02",
+  "task_id": "P0-03",
   "completed": [
     "V015.3 partial acceptance evidence",
     "portable same-host migration",
     "remote handoff context"
   ],
   "next_task": "P0-01",
-  "next_action": "Start P0-03 occupancy reconstruction",
+  "next_action": "Start P0-05 lidar observability analysis",
   "unsynced": true,
   "git_dirty": true,
-  "task_status": "PASS_WITH_LIMITS",
+  "task_status": "FAIL",
   "completed_steps": [
     "same-host remote recovery G01-G20 PASS",
     "handoff.3 asset reference prepared",
     "timeout transition verified three times",
     "zero wheel targets and actual-stop thresholds passed",
     "SLAM stage profiling recorded",
-    "online graph optimization deferred to map save"
+    "online graph optimization deferred to map save",
+    "occupancy height-band integration fixed",
+    "focused observation density improved 3.07x",
+    "full-field 90pct coverage still requires multi-region route"
   ]
 }

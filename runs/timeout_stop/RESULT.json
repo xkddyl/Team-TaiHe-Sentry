@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V0154-TIMEOUT-STOP-001",
-  "timestamp_utc": "2026-11-28T16:09:25.016377+00:00",
+  "timestamp_utc": "2026-11-28T16:12:05.963631+00:00",
   "status": "V015_4_TIMEOUT_STOP_PASS",
   "checks": {
     "normal_zero_stop": true,
@@ -11,17 +11,17 @@
   },
   "timing": {
     "configured_timeout_s": 0.25,
-    "last_publish_sim_s": 14.1875,
-    "timeout_state_sim_s": 15.104166667,
-    "observed_transition_sim_s": 0.9166666669999994,
-    "wall_detection_s": 2.358105780999722,
-    "normal_start_sim_s": 12.804166667,
-    "zero_command_sim_s": 13.154166668
+    "last_publish_sim_s": 13.154166666,
+    "timeout_state_sim_s": 14.0875,
+    "observed_transition_sim_s": 0.9333333340000003,
+    "wall_detection_s": 2.2675950389998434,
+    "normal_start_sim_s": 11.770833334,
+    "zero_command_sim_s": 12.1375
   },
   "timeout_status": {
     "schema": "S-ROS-FUSION-01-V015-3-CONTROL-STATUS-001",
     "state": "COMMAND_TIMEOUT_STOPPED",
-    "simulation_time_s": 15.120833333333334,
+    "simulation_time_s": 14.0875,
     "command": [
       0.3,
       0.0,
@@ -33,69 +33,69 @@
       0.0
     ],
     "emergency_stop": false,
-    "command_count": 63,
+    "command_count": 56,
     "command_age_s": 0.2833333333333332,
     "command_timeout_s": 0.25,
     "steer_actual_rad": {
-      "fl": 1.4946233034133911,
-      "fr": 0.3836296796798706,
-      "rl": -0.7668225765228271,
-      "rr": -0.02469084970653057
+      "fl": 1.3056740760803223,
+      "fr": 0.38366231322288513,
+      "rl": -0.7668032050132751,
+      "rr": -0.024679431691765785
     },
     "steer_target_rad": {
-      "fl": 1.5664702653884888,
+      "fl": 1.3798037767410278,
       "fr": 0.3835597336292267,
       "rl": -0.766755223274231,
       "rr": -0.024633236229419708
     },
     "steer_alignment_error_rad": {
-      "fl": 0.07184696197509766,
-      "fr": -6.99460506439209e-05,
-      "rl": 6.73532485961914e-05,
-      "rr": 5.761347711086273e-05
+      "fl": 0.07412970066070557,
+      "fr": -0.00010257959365844727,
+      "rl": 4.798173904418945e-05,
+      "rr": 4.6195462346076965e-05
     },
     "alignment_ready": false,
     "wheel_actual_rad_s": {
-      "fl": 0.22841107845306396,
-      "fr": 0.10087193548679352,
-      "rl": 0.1293882578611374,
-      "rr": 0.10897684842348099
+      "fl": 0.03379366919398308,
+      "fr": -0.03499440476298332,
+      "rl": -0.0030742427334189415,
+      "rr": -0.0025182166136801243
     },
     "wheel_target_rad_s": {
-      "fl": 0.13333334028720856,
-      "fr": 0.13333334028720856,
-      "rl": 0.13333334028720856,
-      "rr": 0.13333334028720856
+      "fl": 0.0,
+      "fr": 0.0,
+      "rl": 0.0,
+      "rr": 0.0
     },
     "wheel_contacts": {
       "fl": {
         "in_contact": true,
-        "force": 16.901859283447266,
+        "force": 16.762826919555664,
         "number_of_contacts": 3,
-        "time": 15.120833396911621
+        "time": 14.087499618530273
       },
       "fr": {
         "in_contact": true,
-        "force": 27.657222747802734,
+        "force": 27.315702438354492,
         "number_of_contacts": 3,
-        "time": 15.120833396911621
+        "time": 14.087499618530273
       },
       "rl": {
         "in_contact": true,
-        "force": 21.34890365600586,
+        "force": 21.892322540283203,
         "number_of_contacts": 3,
-        "time": 15.120833396911621
+        "time": 14.087499618530273
       },
       "rr": {
         "in_contact": true,
-        "force": 32.18916702270508,
+        "force": 32.26634216308594,
         "number_of_contacts": 3,
-        "time": 15.120833396911621
+        "time": 14.087499618530273
       }
     },
     "gimbal_actual_rad": {
-      "yaw1_joint": -0.00013847860100213438,
-      "pitch_joint": 0.001011093845590949
+      "yaw1_joint": -2.7131014576298185e-05,
+      "pitch_joint": 0.0010283419396728277
     },
     "gimbal_target_rad": {
       "yaw1_joint": 0.0,
@@ -103,29 +103,29 @@
     },
     "gimbal_command_count": 0,
     "odom_pose": {
-      "x": -0.0023752718719407405,
-      "y": 0.0006007132253866368,
-      "yaw": -0.009844251529632957
+      "x": -0.0026123394653978223,
+      "y": 0.0004876187149500587,
+      "yaw": -0.010757033739061927
     },
-    "wheel_reconstruction_rms_m_s": 0.001843190062432412,
-    "wheel_reconstruction_condition": 4.357782423021269,
+    "wheel_reconstruction_rms_m_s": 0.0009492002758860725,
+    "wheel_reconstruction_condition": 4.357819095800848,
     "degraded_wheel_feedback": false,
     "physx_root_linear_velocity_world_m_s": [
-      -0.0009776855586096644,
-      0.008719202131032944,
-      0.008488722145557404
+      0.0009535450953990221,
+      0.0012749118031933904,
+      0.008351102471351624
     ],
     "physx_root_angular_velocity_world_rad_s": [
-      -0.0025396051350980997,
-      0.003704568138346076,
-      -0.0008757853065617383
+      -0.0019190642051398754,
+      0.0002868969750124961,
+      0.0006259735091589391
     ],
-    "physx_root_planar_speed_m_s": 0.008773844929865316
+    "physx_root_planar_speed_m_s": 0.0015920578993495658
   },
   "normal_stop_status": {
     "schema": "S-ROS-FUSION-01-V015-3-CONTROL-STATUS-001",
     "state": "COMMANDED_STOP",
-    "simulation_time_s": 13.820833333333333,
+    "simulation_time_s": 12.7875,
     "command": [
       0.0,
       0.0,
@@ -137,33 +137,33 @@
       0.0
     ],
     "emergency_stop": false,
-    "command_count": 32,
+    "command_count": 25,
     "command_age_s": 0.01666666666666572,
     "command_timeout_s": 0.25,
     "steer_actual_rad": {
-      "fl": 0.6158233284950256,
-      "fr": 0.3808138966560364,
-      "rl": -0.6092965006828308,
-      "rr": -0.024677256122231483
+      "fl": 0.43343114852905273,
+      "fr": 0.3690509498119354,
+      "rl": -0.42650601267814636,
+      "rr": -0.02471074089407921
     },
     "steer_target_rad": {
-      "fl": 0.6798043847084045,
+      "fl": 0.4931378662586212,
       "fr": 0.3835597336292267,
-      "rl": -0.6761242747306824,
+      "rl": -0.48945775628089905,
       "rr": -0.024633236229419708
     },
     "steer_alignment_error_rad": {
-      "fl": 0.0639810562133789,
-      "fr": 0.0027458369731903076,
-      "rl": -0.06682777404785156,
-      "rr": 4.401989281177521e-05
+      "fl": 0.05970671772956848,
+      "fr": 0.01450878381729126,
+      "rl": -0.06295174360275269,
+      "rr": 7.750466465950012e-05
     },
     "alignment_ready": false,
     "wheel_actual_rad_s": {
-      "fl": 0.1281258761882782,
-      "fr": -0.05092553049325943,
-      "rl": 0.3107525408267975,
-      "rr": -0.06278158724308014
+      "fl": 0.1355724185705185,
+      "fr": 0.005950570106506348,
+      "rl": 0.08362635970115662,
+      "rr": 0.009064659476280212
     },
     "wheel_target_rad_s": {
       "fl": 0.0,
@@ -174,32 +174,32 @@
     "wheel_contacts": {
       "fl": {
         "in_contact": true,
-        "force": 16.92697525024414,
+        "force": 17.109281539916992,
         "number_of_contacts": 3,
-        "time": 13.820833206176758
+        "time": 12.787500381469727
       },
       "fr": {
         "in_contact": true,
-        "force": 27.254030227661133,
+        "force": 27.429319381713867,
         "number_of_contacts": 3,
-        "time": 13.820833206176758
+        "time": 12.787500381469727
       },
       "rl": {
         "in_contact": true,
-        "force": 23.184764862060547,
+        "force": 22.757810592651367,
         "number_of_contacts": 3,
-        "time": 13.820833206176758
+        "time": 12.787500381469727
       },
       "rr": {
         "in_contact": true,
-        "force": 31.755306243896484,
+        "force": 31.501033782958984,
         "number_of_contacts": 3,
-        "time": 13.820833206176758
+        "time": 12.787500381469727
       }
     },
     "gimbal_actual_rad": {
-      "yaw1_joint": -8.794150198809803e-05,
-      "pitch_joint": 0.001028859638608992
+      "yaw1_joint": -5.529293048311956e-05,
+      "pitch_joint": 0.0010274868691340089
     },
     "gimbal_target_rad": {
       "yaw1_joint": 0.0,
@@ -207,29 +207,29 @@
     },
     "gimbal_command_count": 0,
     "odom_pose": {
-      "x": -0.0032418380918567504,
-      "y": 0.0005342006259673885,
-      "yaw": -0.011076342927867706
+      "x": -0.003119556852636132,
+      "y": 0.0003216383658748374,
+      "yaw": -0.011063646414770506
     },
-    "wheel_reconstruction_rms_m_s": 0.005747321332113727,
-    "wheel_reconstruction_condition": 4.358424471737212,
+    "wheel_reconstruction_rms_m_s": 0.0027061209136639503,
+    "wheel_reconstruction_condition": 4.359034263520482,
     "degraded_wheel_feedback": false,
     "physx_root_linear_velocity_world_m_s": [
-      0.0024438118562102318,
-      -0.0013855522265657783,
-      0.008220911026000977
+      0.001719312509521842,
+      -0.001383904367685318,
+      0.008307651616632938
     ],
     "physx_root_angular_velocity_world_rad_s": [
-      -0.004886638838797808,
-      -0.0052316877990961075,
-      -0.01007603295147419
+      -0.0013761169975623488,
+      -0.002357336226850748,
+      -0.0005873336922377348
     ],
-    "physx_root_planar_speed_m_s": 0.0028092652706882427
+    "physx_root_planar_speed_m_s": 0.0022070855906141914
   },
   "emergency_stop_status": {
     "schema": "S-ROS-FUSION-01-V015-3-CONTROL-STATUS-001",
     "state": "EMERGENCY_STOPPED",
-    "simulation_time_s": 16.704166666666666,
+    "simulation_time_s": 15.704166666666667,
     "command": [
       0.3,
       0.0,
@@ -241,14 +241,14 @@
       0.0
     ],
     "emergency_stop": true,
-    "command_count": 75,
-    "command_age_s": 0.03333333333333144,
+    "command_count": 68,
+    "command_age_s": 0.03333333333333499,
     "command_timeout_s": 0.25,
     "steer_actual_rad": {
-      "fl": 1.57114577293396,
-      "fr": 0.3839385211467743,
-      "rl": -0.766882598400116,
-      "rr": -0.024544913321733475
+      "fl": 1.5537769794464111,
+      "fr": 0.38376784324645996,
+      "rl": -0.7668561339378357,
+      "rr": -0.024627044796943665
     },
     "steer_target_rad": {
       "fl": 1.5714596509933472,
@@ -257,17 +257,17 @@
       "rr": -0.024633236229419708
     },
     "steer_alignment_error_rad": {
-      "fl": 0.00031387805938720703,
-      "fr": -0.0003787875175476074,
-      "rl": 0.00012737512588500977,
-      "rr": -8.832290768623352e-05
+      "fl": 0.017682671546936035,
+      "fr": -0.00020810961723327637,
+      "rl": 0.00010091066360473633,
+      "rr": -6.191432476043701e-06
     },
     "alignment_ready": false,
     "wheel_actual_rad_s": {
-      "fl": 1.912201166152954,
-      "fr": 1.6986610889434814,
-      "rl": 0.014354884624481201,
-      "rr": 0.24400955438613892
+      "fl": 0.7673912048339844,
+      "fr": 0.5756992101669312,
+      "rl": 0.5580129623413086,
+      "rr": 0.14990904927253723
     },
     "wheel_target_rad_s": {
       "fl": 0.0,
@@ -278,32 +278,32 @@
     "wheel_contacts": {
       "fl": {
         "in_contact": true,
-        "force": 24.965585708618164,
-        "number_of_contacts": 3,
-        "time": 16.704166412353516
+        "force": 19.359485626220703,
+        "number_of_contacts": 2,
+        "time": 15.704166412353516
       },
       "fr": {
         "in_contact": true,
-        "force": 35.18659210205078,
+        "force": 37.37406539916992,
         "number_of_contacts": 3,
-        "time": 16.704166412353516
+        "time": 15.704166412353516
       },
       "rl": {
         "in_contact": true,
-        "force": 13.968365669250488,
+        "force": 17.53870964050293,
         "number_of_contacts": 3,
-        "time": 16.704166412353516
+        "time": 15.704166412353516
       },
       "rr": {
         "in_contact": true,
-        "force": 23.867149353027344,
+        "force": 24.05447769165039,
         "number_of_contacts": 3,
-        "time": 16.704166412353516
+        "time": 15.704166412353516
       }
     },
     "gimbal_actual_rad": {
-      "yaw1_joint": -0.00023616633552592248,
-      "pitch_joint": 0.0010616211220622063
+      "yaw1_joint": -0.00020224304171279073,
+      "pitch_joint": 0.0010484837694093585
     },
     "gimbal_target_rad": {
       "yaw1_joint": 0.0,
@@ -311,24 +311,24 @@
     },
     "gimbal_command_count": 0,
     "odom_pose": {
-      "x": 0.030516612556679822,
-      "y": 0.0002737091697474288,
-      "yaw": -0.01035735429140734
+      "x": 0.006817877359949719,
+      "y": 0.0004968864195008853,
+      "yaw": -0.010834471579244602
     },
-    "wheel_reconstruction_rms_m_s": 0.036754146629818164,
-    "wheel_reconstruction_condition": 4.35776971416452,
+    "wheel_reconstruction_rms_m_s": 0.008897734351839144,
+    "wheel_reconstruction_condition": 4.357772305176549,
     "degraded_wheel_feedback": false,
     "physx_root_linear_velocity_world_m_s": [
-      0.0034561792854219675,
-      0.11117781698703766,
-      0.008902345784008503
+      0.002557640429586172,
+      0.03711260110139847,
+      0.007160192355513573
     ],
     "physx_root_angular_velocity_world_rad_s": [
-      -0.01148904487490654,
-      -0.00041821575723588467,
-      0.006247300188988447
+      -0.018000096082687378,
+      -0.009210343472659588,
+      0.020614121109247208
     ],
-    "physx_root_planar_speed_m_s": 0.111231525051382
+    "physx_root_planar_speed_m_s": 0.037200627482323154
   },
   "final_wheel_targets": {
     "fl": 0.0,
@@ -336,7 +336,7 @@
     "rl": 0.0,
     "rr": 0.0
   },
-  "final_physx_planar_speed_m_s": 0.0019845800492115126,
-  "final_ground_truth_planar_speed_m_s": 0.0006064419735482317,
+  "final_physx_planar_speed_m_s": 0.0017802485888212159,
+  "final_ground_truth_planar_speed_m_s": 0.0008813980849415003,
   "samples_csv": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/timeout_stop/TRANSITION_SAMPLES.csv"
 }
