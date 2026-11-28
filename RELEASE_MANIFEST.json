@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-RELEASE-MANIFEST-001",
-  "generated_at": "2026-11-28T08:15:04.669115+00:00",
+  "generated_at": "2026-11-28T08:16:07.779004+00:00",
   "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
   "tag": "v015.3-handoff.1",
   "classification": "DEVELOPMENT_HANDOFF_PRE_RELEASE_PARTIAL_ACCEPTANCE",
@@ -9,36 +9,36 @@
     "robot_runtime": {
       "local_path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
       "name": "SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
-      "size_bytes": 77665627,
-      "sha256": "6f778081c3666b81fd9da7f46613b4333c6614def9a74d91410f21c7193aafa9",
+      "size_bytes": 77665628,
+      "sha256": "0a46f72bf88e1259895c74a950bedbe8d723b5f9ae13765e215b782b735ef5df",
       "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst"
     },
     "opencalib_compat": {
       "local_path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
       "name": "SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
-      "size_bytes": 18460779,
-      "sha256": "73b7f678e2aa686ae4339d57438f27651472e5b672d42e30431e74c134971fb9",
+      "size_bytes": 18460778,
+      "sha256": "41b01930eb7335b37fef81959fc27ced00e17a61ecf3e80e891d93efd9a1006a",
       "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst"
     },
     "history": {
       "local_path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_HISTORY_V013_V015_3.tar.zst",
       "name": "SENTRY_HISTORY_V013_V015_3.tar.zst",
-      "size_bytes": 360727987,
-      "sha256": "4ee679639d98091d4123aee3ecbb5d7dd86fb6fa1772d86a555a5bd506bf97c3",
+      "size_bytes": 360826088,
+      "sha256": "fc86c8046dcaa66439a880ce83b5a7c559df63181d9e1d6c949ea84758c1e373",
       "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_HISTORY_V013_V015_3.tar.zst"
     },
     "portable": {
       "local_path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_PORTABLE.tar.zst",
       "name": "SENTRY_V015_3_PORTABLE.tar.zst",
-      "size_bytes": 129082969,
-      "sha256": "1db1810e4a70e18c6473ba57f925ba2ef45b866ed3f1b7ab798f096813c4dec9",
+      "size_bytes": 129097977,
+      "sha256": "e148ae5dbef8891a01b3c69fd309760b40a31f2d60a3161a7d92ea9220bb8e04",
       "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_PORTABLE.tar.zst"
     },
     "acceptance": {
       "local_path": "/home/xkddyl/RoboMaster/Engineering_Backups/SENTRY_V015_3_ACCEPTANCE.tar.zst",
       "name": "SENTRY_V015_3_ACCEPTANCE.tar.zst",
-      "size_bytes": 82423164,
-      "sha256": "e51bc559114fa2b74c69507b2a58324f3c519bcd4f279524c76959e853297614",
+      "size_bytes": 82423166,
+      "sha256": "92f8a64bee747e64fe40f288c2b50524fec3cb875be8f2a121e2bfd6c40f3366",
       "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.1/SENTRY_V015_3_ACCEPTANCE.tar.zst"
     },
     "runtime_logs": {
