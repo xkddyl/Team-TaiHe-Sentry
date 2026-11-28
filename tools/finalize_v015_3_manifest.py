@@ -145,6 +145,7 @@ def main():
         for item in ROOT.rglob("*")
         if item.is_file()
         and item.name != "SHA256SUMS"
+        and ".git" not in item.parts
         and "headless_runs" not in item.parts
         and "__pycache__" not in item.parts
         and "ros2_ws/build" not in item.parts
