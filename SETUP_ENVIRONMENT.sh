@@ -8,7 +8,10 @@ if [[ -f "$ROOT/.env" ]]; then
   source "$ROOT/.env"
   set +a
 fi
+set +u
+# shellcheck disable=SC1091
 source /opt/ros/jazzy/setup.bash
+set -u
 export ROS_DISTRO=jazzy
 export RMW_IMPLEMENTATION="${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}"
 export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-57}"
