@@ -96,6 +96,8 @@ def main():
         "runs/occlusion_root_cause",
         "runs/lidar_scan_ab",
         "runs/cad_inventory",
+        "runs/map_save_safety",
+        "runs/camera_performance",
         "runs/v014_1_speed",
         "runs/v014_1_dynamic",
         "runs/v015_imu",

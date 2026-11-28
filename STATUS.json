@@ -1,7 +1,7 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-STATUS-001",
   "version": "V015.3",
-  "generated_at": "2026-11-28T07:26:13.003197+00:00",
+  "generated_at": "2026-11-28T07:27:08.578849+00:00",
   "overall_status": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
   "official_release_eligible": false,
   "baseline": {
@@ -107,5 +107,20 @@
     "owned_processes_after": []
   },
   "map_safety": "V015_3_FORMAL_MAP_OVERWRITE_PROTECTION_PASS",
-  "portable_migration": "V015_3_RELOCATED_BUILD_AND_HEADLESS_SMOKE_PASS"
+  "portable_migration": "V015_3_RELOCATED_BUILD_AND_HEADLESS_SMOKE_PASS",
+  "github": {
+    "schema": "S-ROS-FUSION-01-V015-3-GITHUB-RELEASE-STATUS-001",
+    "generated_at": "2026-11-28T07:24:30+00:00",
+    "status": "GITHUB_REMOTE_REQUIRED",
+    "official_tag": null,
+    "official_release_eligible": false,
+    "reason": "No authorized remote is configured, and frozen coverage, time-match, camera-rate, dynamic-truth and timeout-stop gates remain open.",
+    "remote": null,
+    "branch": "main",
+    "local_checkpoint_commit": "7f9c07bfccd11dd49b896d3c324256dd8889bf2a",
+    "force_push_used": false,
+    "repository_visibility_changed": false,
+    "tag_created": false,
+    "push_attempted": false
+  }
 }

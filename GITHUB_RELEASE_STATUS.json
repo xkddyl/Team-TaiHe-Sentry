@@ -7,7 +7,7 @@
   "reason": "No authorized remote is configured, and frozen coverage, time-match, camera-rate, dynamic-truth and timeout-stop gates remain open.",
   "remote": null,
   "branch": "main",
-  "local_commit": null,
+  "local_checkpoint_commit": "7f9c07bfccd11dd49b896d3c324256dd8889bf2a",
   "force_push_used": false,
   "repository_visibility_changed": false,
   "tag_created": false,

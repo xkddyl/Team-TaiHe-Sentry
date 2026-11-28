@@ -55,6 +55,7 @@ def main():
     map_safety = load(RUNS / "map_save_safety/RESULT.json")
     shutdown = load(RUNS / "shutdown_validation/RESULT.json")
     migration = load(RUNS / "portable_migration/RESULT.json")
+    github_release = load(ROOT / "GITHUB_RELEASE_STATUS.json")
     cleanup = load(ROOT / "maintenance/RESOURCE_BEFORE_AFTER.json")
     soak = load(RUNS / "v015_2_motion_soak/RESULT.json")
     if not soak:
@@ -301,6 +302,7 @@ def main():
         },
         "map_safety": map_safety.get("status"),
         "portable_migration": migration.get("status"),
+        "github": github_release,
     }
     write_json(ROOT / "STATUS.json", status)
     write(

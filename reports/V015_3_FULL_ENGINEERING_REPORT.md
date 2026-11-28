@@ -1,6 +1,6 @@
 # RoboMaster 2027 Sentinel V015.3 完整工程报告
 
-生成时间：`2026-11-28T07:26:13.003197+00:00`  
+生成时间：`2026-11-28T07:27:08.578849+00:00`  
 工程：`/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3`  
 冻结基线：`/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2`  
 总体结论：`V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION`
