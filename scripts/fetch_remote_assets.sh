@@ -37,6 +37,10 @@ retry() {
 if [[ -f "$DOWNLOAD_DIR/REMOTE_RELEASE_SHA256SUMS.txt" ]] \
   && (cd "$DOWNLOAD_DIR" && sha256sum -c REMOTE_RELEASE_SHA256SUMS.txt >/dev/null 2>&1); then
   echo "Using verified remote Release cache at $DOWNLOAD_DIR"
+  (
+    cd "$DOWNLOAD_DIR"
+    sha256sum -c REMOTE_RELEASE_SHA256SUMS.txt
+  )
 else
   retry gh release download "$RELEASE_TAG" \
     --repo "$PROJECT_REPO" \
@@ -90,12 +94,19 @@ ln -sfn \
   "$ROBOT_SOURCE/docs/historical/mid360" \
   "$ASSET_ROOT/robot/mid360_specialist_20261106"
 
-retry gh release download "$FIELD_TAG" \
-  --repo "$FIELD_REPO" \
-  --dir "$DOWNLOAD_DIR" \
-  --pattern 'rm2027-simulators.zip' \
-  --pattern 'SHA256SUMS.txt' \
-  --clobber
+if [[ -f "$DOWNLOAD_DIR/rm2027-simulators.zip" ]] \
+  && [[ -f "$DOWNLOAD_DIR/SHA256SUMS.txt" ]] \
+  && grep 'rm2027-simulators.zip' "$DOWNLOAD_DIR/SHA256SUMS.txt" \
+    | (cd "$DOWNLOAD_DIR" && sha256sum -c - >/dev/null 2>&1); then
+  echo "Using verified official field cache at $DOWNLOAD_DIR"
+else
+  retry gh release download "$FIELD_TAG" \
+    --repo "$FIELD_REPO" \
+    --dir "$DOWNLOAD_DIR" \
+    --pattern 'rm2027-simulators.zip' \
+    --pattern 'SHA256SUMS.txt' \
+    --clobber
+fi
 grep 'rm2027-simulators.zip' "$DOWNLOAD_DIR/SHA256SUMS.txt" \
   | (cd "$DOWNLOAD_DIR" && sha256sum -c -)
 
