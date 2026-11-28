@@ -1,0 +1,290 @@
+Cloning into '/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry.partial'...
+PASS isaacsim: /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim
+PASS ROS 2 Jazzy
+PASS runtime configuration
+PASS Python dependencies
+SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst: OK
+SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst: OK
+SENTRY_HISTORY_V013_V015_3.tar.zst: OK
+SENTRY_V015_3_PORTABLE.tar.zst: OK
+SENTRY_V015_3_ACCEPTANCE.tar.zst: OK
+SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst: OK
+Updated Git hooks.
+Git LFS initialized.
+Cloning into '/tmp/v0154_disaster_recovery_PryiuG/assets/upstream_sources/sentry-simulation-assets'...
+Git LFS fsck OK
+rm2027-simulators.zip: OK
+{"status": "RELOCATED", "root": "/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry", "assets": "/tmp/v0154_disaster_recovery_PryiuG/assets", "changed_files": 174}
+Remote assets restored to /tmp/v0154_disaster_recovery_PryiuG/assets
+Run ./SETUP_ENVIRONMENT.sh to rebuild ROS 2.
+repository=https://github.com/xkddyl/Team-TaiHe-Sentry.git
+branch=main
+commit=bf589cdb8744720419b00de038e21650801a8b47
+## main...origin/main
+ M ARTIFACT_MANIFEST.json
+ M BASELINE_SNAPSHOT.txt
+ M CALIBRATION_INDEX.md
+ M GITHUB_UPLOAD_MANIFEST.json
+ M HISTORICAL_ARTIFACTS.json
+ M HISTORICAL_VERSION_INDEX.md
+ M MAP_INDEX.md
+ M NIGHT_RUN_PROGRESS.json
+ M PROJECT_DEPENDENCY_GRAPH.json
+ M PROJECT_PATH_MANIFEST.json
+ M RECORD_V015_ACCEPTANCE_VIDEOS.sh
+ M REPORT_INDEX.json
+ M REPORT_INDEX.md
+ M STATUS.json
+ M TEST_MATRIX.json
+ M VERSION_MANIFEST.json
+ M VIDEO_INDEX.md
+ M baseline_v015_2/BASELINE_MANIFEST.json
+ M baseline_v015_2/receipts/FULL_FIELD_MAPPING_SUMMARY.json
+ M config/S_ROS_FUSION_01_V014.rviz
+ M config/S_ROS_FUSION_01_V014_2.rviz
+ M config/S_ROS_FUSION_01_V015.rviz
+ M manifests/ASSET_ROOT_CHECK.json
+ M manifests/PATH_RELOCATION_AUDIT.json
+ M models/Sentry_V014_2_RobotModel.urdf
+ M models/Sentry_V015_2_RobotModel_high.urdf
+ M models/Sentry_V015_2_RobotModel_light.urdf
+ M reports/FIELD_PHYSICS_VALIDATION.md
+ M reports/OPENCALIB_CAMERA_INTRINSICS.md
+ M reports/OPENCALIB_IMPORT_ACCEPTANCE.md
+ M reports/OPENCALIB_LIDAR_CAMERA_EXTRINSICS.md
+ M reports/SENSOR_HARDWARE_AND_SIM_AUDIT.md
+ M reports/V015_2_FULL_ENGINEERING_REPORT.md
+ M reports/V015_2_ROBOT_MODEL_RECONSTRUCTION.md
+ M reports/V015_3_FULL_ENGINEERING_REPORT.md
+ M reports/V015_3_TASK_01_ROBOT_MODEL_RECONSTRUCTION.md
+ M reports/V015_3_TASK_02_LIDAR_GEOMETRY_AND_RVIZ_FIX.md
+ M reports/V015_3_TASK_03_FULL_FIELD_MAPPING.md
+ M reports/V015_3_TASK_04_POSE_GRAPH_OPTIMIZATION.md
+ M reports/V015_3_TASK_05_OCCUPANCY_RAY_INTEGRATION.md
+ M reports/V015_3_TASK_06_SPEED_SPIKE_ROOT_CAUSE.md
+ M reports/V015_3_TASK_07_CAMERA_WRITER_AND_THROUGHPUT.md
+ M reports/V015_3_TASK_08_DYNAMIC_PROJECTION_ACCURACY.md
+ M reports/V015_3_TASK_09_PHYSICAL_OCCLUSION_VALIDATION.md
+ M reports/V015_3_TASK_10_STRICT_TEMPORAL_ALIGNMENT.md
+ M reports/V015_3_TASK_11_SHUTDOWN_AND_RESOURCE_RELEASE.md
+ M reports/V015_3_TASK_12_RESOURCE_CLEANUP_REPORT.md
+ M reports/V015_3_TASK_13_PORTABLE_BACKUP_AND_MIGRATION.md
+ M reports/V015_3_TASK_14_FULL_ACCEPTANCE.md
+ M reports/V015_3_TASK_15_GITHUB_RELEASE.md
+ M tools/build_handoff_context.py
+ M tools/build_remote_release_assets.py
+ M tools/capture_v014_rviz.sh
+ M tools/create_v015_2_backups.py
+ M tools/run_v015_2_camera_regression.sh
+ M tools/set_opencalib_board.py
+ M tools/solve_opencalib_extrinsics.py
+ M tools/update_night_acceptance_index_v015_2.py
+ M tools/validate_opencalib_isaac.py
+ M tools/validate_opencalib_rtx_scenes.py
+ M tools/verify_v015_2_backup.py
+ M videos/V015_1_HEADLESS_CAMERA_LIDAR_FUSION_FINAL.json
+ M videos/V015_3_HEADLESS_CAMERA_LIDAR_FUSION_FINAL.json
+?? assets/external
+PASS project_memory/PROJECT_CONTEXT.md
+PASS project_memory/CURRENT_STATE.json
+PASS project_memory/DEVELOPMENT_HISTORY.md
+PASS project_memory/DECISION_LOG.md
+PASS project_memory/KNOWN_ISSUES.md
+PASS project_memory/TASK_QUEUE.json
+PASS project_memory/NEXT_ACTION.md
+PASS project_memory/CHECKPOINT.json
+PASS project_memory/ACCEPTANCE_CRITERIA.json
+PASS project_memory/RECOVERY_GUIDE.md
+PASS maps/rmul2027_3v3_v015_3/keyframes/keyframes.json
+PASS maps/rmul2027_3v3_v015_3/pose_graph.json
+project_state=V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION
+checkpoint_task=P0-01
+next_task=P0-01
+formal_map_keyframes=152
+formal_map_edges=215
+PASS Python runtime imports
+Bootstrap complete. Read project_memory/NEXT_ACTION.md before development.
+PASS isaacsim: /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim
+PASS ROS 2 Jazzy
+PASS runtime configuration
+PASS Python dependencies
+repository=https://github.com/xkddyl/Team-TaiHe-Sentry.git
+branch=main
+commit=bf589cdb8744720419b00de038e21650801a8b47
+## main...origin/main
+ M ARTIFACT_MANIFEST.json
+ M BASELINE_SNAPSHOT.txt
+ M CALIBRATION_INDEX.md
+ M GITHUB_UPLOAD_MANIFEST.json
+ M HISTORICAL_ARTIFACTS.json
+ M HISTORICAL_VERSION_INDEX.md
+ M MAP_INDEX.md
+ M NIGHT_RUN_PROGRESS.json
+ M PROJECT_DEPENDENCY_GRAPH.json
+ M PROJECT_PATH_MANIFEST.json
+ M RECORD_V015_ACCEPTANCE_VIDEOS.sh
+ M REPORT_INDEX.json
+ M REPORT_INDEX.md
+ M STATUS.json
+ M TEST_MATRIX.json
+ M VERSION_MANIFEST.json
+ M VIDEO_INDEX.md
+ M baseline_v015_2/BASELINE_MANIFEST.json
+ M baseline_v015_2/receipts/FULL_FIELD_MAPPING_SUMMARY.json
+ M config/S_ROS_FUSION_01_V014.rviz
+ M config/S_ROS_FUSION_01_V014_2.rviz
+ M config/S_ROS_FUSION_01_V015.rviz
+ M manifests/ASSET_ROOT_CHECK.json
+ M manifests/PATH_RELOCATION_AUDIT.json
+ M models/Sentry_V014_2_RobotModel.urdf
+ M models/Sentry_V015_2_RobotModel_high.urdf
+ M models/Sentry_V015_2_RobotModel_light.urdf
+ M reports/FIELD_PHYSICS_VALIDATION.md
+ M reports/OPENCALIB_CAMERA_INTRINSICS.md
+ M reports/OPENCALIB_IMPORT_ACCEPTANCE.md
+ M reports/OPENCALIB_LIDAR_CAMERA_EXTRINSICS.md
+ M reports/SENSOR_HARDWARE_AND_SIM_AUDIT.md
+ M reports/V015_2_FULL_ENGINEERING_REPORT.md
+ M reports/V015_2_ROBOT_MODEL_RECONSTRUCTION.md
+ M reports/V015_3_FULL_ENGINEERING_REPORT.md
+ M reports/V015_3_TASK_01_ROBOT_MODEL_RECONSTRUCTION.md
+ M reports/V015_3_TASK_02_LIDAR_GEOMETRY_AND_RVIZ_FIX.md
+ M reports/V015_3_TASK_03_FULL_FIELD_MAPPING.md
+ M reports/V015_3_TASK_04_POSE_GRAPH_OPTIMIZATION.md
+ M reports/V015_3_TASK_05_OCCUPANCY_RAY_INTEGRATION.md
+ M reports/V015_3_TASK_06_SPEED_SPIKE_ROOT_CAUSE.md
+ M reports/V015_3_TASK_07_CAMERA_WRITER_AND_THROUGHPUT.md
+ M reports/V015_3_TASK_08_DYNAMIC_PROJECTION_ACCURACY.md
+ M reports/V015_3_TASK_09_PHYSICAL_OCCLUSION_VALIDATION.md
+ M reports/V015_3_TASK_10_STRICT_TEMPORAL_ALIGNMENT.md
+ M reports/V015_3_TASK_11_SHUTDOWN_AND_RESOURCE_RELEASE.md
+ M reports/V015_3_TASK_12_RESOURCE_CLEANUP_REPORT.md
+ M reports/V015_3_TASK_13_PORTABLE_BACKUP_AND_MIGRATION.md
+ M reports/V015_3_TASK_14_FULL_ACCEPTANCE.md
+ M reports/V015_3_TASK_15_GITHUB_RELEASE.md
+ M tools/build_handoff_context.py
+ M tools/build_remote_release_assets.py
+ M tools/capture_v014_rviz.sh
+ M tools/create_v015_2_backups.py
+ M tools/run_v015_2_camera_regression.sh
+ M tools/set_opencalib_board.py
+ M tools/solve_opencalib_extrinsics.py
+ M tools/update_night_acceptance_index_v015_2.py
+ M tools/validate_opencalib_isaac.py
+ M tools/validate_opencalib_rtx_scenes.py
+ M tools/verify_v015_2_backup.py
+ M videos/V015_1_HEADLESS_CAMERA_LIDAR_FUSION_FINAL.json
+ M videos/V015_3_HEADLESS_CAMERA_LIDAR_FUSION_FINAL.json
+?? assets/external
+PASS project_memory/PROJECT_CONTEXT.md
+PASS project_memory/CURRENT_STATE.json
+PASS project_memory/DEVELOPMENT_HISTORY.md
+PASS project_memory/DECISION_LOG.md
+PASS project_memory/KNOWN_ISSUES.md
+PASS project_memory/TASK_QUEUE.json
+PASS project_memory/NEXT_ACTION.md
+PASS project_memory/CHECKPOINT.json
+PASS project_memory/ACCEPTANCE_CRITERIA.json
+PASS project_memory/RECOVERY_GUIDE.md
+PASS maps/rmul2027_3v3_v015_3/keyframes/keyframes.json
+PASS maps/rmul2027_3v3_v015_3/pose_graph.json
+project_state=V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION
+checkpoint_task=P0-01
+next_task=P0-01
+formal_map_keyframes=152
+formal_map_edges=215
+PASS Python runtime imports
+{"schema": "TAIHE-SENTRY-PORTABLE-PATH-AUDIT-001", "timestamp_utc": "2026-11-28T15:53:39.787944+00:00", "project_root": "/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry", "status": "PASS", "finding_count": 0, "findings": [], "scope": "Active runtime/config/scene/script files only. Historical reports may retain original absolute paths as provenance."}
+{"schema": "TAIHE-SENTRY-ASSET-ROOT-CHECK-001", "asset_root": "/tmp/v0154_disaster_recovery_PryiuG/assets", "status": "PASS", "checks": {"robot_base_usd": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/robot/Sentry_fixed_2/Sentry_fixed.usda", "exists": true, "sha256": "5e4bb7220548628aaad486ba5c7732d40dd5d395c3f571da120e62f6109386e1", "expected_sha256": null, "hash_matches": true}, "robot_payload": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/robot/Sentry_fixed_2/payloads/base.usda", "exists": true, "sha256": "aa81395f56278d0df9bb6043a870b78c15252ba03fa46b2535689e8911fd8094", "expected_sha256": null, "hash_matches": true}, "upstream_v013": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/upstream/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda", "exists": true, "sha256": "5d3b15ba8b53b24bb1e16827d0a40057525766568bc5712f9737e09b0e49cbb0", "expected_sha256": null, "hash_matches": true}, "upstream_v014": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda", "exists": true, "sha256": "52e91f17c35f523d85db252c7c587035c4d93edfe75ce1a2d1fc187e427b4e8a", "expected_sha256": null, "hash_matches": true}, "upstream_v015": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda", "exists": true, "sha256": "db09cbdadbd7272b613aee4cddcec9083dad8386959c8f85006b00d289cf81a1", "expected_sha256": null, "hash_matches": true}, "official_field_model": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc", "exists": true, "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368", "expected_sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368", "hash_matches": true}, "official_field_scene": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/field/scenes/rmul2027_arena.usda", "exists": true, "sha256": "3a86dd661b1101ef4a74f47b69543ad43aef4f276ac4c051e021bc44add80a94", "expected_sha256": null, "hash_matches": true}, "official_field_scene_raw_resolution": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/field/scenes/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc", "exists": true, "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368", "expected_sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368", "hash_matches": true}, "opencalib_four_hole": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/opencalib/assets/joint_four_hole/joint_four_hole.usdc", "exists": true, "sha256": "2f389c3dd7309909f2801794d646260ba8acabe706ae9cc294fc5f6fcf6e737f", "expected_sha256": null, "hash_matches": true}, "opencalib_five_hole": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/opencalib/assets/factory_five_hole/factory_five_hole.usdc", "exists": true, "sha256": "c370bdf78294bdda10c874d912b652d908bd9b0925b7a2f516de5e7911f3db78", "expected_sha256": null, "hash_matches": true}}, "official_field_note": "The model hash equals the locally accepted official asset and is verified against the upstream public Release."}
+Starting >>> sentry_fusion
+Starting >>> sentry_slam
+Finished <<< sentry_slam [5.92s]
+Finished <<< sentry_fusion [5.99s]
+
+Summary: 2 packages finished [7.05s]
+PASS isaacsim: /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim
+PASS ROS 2 Jazzy
+PASS ROS workspace build
+PASS runtime configuration
+PASS Python dependencies
+{"schema": "TAIHE-SENTRY-ASSET-ROOT-CHECK-001", "asset_root": "/tmp/v0154_disaster_recovery_PryiuG/assets", "status": "PASS", "checks": {"robot_base_usd": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/robot/Sentry_fixed_2/Sentry_fixed.usda", "exists": true, "sha256": "5e4bb7220548628aaad486ba5c7732d40dd5d395c3f571da120e62f6109386e1", "expected_sha256": null, "hash_matches": true}, "robot_payload": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/robot/Sentry_fixed_2/payloads/base.usda", "exists": true, "sha256": "aa81395f56278d0df9bb6043a870b78c15252ba03fa46b2535689e8911fd8094", "expected_sha256": null, "hash_matches": true}, "upstream_v013": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/upstream/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda", "exists": true, "sha256": "5d3b15ba8b53b24bb1e16827d0a40057525766568bc5712f9737e09b0e49cbb0", "expected_sha256": null, "hash_matches": true}, "upstream_v014": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda", "exists": true, "sha256": "52e91f17c35f523d85db252c7c587035c4d93edfe75ce1a2d1fc187e427b4e8a", "expected_sha256": null, "hash_matches": true}, "upstream_v015": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda", "exists": true, "sha256": "db09cbdadbd7272b613aee4cddcec9083dad8386959c8f85006b00d289cf81a1", "expected_sha256": null, "hash_matches": true}, "official_field_model": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc", "exists": true, "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368", "expected_sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368", "hash_matches": true}, "official_field_scene": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/field/scenes/rmul2027_arena.usda", "exists": true, "sha256": "3a86dd661b1101ef4a74f47b69543ad43aef4f276ac4c051e021bc44add80a94", "expected_sha256": null, "hash_matches": true}, "official_field_scene_raw_resolution": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/field/scenes/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc", "exists": true, "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368", "expected_sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368", "hash_matches": true}, "opencalib_four_hole": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/opencalib/assets/joint_four_hole/joint_four_hole.usdc", "exists": true, "sha256": "2f389c3dd7309909f2801794d646260ba8acabe706ae9cc294fc5f6fcf6e737f", "expected_sha256": null, "hash_matches": true}, "opencalib_five_hole": {"path": "/tmp/v0154_disaster_recovery_PryiuG/assets/opencalib/assets/factory_five_hole/factory_five_hole.usdc", "exists": true, "sha256": "c370bdf78294bdda10c874d912b652d908bd9b0925b7a2f516de5e7911f3db78", "expected_sha256": null, "hash_matches": true}}, "official_field_note": "The model hash equals the locally accepted official asset and is verified against the upstream public Release."}
+session: /tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/headless_runs/20261128_235352_11276
+{
+  "status": "ok",
+  "output": "{\"status\": \"V015_2_HEADLESS_SETTINGS_PASS\", \"viewport_found\": true, \"viewport_updates_disabled\": true, \"window_disabled_setting\": true}",
+  "result": null
+}
+session: /tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/headless_runs/20261128_235352_11276
+{
+  "status": "ok",
+  "output": "{\"schema\": \"S-ROS-FUSION-01-V015-3-HEADLESS-OPEN-001\", \"timestamp_utc\": \"2026-11-28T15:57:40.197598+00:00\", \"status\": \"V015_2_HEADLESS_SCENE_OPEN_PASS\", \"stage\": \"/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_MAPPING_RMUL2027_3V3.usda\", \"scene_sha256\": \"67c2311c1f2e453ac5cc686d86ffab7f51d240be237c1fd334715f57773b1cf9\", \"configured_scene_sha256\": \"67c2311c1f2e453ac5cc686d86ffab7f51d240be237c1fd334715f57773b1cf9\", \"timeline_playing\": true, \"physics_engine\": \"physx\", \"physics_dt_s\": 0.0020833333333333333, \"headless\": true, \"mode\": \"mapping\", \"camera_render_enabled\": false, \"camera_prim_active\": false, \"camera_graph_active\": false, \"physics_scene_count\": 1}",
+  "result": null
+}
+V015.3 mode=mapping backend=headless overall=RUNNING
+stage=/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_MAPPING_RMUL2027_3V3.usda
+gpu=1558 MiB, 8188 MiB, 5 %, 47
+PASS /clock
+PASS /sentry/lidar/points
+PASS /sentry/imu
+PASS /sentry/joint_states
+PASS /sentry/odom
+PASS /tf
+PASS /v014_play_epoch_watcher
+PASS /v014_motion_runtime
+PASS camera disabled in mapping mode (publisher count: 0)
+waiting for service to become available...
+requester: making request: std_srvs.srv.Trigger_Request()
+
+response:
+std_srvs.srv.Trigger_Response(success=True, message='loaded 9860 points, 152 keyframes, 215 pose-graph edges; rebuilt 383 known cells')
+
+V015.3 project-owned compute stopped
+session: /tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/headless_runs/20261128_235859_14204
+{
+  "status": "ok",
+  "output": "{\"status\": \"V015_2_HEADLESS_SETTINGS_PASS\", \"viewport_found\": true, \"viewport_updates_disabled\": true, \"window_disabled_setting\": true}",
+  "result": null
+}
+session: /tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/headless_runs/20261128_235859_14204
+{
+  "status": "ok",
+  "output": "{\"schema\": \"S-ROS-FUSION-01-V015-3-HEADLESS-OPEN-001\", \"timestamp_utc\": \"2026-11-28T15:59:12.605757+00:00\", \"status\": \"V015_2_HEADLESS_SCENE_OPEN_PASS\", \"stage\": \"/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda\", \"scene_sha256\": \"ccab580f126ae1cdf967893e846fc82e144bb08cc0355c27f52df7bb093ccb2e\", \"configured_scene_sha256\": \"ccab580f126ae1cdf967893e846fc82e144bb08cc0355c27f52df7bb093ccb2e\", \"timeline_playing\": true, \"physics_engine\": \"physx\", \"physics_dt_s\": 0.0020833333333333333, \"headless\": true, \"mode\": \"fusion\", \"camera_render_enabled\": true, \"camera_prim_active\": true, \"camera_graph_active\": true, \"physics_scene_count\": 1}",
+  "result": null
+}
+V015.3 mode=fusion backend=headless overall=RUNNING
+stage=/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda
+gpu=1725 MiB, 8188 MiB, 10 %, 50
+PASS /clock
+PASS /sentry/lidar/points
+PASS /sentry/imu
+PASS /sentry/joint_states
+PASS /sentry/odom
+PASS /tf
+PASS /sentry/camera/image_raw
+PASS /sentry/camera/camera_info
+PASS /sentry/fusion/lidar_projection/image
+PASS /sentry/fusion/projection_only/image
+PASS /sentry/fusion/sparse_depth/image
+PASS /sentry/fusion/sparse_depth/mask
+PASS /sentry/fusion/colored_points
+PASS /sentry/fusion/camera_visible_points
+PASS /sentry/fusion/camera_preview/image
+PASS /sentry/fusion/camera_preview/camera_info
+PASS /sentry/fusion/lidar_projection/stats
+PASS /v014_play_epoch_watcher
+PASS /v014_motion_runtime
+session: /tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/headless_runs/20261128_235859_14204
+{
+  "status": "ok",
+  "output": "{\"schema\": \"TAIHE-SENTRY-RECOVERED-STAGE-AUDIT-001\", \"stage\": \"/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda\", \"transforms\": {\"base_link\": {\"path\": \"/Sentry/Geometry/base_link\", \"present\": true, \"translation\": [4.754809379577637, -2.301400661468506, 0.2190130650997162]}, \"camera_optical\": {\"path\": \"/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/camera_link/camera_optical\", \"present\": true, \"translation\": [4.90272205076847, -2.183374854358721, 0.5994358004268323]}, \"lidar\": {\"path\": \"/Sentry/Geometry/base_link/yaw1_Link/MID360_Mount/mid360_link/MID360_RTX\", \"present\": true, \"translation\": [4.9038473901084885, -2.325768196844532, 0.6466113655811373]}, \"field_root\": {\"path\": \"/World/Field3V3\", \"present\": true, \"translation\": [0.0, 0.0, 0.0]}, \"official_field\": {\"path\": \"/World/Field3V3\", \"present\": true, \"translation\": [0.0, 0.0, 0.0]}}, \"robot_prim_count\": 134, \"field_prim_count\": 18, \"field_collision_count\": 8, \"field_world_bbox\": {\"empty\": false, \"min\": [-6.300000190734863, -4.300000190734863, -1.4901170963810696e-09], \"max\": [6.300000190734863, 4.300000190734863, 0.5199999809265147], \"size\": [12.600000381469727, 8.600000381469727, 0.5199999824166318]}, \"status\": \"PASS\"}",
+  "result": null
+}
+V015.3 project-owned compute stopped
+{"schema": "TAIHE-SENTRY-REMOTE-RECOVERY-001", "timestamp_utc": "2026-11-28T15:59:57.469280+00:00", "status": "REMOTE_CLEAN_RECOVERY_PASS", "scope": "Same host, new empty directory. Required project and asset bytes were obtained from GitHub remote repositories/releases. Local software installations were reused, as allowed.", "cross_device_recovery": "NOT_TESTED", "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry.git", "remote_commit": "bf589cdb8744720419b00de038e21650801a8b47", "recovery_root": "/tmp/v0154_disaster_recovery_PryiuG", "formal_map": {"keyframe_count": 152, "edge_count": 215, "keyframe_sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75", "pose_graph_sha256": "45d5fa97da21336559d8d8df9f5be01698293ad6f9f1b40f6ac858e05b50d839"}, "runtime_asset_reference_audit": {"schema": "TAIHE-SENTRY-RUNTIME-REFERENCE-AUDIT-001", "status": "PASS", "reference_count": 23, "old_path_hit_count": 0, "unresolved_reference_count": 0, "old_path_hits": [], "unresolved_references": [], "scope": "Text USD references are resolved in an equivalent recovered asset-root layout. Binary USDC payloads are hash-verified but opaque to this text-reference audit."}, "mapping_smoke": {"schema": "S-ROS-FUSION-01-V015-3-STATUS-002", "timestamp_utc": "2026-11-28T15:58:48.878126+00:00", "mode": "mapping", "backend": "headless", "server_listening": true, "timeline_playing": true, "stage": "/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_MAPPING_RMUL2027_3V3.usda", "gpu": "1558 MiB, 8188 MiB, 7 %, 48", "owned_processes": ["isaac.pid=11276", "ros2_launch.pid=13344", "motion_watch.pid=13345"], "checks": ["PASS /clock", "PASS /sentry/lidar/points", "PASS /sentry/imu", "PASS /sentry/joint_states", "PASS /sentry/odom", "PASS /tf", "PASS /v014_play_epoch_watcher", "PASS /v014_motion_runtime", "PASS camera disabled in mapping mode (publisher count: 0)"], "overall": "RUNNING"}, "fusion_smoke": {"state": "FUSION_OK", "visibility_products": ["/sentry/fusion/lidar_projection/image", "/sentry/fusion/projection_only/image", "/sentry/fusion/sparse_depth/image", "/sentry/fusion/sparse_depth/mask", "/sentry/fusion/colored_points", "/sentry/fusion/camera_visible_points", "/sentry/fusion/lidar_projection/stats"], "camera_visible_point_count": 1061, "sparse_depth_valid_pixels": 1061, "tf_quality_camera": "INTERPOLATED", "tf_quality_lidar": "INTERPOLATED", "approximate_fallback_lookups": 0}, "final_runtime": {"schema": "S-ROS-FUSION-01-V015-3-STATUS-002", "timestamp_utc": "2026-11-28T15:59:57.344160+00:00", "mode": "fusion", "backend": "headless", "server_listening": false, "timeline_playing": false, "stage": "", "gpu": "16 MiB, 8188 MiB, 0 %, 52", "owned_processes": [], "checks": ["MISSING /clock", "MISSING /sentry/lidar/points", "MISSING /sentry/imu", "MISSING /sentry/joint_states", "MISSING /sentry/odom", "MISSING /tf", "MISSING /sentry/camera/image_raw", "MISSING /sentry/camera/camera_info", "MISSING /sentry/fusion/lidar_projection/image", "MISSING /sentry/fusion/projection_only/image", "MISSING /sentry/fusion/sparse_depth/image", "MISSING /sentry/fusion/sparse_depth/mask", "MISSING /sentry/fusion/colored_points", "MISSING /sentry/fusion/camera_visible_points", "MISSING /sentry/fusion/camera_preview/image", "MISSING /sentry/fusion/camera_preview/camera_info", "MISSING /sentry/fusion/lidar_projection/stats", "MISSING /v014_play_epoch_watcher", "MISSING /v014_motion_runtime"], "overall": "STOPPED"}, "old_dependency_scan": {"status": "PASS", "offending_files": []}, "checks": {"remote_clone_used": true, "release_assets_hash_verified": true, "runtime_asset_reference_audit": true, "robot_lfs_verified": true, "official_field_hash_verified": true, "ros_workspace_rebuilt": true, "formal_map_restored": true, "pose_graph_restored": true, "mapping_smoke_running": true, "fusion_smoke_running": true, "restored_stage_geometry": true, "strict_tf": true, "no_old_computer_active_dependency": true, "final_state_stopped": true}}
+{
+  "status": "REMOTE_CLEAN_RECOVERY_PASS",
+  "recovery_root": "/tmp/v0154_disaster_recovery_PryiuG",
+  "tested_remote_commit": "bf589cdb8744720419b00de038e21650801a8b47",
+  "cross_device_recovery": "NOT_TESTED"
+}
+V015.3 project-owned compute stopped

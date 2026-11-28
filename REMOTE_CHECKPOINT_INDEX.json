@@ -1,9 +1,28 @@
 {
   "schema": "TAIHE-SENTRY-REMOTE-CHECKPOINT-INDEX-001",
-  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
-  "branch": "main",
-  "release_tag": null,
-  "remote_commit": null,
-  "status": "PENDING_PUSH",
-  "checkpoints": []
+  "generated_at": "2026-11-28T15:59:57.473938+00:00",
+  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry.git",
+  "release_tag": "v015.3-handoff.2",
+  "checkpoint_tag": "v015.3-handoff.3",
+  "asset_release_tag": "v015.3-handoff.2",
+  "tested_remote_commit": "bf589cdb8744720419b00de038e21650801a8b47",
+  "recovery_status": "REMOTE_CLEAN_RECOVERY_PASS",
+  "cross_device_recovery": "NOT_TESTED",
+  "runtime_asset_reference_audit": {
+    "schema": "TAIHE-SENTRY-RUNTIME-REFERENCE-AUDIT-001",
+    "status": "PASS",
+    "reference_count": 23,
+    "old_path_hit_count": 0,
+    "unresolved_reference_count": 0,
+    "old_path_hits": [],
+    "unresolved_references": [],
+    "scope": "Text USD references are resolved in an equivalent recovered asset-root layout. Binary USDC payloads are hash-verified but opaque to this text-reference audit."
+  },
+  "formal_map": {
+    "keyframe_count": 152,
+    "edge_count": 215,
+    "keyframe_sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75",
+    "pose_graph_sha256": "45d5fa97da21336559d8d8df9f5be01698293ad6f9f1b40f6ac858e05b50d839"
+  },
+  "checkpoint_role": "Authoritative same-host, new-directory recovery from GitHub source and Release assets."
 }

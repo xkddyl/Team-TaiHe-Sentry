@@ -1,0 +1,27 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-STATUS-002",
+  "timestamp_utc": "2026-11-28T15:58:48.878126+00:00",
+  "mode": "mapping",
+  "backend": "headless",
+  "server_listening": true,
+  "timeline_playing": true,
+  "stage": "/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_MAPPING_RMUL2027_3V3.usda",
+  "gpu": "1558 MiB, 8188 MiB, 7 %, 48",
+  "owned_processes": [
+    "isaac.pid=11276",
+    "ros2_launch.pid=13344",
+    "motion_watch.pid=13345"
+  ],
+  "checks": [
+    "PASS /clock",
+    "PASS /sentry/lidar/points",
+    "PASS /sentry/imu",
+    "PASS /sentry/joint_states",
+    "PASS /sentry/odom",
+    "PASS /tf",
+    "PASS /v014_play_epoch_watcher",
+    "PASS /v014_motion_runtime",
+    "PASS camera disabled in mapping mode (publisher count: 0)"
+  ],
+  "overall": "RUNNING"
+}

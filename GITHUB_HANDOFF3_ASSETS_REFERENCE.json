@@ -1,0 +1,54 @@
+{
+  "schema": "TAIHE-SENTRY-HANDOFF3-ASSET-REFERENCE-001",
+  "checkpoint_tag": "v015.3-handoff.3",
+  "source_commit": "bf589cdb8744720419b00de038e21650801a8b47",
+  "asset_release_tag": "v015.3-handoff.2",
+  "asset_release_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.2",
+  "assets_reused": true,
+  "assets": [
+    {
+      "key": "robot_runtime",
+      "name": "SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
+      "size_bytes": 36782162,
+      "sha256": "f9c373158cd1eedce51c106946a37c3de643f91410c80f5aec9b847e0b0e6774",
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst"
+    },
+    {
+      "key": "opencalib_compat",
+      "name": "SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
+      "size_bytes": 18460780,
+      "sha256": "5917f319dc35ffb42090e9bc7146a1c1c02e3a21c8728ae523aa50b33cb3c7ef",
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst"
+    },
+    {
+      "key": "history",
+      "name": "SENTRY_HISTORY_V013_V015_3.tar.zst",
+      "size_bytes": 360936383,
+      "sha256": "4cf2976671c3dc68ad8b4223059fe59a70193980a1c3cafdb3d7c2b5c365eac8",
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_HISTORY_V013_V015_3.tar.zst"
+    },
+    {
+      "key": "portable",
+      "name": "SENTRY_V015_3_PORTABLE.tar.zst",
+      "size_bytes": 129062525,
+      "sha256": "948c7dfca1792305102a0f70cfca53acbfa2912741b73effe31cc0aebb7e6e6e",
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_PORTABLE.tar.zst"
+    },
+    {
+      "key": "acceptance",
+      "name": "SENTRY_V015_3_ACCEPTANCE.tar.zst",
+      "size_bytes": 82414749,
+      "sha256": "5ddc0d57b3617ce4ff80a098ecce74be9809245852379049bff37ba4ffee2d63",
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_ACCEPTANCE.tar.zst"
+    },
+    {
+      "key": "runtime_logs",
+      "name": "SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst",
+      "size_bytes": 5178263,
+      "sha256": "1f1ec1b5000b1dc924162aafc3b93a7b985331da94e25b1d658a3d70f493cc7b",
+      "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst"
+    }
+  ],
+  "checksum_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/REMOTE_RELEASE_SHA256SUMS.txt",
+  "note": "Large immutable assets are reused from v015.3-handoff.2 with matching size and SHA-256."
+}

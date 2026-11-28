@@ -21,7 +21,9 @@ models/rviz_visual/light/*.obj
 maps/
 videos/*.mp4
 calibration/datasets/
-runs/
+runs/*
+!runs/remote_recovery/
+!runs/remote_recovery/**
 maintenance/
 reports.zip
 reports/*_FULL_ENGINEERING_REPORT.html

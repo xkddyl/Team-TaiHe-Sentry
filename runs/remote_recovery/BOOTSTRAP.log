@@ -1,0 +1,105 @@
+PASS isaacsim: /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim
+PASS ROS 2 Jazzy
+PASS runtime configuration
+PASS Python dependencies
+SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst: OK
+SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst: OK
+SENTRY_HISTORY_V013_V015_3.tar.zst: OK
+SENTRY_V015_3_PORTABLE.tar.zst: OK
+SENTRY_V015_3_ACCEPTANCE.tar.zst: OK
+SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst: OK
+Updated Git hooks.
+Git LFS initialized.
+Cloning into '/tmp/v0154_disaster_recovery_PryiuG/assets/upstream_sources/sentry-simulation-assets'...
+Git LFS fsck OK
+rm2027-simulators.zip: OK
+{"status": "RELOCATED", "root": "/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry", "assets": "/tmp/v0154_disaster_recovery_PryiuG/assets", "changed_files": 174}
+Remote assets restored to /tmp/v0154_disaster_recovery_PryiuG/assets
+Run ./SETUP_ENVIRONMENT.sh to rebuild ROS 2.
+repository=https://github.com/xkddyl/Team-TaiHe-Sentry.git
+branch=main
+commit=bf589cdb8744720419b00de038e21650801a8b47
+## main...origin/main
+ M ARTIFACT_MANIFEST.json
+ M BASELINE_SNAPSHOT.txt
+ M CALIBRATION_INDEX.md
+ M GITHUB_UPLOAD_MANIFEST.json
+ M HISTORICAL_ARTIFACTS.json
+ M HISTORICAL_VERSION_INDEX.md
+ M MAP_INDEX.md
+ M NIGHT_RUN_PROGRESS.json
+ M PROJECT_DEPENDENCY_GRAPH.json
+ M PROJECT_PATH_MANIFEST.json
+ M RECORD_V015_ACCEPTANCE_VIDEOS.sh
+ M REPORT_INDEX.json
+ M REPORT_INDEX.md
+ M STATUS.json
+ M TEST_MATRIX.json
+ M VERSION_MANIFEST.json
+ M VIDEO_INDEX.md
+ M baseline_v015_2/BASELINE_MANIFEST.json
+ M baseline_v015_2/receipts/FULL_FIELD_MAPPING_SUMMARY.json
+ M config/S_ROS_FUSION_01_V014.rviz
+ M config/S_ROS_FUSION_01_V014_2.rviz
+ M config/S_ROS_FUSION_01_V015.rviz
+ M manifests/ASSET_ROOT_CHECK.json
+ M manifests/PATH_RELOCATION_AUDIT.json
+ M models/Sentry_V014_2_RobotModel.urdf
+ M models/Sentry_V015_2_RobotModel_high.urdf
+ M models/Sentry_V015_2_RobotModel_light.urdf
+ M reports/FIELD_PHYSICS_VALIDATION.md
+ M reports/OPENCALIB_CAMERA_INTRINSICS.md
+ M reports/OPENCALIB_IMPORT_ACCEPTANCE.md
+ M reports/OPENCALIB_LIDAR_CAMERA_EXTRINSICS.md
+ M reports/SENSOR_HARDWARE_AND_SIM_AUDIT.md
+ M reports/V015_2_FULL_ENGINEERING_REPORT.md
+ M reports/V015_2_ROBOT_MODEL_RECONSTRUCTION.md
+ M reports/V015_3_FULL_ENGINEERING_REPORT.md
+ M reports/V015_3_TASK_01_ROBOT_MODEL_RECONSTRUCTION.md
+ M reports/V015_3_TASK_02_LIDAR_GEOMETRY_AND_RVIZ_FIX.md
+ M reports/V015_3_TASK_03_FULL_FIELD_MAPPING.md
+ M reports/V015_3_TASK_04_POSE_GRAPH_OPTIMIZATION.md
+ M reports/V015_3_TASK_05_OCCUPANCY_RAY_INTEGRATION.md
+ M reports/V015_3_TASK_06_SPEED_SPIKE_ROOT_CAUSE.md
+ M reports/V015_3_TASK_07_CAMERA_WRITER_AND_THROUGHPUT.md
+ M reports/V015_3_TASK_08_DYNAMIC_PROJECTION_ACCURACY.md
+ M reports/V015_3_TASK_09_PHYSICAL_OCCLUSION_VALIDATION.md
+ M reports/V015_3_TASK_10_STRICT_TEMPORAL_ALIGNMENT.md
+ M reports/V015_3_TASK_11_SHUTDOWN_AND_RESOURCE_RELEASE.md
+ M reports/V015_3_TASK_12_RESOURCE_CLEANUP_REPORT.md
+ M reports/V015_3_TASK_13_PORTABLE_BACKUP_AND_MIGRATION.md
+ M reports/V015_3_TASK_14_FULL_ACCEPTANCE.md
+ M reports/V015_3_TASK_15_GITHUB_RELEASE.md
+ M tools/build_handoff_context.py
+ M tools/build_remote_release_assets.py
+ M tools/capture_v014_rviz.sh
+ M tools/create_v015_2_backups.py
+ M tools/run_v015_2_camera_regression.sh
+ M tools/set_opencalib_board.py
+ M tools/solve_opencalib_extrinsics.py
+ M tools/update_night_acceptance_index_v015_2.py
+ M tools/validate_opencalib_isaac.py
+ M tools/validate_opencalib_rtx_scenes.py
+ M tools/verify_v015_2_backup.py
+ M videos/V015_1_HEADLESS_CAMERA_LIDAR_FUSION_FINAL.json
+ M videos/V015_3_HEADLESS_CAMERA_LIDAR_FUSION_FINAL.json
+?? assets/external
+PASS project_memory/PROJECT_CONTEXT.md
+PASS project_memory/CURRENT_STATE.json
+PASS project_memory/DEVELOPMENT_HISTORY.md
+PASS project_memory/DECISION_LOG.md
+PASS project_memory/KNOWN_ISSUES.md
+PASS project_memory/TASK_QUEUE.json
+PASS project_memory/NEXT_ACTION.md
+PASS project_memory/CHECKPOINT.json
+PASS project_memory/ACCEPTANCE_CRITERIA.json
+PASS project_memory/RECOVERY_GUIDE.md
+PASS maps/rmul2027_3v3_v015_3/keyframes/keyframes.json
+PASS maps/rmul2027_3v3_v015_3/pose_graph.json
+project_state=V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION
+checkpoint_task=P0-01
+next_task=P0-01
+formal_map_keyframes=152
+formal_map_edges=215
+PASS Python runtime imports
+Bootstrap complete. Read project_memory/NEXT_ACTION.md before development.

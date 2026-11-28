@@ -1,0 +1,33 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-STATUS-002",
+  "timestamp_utc": "2026-11-28T15:59:57.344160+00:00",
+  "mode": "fusion",
+  "backend": "headless",
+  "server_listening": false,
+  "timeline_playing": false,
+  "stage": "",
+  "gpu": "16 MiB, 8188 MiB, 0 %, 52",
+  "owned_processes": [],
+  "checks": [
+    "MISSING /clock",
+    "MISSING /sentry/lidar/points",
+    "MISSING /sentry/imu",
+    "MISSING /sentry/joint_states",
+    "MISSING /sentry/odom",
+    "MISSING /tf",
+    "MISSING /sentry/camera/image_raw",
+    "MISSING /sentry/camera/camera_info",
+    "MISSING /sentry/fusion/lidar_projection/image",
+    "MISSING /sentry/fusion/projection_only/image",
+    "MISSING /sentry/fusion/sparse_depth/image",
+    "MISSING /sentry/fusion/sparse_depth/mask",
+    "MISSING /sentry/fusion/colored_points",
+    "MISSING /sentry/fusion/camera_visible_points",
+    "MISSING /sentry/fusion/camera_preview/image",
+    "MISSING /sentry/fusion/camera_preview/camera_info",
+    "MISSING /sentry/fusion/lidar_projection/stats",
+    "MISSING /v014_play_epoch_watcher",
+    "MISSING /v014_motion_runtime"
+  ],
+  "overall": "STOPPED"
+}

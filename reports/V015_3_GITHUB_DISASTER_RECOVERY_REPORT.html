@@ -1,0 +1,187 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+body { font-family: "Noto Sans CJK SC", sans-serif; font-size: 10.5pt;
+        line-height: 1.55; color: #202020; }
+h1 { font-size: 20pt; border-bottom: 1.4px solid #555; padding-bottom: 5px; }
+h2 { font-size: 14pt; border-bottom: .6px solid #aaa; margin-top: 18px; }
+p { text-align: justify; }
+code { font-family: "DejaVu Sans Mono", monospace; background: #eee; }
+pre { font-family: "DejaVu Sans Mono", monospace; background: #f2f2f2;
+       border: .5px solid #bbb; padding: 8px; white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; font-size: 8.5pt; }
+th, td { border: .5px solid #999; padding: 4px; vertical-align: top;
+          overflow-wrap: anywhere; }
+th { background: #e8e8e8; }
+</style></head><body><h1>V015.3 GitHub 远程存档与灾难恢复报告</h1>
+<p>生成时间：<code>2026-11-28T16:02:24.280908+00:00</code></p>
+<h2>1. 结论</h2>
+<p>仓库：<code>https://github.com/xkddyl/Team-TaiHe-Sentry</code></p>
+<p>可见性：<code>private</code></p>
+<p>远程提交：<code>bf589cdb8744720419b00de038e21650801a8b47</code></p>
+<p>Release：<code>https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.2</code> 源码检查点：<code>v015.3-handoff.3</code> 发布类型：<code>Development Handoff / Pre-release / Partial Acceptance</code></p>
+<p>同机异路径远程恢复：<code>REMOTE_CLEAN_RECOVERY_PASS</code>。 跨设备恢复：<code>CROSS_DEVICE_RECOVERY_NOT_TESTED</code>。</p>
+<p>V015.3 的技术状态仍为 <code>V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION</code>，不能描述为稳定版。</p>
+<h2>2. 最终门禁</h2>
+<table>
+<thead><tr>
+<th>Gate</th>
+<th>Result</th>
+</tr></thead><tbody>
+<tr>
+<td>G01</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G04</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G05</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G06</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G07</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G08</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G09</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G14</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G15</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G16</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G17</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G18</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>G19</td>
+<td>PASS_WITH_LIMITS</td>
+</tr>
+<tr>
+<td>G20</td>
+<td>PASS</td>
+</tr>
+</tbody></table>
+<h2>3. Release 附件</h2>
+<li><code>SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst</code>: 36782162 bytes; SHA-256 <code>f9c373158cd1eedce51c106946a37c3de643f91410c80f5aec9b847e0b0e6774</code>; https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst</li>
+<li><code>SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst</code>: 18460780 bytes; SHA-256 <code>5917f319dc35ffb42090e9bc7146a1c1c02e3a21c8728ae523aa50b33cb3c7ef</code>; https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst</li>
+<li><code>SENTRY_HISTORY_V013_V015_3.tar.zst</code>: 360936383 bytes; SHA-256 <code>4cf2976671c3dc68ad8b4223059fe59a70193980a1c3cafdb3d7c2b5c365eac8</code>; https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_HISTORY_V013_V015_3.tar.zst</li>
+<li><code>SENTRY_V015_3_PORTABLE.tar.zst</code>: 129062525 bytes; SHA-256 <code>948c7dfca1792305102a0f70cfca53acbfa2912741b73effe31cc0aebb7e6e6e</code>; https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_PORTABLE.tar.zst</li>
+<li><code>SENTRY_V015_3_ACCEPTANCE.tar.zst</code>: 82414749 bytes; SHA-256 <code>5ddc0d57b3617ce4ff80a098ecce74be9809245852379049bff37ba4ffee2d63</code>; https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_ACCEPTANCE.tar.zst</li>
+<li><code>SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst</code>: 5178263 bytes; SHA-256 <code>1f1ec1b5000b1dc924162aafc3b93a7b985331da94e25b1d658a3d70f493cc7b</code>; https://github.com/xkddyl/Team-TaiHe-Sentry/releases/download/v015.3-handoff.2/SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst</li>
+<p>附件由 GitHub Release 实际托管。重新下载校验由隔离恢复流程执行。</p>
+<h2>4. 外部恢复源</h2>
+<li>已审查机器人私有资产：</li>
+<p><code>https://github.com/xkddyl/sentry-simulation-assets</code></p>
+<li>官方 RMUL2027 场地：</li>
+<p><code>https://github.com/hxyulin/rm-map-tools/releases/tag/rm2027-assets-20261015</code></p>
+<li>OpenCalib 上游：</li>
+<p><code>PJLab-ADG/SensorsCalibration@7fe8d46caac040cbcd89cc65e79e5519df01bcd4</code> (Apache-2.0)</p>
+<p>机器人源 CAD/STL 使用私有资产仓库的 Git LFS；场地使用公开官方 模拟器 Release，不把场地副本再次上传。厂家手册及其它未授权材料不进入 远程仓库或 Release。</p>
+<h2>5. 路径解耦</h2>
+<p><code>BOOTSTRAP.sh</code> 在克隆后的新绝对路径读取 Release 和外部资产，随后调用 <code>RELOCATE_PROJECT.sh</code> 更新场景、配置、启动脚本和文件索引。跨电脑不要求 <code>/home/xkddyl</code>、旧 V015 目录或旧用户名存在。</p>
+<p>依赖图检查：21 个 USD 依赖文件，未解析项 0 个。</p>
+<h2>6. 隔离恢复过程</h2>
+<p>1. 从 GitHub clone 私有项目。 2. 从项目 Release 下载七个附件并校验 SHA-256。 3. clone 私有机器人资产仓库，执行 Git LFS pull 和 fsck。 4. 从公共官方 Release 下载 RMUL2027 simulator 并校验上游 SHA-256。 5. 在新资产根恢复 OpenCalib、机器人 USD 层级、场地和正式地图。 6. 执行路径重定位。 7. 从源码重新构建 <code>sentry_fusion</code> 和 <code>sentry_slam</code>。 8. Headless Mapping 实际进入 <code>RUNNING</code>。 9. Headless Fusion 实际进入 <code>FUSION_OK</code>，生成真实相机、LiDAR、投影、 sparse depth、mask 和融合统计。 10. 发送安全停止并验证 <code>STOPPED</code>。</p>
+<p>恢复记录：<code>/tmp/v0154_disaster_recovery_PryiuG</code> （仅本次隔离测试，不依赖原工作区资产）。</p>
+<h2>7. 实际运行结果</h2>
+<li>Mapping 状态：<code>RUNNING</code></li>
+<li>Fusion 状态：<code>FUSION_OK</code></li>
+<li>相机可见点：<code>1061</code></li>
+<li>稀疏深度有效像素：<code>1061</code></li>
+<li>正式地图关键帧：<code>152</code></li>
+<li>位姿图边：<code>215</code></li>
+<li>机器人 USD 文本引用审计：</li>
+<p><code>PASS</code> （旧路径命中 <code>0</code>， 未解析引用 <code>0</code>）</p>
+<li>最终状态：<code>STOPPED</code></li>
+<h2>8. 安全与授权</h2>
+<p>秘密扫描：<code>PASS</code>，扫描 <code>505</code> 个文件及 <code>15</code> 个提交。</p>
+<p>未上传：</p>
+<li>完整混合权利 <code>SENTRY_ASSETS_BACKUP.tar.zst</code>；</li>
+<li>场地资产的额外副本；</li>
+<li>Livox/海康厂家手册；</li>
+<li>未经授权的私有机加工图纸和第三方文件；</li>
+<li><code>.env</code>、GitHub 凭据、SSH 密钥、Codex 状态和私人聊天。</li>
+<p>因此私人仓库存在不代表再分发授权。第三方资产的授权限制仍由 <code>RESTRICTED_ASSETS.md</code> 记录。</p>
+<h2>9. 工程记忆与下一任务</h2>
+<p>新的开发者/AI 可以仅通过仓库读取：</p>
+<li><code>AGENTS.md</code></li>
+<li><code>project_memory/PROJECT_CONTEXT.md</code></li>
+<li><code>project_memory/DEVELOPMENT_HISTORY.md</code></li>
+<li><code>project_memory/DECISION_LOG.md</code></li>
+<li><code>project_memory/KNOWN_ISSUES.md</code></li>
+<li><code>project_memory/TASK_QUEUE.json</code></li>
+<li><code>project_memory/CHECKPOINT.json</code></li>
+<li><code>project_memory/NEXT_ACTION.md</code></li>
+<li><code>project_memory/RECOVERY_GUIDE.md</code></li>
+<p>优先任务：</p>
+<li><code>P0-01</code> 底盘超时停车机制修复 — FAIL</li>
+<li><code>P0-02</code> SLAM处理积压与实时性优化 — FAIL</li>
+<li><code>P0-03</code> 概率占据地图覆盖率及正确性 — FAIL</li>
+<li><code>P0-04</code> 轨迹评价及位姿图优化验证 — PASS_WITH_LIMITS</li>
+<li><code>P1-05</code> 相机writer与真实图像吞吐优化 — FAIL</li>
+<li><code>P1-06</code> 独立遮挡样本复测 — PASS</li>
+<li><code>P1-07</code> 动态雷视投影独立评价 — BLOCKED</li>
+<li><code>P0-08</code> 正式地图保护及综合回归 — PASS</li>
+<h2>10. 恢复命令</h2>
+<pre>git clone https://github.com/xkddyl/Team-TaiHe-Sentry.git
+cd Team-TaiHe-Sentry
+export ISAAC_SIM_ROOT=/path/to/isaac-sim
+./BOOTSTRAP.sh --download-assets
+./CHECK_ENVIRONMENT.sh
+./CHECK_PROJECT_STATE.sh
+./RESUME_DEVELOPMENT.sh</pre>
+<p>若没有兼容 NVIDIA GPU 或 Isaac Sim，只能进行源码、地图和报告分析，不能 声称通过 RTX/PhysX 验收。</p>
+<h2>11. 已知限制</h2>
+<li>只在当前主机的新绝对路径执行过远程恢复；</li>
+<li>没有第二台电脑，因此跨设备恢复为 <code>NOT_TESTED</code>；</li>
+<li>当前技术 FAIL/BLOCKED 不因远程存档成功而消失；</li>
+<li>GitHub 远程持久性依赖账号、仓库和 Release 权限；</li>
+<li>本地同盘备份仍不能抵御整盘损坏。</li></body></html>

@@ -1,0 +1,34 @@
+session: /tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/headless_runs/20261128_235859_14204
+{
+  "status": "ok",
+  "output": "{\"status\": \"V015_2_HEADLESS_SETTINGS_PASS\", \"viewport_found\": true, \"viewport_updates_disabled\": true, \"window_disabled_setting\": true}",
+  "result": null
+}
+session: /tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/headless_runs/20261128_235859_14204
+{
+  "status": "ok",
+  "output": "{\"schema\": \"S-ROS-FUSION-01-V015-3-HEADLESS-OPEN-001\", \"timestamp_utc\": \"2026-11-28T15:59:12.605757+00:00\", \"status\": \"V015_2_HEADLESS_SCENE_OPEN_PASS\", \"stage\": \"/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda\", \"scene_sha256\": \"ccab580f126ae1cdf967893e846fc82e144bb08cc0355c27f52df7bb093ccb2e\", \"configured_scene_sha256\": \"ccab580f126ae1cdf967893e846fc82e144bb08cc0355c27f52df7bb093ccb2e\", \"timeline_playing\": true, \"physics_engine\": \"physx\", \"physics_dt_s\": 0.0020833333333333333, \"headless\": true, \"mode\": \"fusion\", \"camera_render_enabled\": true, \"camera_prim_active\": true, \"camera_graph_active\": true, \"physics_scene_count\": 1}",
+  "result": null
+}
+V015.3 mode=fusion backend=headless overall=RUNNING
+stage=/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda
+gpu=1725 MiB, 8188 MiB, 10 %, 50
+PASS /clock
+PASS /sentry/lidar/points
+PASS /sentry/imu
+PASS /sentry/joint_states
+PASS /sentry/odom
+PASS /tf
+PASS /sentry/camera/image_raw
+PASS /sentry/camera/camera_info
+PASS /sentry/fusion/lidar_projection/image
+PASS /sentry/fusion/projection_only/image
+PASS /sentry/fusion/sparse_depth/image
+PASS /sentry/fusion/sparse_depth/mask
+PASS /sentry/fusion/colored_points
+PASS /sentry/fusion/camera_visible_points
+PASS /sentry/fusion/camera_preview/image
+PASS /sentry/fusion/camera_preview/camera_info
+PASS /sentry/fusion/lidar_projection/stats
+PASS /v014_play_epoch_watcher
+PASS /v014_motion_runtime

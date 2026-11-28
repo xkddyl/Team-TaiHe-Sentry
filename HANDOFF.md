@@ -15,8 +15,9 @@ export ISAAC_SIM_ROOT=/path/to/compatible/isaac-sim
 ./BOOTSTRAP.sh --download-assets
 ```
 
-The handoff Release is `v015.3-handoff.2` and remains a private
-pre-release/development handoff. It is not a stable release.
+The source checkpoint is `v015.3-handoff.3`. Large immutable assets are reused
+from `v015.3-handoff.2` and verified by their recorded size and SHA-256. These
+are private pre-release/development handoffs, not stable releases.
 
 Start mapping:
 

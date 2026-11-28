@@ -1,0 +1,123 @@
+{
+  "schema": "TAIHE-SENTRY-REMOTE-RECOVERY-001",
+  "timestamp_utc": "2026-11-28T15:59:57.469280+00:00",
+  "status": "REMOTE_CLEAN_RECOVERY_PASS",
+  "scope": "Same host, new empty directory. Required project and asset bytes were obtained from GitHub remote repositories/releases. Local software installations were reused, as allowed.",
+  "cross_device_recovery": "NOT_TESTED",
+  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry.git",
+  "remote_commit": "bf589cdb8744720419b00de038e21650801a8b47",
+  "recovery_root": "/tmp/v0154_disaster_recovery_PryiuG",
+  "formal_map": {
+    "keyframe_count": 152,
+    "edge_count": 215,
+    "keyframe_sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75",
+    "pose_graph_sha256": "45d5fa97da21336559d8d8df9f5be01698293ad6f9f1b40f6ac858e05b50d839"
+  },
+  "runtime_asset_reference_audit": {
+    "schema": "TAIHE-SENTRY-RUNTIME-REFERENCE-AUDIT-001",
+    "status": "PASS",
+    "reference_count": 23,
+    "old_path_hit_count": 0,
+    "unresolved_reference_count": 0,
+    "old_path_hits": [],
+    "unresolved_references": [],
+    "scope": "Text USD references are resolved in an equivalent recovered asset-root layout. Binary USDC payloads are hash-verified but opaque to this text-reference audit."
+  },
+  "mapping_smoke": {
+    "schema": "S-ROS-FUSION-01-V015-3-STATUS-002",
+    "timestamp_utc": "2026-11-28T15:58:48.878126+00:00",
+    "mode": "mapping",
+    "backend": "headless",
+    "server_listening": true,
+    "timeline_playing": true,
+    "stage": "/tmp/v0154_disaster_recovery_PryiuG/Team-TaiHe-Sentry/scenes/Sentry_V015_3_MAPPING_RMUL2027_3V3.usda",
+    "gpu": "1558 MiB, 8188 MiB, 7 %, 48",
+    "owned_processes": [
+      "isaac.pid=11276",
+      "ros2_launch.pid=13344",
+      "motion_watch.pid=13345"
+    ],
+    "checks": [
+      "PASS /clock",
+      "PASS /sentry/lidar/points",
+      "PASS /sentry/imu",
+      "PASS /sentry/joint_states",
+      "PASS /sentry/odom",
+      "PASS /tf",
+      "PASS /v014_play_epoch_watcher",
+      "PASS /v014_motion_runtime",
+      "PASS camera disabled in mapping mode (publisher count: 0)"
+    ],
+    "overall": "RUNNING"
+  },
+  "fusion_smoke": {
+    "state": "FUSION_OK",
+    "visibility_products": [
+      "/sentry/fusion/lidar_projection/image",
+      "/sentry/fusion/projection_only/image",
+      "/sentry/fusion/sparse_depth/image",
+      "/sentry/fusion/sparse_depth/mask",
+      "/sentry/fusion/colored_points",
+      "/sentry/fusion/camera_visible_points",
+      "/sentry/fusion/lidar_projection/stats"
+    ],
+    "camera_visible_point_count": 1061,
+    "sparse_depth_valid_pixels": 1061,
+    "tf_quality_camera": "INTERPOLATED",
+    "tf_quality_lidar": "INTERPOLATED",
+    "approximate_fallback_lookups": 0
+  },
+  "final_runtime": {
+    "schema": "S-ROS-FUSION-01-V015-3-STATUS-002",
+    "timestamp_utc": "2026-11-28T15:59:57.344160+00:00",
+    "mode": "fusion",
+    "backend": "headless",
+    "server_listening": false,
+    "timeline_playing": false,
+    "stage": "",
+    "gpu": "16 MiB, 8188 MiB, 0 %, 52",
+    "owned_processes": [],
+    "checks": [
+      "MISSING /clock",
+      "MISSING /sentry/lidar/points",
+      "MISSING /sentry/imu",
+      "MISSING /sentry/joint_states",
+      "MISSING /sentry/odom",
+      "MISSING /tf",
+      "MISSING /sentry/camera/image_raw",
+      "MISSING /sentry/camera/camera_info",
+      "MISSING /sentry/fusion/lidar_projection/image",
+      "MISSING /sentry/fusion/projection_only/image",
+      "MISSING /sentry/fusion/sparse_depth/image",
+      "MISSING /sentry/fusion/sparse_depth/mask",
+      "MISSING /sentry/fusion/colored_points",
+      "MISSING /sentry/fusion/camera_visible_points",
+      "MISSING /sentry/fusion/camera_preview/image",
+      "MISSING /sentry/fusion/camera_preview/camera_info",
+      "MISSING /sentry/fusion/lidar_projection/stats",
+      "MISSING /v014_play_epoch_watcher",
+      "MISSING /v014_motion_runtime"
+    ],
+    "overall": "STOPPED"
+  },
+  "old_dependency_scan": {
+    "status": "PASS",
+    "offending_files": []
+  },
+  "checks": {
+    "remote_clone_used": true,
+    "release_assets_hash_verified": true,
+    "runtime_asset_reference_audit": true,
+    "robot_lfs_verified": true,
+    "official_field_hash_verified": true,
+    "ros_workspace_rebuilt": true,
+    "formal_map_restored": true,
+    "pose_graph_restored": true,
+    "mapping_smoke_running": true,
+    "fusion_smoke_running": true,
+    "restored_stage_geometry": true,
+    "strict_tf": true,
+    "no_old_computer_active_dependency": true,
+    "final_state_stopped": true
+  }
+}

@@ -18,8 +18,10 @@ export ISAAC_SIM_ROOT=/path/to/compatible/isaac-sim
 ./CHECK_PROJECT_STATE.sh
 ```
 
-Release `v015.3-handoff.2` is a private development handoff, pre-release and
-partial-acceptance archive. It is not a stable release.
+Checkpoint `v015.3-handoff.3` freezes the validated disaster-recovery source.
+Large immutable assets remain referenced from `v015.3-handoff.2` by size and
+SHA-256. Both are private development handoffs, pre-releases and
+partial-acceptance archives. They are not stable releases.
 
 Mapping:
 

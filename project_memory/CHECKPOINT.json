@@ -1,8 +1,8 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-001",
-  "updated_at": "2026-11-28T09:20:14.660744+00:00",
+  "updated_at": "2026-11-28T16:00:35.011200+00:00",
   "version": "V015.3",
-  "git_commit": "fd09a4907fb42020c60ca9a6bd94c508b2c15d5b",
+  "git_commit": "bf589cdb8744720419b00de038e21650801a8b47",
   "scene_hashes": {
     "fusion": "ccab580f126ae1cdf967893e846fc82e144bb08cc0355c27f52df7bb093ccb2e",
     "mapping": "67c2311c1f2e453ac5cc686d86ffab7f51d240be237c1fd334715f57773b1cf9"
@@ -14,6 +14,12 @@
     "remote handoff context"
   ],
   "next_task": "P0-01",
-  "next_action": "Revise timeout-stop behavior and run the focused swerve matrix.",
-  "unsynced": true
+  "next_action": "Continue timeout-stop repair on dev/v015.4",
+  "unsynced": true,
+  "git_dirty": true,
+  "task_status": "PASS",
+  "completed_steps": [
+    "same-host remote recovery G01-G20 PASS",
+    "handoff.3 asset reference prepared"
+  ]
 }

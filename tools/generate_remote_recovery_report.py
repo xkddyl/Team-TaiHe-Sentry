@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,6 +20,9 @@ def load(path, default=None):
 
 
 def main():
+    checkpoint_tag = os.environ.get(
+        "SENTRY_CHECKPOINT_TAG", "v015.3-handoff.3"
+    )
     release = load(ROOT / "GITHUB_RELEASE_STATUS.json")
     recovery = load(ROOT / "REMOTE_RECOVERY_RESULT.json")
     secret_scan_result = load(ROOT / "SECRET_SCAN_RESULT.json")
@@ -121,7 +125,7 @@ def main():
     assets = "\n".join(
         f"- `{row['name']}`: {row['size_bytes']} bytes; "
         f"SHA-256 `{row['sha256']}`; {row['url']}"
-        for row in release.get("assets", {}).values()
+        for row in manifest.get("assets", {}).values()
     )
     next_tasks = "\n".join(
         f"- `{task['id']}` {task['title']} — {task['status']}"
@@ -133,13 +137,17 @@ def main():
 
 ## 1. 结论
 
-仓库：`{release.get("repository", {}).get("url", "NOT_AVAILABLE")}`  
-可见性：`{release.get("repository", {}).get("visibility", "UNKNOWN")}`  
-远程提交：`{recovery.get("remote_commit", "NOT_VERIFIED")}`  
-Release：`{release.get("release_url", "NOT_AVAILABLE")}`  
+仓库：`{release.get("repository", {}).get("url", "NOT_AVAILABLE")}`
+
+可见性：`{release.get("repository", {}).get("visibility", "UNKNOWN")}`
+
+远程提交：`{recovery.get("remote_commit", "NOT_VERIFIED")}`
+
+Release：`{release.get("release_url", "NOT_AVAILABLE")}`
+源码检查点：`{checkpoint_tag}`
 发布类型：`Development Handoff / Pre-release / Partial Acceptance`
 
-同机异路径远程恢复：`{recovery.get("status", "NOT_TESTED")}`。  
+同机异路径远程恢复：`{recovery.get("status", "NOT_TESTED")}`。
 跨设备恢复：`CROSS_DEVICE_RECOVERY_NOT_TESTED`。
 
 V015.3 的技术状态仍为
@@ -283,6 +291,8 @@ export ISAAC_SIM_ROOT=/path/to/isaac-sim
             "url": release.get("release_url"),
             "is_prerelease": release.get("is_prerelease"),
         },
+        "checkpoint_tag": checkpoint_tag,
+        "asset_release_tag": release.get("tag"),
         "remote_recovery": recovery.get("status", "NOT_TESTED"),
         "cross_device_recovery": "NOT_TESTED",
         "gates": mapped_status,
