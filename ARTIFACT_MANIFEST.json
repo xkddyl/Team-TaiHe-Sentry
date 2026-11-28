@@ -1,9 +1,9 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-ARTIFACT-MANIFEST-001",
-  "generated_at": "2026-11-28T07:28:24.473448+00:00",
+  "generated_at": "2026-11-28T07:29:03.521857+00:00",
   "project": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
-  "artifact_count": 1131,
-  "total_size_bytes": 2529254232,
+  "artifact_count": 1133,
+  "total_size_bytes": 2529259054,
   "artifacts": [
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/README.md",
@@ -5952,6 +5952,12 @@
       "sha256": "c498c63d680e30bf1cd0072a1a91600a4a5fdbed213bb8e06805afd7dd5997cc"
     },
     {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/tools/validate_v015_3_pdf.py",
+      "kind": "native",
+      "size_bytes": 3558,
+      "sha256": "6eb701681f80b4fd4a8490e4d71d95bf12a6b319a0a5b43c83883d14a3336d8b"
+    },
+    {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/tools/verify_v014_robot_model.py",
       "kind": "native",
       "size_bytes": 4443,
@@ -6190,6 +6196,12 @@
       "kind": "native",
       "size_bytes": 1005,
       "sha256": "3824e294e0fc6bb154d657032190ff7ea8fa7ba9ef7e003dd387bab2f2863240"
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/final/PDF_VALIDATION.json",
+      "kind": "native",
+      "size_bytes": 1264,
+      "sha256": "9cb0970885372d19de9eed9aa4988366f3bfde3d977c76ba265135d7e2dfa016"
     },
     {
       "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/final/REPLAY_VIDEO_VALIDATION.json",
