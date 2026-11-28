@@ -11,11 +11,7 @@ import sys
 from pathlib import Path
 
 
-ROOT = Path(
-    "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/"
-    "Sentry_fixed_2/mid360_specialist_20261106/generated/"
-    "S-ROS-FUSION-01-V015-3"
-)
+ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_STAGE = (ROOT / "scenes/Sentry_V014_2_RMUL2027_3V3.usda").resolve()
 OUTPUT = ROOT / "runs/v014_status/latest.json"
 

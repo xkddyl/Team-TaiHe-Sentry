@@ -11,11 +11,7 @@ from omni.kit.viewport.utility import (
 )
 
 
-ROOT = Path(
-    "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/"
-    "Sentry_fixed_2/mid360_specialist_20261106/generated/"
-    "S-ROS-FUSION-01-V015-3"
-)
+ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "runs/v014_3v3/ISAAC_V014_2_FINAL.png"
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 stage = omni.usd.get_context().get_stage()

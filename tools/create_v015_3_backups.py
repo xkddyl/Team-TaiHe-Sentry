@@ -87,6 +87,8 @@ def main():
                 "headless_runs/",
                 "gui_runs/",
                 "runtime/",
+                "assets/external/",
+                "manifests/release_downloads/",
                 "ros2_ws/build/",
                 "ros2_ws/install/",
                 "ros2_ws/log/",

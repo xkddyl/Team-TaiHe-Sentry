@@ -10,11 +10,7 @@ import omni.usd
 from pxr import PhysxSchema, UsdPhysics
 
 
-ROOT = Path(
-    "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/"
-    "Sentry_fixed_2/mid360_specialist_20261106/generated/"
-    "S-ROS-FUSION-01-V015-3"
-)
+ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "runs/v014_1_drive/AUTHORED_JOINT_LIMITS.json"
 JOINTS = (
     "steer_fl_joint",

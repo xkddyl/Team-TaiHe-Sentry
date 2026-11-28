@@ -43,7 +43,7 @@ sentry_slam:
     occupancy_clamp_max: 4.0
     occupancy_occupied_threshold: 0.62
     occupancy_free_threshold: -0.85
-    map_directory: /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3
+    map_directory: maps/rmul2027_3v3_v015_3
 
 sentry_slam_preprocess:
   ros__parameters:

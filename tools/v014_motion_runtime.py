@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import os
 import time
 import traceback
 from datetime import datetime, timezone
@@ -16,20 +17,25 @@ import omni.usd
 
 
 ROOT = Path(__file__).resolve().parents[1]
+def resolve_path(value):
+    path = Path(os.path.expandvars(str(value)))
+    return path.resolve() if path.is_absolute() else (ROOT / path).resolve()
+
+
 CONFIG = json.loads(
     (ROOT / "config/S_ROS_FUSION_01_V014_2.json").read_text(encoding="utf-8")
 )
 LIMITS = json.loads(
     (ROOT / "config/controller_limits.json").read_text(encoding="utf-8")
 )
-SCENE = Path(CONFIG["scene"])
-MAPPING_SCENE = Path(CONFIG["mapping_scene"])
+SCENE = resolve_path(CONFIG["scene"])
+MAPPING_SCENE = resolve_path(CONFIG["mapping_scene"])
 OPENCALIB_CONFIG = json.loads(
     (ROOT / "config/S_ROS_FUSION_01_V014_2_OPENCALIB.json").read_text(
         encoding="utf-8"
     )
 )
-OPENCALIB_SCENE = Path(OPENCALIB_CONFIG["scene"])
+OPENCALIB_SCENE = resolve_path(OPENCALIB_CONFIG["scene"])
 STOP_REQUEST = ROOT / "runtime/motion_stop.request"
 OUTPUT = ROOT / "runs/v014_control_runtime"
 PROGRESS = OUTPUT / "PROGRESS.jsonl"

@@ -1,23 +1,23 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-RUNTIME-CONTRACT-001",
-  "v014_root": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
-  "v013_root": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01",
-  "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
+  "v014_root": ".",
+  "v013_root": "${SENTRY_ASSET_ROOT}/upstream/S-ROS-FUSION-01",
+  "scene": "scenes/Sentry_V015_3_RMUL2027_3V3.usda",
   "scene_sha256": "8b176c6b814a0c856a8c464cad8ead03e0090843d898a9c89299cacf78c87048",
-  "mapping_scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V015_3_MAPPING_RMUL2027_3V3.usda",
+  "mapping_scene": "scenes/Sentry_V015_3_MAPPING_RMUL2027_3V3.usda",
   "mapping_scene_sha256": "33e7e7c65ea6452a22f7b2e11e041e3b5b8ee46b544a43dfb1a8b334dec48f03",
-  "source_v014_scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+  "source_v014_scene": "${SENTRY_ASSET_ROOT}/upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
   "source_v014_sha256": "31c37de358d2bb8acedaddca08a527b9ce602e226267054f51eabec1af9ee4dd",
-  "source_v013_scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v013.usda",
+  "source_v013_scene": "${SENTRY_ASSET_ROOT}/upstream/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v013.usda",
   "source_v013_sha256": "1d6d14967f11dca7f5fe15c0df0b12d10a8ebcf3076c858db77a0637491686ef",
   "robot_root": "/Sentry",
   "base_link": "/Sentry/Geometry/base_link",
   "yaw_link": "/Sentry/Geometry/base_link/yaw1_Link",
   "pitch_link": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link",
   "field": {
-    "scene": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/scenes/rmul2027_arena.usda",
+    "scene": "${SENTRY_ASSET_ROOT}/field/scenes/rmul2027_arena.usda",
     "scene_sha256": "0081e9ccddffbe9588b94a45824e1e67ccf121cd7e70bdd27cf36f5c7ab1fa12",
-    "asset": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+    "asset": "${SENTRY_ASSET_ROOT}/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
     "asset_sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
     "competition_area_m": [
       12.0,
@@ -151,8 +151,8 @@
     "note": "The odom frame is statically anchored to the configured pre-Play spawn. /tf remains V014 world->base_link to avoid a second parent for base_link. Pose is integrated only from wheel feedback; the small deadband suppresses zero-command sensor noise."
   },
   "robot_model": {
-    "urdf": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/models/Sentry_V014_2_RobotModel.urdf",
-    "rviz_config": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/config/S_ROS_FUSION_01_V014_2.rviz",
+    "urdf": "models/Sentry_V014_2_RobotModel.urdf",
+    "rviz_config": "config/S_ROS_FUSION_01_V014_2.rviz",
     "visual_scope": "ACTUAL_JOINT_FRAMES_WITH_SIMPLIFIED_DISPLAY_PRIMITIVES"
   }
 }

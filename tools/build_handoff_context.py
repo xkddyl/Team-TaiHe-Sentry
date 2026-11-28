@@ -121,8 +121,11 @@ def version_rows():
                     if (path / "reports").is_dir()
                     else 0
                 ),
+                "archive_relative_path": f"versions/{directory}",
                 "restore_entry": (
-                    "Git branch/tag or HISTORICAL_ARTIFACTS release asset"
+                    "SENTRY_HISTORY_V013_V015_3.tar.zst::"
+                    f"versions/{directory}; V015.2/V015.3 also include "
+                    "Git bundles when present"
                 ),
             }
         )

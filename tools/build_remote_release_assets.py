@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -133,6 +134,40 @@ def build_robot_assets(staging: Path):
         extracted / "SENTRY_ASSETS_BACKUP/upstream",
         package / "upstream",
     )
+    generated_prefix = (
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/"
+        "Sentry_fixed_2/mid360_specialist_20261106/generated/"
+    )
+    field_old = (
+        "/home/xkddyl/RmNature/project/"
+        "RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/"
+    )
+    for layer in sorted((package / "upstream").rglob("*.usda")):
+        text = layer.read_text(encoding="utf-8")
+        changed = text
+        for old_path in sorted(
+            set(re.findall(re.escape(generated_prefix) + r"[^@\s\"]+", text)),
+            key=len,
+            reverse=True,
+        ):
+            relative = old_path[len(generated_prefix):]
+            target = package / "upstream" / relative
+            replacement = os.path.relpath(target, layer.parent)
+            changed = changed.replace(old_path, replacement)
+        for old_path in sorted(
+            set(re.findall(re.escape(field_old) + r"[^@\s\"]+", text)),
+            key=len,
+            reverse=True,
+        ):
+            relative = old_path[len(field_old):]
+            if relative == "scenes/rmul2027_arena.usda":
+                target = staging / "field/scenes/rmul2027_arena.usda"
+            else:
+                target = staging / "field" / relative.removeprefix("assets/field/")
+            replacement = os.path.relpath(target, layer.parent)
+            changed = changed.replace(old_path, replacement)
+        if changed != text:
+            layer.write_text(changed, encoding="utf-8")
     (package / "README.md").write_text(
         """# Reviewed Robot Runtime Assets
 

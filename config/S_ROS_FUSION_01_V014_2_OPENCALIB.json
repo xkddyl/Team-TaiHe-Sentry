@@ -1,8 +1,8 @@
 {
   "schema": "S-ROS-FUSION-01-V015-3-OPENCALIB-RUNTIME-001",
-  "scene": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V014_2_OpenCalib.usda",
+  "scene": "scenes/Sentry_V014_2_OpenCalib.usda",
   "scene_sha256": "830a7d9a42efbb55d462e9a6d982a8901deda74706376232562cff67b3888bea",
-  "open_calib_package": "/home/xkddyl/RoboMaster/OpenCalib_Isaac",
+  "open_calib_package": "${SENTRY_ASSET_ROOT}/opencalib",
   "frames": {
     "base_link": "base_link",
     "camera_optical": "camera_optical_frame",

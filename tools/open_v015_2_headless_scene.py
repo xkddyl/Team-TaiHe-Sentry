@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,7 +24,12 @@ MODE = (
     if MODE_FILE.is_file()
     else "fusion"
 )
-SCENE = Path(
+def resolve_path(value):
+    path = Path(os.path.expandvars(str(value)))
+    return path.resolve() if path.is_absolute() else (ROOT / path).resolve()
+
+
+SCENE = resolve_path(
     CONFIG["mapping_scene"] if MODE == "mapping" else CONFIG["scene"]
 )
 EXPECTED_SCENE_SHA256 = (

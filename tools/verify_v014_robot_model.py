@@ -14,11 +14,7 @@ import rclpy
 from sensor_msgs.msg import JointState
 
 
-ROOT = Path(
-    "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/"
-    "Sentry_fixed_2/mid360_specialist_20261106/generated/"
-    "S-ROS-FUSION-01-V015-3"
-)
+ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads(
     (ROOT / "config/S_ROS_FUSION_01_V014_2.json").read_text(encoding="utf-8")
 )
