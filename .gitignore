@@ -42,6 +42,10 @@ runs/slam_realtime/live_profile.csv
 !runs/rviz_dynamic/**
 !runs/strict_tf/
 !runs/strict_tf/**
+!runs/pose_graph/
+!runs/pose_graph/**
+!runs/multi_region_mapping/
+!runs/multi_region_mapping/**
 maintenance/
 reports.zip
 reports/*_FULL_ENGINEERING_REPORT.html

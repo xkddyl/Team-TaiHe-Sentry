@@ -73,6 +73,9 @@ RViz 运行期间 Fusion 回执：
 
 - RViz 作为独立 ROS 2 客户端启动；
 - 关闭 RViz 后后台 Fusion 继续运行；
+- 相机监控窗口可被启动，窗口标题为
+  `V015.2 LiDAR-Camera Fusion Monitor`；
+- 通过项目关闭脚本停止相机监控后，进程退出，Fusion 维持 `RUNNING`；
 - 关闭操作未调用宽泛 `pkill`；
 - RViz PID 文件用于项目所有权检查。
 
@@ -92,6 +95,7 @@ RViz 运行期间 Fusion 回执：
 - `runs/rviz_dynamic/joint_states_yaw.txt`
 - `runs/rviz_dynamic/joint_states_alternate.txt`
 - `runs/rviz_dynamic/fusion_stats.json`
+- `runs/rviz_dynamic/status_after_monitor_close.json`
 - `runs/strict_tf/RESULT.json`
 
 ## 8. 复现

@@ -1,90 +1,16 @@
-# V015.3 Report Index
+# V015.4 Report Index
 
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/CAMERA_INTRINSIC_CALIBRATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/COLORED_POINTCLOUD_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/FIELD_DRIVE_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/FIELD_PHYSICS_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/LIDAR_CAMERA_EXTRINSIC_CALIBRATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/LIDAR_CAMERA_PROJECTION_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/OPENCALIB_CAMERA_INTRINSICS.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/OPENCALIB_CONVERSION_AUDIT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/OPENCALIB_DYNAMIC_FUSION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/OPENCALIB_IMPORT_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/OPENCALIB_LIDAR_CAMERA_EXTRINSICS.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/RECOVERY_AUDIT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/RVIZ_CYLINDER_ROOT_CAUSE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/SENSOR_HARDWARE_AND_SIM_AUDIT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/TEMPORAL_ALIGNMENT_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_BAG_AND_REPLAY.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_FULL_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_FUSION_PERFORMANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_LIDAR_CAMERA_FOV_ANALYSIS.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_LIDAR_CAMERA_PROJECTION_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_PROJECTION_OPTIMIZATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_SPEED_CALIBRATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_SWERVE_DYNAMIC_TEST.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_1_TEMPORAL_ALIGNMENT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_3V3_BAG_REPLAY_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_3V3_FULL_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_3V3_INTEGRATION_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_3V3_PERFORMANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_3V3_PHYSX_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_3V3_SENSOR_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_BASELINE_INHERITANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V014_ENGINEERING_CONTROL_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_1_CAMERA_LIDAR_PROJECTION_FULL_REPORT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_1_FULL_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_1_HEADLESS_PERFORMANCE_COMPARISON.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_1_HEADLESS_RUNTIME.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_1_RESOURCE_GOVERNANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_CAMERA_WRITER_AND_THROUGHPUT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_DYNAMIC_PROJECTION_ACCURACY.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_FULL_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_FULL_ENGINEERING_REPORT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_FULL_FIELD_MAPPING.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_GITHUB_RELEASE_REPORT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_LIDAR_GEOMETRY_AND_RVIZ_FIX.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_OCCUPANCY_RAY_INTEGRATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_PHYSICAL_OCCLUSION_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_PORTABLE_BACKUP_AND_MIGRATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_POSE_GRAPH_OPTIMIZATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_RESOURCE_CLEANUP_REPORT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_ROBOT_MODEL_RECONSTRUCTION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_SHUTDOWN_AND_RESOURCE_RELEASE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_SPEED_SPIKE_ROOT_CAUSE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_2_STRICT_TEMPORAL_ALIGNMENT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3D_MAPPING.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_CAD_SOURCE_BACKUP.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_FULL_ENGINEERING_REPORT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_LIDAR_SCAN_AB.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_MAP_SAVE_OVERWRITE_PROTECTION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_OCCUPANCY_ROOT_CAUSE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_PHYSICAL_OCCLUSION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_POSE_GRAPH_PREPOST_GROUND_TRUTH.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_01_ROBOT_MODEL_RECONSTRUCTION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_02_LIDAR_GEOMETRY_AND_RVIZ_FIX.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_03_FULL_FIELD_MAPPING.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_04_POSE_GRAPH_OPTIMIZATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_05_OCCUPANCY_RAY_INTEGRATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_06_SPEED_SPIKE_ROOT_CAUSE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_07_CAMERA_WRITER_AND_THROUGHPUT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_08_DYNAMIC_PROJECTION_ACCURACY.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_09_PHYSICAL_OCCLUSION_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_10_STRICT_TEMPORAL_ALIGNMENT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_11_SHUTDOWN_AND_RESOURCE_RELEASE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_12_RESOURCE_CLEANUP_REPORT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_13_PORTABLE_BACKUP_AND_MIGRATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_14_FULL_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_3_TASK_15_GITHUB_RELEASE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_FULL_ACCEPTANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_IMU_VALIDATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_LIDAR_PREPROCESSING.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_LOOP_CLOSURE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_MAP_RELOCALIZATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_OCCUPANCY_MAP.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_PERFORMANCE.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_SENSOR_CONTRACT.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_SLAM_ALGORITHM_SELECTION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_STATE_ESTIMATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_TF_MIGRATION.md`
-- `/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/reports/V015_TRAJECTORY_EVALUATION.md`
+- `reports/V015_4_CAMERA_PIPELINE_PROFILE.md` — `fac6554afc6789429e9e729c945175bc1c3c668392f2bc3670ce46a6f32163e2`
+- `reports/V015_4_DYNAMIC_PROJECTION_VALIDATION.md` — `1378f4b67290e3d19e58edbc09f58023ff9eb112f1912e141106b3363ed3fb57`
+- `reports/V015_4_FULL_ENGINEERING_REPORT.md` — `a16ae76a1dd9aaf6950dd56921f203a6670c91cefb48b04f2cc073544836e637`
+- `reports/V015_4_INDEPENDENT_OCCLUSION_VALIDATION.md` — `6d8cca3b917e6cbb1b4d020798b9738d41f3a6936b5c943cf0f69b4cfe913468`
+- `reports/V015_4_LIDAR_SCAN_OBSERVABILITY.md` — `fa4d6d0603493cf9b3df78d12d8bdcbb38e9319357d7321bcb4f89b4ba8149af`
+- `reports/V015_4_MULTI_REGION_MAPPING.md` — `bab80a6e575f50386cfab078e5ae1687f8550447f2fe5cfb0f8ff468b37ed363`
+- `reports/V015_4_OCCUPANCY_INTEGRATION_ROOT_CAUSE.md` — `9b59668a4d8982042f6daee3e479f08b7c03d446ecf8bf1802b025a3bbc89129`
+- `reports/V015_4_POSE_GRAPH_EFFICIENCY_AND_ATE.md` — `06632bf97574b54ded0479bf18114bb4b83a115df6579705cbcb00609b8f22a4`
+- `reports/V015_4_RVIZ_AND_TEMPORAL_REGRESSION.md` — `b8e758a7c66a35e13fdbc024ff23c164de6de01af35c441f68448d317f46d9e8`
+- `reports/V015_4_SLAM_REALTIME_ROOT_CAUSE.md` — `ba42df77f888782e003584ef5316024d3fb7a7175d1f98a836ab269caec496c6`
+- `reports/V015_4_TIMEOUT_STOP_AND_SWERVE.md` — `469e583bfaccb7ec6d381a4e21c3855fe0a4f697b3f32e75592a5237cafc1f21`
+- `reports/V015_4_FULL_ENGINEERING_REPORT.pdf` — `e85c0cc4061dba6278d1761d719f30efd24bc39435df64d8584eadc7c8aa7337`
+- `reports/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.md` — `74e090909072d10e43f2ca806b68bcf87f528feabab1066c686f8d887775b66a`
+- `reports/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.pdf` — `c6c82bdc61302c46a0cff2dcc77985a568e191f735a72cb1a8b7af23dbb99f25`

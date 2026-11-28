@@ -1,11 +1,9 @@
 {
-  "schema": "TAIHE-SENTRY-PROJECT-STATUS-001",
-  "generated_at": "2026-11-28T09:20:14.660744+00:00",
-  "state": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
-  "handoff_classification": "DEVELOPMENT_HANDOFF_PRE_RELEASE_PARTIAL_ACCEPTANCE",
-  "git_commit": "fd09a4907fb42020c60ca9a6bd94c508b2c15d5b",
-  "active_task": "P0-01",
-  "task_matrix": "TEST_MATRIX.json",
+  "schema": "TAIHE-SENTRY-PROJECT-STATUS-V0154",
+  "generated_at": "2026-11-28T16:26:59.971051+00:00",
+  "state": "V015_4_PARTIAL_ACCEPTANCE_FAIL",
+  "branch": "dev/v015.4",
+  "active_task": "V4-06",
   "task_queue": "project_memory/TASK_QUEUE.json",
   "checkpoint": "project_memory/CHECKPOINT.json"
 }

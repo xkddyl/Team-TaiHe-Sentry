@@ -1,18 +1,13 @@
 # Next Action
 
-Start with `P0-01`, then `P0-02`, then `P0-03`.
+The highest-priority open task is `V4-06` occupancy correctness and coverage.
 
-## P0-01 - Timeout-stop repair
+1. Preserve the V015.3 formal 152-keyframe/215-edge map.
+2. Re-plan a three-lane route with at least 0.5 m safety margin.
+3. Run HEADLESS_MAPPING against a new candidate map directory.
+4. Evaluate time matching, ATE, RPE, and frozen-region coverage.
+5. After route safety passes, optimize camera writer throughput.
+6. Independent dynamic projection remains BLOCKED until independent moving truth exists.
 
-1. Reproduce `timeout_stop=false` with
-   `python3 tools/run_v014_1_swerve_dynamic_test.py`.
-2. Trace the 0.25 s command timeout through
-   `tools/v014_motion_runtime.py`; verify applied Twist, wheel targets, actual
-   wheel rates, and PhysX root twist at the timeout boundary.
-3. Fix the state transition without changing the frozen maximum planar
-   command of 0.5 m/s.
-4. Run the full directional, stop, timeout-stop, and emergency-stop matrix at
-   least three times.
-5. Save machine receipts and a Chinese report; update this queue and checkpoint.
-
-Do not begin V015.4 navigation work.
+Do not merge `dev/v015.4` to `main` while status is
+`V015_4_PARTIAL_ACCEPTANCE_FAIL`.

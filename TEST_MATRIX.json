@@ -1,89 +1,103 @@
 {
-  "schema": "S-ROS-FUSION-01-V015-3-TEST-MATRIX-001",
-  "generated_at": "2026-11-28T08:36:27.704542+00:00",
-  "overall": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION",
-  "tasks": {
-    "01_robot_model": {
-      "status": "PASS_WITH_LIMITS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/runs/robot_model/MODEL_VERIFY.json",
-      "summary": "11 links / 10 joints; inherited high and light URDF verification"
+  "schema": "TAIHE-SENTRY-V0154-TEST-MATRIX-001",
+  "generated_at": "2026-11-28T16:27:24.012785+00:00",
+  "tasks": [
+    {
+      "id": "01",
+      "title": "GitHub 灾难恢复最终验收",
+      "status": "REMOTE_CLEAN_RECOVERY_PASS",
+      "summary": "同机异路径远程 clone、Release、LFS、场地、ROS 重建、Mapping、Fusion、正式地图与 STOPPED 全通过；跨设备 NOT_TESTED",
+      "report": "reports/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.md",
+      "evidence": "REMOTE_RECOVERY_RESULT.json"
     },
-    "02_lidar_geometry": {
-      "status": "PASS_WITH_LIMITS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/lidar_scan_ab/RESULT.json",
-      "summary": "raw XYZ/TF pass; live density-property A/B has no material effect"
-    },
-    "03_full_field_mapping": {
-      "status": "FAIL",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/full_field_mapping/RESULT.json",
-      "summary": "38.340811 m; ATE 0.107961 m; 4945/5591 time-matched; coverage gate remains open"
-    },
-    "04_pose_graph": {
-      "status": "PASS_WITH_LIMITS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/pose_graph_truth_eval/RESULT.json",
-      "summary": "150 keyframes; pre/post ATE 0.257064/0.256818 m"
-    },
-    "05_occupancy": {
-      "status": "FAIL",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/occupancy_mapping/RESULT.json",
-      "summary": "40 occupied, 304 free, 0.221739 coverage"
-    },
-    "06_speed_spike": {
-      "status": "FAIL",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/v014_1_speed/RESULT.json",
-      "summary": "0.5 m/s average 0.5319789522657765 m/s; swerve timeout-stop gate fails"
-    },
-    "07_camera_throughput": {
-      "status": "FAIL",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/camera_performance/v015_3_during_soak.json",
-      "summary": "current unique camera frames 0.7999917416319918 Hz; inherited 11-probe mean 1.090389048951124 Hz; 5 Hz gate fails"
-    },
-    "08_dynamic_projection": {
-      "status": "BLOCKED",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/runs/dynamic_projection_accuracy/RESULT.json",
-      "summary": "strict products pass; independent dynamic pixel truth unavailable"
-    },
-    "09_physical_occlusion": {
+    {
+      "id": "02",
+      "title": "冻结 handoff.3",
       "status": "PASS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/occlusion/RESULT.json",
-      "summary": "precision 0.997196; recall 0.898905; leakage 0.015464"
+      "summary": "v015.3-handoff.3 私有预发布，源码提交固定，大资产复用 handoff.2",
+      "report": "NEW_COMPUTER_CODEX_PROMPT.md",
+      "evidence": "HANDOFF3_RELEASE_STATUS.json"
     },
-    "10_strict_temporal_alignment": {
+    {
+      "id": "03",
+      "title": "底盘超时停车机制",
       "status": "PASS_WITH_LIMITS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/tf_audit/RESULT.json",
-      "summary": "no approximate TF fallback; latest capture quality INTERPOLATED"
+      "summary": "三次独立真实 PhysX 测试通过；最终四轮目标为 0，通信中断/节点异常重启未复测",
+      "report": "reports/V015_4_TIMEOUT_STOP_AND_SWERVE.md",
+      "evidence": "runs/timeout_stop/REPEATABILITY.json"
     },
-    "11_process_management": {
-      "status": "PASS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/shutdown_validation/RESULT.json",
-      "summary": "project-owned stop, intentional STOPPED state and GPU release verified; map safety V015_3_FORMAL_MAP_OVERWRITE_PROTECTION_PASS"
-    },
-    "12_storage_cleanup": {
-      "status": "PASS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maintenance/RESOURCE_BEFORE_AFTER.json",
-      "summary": "bounded cleanup reduced 2097578920 bytes; runtime logs archived and verified"
-    },
-    "13_portable_backup": {
-      "status": "PASS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/portable_migration/RESULT.json",
-      "summary": "relocated backup verification: V015_3_RELOCATED_BUILD_AND_HEADLESS_SMOKE_PASS"
-    },
-    "14_final_acceptance": {
+    {
+      "id": "04",
+      "title": "SLAM 积压与实时性",
       "status": "FAIL",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/v015_2_motion_soak/RESULT.json",
-      "summary": "V015_2_600S_SEGMENTED_MOTION_SOAK_PASS"
+      "summary": "总处理 P95 18.061 ms，回调间隔 P95 0.245 s；在线图优化默认延迟到地图保存；轨迹时间匹配仍 88.45% FAIL",
+      "report": "reports/V015_4_SLAM_REALTIME_ROOT_CAUSE.md",
+      "evidence": "runs/slam_realtime/RESULT.json"
     },
-    "15_github_release": {
+    {
+      "id": "05",
+      "title": "MID-360 代理与观测",
       "status": "PASS_WITH_LIMITS",
-      "evidence": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/GITHUB_RELEASE_STATUS.json",
-      "summary": "private handoff release published: https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.1"
+      "summary": "实际 40 线 ROTARY 代理、10000 Hz firing rate；水平覆盖 82.29%，垂直覆盖 30.0%；安装未修改",
+      "report": "reports/V015_4_LIDAR_SCAN_OBSERVABILITY.md",
+      "evidence": "runs/lidar_observability/RESULT.json"
+    },
+    {
+      "id": "06",
+      "title": "概率占据地图",
+      "status": "FAIL",
+      "summary": "高度带三维交集与 stride=1 修复使聚焦观测密度提升 3.07x；历史全场覆盖率仍 22.17%",
+      "report": "reports/V015_4_OCCUPANCY_INTEGRATION_ROOT_CAUSE.md",
+      "evidence": "runs/occupancy_reconstruction/RESULT.json"
+    },
+    {
+      "id": "07",
+      "title": "30–60 m 多区域建图",
+      "status": "FAIL",
+      "summary": "候选三车道在 7.071 m 处越过冻结安全边界 y=0.503269 m，立即停止；正式地图未改变",
+      "report": "reports/V015_4_MULTI_REGION_MAPPING.md",
+      "evidence": "runs/multi_region_mapping/RESULT.json"
+    },
+    {
+      "id": "08",
+      "title": "位姿图效率与 ATE",
+      "status": "FAIL",
+      "summary": "历史图代价 0.076693→0.064747，ATE 0.257064→0.256818 m；0.10 m 门限仍 FAIL",
+      "report": "reports/V015_4_POSE_GRAPH_EFFICIENCY_AND_ATE.md",
+      "evidence": "runs/pose_graph/RESULT.json"
+    },
+    {
+      "id": "09",
+      "title": "相机 Writer 与吞吐",
+      "status": "FAIL",
+      "summary": "1440×1080 真实新帧 1.367 Hz，CameraInfo 4.766 Hz，5 Hz 门限未通过",
+      "report": "reports/V015_4_CAMERA_PIPELINE_PROFILE.md",
+      "evidence": "runs/camera_performance/v015_4_full_fusion.json"
+    },
+    {
+      "id": "10",
+      "title": "独立遮挡与动态投影",
+      "status": "FAIL",
+      "summary": "场景 1 PASS，场景 2 recall 0.509 FAIL；独立动态像素对应 BLOCKED",
+      "report": "reports/V015_4_INDEPENDENT_OCCLUSION_VALIDATION.md",
+      "evidence": "runs/occlusion_independent/"
+    },
+    {
+      "id": "11",
+      "title": "RViz 与严格 TF",
+      "status": "PASS_WITH_LIMITS",
+      "summary": "实际 RViz 动态截图、云台姿态变化、11 刚体 TF、strict TF 零 approximate fallback",
+      "report": "reports/V015_4_RVIZ_AND_TEMPORAL_REGRESSION.md",
+      "evidence": "runs/rviz_dynamic/RESULT.json"
+    },
+    {
+      "id": "12",
+      "title": "综合回归与交付",
+      "status": "FAIL",
+      "summary": "核心 FAIL/BLOCKED 保留；本轮没有重复 600 秒长测；最终计算资源已安全停止",
+      "report": "reports/V015_4_FULL_ENGINEERING_REPORT.md",
+      "evidence": "STATUS.json"
     }
-  },
-  "supplementary": {
-    "A_occupancy_root_cause": "V015_3_OCCUPANCY_ROOT_CAUSE_IDENTIFIED",
-    "B_occlusion_orientation_corrected": "V015_3_OCCLUSION_ROOT_CAUSE_AND_FIX_VALIDATED",
-    "C_pose_graph_ground_truth": "V015_3_POSE_GRAPH_PRE_POST_GT_PASS",
-    "D_lidar_scan_ab": "V015_3_LIDAR_SCAN_AB_INCONCLUSIVE_PROPERTY_NO_EFFECT",
-    "E_source_cad": "V015_3_ORIGINAL_CAD_SOURCE_FOUND_BACKED_UP"
-  }
+  ],
+  "frozen_gates_preserved": true
 }

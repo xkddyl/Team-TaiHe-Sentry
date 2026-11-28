@@ -1,0 +1,47 @@
+{
+  "schema": "TAIHE-SENTRY-GITHUB-HANDOFF-STATUS-001",
+  "generated_at": "2026-11-28T16:02:24.281075+00:00",
+  "repository": {
+    "nameWithOwner": "xkddyl/Team-TaiHe-Sentry",
+    "url": "https://github.com/xkddyl/Team-TaiHe-Sentry",
+    "visibility": "private",
+    "isPrivate": true,
+    "viewerPermission": "ADMIN",
+    "defaultBranchRef": {
+      "name": "main"
+    }
+  },
+  "release": {
+    "tag": "v015.3-handoff.2",
+    "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.2",
+    "is_prerelease": true
+  },
+  "checkpoint_tag": "v015.3-handoff.3",
+  "asset_release_tag": "v015.3-handoff.2",
+  "remote_recovery": "REMOTE_CLEAN_RECOVERY_PASS",
+  "cross_device_recovery": "NOT_TESTED",
+  "gates": {
+    "G01": "PASS",
+    "G02": "PASS",
+    "G03": "PASS",
+    "G04": "PASS",
+    "G05": "PASS",
+    "G06": "PASS",
+    "G07": "PASS",
+    "G08": "PASS",
+    "G09": "PASS",
+    "G10": "PASS",
+    "G11": "PASS",
+    "G12": "PASS",
+    "G13": "PASS",
+    "G14": "PASS",
+    "G15": "PASS",
+    "G16": "PASS",
+    "G17": "PASS",
+    "G18": "PASS",
+    "G19": "PASS_WITH_LIMITS",
+    "G20": "PASS"
+  },
+  "stable_release": false,
+  "technical_status": "V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION"
+}

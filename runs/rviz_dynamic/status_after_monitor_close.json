@@ -1,0 +1,37 @@
+{
+  "schema": "S-ROS-FUSION-01-V015-3-STATUS-002",
+  "timestamp_utc": "2026-11-28T16:23:26.021478+00:00",
+  "mode": "fusion",
+  "backend": "headless",
+  "server_listening": true,
+  "timeline_playing": true,
+  "stage": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
+  "gpu": "1938 MiB, 8188 MiB, 9 %, 54",
+  "owned_processes": [
+    "isaac.pid=21666",
+    "ros2_launch.pid=22105",
+    "motion_watch.pid=22106"
+  ],
+  "checks": [
+    "PASS /clock",
+    "PASS /sentry/lidar/points",
+    "PASS /sentry/imu",
+    "PASS /sentry/joint_states",
+    "PASS /sentry/odom",
+    "PASS /tf",
+    "PASS /sentry/camera/image_raw",
+    "PASS /sentry/camera/camera_info",
+    "PASS /sentry/fusion/lidar_projection/image",
+    "PASS /sentry/fusion/projection_only/image",
+    "PASS /sentry/fusion/sparse_depth/image",
+    "PASS /sentry/fusion/sparse_depth/mask",
+    "PASS /sentry/fusion/colored_points",
+    "PASS /sentry/fusion/camera_visible_points",
+    "PASS /sentry/fusion/camera_preview/image",
+    "PASS /sentry/fusion/camera_preview/camera_info",
+    "PASS /sentry/fusion/lidar_projection/stats",
+    "PASS /v014_play_epoch_watcher",
+    "PASS /v014_motion_runtime"
+  ],
+  "overall": "RUNNING"
+}

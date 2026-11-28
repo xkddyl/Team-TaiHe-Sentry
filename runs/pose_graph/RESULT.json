@@ -1,0 +1,67 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-POSE-GRAPH-001",
+  "status": "V015_4_POSE_GRAPH_EFFICIENCY_PASS_WITH_LIMITS",
+  "source": "V015_3_POSE_GRAPH_PRE_POST_GT_PASS",
+  "keyframes": 150,
+  "edges": 215,
+  "optimization_count": 64,
+  "optimization_time_ms": {
+    "mean": 1259.5794051409257,
+    "max": 3704.77043199935,
+    "sum": 80613.08192901924
+  },
+  "before": {
+    "ate_rmse_m": 0.25706350573347886,
+    "ate_p95_m": 0.39046942240482846,
+    "ate_max_m": 0.5744081303888458,
+    "translation_rmse_m": 0.374459818824243,
+    "translation_p95_m": 0.6156288741653841,
+    "translation_max_m": 0.6795167905834464,
+    "rotation_rmse_rad": 0.0021433102067990933,
+    "rotation_p95_rad": 0.0032742169873501976,
+    "rotation_max_rad": 0.011455743093817784,
+    "graph_cost": 0.07669319974204719
+  },
+  "after": {
+    "ate_rmse_m": 0.2568176743033221,
+    "ate_p95_m": 0.389572012950301,
+    "ate_max_m": 0.5830765759417617,
+    "translation_rmse_m": 0.3747486876455892,
+    "translation_p95_m": 0.6152688946209824,
+    "translation_max_m": 0.6796202085058067,
+    "rotation_rmse_rad": 0.002140498850739021,
+    "rotation_p95_rad": 0.0032577808707756626,
+    "rotation_max_rad": 0.011464751591216214,
+    "graph_cost": 0.06474728642503319
+  },
+  "delta": {
+    "ate_rmse_m": -0.0002458314301567732,
+    "rpe_translation_rmse_m": 0.00028886882134621095,
+    "rpe_rotation_rmse_rad": -2.8113560600721843e-06
+  },
+  "map_geometry": {
+    "pre_points": 11261,
+    "post_points": 11261,
+    "symmetric_nearest_neighbor_rmse_m": 0.0032791503323557885,
+    "symmetric_nearest_neighbor_p95_m": 0.004691812683178049,
+    "symmetric_nearest_neighbor_max_m": 0.033042545443539864,
+    "note": "Pre/post clouds use the same keyframe scans and independent GT SE(2) alignment. This measures map geometry change, not absolute CAD-to-scan error."
+  },
+  "runtime_change": {
+    "pose_graph_optimize_online": false,
+    "policy": "defer accepted-loop graph optimization to map save",
+    "not_reprofiled_on_full_field": true
+  },
+  "checks": {
+    "same_keyframes": true,
+    "independent_sync_gt": true,
+    "ground_truth_not_constraint": true,
+    "historical_poses_changed": true,
+    "ate_target_0p10": false,
+    "front_long_block_removed_for_online_candidate": true
+  },
+  "limitations": [
+    "Existing historical full-field trajectory reused for accuracy.",
+    "New online deferral policy has not been exercised through a new full-field map save."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-NIGHT-MANIFEST-001",
+  "artifact_count": 17,
+  "total_bytes": 242545,
+  "artifacts": [
+    {
+      "path": "BACKUP_INDEX.md",
+      "size_bytes": 120,
+      "sha256": "75932a82100c90af098e0be8b06cf25bb91b4c5d3ae35480c13fe77324936e7e"
+    },
+    {
+      "path": "BLOCKERS.md",
+      "size_bytes": 567,
+      "sha256": "57416b82af7a78fb01ba3d04bc2075601e6a304b374512e6c879a9808922bea3"
+    },
+    {
+      "path": "CALIBRATION_INDEX.md",
+      "size_bytes": 1478,
+      "sha256": "d2196969b903f1644e1c9e7d0fc213854a8447c668ae823e349a8e1fe9dd6806"
+    },
+    {
+      "path": "GITHUB_RELEASE_STATUS.json",
+      "size_bytes": 1225,
+      "sha256": "1b089841c5ebf1d8447c4fc768f45705e6ef1717aa7ecadeaf9a3705f693a9bc"
+    },
+    {
+      "path": "MAP_INDEX.md",
+      "size_bytes": 353,
+      "sha256": "72bf7ae38a058ac62a3a8d906c4d39c3dafa551da0cd3f3d283fa843b16afd5a"
+    },
+    {
+      "path": "MORNING_ACCEPTANCE.md",
+      "size_bytes": 4581,
+      "sha256": "a16ae76a1dd9aaf6950dd56921f203a6670c91cefb48b04f2cc073544836e637"
+    },
+    {
+      "path": "PROGRESS.json",
+      "size_bytes": 323,
+      "sha256": "7cb49138df1663f6ddc1f363f3fd19b772c6bac5a8db909ca40c82d99a6dc5a5"
+    },
+    {
+      "path": "RECOVERY_GUIDE.md",
+      "size_bytes": 1262,
+      "sha256": "3cc5956e005e4649db7853828017a1c7502c349cfdae8c832fca196d23158aa9"
+    },
+    {
+      "path": "REMOTE_CHECKPOINT_INDEX.json",
+      "size_bytes": 2296,
+      "sha256": "674a436da4fe60fc70b721350d226c86cecd50d3f4deaf3e2fb15a7e34a3f888"
+    },
+    {
+      "path": "REPORT_INDEX.json",
+      "size_bytes": 2717,
+      "sha256": "d76d3e73381628e4be7f18f1e51206d4ef95806127de71e8f64ce55eb6a884f1"
+    },
+    {
+      "path": "REPORT_INDEX.md",
+      "size_bytes": 1713,
+      "sha256": "7551f763c912d299032eb54ae4a936c9292bdcae3f0fef834930ee347fd8258d"
+    },
+    {
+      "path": "START_COMMANDS.md",
+      "size_bytes": 295,
+      "sha256": "91db8c859aef38aaaa9aec8d25a29afae3d4a244d115cb283b34b0483f2cbdf7"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 4629,
+      "sha256": "7802b5cf3e3a1c371ebbe0457f43f0cf9ef07195316ddfe3436ee162fbdd36f5"
+    },
+    {
+      "path": "TASKS.md",
+      "size_bytes": 1186,
+      "sha256": "d0f6c1c8bc9306a157e09008797b94bc6c9f7c72da84f513fef25f0b5b82d045"
+    },
+    {
+      "path": "TEST_MATRIX.json",
+      "size_bytes": 4229,
+      "sha256": "f0098b09fb54ec7d62900768cb9928c458385633f4e4cffe7e599871afcb7a38"
+    },
+    {
+      "path": "V015_4_FULL_ENGINEERING_REPORT.pdf",
+      "size_bytes": 215393,
+      "sha256": "e85c0cc4061dba6278d1761d719f30efd24bc39435df64d8584eadc7c8aa7337"
+    },
+    {
+      "path": "VIDEO_INDEX.md",
+      "size_bytes": 178,
+      "sha256": "74a91fee2db9f571f48ad577b5712fc1c832c1e13e9514e1d6cacd5effd202f5"
+    }
+  ]
+}

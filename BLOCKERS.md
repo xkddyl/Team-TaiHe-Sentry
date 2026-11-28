@@ -1,19 +1,11 @@
-# V015.3 Blockers
+# V015.4 Blockers
 
-## FAIL
-
-- Full-field occupancy coverage is `0.2217391304347826`, below 0.90.
-- Timestamp matching is `4945/5591`, below 0.95.
-- Camera unique-new-frame mean is `1.090389048951124` Hz, below 5 Hz.
-- Swerve dynamic `timeout_stop=false`; overall speed task remains FAIL.
-
-## BLOCKED
-
-- Independent moving-image pixel correspondence is unavailable.
-- Real hardware camera/LiDAR/IMU calibration requires hardware measurements.
-- GitHub publication requires an explicitly authorized remote; no tag or push performed.
-
-## NOT_TESTED
-
-- Cross-device migration; only same-host alternate-path validation can be claimed.
-- Ramp/tunnel regions beyond the physically accepted route.
+- P0 occupancy full-field coverage remains 22.17%, below 90%.
+- P0 multi-region mapping safety gate failed at y=0.503269 m and stopped.
+- P0 camera true new-frame rate is 1.367 Hz, below 5 Hz.
+- P1 independent occlusion generalization failed in scene 2.
+- P1 independent dynamic projection pixel truth remains BLOCKED.
+- Cross-device recovery remains NOT_TESTED.
+- Real hardware calibration remains BLOCKED.
+- Native SolidWorks SLDASM/SLDPRT source files remain NOT_PRESENT.
+- This branch has not passed a fresh 600-second full-system motion soak.

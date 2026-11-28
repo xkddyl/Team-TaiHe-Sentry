@@ -1,0 +1,26 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-MULTI-REGION-MAPPING-001",
+  "status": "V015_4_MULTI_REGION_MAPPING_FAIL",
+  "interrupted": "safety corridor exceeded in LANE0_SWEEP_REVERSE_0 (y max 0.503269 m > 0.5 m)",
+  "truth_path_m": 7.0714422828630665,
+  "lane_spans": {
+    "x_m": 0.7323298454284668,
+    "y_m": 3.3830710649490356
+  },
+  "samples": 1071,
+  "phases": 4,
+  "formal_map_preserved": true,
+  "candidate_map": "maps/rmul2027_3v3_v015_4_candidate",
+  "checks": {
+    "path_30_to_60m": false,
+    "multiple_lanes_over_0p8m_x": false,
+    "safety_corridor_preserved": false,
+    "formal_map_unchanged": true,
+    "completed_without_safety_interrupt": false
+  },
+  "limitations": [
+    "Test stopped immediately when the frozen safety corridor was exceeded.",
+    "Candidate map is not promoted.",
+    "No repeated attempt was made because the trajectory remains unsafe."
+  ]
+}
