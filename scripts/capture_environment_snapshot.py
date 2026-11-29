@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import getpass
 import json
 import os
@@ -13,7 +14,6 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "runs/v016_overnight/ENVIRONMENT_SNAPSHOT.json"
 
 
 def run(command):
@@ -49,6 +49,22 @@ def isaac_root():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT
+        / "runs/environment_snapshots"
+        / (
+            datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            + f"-{os.getpid()}.json"
+        ),
+    )
+    args = parser.parse_args()
+    if args.output.exists():
+        raise SystemExit(
+            f"refusing to overwrite environment snapshot: {args.output}"
+        )
     gpu = run(
         [
             "nvidia-smi",
@@ -86,8 +102,10 @@ def main():
             "evidence metadata, not runtime dependencies."
         ),
     }
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+    )
     print(json.dumps(payload, indent=2))
 
 
