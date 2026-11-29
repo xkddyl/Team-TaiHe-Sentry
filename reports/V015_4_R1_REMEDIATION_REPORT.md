@@ -122,7 +122,10 @@ TF 桥接器保留非零输入 stamp，仅对缺失 stamp 使用接收时刻 `/c
 
 本地纯逻辑测试 40 项全部通过。新增 GitHub Actions 工作流
 `.github/workflows/v0154-core-audit.yml`，在 ROS 2 Jazzy 容器内执行
-编译、配置审计、shell 检查和 pytest。远端 CI 实际结果需在分支推送后确认。
+编译、配置审计、shell 检查和 pytest。第一次远端运行因 Ubuntu HTTP 软件源
+网络超时在依赖安装步骤失败，尚未进入代码检查；该失败回执保留在
+`runs/v015_4_r1_static_validation/GITHUB_CI_RUN1_FAIL.json`。工作流改为
+HTTPS 软件源后重试，第二次结果单独记录。
 
 ## 4. 失败与阻塞保留
 

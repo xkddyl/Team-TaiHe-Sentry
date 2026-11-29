@@ -22,7 +22,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install test dependencies
         run: |
-          apt-get update
+          sed -i \
+            -e 's|http://archive.ubuntu.com|https://archive.ubuntu.com|g' \
+            -e 's|http://security.ubuntu.com|https://security.ubuntu.com|g' \
+            /etc/apt/sources.list /etc/apt/sources.list.d/*.sources \
+            2>/dev/null || true
+          apt-get -o Acquire::Retries=3 update
           apt-get install -y --no-install-recommends \
             python3-pytest python3-numpy python3-scipy python3-yaml \
             python3-colcon-common-extensions shellcheck

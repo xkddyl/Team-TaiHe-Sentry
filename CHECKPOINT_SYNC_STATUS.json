@@ -1,12 +1,14 @@
 {
-  "schema": "TAIHE-SENTRY-CHECKPOINT-SYNC-STATUS-001",
-  "updated_at": "2026-11-28T16:28:50.428194+00:00",
-  "branch": "dev/v015.4",
-  "local_source_commit": "be481f1f8fb51b0be59d09cc94c123fdd5392c2b",
-  "remote_source_commit": "be481f1f8fb51b0be59d09cc94c123fdd5392c2b",
-  "state": "SYNCED",
+  "schema": "TAIHE-SENTRY-CHECKPOINT-SYNC-STATUS-002",
+  "updated_at": "2026-11-29T08:45:00+00:00",
+  "branch": "fix/v015.4-core-audit",
+  "local_source_commit": "871cd0c",
+  "remote_source_commit": "06d6b3cabcd22d9254ec0dad76b5b8af67741eae",
+  "state": "REMOTE_SYNCED_CI_IN_PROGRESS",
   "cross_device_recovery": "NOT_TESTED",
-  "note": "Documentation receipt commit follows the verified source checkpoint commit.",
-  "remote_verified_checkpoint_commit": "7296f6d2215e650ffb88bceb41a84372c0a7f096",
-  "remote_verify_result": "PASS"
+  "note": "Source and evidence commits are remotely reachable; GitHub Actions is still running.",
+  "remote_verified_checkpoint_commit": "06d6b3cabcd22d9254ec0dad76b5b8af67741eae",
+  "remote_verify_result": "PASS",
+  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46244016524",
+  "ci_status": "IN_PROGRESS"
 }

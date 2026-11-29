@@ -2,7 +2,7 @@
   "schema": "TAIHE-SENTRY-CHECKPOINT-003",
   "updated_at": "2026-11-29T08:45:00+00:00",
   "version": "V015.4-R1",
-  "git_commit": "871cd0c",
+  "git_commit": "06d6b3c",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
   "branch": "fix/v015.4-core-audit",
   "task_id": "R1-HUMAN-REVIEW",
@@ -27,7 +27,7 @@
   "next_action": "Human review of coordinate, time, ICP, occupancy and control-safety designs before any controlled simulation or long motion.",
   "unit_test_status": "UNIT_TEST_PASS",
   "simulation_status": "NOT_TESTED",
-  "synced": false,
-  "unsynced": true,
-  "sync_note": "Source/evidence commit exists locally; remote push verification pending."
+  "synced": true,
+  "unsynced": false,
+  "sync_note": "Source and evidence commits pushed to origin/fix/v015.4-core-audit; CI result pending."
 }

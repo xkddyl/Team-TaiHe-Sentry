@@ -113,6 +113,11 @@ Isaac 原始 TF 产生时刻和 Ground Truth 独立时钟仍需运行审计，�
 
 JUnit：`runs/v015_4_r1_static_validation/pytest.xml`，40 tests，0 failures，0 errors。
 
+GitHub Actions 第一次运行在依赖安装步骤因 Ubuntu HTTP 软件源网络超时失败，
+未进入代码检查。该失败保留在
+`runs/v015_4_r1_static_validation/GITHUB_CI_RUN1_FAIL.json`。工作流随后将
+软件源改为 HTTPS 并重试；重试结果单独记录，不能覆盖第一次失败。
+
 ## 5. 未关闭事项
 
 1. 历史 152 帧缺少测量时刻传感器原点，精确历史占据重建 `BLOCKED`。

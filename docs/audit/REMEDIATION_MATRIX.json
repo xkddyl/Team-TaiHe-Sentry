@@ -243,6 +243,7 @@
     "parameter_static": "manifests/SLAM_PARAMETER_AUDIT.json",
     "parameter_runtime": "manifests/ROS_PARAMETER_SNAPSHOT.json",
     "formal_map_hashes": "runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256",
-    "stop_receipt": "runs/v015_4_r1_static_validation/STOP_RECEIPT.json"
+    "stop_receipt": "runs/v015_4_r1_static_validation/STOP_RECEIPT.json",
+    "ci_run1_failure": "runs/v015_4_r1_static_validation/GITHUB_CI_RUN1_FAIL.json"
   }
 }
