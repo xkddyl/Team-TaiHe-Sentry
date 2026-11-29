@@ -1,14 +1,13 @@
-from pathlib import Path
-
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from sentry_slam.resource_paths import slam_config_file
 
 
 def generate_launch_description():
-    root = str(Path(__file__).resolve().parents[4])
+    slam_config = str(slam_config_file())
     common_parameters = [{"use_sim_time": True}]
     enable_fusion = LaunchConfiguration("enable_fusion")
     enable_slam = LaunchConfiguration("enable_slam")
@@ -58,8 +57,7 @@ def generate_launch_description():
                 output="screen",
                 parameters=[
                     common_parameters[0],
-                    root
-                    + "/ros2_ws/src/sentry_slam/config/slam.yaml",
+                    slam_config,
                 ],
                 condition=IfCondition(enable_slam),
             ),
@@ -70,8 +68,7 @@ def generate_launch_description():
                 output="screen",
                 parameters=[
                     common_parameters[0],
-                    root
-                    + "/ros2_ws/src/sentry_slam/config/slam.yaml",
+                    slam_config,
                 ],
                 condition=IfCondition(enable_slam),
             ),

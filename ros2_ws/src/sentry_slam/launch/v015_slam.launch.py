@@ -1,11 +1,10 @@
-from pathlib import Path
-
 from launch import LaunchDescription
 from launch_ros.actions import Node
+from sentry_slam.resource_paths import slam_config_file
 
 
 def generate_launch_description():
-    root = str(Path(__file__).resolve().parents[4])
+    slam_config = str(slam_config_file())
     parameters = [{"use_sim_time": True}]
     return LaunchDescription(
         [
@@ -23,7 +22,7 @@ def generate_launch_description():
                 output="screen",
                 parameters=[
                     parameters[0],
-                    root + "/ros2_ws/src/sentry_slam/config/slam.yaml",
+                    slam_config,
                 ],
             ),
         ]
