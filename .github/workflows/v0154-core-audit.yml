@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - fix/v015.4-core-audit
+      - fix/v015.4-r2-validation
 
 permissions:
   contents: read
