@@ -6,11 +6,12 @@
     constrain_planar: true
     enable_loop_closure: true
     enable_pose_graph: true
-    formal_map_directory: /tmp/tmp.Lph0wVOlVT/formal
+    formal_map_directory: /tmp/tmp.l3BetMMuAP/formal
     icp_correction_trust: 0.05
     icp_iterations: 18
     icp_max_correspondence_m: 0.65
     icp_min_inlier_ratio: 0.35
+    icp_min_normal_observability_ratio: 0.001
     icp_min_planar_condition_ratio: 0.0001
     icp_min_points: 120
     imu_yaw_weight: 1.0
@@ -24,7 +25,7 @@
     loop_min_correspondences: 100
     loop_rmse_max_m: 0.08
     loop_search_radius_m: 1.2
-    map_directory: /tmp/tmp.Lph0wVOlVT/map
+    map_directory: /tmp/tmp.l3BetMMuAP/map
     map_frame: map
     map_max_points: 250000
     map_voxel_size_m: 0.1
@@ -51,7 +52,7 @@
     pose_graph_max_iterations: 100
     pose_graph_optimize_online: false
     pose_graph_robust_loss: soft_l1
-    profile_csv: /home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/ros2_ws/runs/slam_realtime/live_profile.csv
+    profile_csv: runs/slam_realtime/live_profile.csv
     profile_enabled: false
     start_type_description_service: true
     use_sim_time: true

@@ -1,9 +1,9 @@
 {
   "schema": "TAIHE-SENTRY-ROS-PARAMETER-SNAPSHOT-001",
-  "generated_at": "2026-11-29T08:43:20.981318+00:00",
+  "generated_at": "2026-11-29T09:16:32.997391+00:00",
   "status": "PASS",
-  "configured_sha256": "5b80d61602e54bf99307d7306a057b7369bba94e386ac81f952940efa5cf82a9",
-  "installed_config_sha256": "5b80d61602e54bf99307d7306a057b7369bba94e386ac81f952940efa5cf82a9",
+  "configured_sha256": "a4e15af08beacf38a9fd994c3805cba598551b77fa72236af7aecc2fb947c41a",
+  "installed_config_sha256": "a4e15af08beacf38a9fd994c3805cba598551b77fa72236af7aecc2fb947c41a",
   "runtime_dump": "manifests/ROS_PARAMETER_DUMP.yaml",
   "rows": [
     {
@@ -45,7 +45,7 @@
     {
       "parameter": "formal_map_directory",
       "config_value": "maps/rmul2027_3v3_v015_3",
-      "runtime_value": "/tmp/tmp.Lph0wVOlVT/formal",
+      "runtime_value": "/tmp/tmp.l3BetMMuAP/formal",
       "consistent": true
     },
     {
@@ -70,6 +70,12 @@
       "parameter": "icp_min_inlier_ratio",
       "config_value": 0.35,
       "runtime_value": 0.35,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_normal_observability_ratio",
+      "config_value": 0.001,
+      "runtime_value": 0.001,
       "consistent": true
     },
     {
@@ -153,7 +159,7 @@
     {
       "parameter": "map_directory",
       "config_value": "maps/rmul2027_3v3_v015_3",
-      "runtime_value": "/tmp/tmp.Lph0wVOlVT/map",
+      "runtime_value": "/tmp/tmp.l3BetMMuAP/map",
       "consistent": true
     },
     {
@@ -310,6 +316,18 @@
       "parameter": "pose_graph_robust_loss",
       "config_value": "soft_l1",
       "runtime_value": "soft_l1",
+      "consistent": true
+    },
+    {
+      "parameter": "profile_csv",
+      "config_value": "runs/slam_realtime/live_profile.csv",
+      "runtime_value": "runs/slam_realtime/live_profile.csv",
+      "consistent": true
+    },
+    {
+      "parameter": "profile_enabled",
+      "config_value": false,
+      "runtime_value": false,
       "consistent": true
     },
     {

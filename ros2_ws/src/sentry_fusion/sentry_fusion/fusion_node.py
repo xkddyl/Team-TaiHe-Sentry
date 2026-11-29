@@ -101,6 +101,22 @@ def image_array(message):
     )
 
 
+def image_bgr(message):
+    pixels = image_array(message)
+    encoding = str(message.encoding)
+    if encoding == "bgr8":
+        return pixels.copy()
+    if encoding == "rgb8":
+        return cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR)
+    if encoding == "bgra8":
+        return cv2.cvtColor(pixels, cv2.COLOR_BGRA2BGR)
+    if encoding == "rgba8":
+        return cv2.cvtColor(pixels, cv2.COLOR_RGBA2BGR)
+    if encoding == "mono8":
+        return cv2.cvtColor(pixels, cv2.COLOR_GRAY2BGR)
+    raise ValueError(f"unsupported camera encoding: {encoding}")
+
+
 def nearest_message(messages, target_stamp, maximum_delta):
     if not messages:
         return None, math.inf
@@ -848,7 +864,7 @@ class SentryFusionNode(Node):
             + transform_matrix[:3, 3]
         )
         front = base_valid & (xyz_camera[:, 2] > 0.05)
-        pixels = image_array(image)
+        pixels = image_bgr(image)
         runtime_k = np.asarray(info.k, dtype=np.float64).reshape(3, 3)
         runtime_d = np.asarray(info.d, dtype=np.float64)
         k = (
@@ -1071,8 +1087,6 @@ class SentryFusionNode(Node):
                 np.count_nonzero(in_image & (visibility_state != 0))
             )
 
-        if pixels.shape[2] == 4:
-            pixels = pixels[..., :3]
         rgb = np.zeros((len(xyz_sensor), 3), dtype=np.uint8)
         visible_indices = np.flatnonzero(visible)
         if visible_indices.size:
@@ -1086,9 +1100,7 @@ class SentryFusionNode(Node):
                 0,
                 image.height - 1,
             )
-            sampled_pixels = pixels[sample_v, sample_u, :3]
-            if image.encoding == "bgr8":
-                sampled_pixels = sampled_pixels[:, [2, 1, 0]]
+            sampled_pixels = pixels[sample_v, sample_u][:, [2, 1, 0]]
             rgb[visible_indices] = sampled_pixels
         packed_rgb = pack_rgb(rgb[base_valid])
         output = make_colored_cloud(
@@ -1103,10 +1115,7 @@ class SentryFusionNode(Node):
         output.header.frame_id = self.get_parameter("output_frame").value
         self.cloud_publisher.publish(output)
 
-        if image.encoding == "rgb8":
-            overlay = cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR)
-        else:
-            overlay = pixels.copy()
+        overlay = pixels.copy()
         projection_scale = float(
             np.clip(
                 float(self.get_parameter("projection_scale").value),
@@ -1128,10 +1137,7 @@ class SentryFusionNode(Node):
         scale_x = projection_width / image.width
         scale_y = projection_height / image.height
         projection_only = np.zeros_like(overlay)
-        if image.encoding == "rgb8":
-            preview = cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR)
-        else:
-            preview = pixels.copy()
+        preview = pixels.copy()
         preview = cv2.resize(
             preview,
             (projection_width, projection_height),

@@ -1,5 +1,22 @@
 # Changelog
 
+## V015.4-R2 Independent Validation - 2026-11-29
+
+- Independently reviewed AUDIT-C01-C13 instead of inheriting R1 PASS text.
+- Added actual ROS Odometry, IMU, TF, PointCloud2 and Image message tests.
+- Expanded parameter audit to all 55 static source defaults and 56 runtime
+  dumped parameters.
+- Added planar-normal ICP rejection and tightened known-transform tolerance.
+- Fixed mono/RGBA/BGRA image consumption in the complete Fusion path.
+- Added wall-clock trajectory watchdog and strict GT/PhysX/control-status stop
+  evidence.
+- Replaced two-step map replacement with `renameat2(RENAME_EXCHANGE)` and
+  validated corruption, invalid manifest, save/load and abrupt-exit paths.
+- Recorded a blocked physical `base_link` to SLAM frame conversion. C01/C04
+  remain open pending human review.
+- Deterministic original-vs-R1 occupancy outputs were identical on the same
+  input and parameters.
+
 ## V015.4-R1 Core Audit Remediation - 2026-11-29
 
 - Added AUDIT-C01-C13 source audit and layered remediation matrix.

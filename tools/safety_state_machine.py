@@ -14,6 +14,8 @@ class SafetyLimits:
     max_y_m: float
     command_timeout_s: float
     maximum_planar_speed_m_s: float
+    maximum_control_status_age_s: float = 0.5
+    maximum_observation_silence_s: float = 0.5
     stopped_planar_speed_m_s: float = 0.05
     stopped_wheel_target_rad_s: float = 1.0e-3
     stop_hold_s: float = 0.4
@@ -30,6 +32,7 @@ class SafetyObservation:
     communication_ok: bool = True
     abnormal_exit: bool = False
     stop_confirmation_available: bool = True
+    control_status_age_s: float = 0.0
 
 
 @dataclass
@@ -124,6 +127,13 @@ class SafetyStateMachine:
                 "ABNORMAL_PROCESS_EXIT",
                 value.sim_time_s,
             )
+        if value.control_status_age_s > self.limits.maximum_control_status_age_s:
+            return self._transition(
+                "FAULT_STOP",
+                "PUBLISH_ZERO_AND_ABORT",
+                "CONTROL_STATUS_STALE",
+                value.sim_time_s,
+            )
         if not (
             self.limits.min_x_m <= value.x_m <= self.limits.max_x_m
             and self.limits.min_y_m <= value.y_m <= self.limits.max_y_m
@@ -189,4 +199,17 @@ class SafetyStateMachine:
             "SAFE_TO_TERMINATE",
             "STOP_CONFIRMED",
             value.sim_time_s,
+        )
+
+    def watchdog(self, wall_now_s: float, last_observation_wall_s: float):
+        if self.state != "RUNNING":
+            return Decision(self.state, "PUBLISH_ZERO", "WATCHDOG_NOT_RUNNING")
+        silence_s = float(wall_now_s) - float(last_observation_wall_s)
+        if silence_s <= self.limits.maximum_observation_silence_s:
+            return Decision(self.state, "CONTINUE", "OBSERVATION_FRESH")
+        return self._transition(
+            "FAULT_STOP",
+            "PUBLISH_ZERO_AND_ABORT",
+            "TRAJECTORY_STREAM_STALE",
+            None,
         )

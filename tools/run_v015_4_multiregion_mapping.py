@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -60,9 +61,13 @@ def main():
             ROOT / "ros2_ws/src/sentry_slam/config/slam.yaml",
             ROOT / "config/S_ROS_FUSION_01_V014_2.json",
             ROOT / "config/V015_2_ACCEPTANCE_CRITERIA.json",
+            ROOT / "config/camera_intrinsics_opencalib_sim.yaml",
+            ROOT / "config/lidar_camera_extrinsics_opencalib_sim.yaml",
+            ROOT / "scenes/Sentry_V015_3_MAPPING_RMUL2027_3V3.usda",
             ROOT / "tools/run_v015_4_multiregion_mapping.py",
             ROOT / "tools/run_v015_2_full_mapping.py",
             ROOT / "tools/run_v015_mapping_route.py",
+            ROOT / "tools/evaluate_v015_route_result.py",
             ROOT / "tools/safety_state_machine.py",
         ],
         {
@@ -148,10 +153,23 @@ def main():
                 )
         for name, command, duration in route:
             node.wait_alignment(command)
+
+            def abort_for_safety(decision):
+                node.publish((0.0, 0.0, 0.0))
+                raise RuntimeError(
+                    f"real-time safety abort in {name}: {decision.reason}"
+                )
+
             def check_sample(sample):
                 status = sample["status"]
                 targets = status.get("wheel_target_rad_s", {})
                 truth_velocity = node.latest["truth"].twist.twist
+                status_time = status.get("simulation_time_s")
+                status_age = (
+                    math.inf
+                    if status_time is None
+                    else max(0.0, float(sample["sim_s"]) - float(status_time))
+                )
                 decision = safety.observe(
                     SafetyObservation(
                         sim_time_s=float(sample["sim_s"]),
@@ -171,17 +189,24 @@ def main():
                             node.latest[key] is not None
                             for key in node.required_topics
                         ),
+                        control_status_age_s=status_age,
                     )
                 )
                 if decision.action == "PUBLISH_ZERO_AND_ABORT":
-                    node.publish((0.0, 0.0, 0.0))
-                    raise RuntimeError(
-                        f"real-time safety abort in {name}: "
-                        f"{decision.reason}"
-                    )
+                    abort_for_safety(decision)
+
+            def check_watchdog(silence_s, current_sim_s):
+                del current_sim_s
+                now = time.monotonic()
+                decision = safety.watchdog(now, now - silence_s)
+                if decision.action == "PUBLISH_ZERO_AND_ABORT":
+                    abort_for_safety(decision)
 
             samples = node.wait_sim_phase(
-                duration, command, sample_callback=check_sample
+                duration,
+                command,
+                sample_callback=check_sample,
+                watchdog_callback=check_watchdog,
             )
             truth = np.asarray(
                 [row["truth_position"] for row in samples], dtype=float

@@ -1,21 +1,22 @@
-# S-ROS-FUSION-01 V015.4-R1
+# S-ROS-FUSION-01 V015.4-R2
 
-Current remediation branch: `fix/v015.4-core-audit`, based on frozen
-`dev/v015.4@28111f4`.
+Current validation branch: `fix/v015.4-r2-validation`, based on R1 commit
+`7c8c33a` and frozen `dev/v015.4@28111f4`.
 
-Current result: `V015_4_R1_CORE_REMEDIATION_PARTIAL_ACCEPTANCE`.
+Current result: `V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED`.
 
-The R1 round completed static fixes and 40 pure-logic tests for the
-AUDIT-C01-C13 source findings. Coordinate math, SLAM timing, TF/Ground Truth
-semantics, ICP degeneracy, occupancy semantics, control safety and research
-design remain `PENDING_HUMAN_REVIEW`. No new long-distance motion was run.
+R2 independently re-reviewed AUDIT-C01-C13, added actual ROS message tests,
+map fault injection, strict stop confirmation and deterministic baseline
+comparison. Physical `base_link` axis versus SLAM planar-frame conversion is
+still blocked, so C01/C04 are not closed. No new long-distance motion was run.
 
 Start here:
 
-- `docs/audit/V015_4_CODE_AUDIT.md`
-- `docs/audit/REMEDIATION_MATRIX.json`
+- `docs/audit/R2_INDEPENDENT_REVIEW.md`
+- `docs/audit/R2_VALIDATION_MATRIX.json`
+- `docs/audit/STUDENT_DEFENSE_QUESTIONS.md`
 - `docs/audit/HUMAN_REVIEW_REQUIRED.md`
-- `reports/V015_4_R1_REMEDIATION_REPORT.md`
+- `reports/V015_4_R2_VALIDATION_REPORT.md`
 - `project_memory/NEXT_ACTION.md`
 
 Do not merge this branch to `main` or describe it as a stable release.

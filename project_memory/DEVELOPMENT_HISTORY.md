@@ -86,3 +86,22 @@ census. Historical origins remain unavailable for all 152 keyframes. No new
 long-distance motion or full Isaac simulation was performed. Overall status is
 `V015_4_R1_CORE_REMEDIATION_PARTIAL_ACCEPTANCE`; human safety and mathematical
 review remains pending.
+
+## V015.4-R2
+
+Created `fix/v015.4-r2-validation` from R1 commit `7c8c33a`. Re-reviewed all
+AUDIT-C01-C13 changes instead of inheriting R1 status. Added actual ROS
+Odometry, IMU, TF, PointCloud2 and Image message tests; expanded the parameter
+contract to every static source default; tightened the known-transform ICP
+tolerance; added planar-normal ICP rejection; corrected mono/RGBA/BGRA image
+consumption; added a wall-clock safety watchdog and strict GT/PhysX/control
+status stop evidence; replaced two-step map directory replacement with
+`renameat2(RENAME_EXCHANGE)`; and repeated deterministic the original-vs-R1
+occupancy comparison.
+
+The independent coordinate audit found a remaining blocking issue: physical
+`base_link` is approximately local `-Y` up, while SLAM consumes base-frame
+points through a Z-up X-Y planar pose without an explicit base->SLAM rotation.
+Historical acquisition evidence is also absent for all 152 formal keyframes.
+The resulting status is
+`V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED`, not a stable release.

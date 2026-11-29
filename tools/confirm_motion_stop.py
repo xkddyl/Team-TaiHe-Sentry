@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,6 +16,7 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 from std_msgs.msg import String
 
 from motion_stop_guard import evaluate_stop_evidence
+from ros_message_evidence import build_stop_sample
 
 
 def stamp(message):
@@ -69,32 +69,30 @@ def main():
     while time.monotonic() < deadline:
         publisher.publish(Twist())
         rclpy.spin_once(node, timeout_sec=0.02)
-        if latest["truth"] is None or latest["status"] is None:
+        if (
+            latest["truth"] is None
+            or latest["status"] is None
+            or latest["physx"] is None
+        ):
             continue
         current = stamp(latest["truth"])
         if last_stamp is not None and current <= last_stamp:
             continue
         last_stamp = current
-        targets = latest["status"].get("wheel_target_rad_s", {})
-        speed = (
-            math.hypot(
-                latest["truth"].twist.twist.linear.x,
-                latest["truth"].twist.twist.linear.y,
-            )
-        )
         samples.append(
-            {
-                "sim_time_s": current,
-                "wall_time_s": time.monotonic(),
-                "state": latest["status"].get("state"),
-                "wheel_targets": targets,
-                "planar_speed_m_s": speed,
-            }
+            build_stop_sample(
+                latest["truth"],
+                latest["status"],
+                latest["physx"],
+                time.monotonic(),
+            )
         )
     result = evaluate_stop_evidence(
         samples,
         maximum_speed_m_s=0.05,
         maximum_wheel_target_rad_s=1.0e-3,
+        maximum_wheel_actual_rad_s=0.10,
+        maximum_evidence_age_s=0.50,
         minimum_hold_s=float(args.minimum_hold_s),
     )
     result.update(

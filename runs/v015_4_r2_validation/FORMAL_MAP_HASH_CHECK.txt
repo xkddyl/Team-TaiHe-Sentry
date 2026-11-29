@@ -1,0 +1,17 @@
+maps/rmul2027_3v3_v015_3/global_map.npy: OK
+maps/rmul2027_3v3_v015_3/global_map.pcd: OK
+maps/rmul2027_3v3_v015_3/global_map.ply: OK
+maps/rmul2027_3v3_v015_3/ground_included_failed/global_map.npy: OK
+maps/rmul2027_3v3_v015_3/ground_included_failed/global_map.pcd: OK
+maps/rmul2027_3v3_v015_3/ground_included_failed/global_map.ply: OK
+maps/rmul2027_3v3_v015_3/ground_included_failed/map.pgm: OK
+maps/rmul2027_3v3_v015_3/ground_included_failed/map.yaml: OK
+maps/rmul2027_3v3_v015_3/ground_included_failed/map_metadata.yaml: OK
+maps/rmul2027_3v3_v015_3/keyframes/keyframe_scans.npz: OK
+maps/rmul2027_3v3_v015_3/keyframes/keyframes.json: OK
+maps/rmul2027_3v3_v015_3/map.pgm: OK
+maps/rmul2027_3v3_v015_3/map.yaml: OK
+maps/rmul2027_3v3_v015_3/map_metadata.yaml: OK
+maps/rmul2027_3v3_v015_3/map_metadata_after_loop.yaml: OK
+maps/rmul2027_3v3_v015_3/occupancy_probability.npy: OK
+maps/rmul2027_3v3_v015_3/pose_graph.json: OK

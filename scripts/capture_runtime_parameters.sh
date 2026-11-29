@@ -67,7 +67,15 @@ fi
 ros2 param dump /sentry_slam --no-daemon --spin-time 2 \
   >"$tmpdir/runtime.yaml"
 mkdir -p manifests
-cp "$tmpdir/runtime.yaml" manifests/ROS_PARAMETER_DUMP.yaml
+python3 - "$tmpdir/runtime.yaml" manifests/ROS_PARAMETER_DUMP.yaml <<'PY'
+import sys
+from pathlib import Path
+source, destination = map(Path, sys.argv[1:])
+destination.write_text(
+    source.read_text(encoding="utf-8").rstrip() + "\n",
+    encoding="utf-8",
+)
+PY
 
 installed_config="$ROOT/ros2_ws/install/sentry_slam/share/sentry_slam/config/slam.yaml"
 python3 - "$ROOT/ros2_ws/src/sentry_slam/config/slam.yaml" \

@@ -24,6 +24,7 @@ CRITICAL = (
     "icp_min_points",
     "icp_min_inlier_ratio",
     "icp_min_planar_condition_ratio",
+    "icp_min_normal_observability_ratio",
     "map_voxel_size_m",
     "keyframe_translation_m",
     "keyframe_rotation_rad",
@@ -38,6 +39,8 @@ CRITICAL = (
     "allow_legacy_pickle_keyframes",
     "formal_map_directory",
     "allow_formal_map_overwrite",
+    "profile_enabled",
+    "profile_csv",
 )
 
 
@@ -54,13 +57,20 @@ def source_defaults():
                 try:
                     result[name] = ast.literal_eval(value)
                 except (ValueError, TypeError):
-                    if name == "formal_map_directory":
+                    if name in {
+                        "formal_map_directory",
+                        "map_directory",
+                        "profile_csv",
+                    }:
                         literals = [
                             child.value
                             for child in ast.walk(value)
                             if isinstance(child, ast.Constant)
                             and isinstance(child.value, str)
-                            and child.value.startswith("maps/")
+                            and (
+                                child.value.startswith("maps/")
+                                or child.value.startswith("runs/")
+                            )
                         ]
                         if literals:
                             result[name] = str(ROOT / literals[0])
@@ -78,10 +88,14 @@ def main():
         "sentry_slam"
     ]["ros__parameters"]
     rows = []
-    for name in CRITICAL:
+    for name in sorted(set(CRITICAL) | set(defaults)):
         python_default = defaults.get(name, "MISSING")
         yaml_value = config.get(name, "MISSING")
-        if name in {"formal_map_directory", "map_directory"}:
+        if name in {
+            "formal_map_directory",
+            "map_directory",
+            "profile_csv",
+        }:
             if python_default != "MISSING" and not Path(
                 python_default
             ).is_absolute():
@@ -110,6 +124,14 @@ def main():
         "config": str(CONFIG),
         "status": "PASS" if all(row["consistent"] for row in rows) else "FAIL",
         "rows": rows,
+        "critical_parameters": list(CRITICAL),
+        "declared_parameter_count": len(defaults),
+        "config_only_parameters": sorted(
+            set(config) - set(defaults)
+        ),
+        "code_defaults_missing_from_config": sorted(
+            set(defaults) - set(config)
+        ),
         "note": (
             "This is a source/config static contract audit. A ROS parameter "
             "dump from a live node is still required for runtime evidence."

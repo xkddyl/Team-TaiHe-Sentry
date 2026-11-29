@@ -1,0 +1,26 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-OCCUPANCY-COMPARISON-001",
+  "generated_at": "2026-11-29T09:14:00.180235+00:00",
+  "input": "runs/v015_4_r2_validation/comparison_input.npz",
+  "baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
+  "r1_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
+  "same_points": 5000,
+  "same_parameters": true,
+  "algorithm_output_equal": true,
+  "baseline": {
+    "elapsed_wall_s": 0.4742796569989878,
+    "observed_cells": 13139,
+    "occupied_cells": 335,
+    "free_cells": 12576,
+    "output_sha256": "811cc747524f2bcc8ec68ecd9b90ff9610281f45420537b692679abaa7539a0c"
+  },
+  "r1": {
+    "elapsed_wall_s": 0.4720734450020245,
+    "observed_cells": 13139,
+    "occupied_cells": 335,
+    "free_cells": 12576,
+    "output_sha256": "811cc747524f2bcc8ec68ecd9b90ff9610281f45420537b692679abaa7539a0c"
+  },
+  "wall_time_ratio_r1_over_baseline": 0.9953482887903666,
+  "scope": "Deterministic synthetic occupancy integration only; not full-field map accuracy or ATE."
+}

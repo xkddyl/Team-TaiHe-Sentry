@@ -1,5 +1,15 @@
 # V015.4 Task Queue
 
+## V015.4-R2 Independent Validation
+
+| ID | Priority | Status | Task | Evidence |
+|---|---|---|---|---|
+| R2-COORDINATE-REVIEW | P0 | BLOCKED_PENDING_HUMAN_REVIEW | base_link 到 SLAM 平面坐标变换 | `runs/v015_4_r2_validation/COORDINATE_CONTRACT_AUDIT.json` |
+| R2-CONTROLLED-ROS-SAFETY | P0 | NOT_TESTED_PENDING_SAFETY_APPROVAL | 受控 Isaac 安全故障注入 | `runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json` |
+| R2-REPEATED-STRUCTURE-ICP | P0 | PENDING_HUMAN_REVIEW | 重复结构与错误对应 ICP | `ros2_ws/src/sentry_slam/test/test_slam_geometry.py` |
+| R2-MESSAGE-INTEGRATION | P1 | LOCAL_PASS | 真实 ROS 消息级回归 | `runs/v015_4_r2_validation/TEST_RESULT.json` |
+| R2-MAP-TRANSACTION | P0 | PASS_WITH_LIMITS | 原子地图交换与故障路径 | `ros2_ws/src/sentry_slam/test/test_map_persistence.py` |
+
 ## V015.4-R1 Core Remediation
 
 | ID | Priority | Status | Task | Evidence |

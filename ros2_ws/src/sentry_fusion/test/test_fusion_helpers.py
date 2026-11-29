@@ -6,6 +6,7 @@ import numpy as np
 from sentry_fusion.fusion_node import (
     bounded_append,
     image_array,
+    image_bgr,
     nearest_message,
     pack_rgb,
 )
@@ -86,6 +87,35 @@ def test_image_array_supports_mono8_and_rejects_short_data():
         assert "expected at least" in str(exc)
     else:
         raise AssertionError("short image data must be rejected")
+
+
+def test_image_bgr_normalizes_mono_rgb_rgba_and_bgra():
+    mono = SimpleNamespace(
+        encoding="mono8",
+        data=np.asarray([[7, 9]], dtype=np.uint8).tobytes(),
+        height=1,
+        width=2,
+        step=2,
+    )
+    np.testing.assert_array_equal(
+        image_bgr(mono), np.asarray([[[7, 7, 7], [9, 9, 9]]])
+    )
+    rgb = SimpleNamespace(
+        encoding="rgb8",
+        data=np.asarray([[[1, 2, 3]]], dtype=np.uint8).tobytes(),
+        height=1,
+        width=1,
+        step=3,
+    )
+    np.testing.assert_array_equal(image_bgr(rgb), [[[3, 2, 1]]])
+    bgra = SimpleNamespace(
+        encoding="bgra8",
+        data=np.asarray([[[1, 2, 3, 4]]], dtype=np.uint8).tobytes(),
+        height=1,
+        width=1,
+        step=4,
+    )
+    np.testing.assert_array_equal(image_bgr(bgra), [[[1, 2, 3]]])
 
 
 def test_pack_rgb():

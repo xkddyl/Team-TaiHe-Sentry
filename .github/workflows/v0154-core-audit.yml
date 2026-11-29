@@ -1,4 +1,4 @@
-name: V015.4 Core Audit
+name: V015.4 R2 Validation
 
 on:
   pull_request:
@@ -23,7 +23,7 @@ jobs:
         run: |
           python3 -m venv .ci-venv
           .ci-venv/bin/python -m pip install --upgrade pip
-          .ci-venv/bin/python -m pip install pytest PyYAML
+          .ci-venv/bin/python -m pip install pytest PyYAML numpy
       - name: Static checks
         shell: bash
         run: |
@@ -48,9 +48,22 @@ jobs:
           .ci-venv/bin/python -m pytest -q \
             tests/test_safety_state_machine.py \
             tests/test_motion_stop_guard.py \
-            tests/test_run_provenance.py
+            tests/test_run_provenance.py \
+            tests/test_coordinate_contract.py
       - name: Upload audit manifest
         uses: actions/upload-artifact@v4
         with:
           name: v0154-parameter-audit
           path: manifests/SLAM_PARAMETER_AUDIT.json
+
+  ros-message-contract:
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: ROS message-level smoke
+        shell: bash
+        run: |
+          python3 tests/ros_message/ros_message_smoke.py
+          python3 tools/run_r2_ros_fault_injection.py

@@ -1,0 +1,9 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-BUILD-001",
+  "generated_at": "2026-11-29T09:18:55.413376+00:00",
+  "status": "PASS",
+  "summary": [
+    "Summary: 2 packages finished [1.41s]"
+  ],
+  "scope": "Local ROS 2 Jazzy source build; no Isaac runtime."
+}

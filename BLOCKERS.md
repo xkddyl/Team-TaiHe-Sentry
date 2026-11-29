@@ -1,5 +1,13 @@
 # V015.4 Blockers
 
+- V015.4-R2: physical `base_link` is approximately local `-Y` up, but SLAM consumes
+  base-frame points with a Z-up X-Y planar pose. `base_link -> SLAM` frame
+  review is blocking C01/C04.
+- V015.4-R2: the 152 formal keyframes have no rosbag2, acquisition-time TF, or
+  mechanical-state records for historical ray-origin reconstruction.
+- V015.4-R2: controlled Isaac safety/stop injection remains pending human
+  safety review.
+- V015.4-R2: repeated-structure and false-loop ICP validation remains pending.
 - V015.4-R1: historical occupancy origins are absent from all 152 formal keyframes.
 - V015.4-R1: the historical 3.07x experiment has no effective configuration or source-commit snapshot.
 - V015.4-R1: coordinate math, SLAM timing, TF/Ground Truth semantics, ICP degeneracy, occupancy model, control safety and research design remain PENDING_HUMAN_REVIEW.

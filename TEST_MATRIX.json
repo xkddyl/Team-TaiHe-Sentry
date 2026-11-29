@@ -113,5 +113,17 @@
     "idempotent_no_active_stop": "STOPPED",
     "evidence": "docs/audit/REMEDIATION_MATRIX.json"
   },
+  "r2_validation": {
+    "overall_status": "V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED",
+    "tests": 59,
+    "test_status": "LOCAL_PASS",
+    "ros_message_smoke": "PASS",
+    "ros_fault_injection": "PASS_OFFLINE_ONLY",
+    "coordinate_contract": "FAIL_BLOCKED",
+    "historical_acquisition": "BLOCKED",
+    "isaac_simulation": "NOT_TESTED",
+    "human_review": "PENDING_HUMAN_REVIEW",
+    "matrix": "docs/audit/R2_VALIDATION_MATRIX.json"
+  },
   "frozen_gates_preserved": true
 }

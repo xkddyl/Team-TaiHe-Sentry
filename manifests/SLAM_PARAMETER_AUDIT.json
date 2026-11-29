@@ -5,128 +5,9 @@
   "status": "PASS",
   "rows": [
     {
-      "parameter": "lidar_frame",
-      "python_default": "mid360_link",
-      "yaml_value": "mid360_link",
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "voxel_size_m",
-      "python_default": 0.12,
-      "yaml_value": 0.12,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "icp_max_correspondence_m",
-      "python_default": 0.65,
-      "yaml_value": 0.65,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "icp_iterations",
-      "python_default": 18,
-      "yaml_value": 18,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "icp_min_points",
-      "python_default": 120,
-      "yaml_value": 120,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "icp_min_inlier_ratio",
-      "python_default": 0.35,
-      "yaml_value": 0.35,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "icp_min_planar_condition_ratio",
-      "python_default": 0.0001,
-      "yaml_value": 0.0001,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "map_voxel_size_m",
-      "python_default": 0.1,
-      "yaml_value": 0.1,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "keyframe_translation_m",
-      "python_default": 0.2,
-      "yaml_value": 0.2,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "keyframe_rotation_rad",
-      "python_default": 0.3,
-      "yaml_value": 0.3,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "loop_keyframe_voxel_size_m",
-      "python_default": 0.1,
-      "yaml_value": 0.1,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "enable_pose_graph",
-      "python_default": true,
-      "yaml_value": true,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "pose_graph_optimize_online",
+      "parameter": "allow_formal_map_overwrite",
       "python_default": false,
       "yaml_value": false,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "occupancy_resolution_m",
-      "python_default": 0.1,
-      "yaml_value": 0.1,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "occupancy_min_height_m",
-      "python_default": 0.12,
-      "yaml_value": 0.12,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "occupancy_max_height_m",
-      "python_default": 1.5,
-      "yaml_value": 1.5,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "occupancy_ray_stride",
-      "python_default": 1,
-      "yaml_value": 1,
-      "configured_override": true,
-      "consistent": true
-    },
-    {
-      "parameter": "minimum_overwrite_keyframes",
-      "python_default": 20,
-      "yaml_value": 20,
       "configured_override": true,
       "consistent": true
     },
@@ -138,6 +19,34 @@
       "consistent": true
     },
     {
+      "parameter": "base_frame",
+      "python_default": "base_link",
+      "yaml_value": "base_link",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "constrain_planar",
+      "python_default": true,
+      "yaml_value": true,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "enable_loop_closure",
+      "python_default": true,
+      "yaml_value": true,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "enable_pose_graph",
+      "python_default": true,
+      "yaml_value": true,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
       "parameter": "formal_map_directory",
       "python_default": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3",
       "yaml_value": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3",
@@ -145,12 +54,372 @@
       "consistent": true
     },
     {
-      "parameter": "allow_formal_map_overwrite",
+      "parameter": "icp_correction_trust",
+      "python_default": 0.05,
+      "yaml_value": 0.05,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_iterations",
+      "python_default": 18,
+      "yaml_value": 18,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_max_correspondence_m",
+      "python_default": 0.65,
+      "yaml_value": 0.65,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_inlier_ratio",
+      "python_default": 0.35,
+      "yaml_value": 0.35,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_normal_observability_ratio",
+      "python_default": 0.001,
+      "yaml_value": 0.001,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_planar_condition_ratio",
+      "python_default": 0.0001,
+      "yaml_value": 0.0001,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_points",
+      "python_default": 120,
+      "yaml_value": 120,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "imu_yaw_weight",
+      "python_default": 1.0,
+      "yaml_value": 1.0,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "keyframe_rotation_rad",
+      "python_default": 0.3,
+      "yaml_value": 0.3,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "keyframe_translation_m",
+      "python_default": 0.2,
+      "yaml_value": 0.2,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "lidar_frame",
+      "python_default": "mid360_link",
+      "yaml_value": "mid360_link",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_correction_max_rotation_rad",
+      "python_default": 0.2,
+      "yaml_value": 0.2,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_correction_max_translation_m",
+      "python_default": 0.2,
+      "yaml_value": 0.2,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_keyframe_voxel_size_m",
+      "python_default": 0.1,
+      "yaml_value": 0.1,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_min_age_s",
+      "python_default": 8.0,
+      "yaml_value": 8.0,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_min_correspondences",
+      "python_default": 100,
+      "yaml_value": 100,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_rmse_max_m",
+      "python_default": 0.08,
+      "yaml_value": 0.08,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_search_radius_m",
+      "python_default": 1.2,
+      "yaml_value": 1.2,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "map_directory",
+      "python_default": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3",
+      "yaml_value": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "map_frame",
+      "python_default": "map",
+      "yaml_value": "map",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "map_max_points",
+      "python_default": 250000,
+      "yaml_value": 250000,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "map_voxel_size_m",
+      "python_default": 0.1,
+      "yaml_value": 0.1,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "max_accumulated_rotation_rad",
+      "python_default": 0.25,
+      "yaml_value": 0.25,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "max_accumulated_translation_m",
+      "python_default": 0.25,
+      "yaml_value": 0.25,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "max_imu_interpolation_gap_s",
+      "python_default": 0.12,
+      "yaml_value": 0.12,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "max_odom_interpolation_gap_s",
+      "python_default": 0.15,
+      "yaml_value": 0.15,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "minimum_overwrite_keyframes",
+      "python_default": 20,
+      "yaml_value": 20,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_clamp_max",
+      "python_default": 4.0,
+      "yaml_value": 4.0,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_clamp_min",
+      "python_default": -4.0,
+      "yaml_value": -4.0,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_free_log_odds",
+      "python_default": -0.35,
+      "yaml_value": -0.35,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_free_threshold",
+      "python_default": -0.85,
+      "yaml_value": -0.85,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_height_m",
+      "python_default": 1.5,
+      "yaml_value": 1.5,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_x_m",
+      "python_default": 8.0,
+      "yaml_value": 8.0,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_y_m",
+      "python_default": 6.0,
+      "yaml_value": 6.0,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_height_m",
+      "python_default": 0.12,
+      "yaml_value": 0.12,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_x_m",
+      "python_default": -8.0,
+      "yaml_value": -8.0,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_y_m",
+      "python_default": -6.0,
+      "yaml_value": -6.0,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_occupied_log_odds",
+      "python_default": 0.75,
+      "yaml_value": 0.75,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_occupied_threshold",
+      "python_default": 0.62,
+      "yaml_value": 0.62,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_ray_stride",
+      "python_default": 1,
+      "yaml_value": 1,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_resolution_m",
+      "python_default": 0.1,
+      "yaml_value": 0.1,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "odom_frame",
+      "python_default": "odom",
+      "yaml_value": "odom",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_max_iterations",
+      "python_default": 100,
+      "yaml_value": 100,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_optimize_online",
       "python_default": false,
       "yaml_value": false,
       "configured_override": true,
       "consistent": true
+    },
+    {
+      "parameter": "pose_graph_robust_loss",
+      "python_default": "soft_l1",
+      "yaml_value": "soft_l1",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "profile_csv",
+      "python_default": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/slam_realtime/live_profile.csv",
+      "yaml_value": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/slam_realtime/live_profile.csv",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "profile_enabled",
+      "python_default": false,
+      "yaml_value": false,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "voxel_size_m",
+      "python_default": 0.12,
+      "yaml_value": 0.12,
+      "configured_override": true,
+      "consistent": true
     }
   ],
+  "critical_parameters": [
+    "lidar_frame",
+    "voxel_size_m",
+    "icp_max_correspondence_m",
+    "icp_iterations",
+    "icp_min_points",
+    "icp_min_inlier_ratio",
+    "icp_min_planar_condition_ratio",
+    "icp_min_normal_observability_ratio",
+    "map_voxel_size_m",
+    "keyframe_translation_m",
+    "keyframe_rotation_rad",
+    "loop_keyframe_voxel_size_m",
+    "enable_pose_graph",
+    "pose_graph_optimize_online",
+    "occupancy_resolution_m",
+    "occupancy_min_height_m",
+    "occupancy_max_height_m",
+    "occupancy_ray_stride",
+    "minimum_overwrite_keyframes",
+    "allow_legacy_pickle_keyframes",
+    "formal_map_directory",
+    "allow_formal_map_overwrite",
+    "profile_enabled",
+    "profile_csv"
+  ],
+  "declared_parameter_count": 55,
+  "config_only_parameters": [
+    "use_sim_time"
+  ],
+  "code_defaults_missing_from_config": [],
   "note": "This is a source/config static contract audit. A ROS parameter dump from a live node is still required for runtime evidence."
 }

@@ -1,0 +1,11 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-HISTORICAL-ACQUISITION-AUDIT-001",
+  "generated_at": "2026-11-29T09:14:15.335635+00:00",
+  "formal_keyframes": 152,
+  "keyframes_with_sensor_origin": 0,
+  "rosbag2_files_found": [],
+  "per_keyframe_tf_records_found": false,
+  "per_keyframe_mechanical_state_found": false,
+  "status": "BLOCKED_HISTORICAL_ACQUISITION_EVIDENCE_UNAVAILABLE",
+  "conclusion": "The repository does not contain per-keyframe rosbag2, acquisition-time TF, and mechanical-state records needed to reconstruct historical sensor origins."
+}

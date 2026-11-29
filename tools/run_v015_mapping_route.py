@@ -267,23 +267,36 @@ class RouteNode(Node):
             raise RuntimeError(f"SLAM reset failed: {future.result().message}")
         self.slam_history.clear()
 
-    def wait_sim_phase(self, duration, command, sample_callback=None):
+    def wait_sim_phase(
+        self,
+        duration,
+        command,
+        sample_callback=None,
+        watchdog_callback=None,
+    ):
         initial_stamp = stamp(self.latest["truth"])
         start = None
         wall_deadline = time.monotonic() + max(90.0, duration * 45.0 + 20.0)
         samples = []
         last_stamp = -math.inf
+        last_new_sample_wall = time.monotonic()
         while time.monotonic() < wall_deadline:
             self.publish(command)
             rclpy.spin_once(self, timeout_sec=0.02)
             current = stamp(self.latest["truth"])
             if current <= last_stamp + 1.0e-7:
+                if watchdog_callback is not None:
+                    watchdog_callback(
+                        time.monotonic() - last_new_sample_wall,
+                        current,
+                    )
                 continue
             if start is None:
                 if current <= initial_stamp + 1.0e-7:
                     continue
                 start = current
             last_stamp = current
+            last_new_sample_wall = time.monotonic()
             (
                 slam_position,
                 slam_quaternion,

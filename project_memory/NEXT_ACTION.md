@@ -1,22 +1,21 @@
 # Next Action
 
-The highest-priority task is `R1-HUMAN-REVIEW`.
+The highest-priority task is `R2-COORDINATE-REVIEW`.
 
-1. Review `docs/audit/HUMAN_REVIEW_REQUIRED.md`.
-2. Confirm the LiDAR/base coordinate derivation and the decision not to guess
-   missing origins for the historical 152 keyframes.
-3. Confirm SLAM time interpolation, TF stamp semantics, ICP quality thresholds
-   and the occupancy model.
-4. Approve a bounded low-speed simulation plan for stop confirmation, time
-   rollback, communication loss and queue fault injection.
-5. Only after that review, run a separately receipted controlled simulation.
-6. Do not execute a new long-distance motion route before safety approval.
-7. Do not merge `fix/v015.4-core-audit` to `main`; V015.4-R1 is not a stable
-   release.
+1. Review the actual ROS axes and the `base_link -> SLAM planar frame`
+   rotation in `docs/audit/R2_INDEPENDENT_REVIEW.md`.
+2. Approve or reject the proposed `R_slam_from_base`; do not infer it only from
+   current screenshots.
+3. Keep historical occupancy reconstruction blocked because the 152 formal
+   keyframes have no acquisition-time rosbag/TF/mechanical-state evidence.
+4. Review the safety watchdog and strict stop-evidence design.
+5. After human approval, run only a bounded controlled simulation for ROS
+   message/TF/safety regression. Long-distance motion remains prohibited.
+6. Do not merge `fix/v015.4-r2-validation` to `main`.
 
 Current evidence:
 
-- `docs/audit/V015_4_CODE_AUDIT.md`
-- `docs/audit/REMEDIATION_MATRIX.json`
-- `reports/V015_4_R1_REMEDIATION_REPORT.md`
-- `runs/v015_4_r1_static_validation/UNIT_TEST_RESULT.json`
+- `docs/audit/R2_INDEPENDENT_REVIEW.md`
+- `docs/audit/R2_VALIDATION_MATRIX.json`
+- `reports/V015_4_R2_VALIDATION_REPORT.md`
+- `runs/v015_4_r2_validation/TEST_RESULT.json`

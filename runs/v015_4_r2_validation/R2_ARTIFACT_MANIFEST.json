@@ -1,0 +1,355 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-ARTIFACT-MANIFEST-001",
+  "generated_at": "2026-11-29T09:19:09.862860+00:00",
+  "r1_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
+  "audit_baseline": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
+  "overall_status": "V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED",
+  "test_result": "runs/v015_4_r2_validation/TEST_RESULT.json",
+  "files": [
+    {
+      "path": ".github/workflows/v0154-core-audit.yml",
+      "size_bytes": 2247,
+      "sha256": "567f35070552915ebd7f631020ccd4fdb6fcb489f7a3b2821347daae09de09d5"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 1264,
+      "sha256": "5fc9ed4246050f7cf11db4d50d37a9dae626a8405207c4d412a33aabea9b1c06"
+    },
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 3806,
+      "sha256": "868be6f5506963eed21ea8374a109bc52d62b048f3733ea2987c0239799db25c"
+    },
+    {
+      "path": "BLOCKERS.md",
+      "size_bytes": 1606,
+      "sha256": "71f700a613157d58830c2e9f893a84ee2e8e61f094a1557eba8257a14c2af977"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size_bytes": 2595,
+      "sha256": "0defe6bc46c7a41697ae5be55df4be6e0e6e0e49fc8e9b7b706be019f9be8674"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2164,
+      "sha256": "6ccd98d58ab75f626c052013fcc9f2cc516ea6320cb451708e22be2798d3ceb1"
+    },
+    {
+      "path": "STATUS.json",
+      "size_bytes": 5466,
+      "sha256": "353bb874a9f37f659342830e386f500a6f86b6ff271ff6a6df9931a6dafd9db3"
+    },
+    {
+      "path": "TASKS.md",
+      "size_bytes": 4359,
+      "sha256": "73d312f7af65e779fe2a893519d163266ae179fa55d4c0ac1b10df9d572dab00"
+    },
+    {
+      "path": "TEST_MATRIX.json",
+      "size_bytes": 5272,
+      "sha256": "6cb58463f3ae5d0d6d101c6b431d8242ec02e18194c5b4b9ba483a6c2117648f"
+    },
+    {
+      "path": "docs/audit/HUMAN_REVIEW_REQUIRED.md",
+      "size_bytes": 3660,
+      "sha256": "0e6cc888b412581e5f59005b5e29986658198efb9a1e9735ef052010f0a3072b"
+    },
+    {
+      "path": "docs/audit/R2_INDEPENDENT_REVIEW.md",
+      "size_bytes": 6532,
+      "sha256": "55ed94d9b5805c539eaa5e904ca1a78be7ead892ed9845d6198cef20e7fd5f34"
+    },
+    {
+      "path": "docs/audit/R2_VALIDATION_MATRIX.json",
+      "size_bytes": 15568,
+      "sha256": "792f1a5a7dff66388f5a54df0eec958b7384cd082af6f8eaf05f9296f4941dce"
+    },
+    {
+      "path": "docs/audit/STUDENT_DEFENSE_QUESTIONS.md",
+      "size_bytes": 2536,
+      "sha256": "766788e1d8675d05ef6264b8efbb092c838d911b474520d8895e762092221037"
+    },
+    {
+      "path": "manifests/ROS_PARAMETER_DUMP.yaml",
+      "size_bytes": 1906,
+      "sha256": "b9183f85c5b255fc2da07722618cc8b822b92a0fe4dc50a6511057f188908696"
+    },
+    {
+      "path": "manifests/ROS_PARAMETER_SNAPSHOT.json",
+      "size_bytes": 8319,
+      "sha256": "3004525fe05802d50f3e779384ee06bd3453fab783861204260e2e0703e360fc"
+    },
+    {
+      "path": "manifests/SLAM_PARAMETER_AUDIT.json",
+      "size_bytes": 11968,
+      "sha256": "294b9c78f49ead6e6b63006f60bbce103035436d6553e20a16977322ed276959"
+    },
+    {
+      "path": "project_memory/CHECKPOINT.json",
+      "size_bytes": 1187,
+      "sha256": "9609b9cf564a248e63fd151d11e13f42a626e7490c2c43c0645f9686ae3f4345"
+    },
+    {
+      "path": "project_memory/CURRENT_STATE.json",
+      "size_bytes": 5817,
+      "sha256": "d04bc51e8c63cc10bd36dae9cd000cf0fd944a9d903f468936173c2eb3ab5a5c"
+    },
+    {
+      "path": "project_memory/DECISION_LOG.md",
+      "size_bytes": 4492,
+      "sha256": "203add83ded6ab5c437a81285be909a8b2dca04e4ccddd37937733ea676c9bff"
+    },
+    {
+      "path": "project_memory/DEVELOPMENT_HISTORY.md",
+      "size_bytes": 4755,
+      "sha256": "37e5a4c04dfca206577d59b9a8681308ce13ab3156d701daaf25f85ec6cf059b"
+    },
+    {
+      "path": "project_memory/KNOWN_ISSUES.md",
+      "size_bytes": 2791,
+      "sha256": "dd56873f6f4db613d6cbb05eb8a7c3dcea2e8e391e04c9f76334e89aac22a642"
+    },
+    {
+      "path": "project_memory/NEXT_ACTION.md",
+      "size_bytes": 904,
+      "sha256": "41d25a11daf66ddd39ce5d2f41016eb7f7e982d8aa6b854ab3a433ddb253d56e"
+    },
+    {
+      "path": "project_memory/TASK_QUEUE.json",
+      "size_bytes": 11307,
+      "sha256": "7358ac013ce38349848e7473f3286b1ebef8ce9ef4a1a45bbd2f48c0f30b4afa"
+    },
+    {
+      "path": "reports/V015_4_R2_VALIDATION_REPORT.md",
+      "size_bytes": 6417,
+      "sha256": "655bf9e460202cc72a6f5cf7b1463be097feeb50297a2ec34fa19628906f3faf"
+    },
+    {
+      "path": "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py",
+      "size_bytes": 59903,
+      "sha256": "8427254c7219d33725651d9df0a4dd5e6ff82626caaf3682ddd88b48fd475ce4"
+    },
+    {
+      "path": "ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py",
+      "size_bytes": 3455,
+      "sha256": "bfe2b98160195819445be518356df165bbbf1d17493137d7c12e3fe4ddf7432f"
+    },
+    {
+      "path": "ros2_ws/src/sentry_fusion/test/test_ros_image_messages.py",
+      "size_bytes": 809,
+      "sha256": "02621972deaea31dc16670e4cfdbd667407b0108c8cdb9aaf5643581f5acea82"
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/config/slam.yaml",
+      "size_bytes": 2361,
+      "sha256": "a4e15af08beacf38a9fd994c3805cba598551b77fa72236af7aecc2fb947c41a"
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+      "size_bytes": 95243,
+      "sha256": "a9696b34b2da1344f012169fe33e28c1700ba9b77283879a97c5f67a07da91ad"
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/test/test_map_persistence.py",
+      "size_bytes": 6789,
+      "sha256": "8f766acf10aab5eb6d2c4f606df413731ce236ce54c498b207069a8961741f93"
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/test/test_parameter_contract.py",
+      "size_bytes": 808,
+      "sha256": "21ca8d927f6464bf3612693eae6d33346221d6a949fa47118520eb7c45df250c"
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/test/test_preprocess_ros_messages.py",
+      "size_bytes": 1353,
+      "sha256": "4edc6d1dcb69ae9800ab06309b0d987e8d76eece4bec18bf25afa51e2797b98e"
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py",
+      "size_bytes": 4977,
+      "sha256": "0adc7fe2a3276756b032d0837dff74c6ef3c4269051305ca9d82ec437a8c7ab0"
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/test/test_slam_geometry.py",
+      "size_bytes": 10434,
+      "sha256": "28fcf79adf9352d80b83408c12a60b6a56604ac0b6743eb37936f56e5904668e"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/BUILD.log",
+      "size_bytes": 158,
+      "sha256": "53a81a766446259d53e91714769e56ca1fce12e6b32aa8a142e9c56958460873"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/BUILD_RESULT.json",
+      "size_bytes": 251,
+      "sha256": "df2afd47369911ad1b381e5a82e5f3748e92b1174fdc395a8877998555b4bf33"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/COMPARISON_BASELINE.json",
+      "size_bytes": 205,
+      "sha256": "252367d900a367c1aedb27c54a57c2bf9ca03c60894daa934cdf1d49715f6072"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/COMPARISON_R1.json",
+      "size_bytes": 205,
+      "sha256": "e3321af4d6ddcacd0b0b00f27a1e710225bc2551b1626b7ce36cef608bcba41b"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/COMPARISON_R1.npz",
+      "size_bytes": 12167,
+      "sha256": "4e2e9b3e253b9e05315222cc715f252f1d2a1c8c5b6905c1e577bab0928fe3da"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/COMPARISON_RESULT.json",
+      "size_bytes": 1006,
+      "sha256": "bb0579e9e41c5e1d9e8e7c9d92a4ed1c2fb1d61d4f21f682cdf32e6f95a83f6a"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/COORDINATE_CONTRACT_AUDIT.json",
+      "size_bytes": 1284,
+      "sha256": "c492a875917f9f8d83020a85969b7a2895b12dbbed33504e4d622710fe0696e6"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/FORMAL_MAP_HASH_CHECK.txt",
+      "size_bytes": 916,
+      "sha256": "911f93265a2f45c007cf1dfcfb61b2014ada4fe0e263bd3800b9d2b89bfab518"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/HISTORICAL_ACQUISITION_EVIDENCE_AUDIT.json",
+      "size_bytes": 549,
+      "sha256": "ee51624145e8734df7e4f9b936965c48faa3d58cd12172b2d7344c4399bfcb48"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/LARGE_FILE_AUDIT_R2.json",
+      "size_bytes": 181,
+      "sha256": "59d6f5ff74f24fd8d7abaac687c37716b0681652606609deb67c960f641a3dec"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json",
+      "size_bytes": 1887,
+      "sha256": "a6b23f80fcf870d0bd8f99ba86cf9bf02ad45e325da1e36e5741ddf429bbcf31"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/ROS_MESSAGE_SMOKE.txt",
+      "size_bytes": 23,
+      "sha256": "a046cd93cc4ba89f4e83e02dd1115f2ecdc814243379ad9a74e66084109738dd"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/SECRET_SCAN_R2.json",
+      "size_bytes": 337,
+      "sha256": "18c1b6d7393cf0ffc2a3674f7bc34b8cefba30541563ced9743d5f6f057aa1fd"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/STOP_CONFIRMATION_NO_TOPICS.json",
+      "size_bytes": 340,
+      "sha256": "aa174460694c9541c12c90566146e0630b17f2539b7f1ebd520971eb3af0a20d"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/TEST_RESULT.json",
+      "size_bytes": 292,
+      "sha256": "6788727af8c0b81031226e5d0147ada7f6809a04d86a0a5aca3eb42a80e1d9aa"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/TIME_SOURCE_AUDIT.json",
+      "size_bytes": 608,
+      "sha256": "f4f7d4decd3e5910434fff4a56c69f1d370a25dde02521c3b434eaf9146084bb"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/comparison_input.npz",
+      "size_bytes": 116858,
+      "sha256": "f02d6f1f85e4c2d25524250b5ef33fdda2b1fca26d515fd1c490a081a47c666b"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/pytest.txt",
+      "size_bytes": 297,
+      "sha256": "a71e453ebfa03ba2f1ae78db2593844bc51ed55ee040a4da5db0d5d24a670da9"
+    },
+    {
+      "path": "runs/v015_4_r2_validation/pytest.xml",
+      "size_bytes": 8498,
+      "sha256": "150f9f3395bc9b31876873f88acc89af31d8d842e69638cfd11b9e4de44afe57"
+    },
+    {
+      "path": "scripts/audit_slam_parameters.py",
+      "size_bytes": 4960,
+      "sha256": "f9ca98ae8e08a25610186d40a11e43eb5519ec83011ff54fd156d3ecbd942186"
+    },
+    {
+      "path": "scripts/capture_runtime_parameters.sh",
+      "size_bytes": 4084,
+      "sha256": "a54eaadf8ef3d063420d50c3e9dc2d65e3feb61e8e9779231369a25c88596131"
+    },
+    {
+      "path": "scripts/run_occupancy_comparison_arm.py",
+      "size_bytes": 2645,
+      "sha256": "f51d06289790af4acec2bb3a77e8fe3c0ee1253090d9de8f583c06682a7f44bd"
+    },
+    {
+      "path": "tests/ros_message/ros_message_smoke.py",
+      "size_bytes": 1321,
+      "sha256": "7ccc97ea74b7b102ce262c9585bf8ecf099a9d7fb63dd648733af2a6cadf428c"
+    },
+    {
+      "path": "tests/test_coordinate_contract.py",
+      "size_bytes": 703,
+      "sha256": "e3194c8c6996a0bea77e44398a35a6c76a6621782191a46589e42d6426d946b0"
+    },
+    {
+      "path": "tests/test_motion_stop_guard.py",
+      "size_bytes": 2845,
+      "sha256": "b1bc50ef3e84a3ac654b3e4a7e57228fe8c884fb57711fa151624d920b9f2896"
+    },
+    {
+      "path": "tests/test_ros_message_evidence.py",
+      "size_bytes": 1466,
+      "sha256": "8abdd601349a19af9798952008bca6048965648367a1a52d922b3e4039705f90"
+    },
+    {
+      "path": "tests/test_safety_state_machine.py",
+      "size_bytes": 3597,
+      "sha256": "c95ae89fa06a1eec778469f31a0d4c6ef452c17779a51431dbfd7d5492bf7bb1"
+    },
+    {
+      "path": "tools/audit_coordinate_contract.py",
+      "size_bytes": 3897,
+      "sha256": "521494850a3531595dcea5561548df0f29c0f0190957239996b4fdccd35c8e97"
+    },
+    {
+      "path": "tools/confirm_motion_stop.py",
+      "size_bytes": 3835,
+      "sha256": "a659b5d50f02c1c45b8f1a77ac965c18d6335ac795d5f738b4aa6072bcce2eac"
+    },
+    {
+      "path": "tools/motion_stop_guard.py",
+      "size_bytes": 4203,
+      "sha256": "43bc833cffc79836ebc7b121eaa36138c30d454576a0648293e5854821dcb64b"
+    },
+    {
+      "path": "tools/ros_message_evidence.py",
+      "size_bytes": 2049,
+      "sha256": "9d9d9712699c689e73ab476f259bb135a6ab06313e21822df9032fa68cf62e2a"
+    },
+    {
+      "path": "tools/run_r2_ros_fault_injection.py",
+      "size_bytes": 5589,
+      "sha256": "2557681e898741ce7ac4603496315ba32c3d422bec23f4d82be71b6a8e4937ed"
+    },
+    {
+      "path": "tools/run_v015_4_multiregion_mapping.py",
+      "size_bytes": 14005,
+      "sha256": "be06f9b227cea55017adcc8005db9b00243f2fb814ab89b830c795b13ace9149"
+    },
+    {
+      "path": "tools/run_v015_mapping_route.py",
+      "size_bytes": 28251,
+      "sha256": "d1d8a9bb102cae1d05667673875a447515a9da30b0b91f838ddd1e073443f7bc"
+    },
+    {
+      "path": "tools/safety_state_machine.py",
+      "size_bytes": 7312,
+      "sha256": "c397fe60ace0df71a060239ccf8063c87f7aade2f9789cd651234cf1f2dd9823"
+    }
+  ]
+}

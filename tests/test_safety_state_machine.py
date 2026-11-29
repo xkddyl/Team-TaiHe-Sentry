@@ -94,3 +94,31 @@ def test_communication_abnormal_exit_and_start_stop_are_idempotent():
     assert machine.observe(
         observation(3.0, abnormal=True)
     ).reason == "ABNORMAL_PROCESS_EXIT"
+
+
+def test_watchdog_aborts_when_trajectory_stream_stops():
+    machine = SafetyStateMachine(LIMITS)
+    machine.start()
+    fresh = machine.watchdog(10.2, 10.0)
+    assert fresh.action == "CONTINUE"
+    stale = machine.watchdog(10.6, 10.0)
+    assert stale.action == "PUBLISH_ZERO_AND_ABORT"
+    assert stale.reason == "TRAJECTORY_STREAM_STALE"
+
+
+def test_stale_control_status_causes_fault_stop():
+    machine = SafetyStateMachine(LIMITS)
+    machine.start()
+    decision = machine.observe(
+        SafetyObservation(
+            sim_time_s=1.0,
+            x_m=4.0,
+            y_m=-1.0,
+            planar_speed_m_s=0.3,
+            command_age_s=0.0,
+            wheel_targets=(1.0, 1.0, 1.0, 1.0),
+            control_status_age_s=0.6,
+        )
+    )
+    assert decision.action == "PUBLISH_ZERO_AND_ABORT"
+    assert decision.reason == "CONTROL_STATUS_STALE"

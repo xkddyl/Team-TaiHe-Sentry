@@ -1,0 +1,303 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-VALIDATION-MATRIX-001",
+  "version": "V015.4-R2",
+  "branch": "fix/v015.4-r2-validation",
+  "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
+  "r1_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
+  "overall_status": "V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED",
+  "test_receipt": "runs/v015_4_r2_validation/TEST_RESULT.json",
+  "build_receipt": "runs/v015_4_r2_validation/BUILD_RESULT.json",
+  "parameter_receipt": "manifests/ROS_PARAMETER_SNAPSHOT.json",
+  "items": [
+    {
+      "audit_id": "AUDIT-C01",
+      "closed": false,
+      "status": "FAIL_COORDINATE_FRAME_MISMATCH_BLOCKED",
+      "source_files": [
+        "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
+      ],
+      "key_lines": {
+        "preprocess.py": "77-127, 221-310",
+        "slam_node.py": "491, 879, 1470, 1684-1785"
+      },
+      "verified_code": "在线关键帧保存 LiDAR 测量时刻的 base_link<-mid360_link 平移；历史缺失原点时跳过。",
+      "independent_finding": "物理 base_link 的局部 -Y 经真实四元数映射到世界 +Z，但 SLAM 直接把 base-frame 点用绕世界 Z 的 X-Y 平面位姿转换，未执行 base->SLAM 固定旋转。",
+      "evidence": [
+        "runs/v015_4_r2_validation/COORDINATE_CONTRACT_AUDIT.json",
+        "runs/v015_4_r2_validation/HISTORICAL_ACQUISITION_EVIDENCE_AUDIT.json",
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py",
+        "ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py"
+      ],
+      "counterexample": "姿态四元数 [0.0009222328662872314,0.709159255027771,-0.7050467729568481,-0.0012169883120805025] 将局部 -Y 映射为世界 [0.000408,-0.005816,0.999983]，但 152 帧历史位姿仍为 Z-yaw X-Y 平面形式。",
+      "remaining": "必须人工确认 base->SLAM 坐标变换；历史 152 帧无 rosbag2、采集时 TF 或机械状态，禁止补猜。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C02",
+      "closed": true,
+      "status": "PASS",
+      "source_files": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "ros2_ws/src/sentry_slam/config/slam.yaml",
+        "scripts/audit_slam_parameters.py"
+      ],
+      "key_lines": {
+        "slam_node.py": "574-676",
+        "slam.yaml": "1-73",
+        "audit_slam_parameters.py": "19-130"
+      },
+      "verified_code": "55 个非动态源码默认值与 YAML 对齐；唯一配置专属项 use_sim_time 明确列出。",
+      "independent_finding": "R1 仍遗漏 profile_enabled 默认值为 true、YAML 未覆盖的问题；R2 已改为 false 并纳入审计。",
+      "evidence": [
+        "manifests/SLAM_PARAMETER_AUDIT.json",
+        "manifests/ROS_PARAMETER_SNAPSHOT.json",
+        "ros2_ws/src/sentry_slam/test/test_parameter_contract.py"
+      ],
+      "counterexample": "R1 注释声称 53 项一致，但该集合没有覆盖全部代码默认值；R2 扩展到全部声明参数。",
+      "remaining": "历史 3.07x 实验仍缺少有效配置快照，不重写历史结果。",
+      "human_review": "NOT_REQUIRED_FOR_CONFIG_CONTRACT"
+    },
+    {
+      "audit_id": "AUDIT-C03",
+      "closed": true,
+      "status": "PASS_WITH_LIMITS",
+      "source_files": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py"
+      ],
+      "key_lines": {
+        "slam_node.py": "275-349, 691-837"
+      },
+      "verified_code": "实际 Odometry/IMU 回调测试覆盖重复、回拨、历史清除、IMU yaw 重置；插值超间隙不外推。",
+      "independent_finding": "R1 回拨 IMU 只清历史，未重置 yaw；R2 已修复并加消息级反例。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py",
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+      ],
+      "counterexample": "先积分 IMU yaw 后再回拨时间戳，旧实现保留旧 yaw；R2 消息级测试断言归零。",
+      "remaining": "未做 Isaac 全链路时钟与传感器掉线运行测试；禁止宣称 deskew。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C04",
+      "closed": false,
+      "status": "BLOCKED_COORDINATE_AXIS_REVIEW",
+      "source_files": [
+        "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py",
+        "config/swerve_geometry.json"
+      ],
+      "key_lines": {
+        "preprocess.py": "77-127, 221-310"
+      },
+      "verified_code": "地面过滤方向、绝对阈值、自车过滤状态已显式；ROS PointCloud2 消息级测试确认局部 +Y 方向被地面过滤。",
+      "independent_finding": "物理轴约 -Y up，但预处理后点云被 SLAM 当作 Z-up X-Y 平面输入；即使 ground_y_threshold 在其局部语义内正确，完整地图坐标仍不一致。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/test/test_preprocess_helpers.py",
+        "ros2_ws/src/sentry_slam/test/test_preprocess_ros_messages.py",
+        "runs/v015_4_r2_validation/COORDINATE_CONTRACT_AUDIT.json"
+      ],
+      "counterexample": "地图 z 极差约 4.25 m，而 y 极差约 0.58 m；现有占据高度带却直接使用 z，显示高度轴与最终点云轴不一致。",
+      "remaining": "完整机械包络、局部 up 轴和 base->SLAM 变换需人工审核。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C05",
+      "closed": false,
+      "status": "PASS_WITH_LIMITS_REPEATED_STRUCTURE_UNRESOLVED",
+      "source_files": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
+      ],
+      "key_lines": {
+        "slam_node.py": "350-407, 839-926, 1739-1778"
+      },
+      "verified_code": "新增法向可观测比，纯平面点云由 ACCEPTED 变为 REJECTED；已知平移误差收紧至 1e-6 m。",
+      "independent_finding": "R1 的 planar condition ratio 只检查前两个特征值，完美平面仍能通过；该反例已补。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+      ],
+      "counterexample": "共面三维点云协方差最小特征值为零，R1 质量函数仍返回 ACCEPTED。",
+      "remaining": "重复结构/错误对应与全局位姿正确性仍无证明；icp_correction_trust=0.05 仍需人工数学模型复核。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C06",
+      "closed": false,
+      "status": "PASS_WITH_LIMITS_NO_NEW_SAME_SOURCE_RUN",
+      "source_files": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "scripts/run_occupancy_comparison_arm.py"
+      ],
+      "key_lines": {
+        "slam_node.py": "1275-1450, 2099-2385"
+      },
+      "verified_code": "同输入在线/历史积分单元测试通过；关键帧扫描使用安全连续 NPZ。",
+      "independent_finding": "历史正式链条仍使用过滤后降采样关键帧，不能与在线全扫描严格相等。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py",
+        "runs/v015_4_r2_validation/COMPARISON_RESULT.json"
+      ],
+      "counterexample": "同一合成射线集合在基线 28111f4 与 R1 7c8c33a 上输出完全一致；没有观察到算法差异。",
+      "remaining": "未执行新的 Isaac 同源采集；信息损失量不可测。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C07",
+      "closed": false,
+      "status": "PASS_WITH_LIMITS_ACQUISITION_TIME_NOT_PROVEN",
+      "source_files": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/tf_timestamp_bridge.py"
+      ],
+      "key_lines": {
+        "tf_timestamp_bridge.py": "24-77, 154-239, 319-359"
+      },
+      "verified_code": "真实 ROS TFMessage 测试确认非零 stamp 保留、缺失 stamp 只在接收时钟补齐、超 skew 拒绝、epoch 回拨检测。",
+      "independent_finding": "源仓库没有 /tf_isaac_raw Python producer、逐关键帧 rosbag2 或独立 Ground Truth 采集时间证据。",
+      "evidence": [
+        "ros2_ws/src/sentry_fusion/test/test_tf_timestamp_bridge.py",
+        "runs/v015_4_r2_validation/TIME_SOURCE_AUDIT.json",
+        "runs/v015_4_r2_validation/HISTORICAL_ACQUISITION_EVIDENCE_AUDIT.json"
+      ],
+      "counterexample": "缺失 stamp 以 clock 补齐时质量字段是 RESTAMPED_MISSING_AT_RECEIPT，不能解释成测量时刻同步。",
+      "remaining": "需要原始 producer、rosbag2 和独立 Ground Truth 时间审计。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C08",
+      "closed": true,
+      "status": "PASS_WITH_LIMITS",
+      "source_files": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py"
+      ],
+      "key_lines": {
+        "fusion_node.py": "120-141, 661-768"
+      },
+      "verified_code": "图像、CameraInfo、点云驱逐分别计数；时间拒绝、TF 放弃和队列轮换均有独立统计；失败回调不放回队首。",
+      "independent_finding": "单位测试确认 deque 有界驱逐；未发现静默无计数 deque 丢弃路径，但真实积压行为未运行。",
+      "evidence": [
+        "ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py",
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py"
+      ],
+      "counterexample": "maxlen 满时 bounded_append 返回 True，调用方递增对应 dropped 计数。",
+      "remaining": "完整 Fusion 积压/队首重试运行 NOT_TESTED。",
+      "human_review": "NOT_REQUIRED_FOR_BOUNDED_QUEUE_MECHANISM"
+    },
+    {
+      "audit_id": "AUDIT-C09",
+      "closed": true,
+      "status": "PASS_WITH_LIMITS",
+      "source_files": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py"
+      ],
+      "key_lines": {
+        "fusion_node.py": "72-118, 851-1148"
+      },
+      "verified_code": "真实 sensor_msgs/Image 行填充测试通过；mono8、RGB、RGBA、BGRA 统一为 BGR，短数据/未知编码拒绝。",
+      "independent_finding": "R1 的 image_array 支持 mono8，但 process_cloud 随后访问 shape[2]，会在完整 Fusion 中崩溃；R2 已增加 image_bgr 并修复消费者。",
+      "evidence": [
+        "ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py",
+        "ros2_ws/src/sentry_fusion/test/test_ros_image_messages.py"
+      ],
+      "counterexample": "mono8 的 image_array 为二维数组，旧 process_cloud 的 pixels.shape[2] 触发 IndexError。",
+      "remaining": "仅 8-bit 编码支持；完整相机运行未重测。",
+      "human_review": "NOT_REQUIRED_FOR_IMAGE_LAYOUT"
+    },
+    {
+      "audit_id": "AUDIT-C10",
+      "closed": true,
+      "status": "PASS_WITH_LIMITS_OFFLINE_ONLY",
+      "source_files": [
+        "tools/safety_state_machine.py",
+        "tools/run_v015_mapping_route.py",
+        "tools/run_v015_4_multiregion_mapping.py"
+      ],
+      "key_lines": {
+        "safety_state_machine.py": "102-224",
+        "run_v015_mapping_route.py": "270-342",
+        "run_v015_4_multiregion_mapping.py": "150-215"
+      },
+      "verified_code": "轨迹停止、控制状态陈旧、通信失败、异常退出、指令超时都会触发零速度和 abort；watchdog 不依赖下一条正常轨迹消息。",
+      "independent_finding": "R1 的安全回调只在新 truth 样本出现时运行，truth 完全停止不会触发；R2 加入 wall-clock watchdog。",
+      "evidence": [
+        "tools/run_r2_ros_fault_injection.py",
+        "runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json",
+        "tests/test_safety_state_machine.py"
+      ],
+      "counterexample": "10.0 s 最后观测后到 10.6 s 无新消息，watchdog 返回 TRAJECTORY_STREAM_STALE。",
+      "remaining": "受控 Isaac 故障注入与真实停车仍需人工安全批准。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C11",
+      "closed": true,
+      "status": "PASS_WITH_LIMITS_OFFLINE_ONLY",
+      "source_files": [
+        "tools/motion_stop_guard.py",
+        "tools/ros_message_evidence.py",
+        "tools/confirm_motion_stop.py",
+        "tools/v015_3_manager.sh"
+      ],
+      "key_lines": {
+        "motion_stop_guard.py": "9-109",
+        "ros_message_evidence.py": "10-60",
+        "confirm_motion_stop.py": "32-120"
+      },
+      "verified_code": "停止证据要求四轮名称齐全、target 与 actual 都归零、GT 与 PhysX 速度均低于门限、控制状态与 PhysX 时间戳新鲜。",
+      "independent_finding": "R1 只读取 Ground Truth，PhysX 消息未参与门禁，且可重复采样陈旧控制状态；R2 已修复并加入负例。",
+      "evidence": [
+        "runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json",
+        "runs/v015_4_r2_validation/STOP_CONFIRMATION_NO_TOPICS.json",
+        "tests/test_motion_stop_guard.py"
+      ],
+      "counterexample": "控制状态停在 t=0.0、机械真值为 t=1.0 时，R1 可能继续使用零轮目标；R2 返回 CONTROL_STATUS_STALE。",
+      "remaining": "真实 PhysX 停车尚未执行，控制状态与真实物理停车仍需人工审核。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C12",
+      "closed": true,
+      "status": "PASS_WITH_LIMITS",
+      "source_files": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "tools/migrate_keyframe_scans_v2.py"
+      ],
+      "key_lines": {
+        "slam_node.py": "155-245, 412-488, 2099-2385"
+      },
+      "verified_code": "目录 renameat2 原子交换、manifest schema/path/size/hash 校验、正式地图写保护、实际候选地图保存/加载、损坏拒绝和 legacy 安全 NPZ 迁移均验证。",
+      "independent_finding": "R1 先 rename 旧目录再 rename 新目录，进程在两步间退出会导致正式目标路径缺失；R2 改为同一文件系统目录原子交换。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/test/test_map_persistence.py",
+        "ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py",
+        "runs/v015_4_r1_static_validation/MAP_MIGRATION_RESULT.json",
+        "runs/v015_4_r2_validation/FORMAL_MAP_HASH_CHECK.txt"
+      ],
+      "counterexample": "子进程在 exchange 后立即 os._exit(0)，新目标完整存在，旧版本留在 staging 路径。",
+      "remaining": "正式地图仍为 legacy object-array，只有人工批准的迁移才能提升为新正式地图。",
+      "human_review": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "audit_id": "AUDIT-C13",
+      "closed": true,
+      "status": "PASS_WITH_LIMITS",
+      "source_files": [
+        "tools/run_provenance.py",
+        "tools/run_v015_4_multiregion_mapping.py",
+        "tools/run_v015_4_timeout_stop.py"
+      ],
+      "key_lines": {
+        "run_provenance.py": "71-145",
+        "run_v015_4_multiregion_mapping.py": "46-105"
+      },
+      "verified_code": "唯一 run_id、源码/config/场景/标定/评价脚本哈希、参数快照、不可覆盖 RESULT 和 latest 指针已验证。",
+      "independent_finding": "R1 timeout 实验记录依赖较少；R2 mapping artifact 清单补充场景、相机内参、OpenCalib外参和评价脚本。",
+      "evidence": [
+        "tests/test_run_provenance.py",
+        "tools/run_provenance.py"
+      ],
+      "counterexample": "重复 finish_run 同一会话抛 FileExistsError；不同 run_id 写独立结果。",
+      "remaining": "本轮没有启动新的长时实验；已有历史 RESULT 未改写。",
+      "human_review": "NOT_REQUIRED_FOR_TRACEABILITY_MECHANISM"
+    }
+  ]
+}

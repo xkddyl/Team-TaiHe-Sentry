@@ -1,0 +1,10 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-UNIT-INTEGRATION-RESULT-001",
+  "generated_at": "2026-11-29T09:18:50.014377+00:00",
+  "status": "PASS",
+  "tests": 59,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "Pure logic and actual ROS message/callback integration; no Isaac motion."
+}

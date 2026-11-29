@@ -1,11 +1,13 @@
 import hashlib
 import json
-import os
+import subprocess
+import sys
 
 import numpy as np
 import pytest
 
 from sentry_slam.slam_node import (
+    exchange_directories,
     formal_map_write_allowed,
     load_contiguous_keyframe_scans,
     promote_staged_directory,
@@ -95,18 +97,11 @@ def test_staged_directory_promotion_rolls_back_on_commit_failure(
     staging = tmp_path / ".map.staging"
     staging.mkdir()
     (staging / "new.txt").write_text("new\n", encoding="utf-8")
-    real_replace = os.replace
-    calls = 0
-
-    def failing_replace(source, destination):
-        nonlocal calls
-        calls += 1
-        if calls == 2:
-            raise OSError("injected directory commit failure")
-        return real_replace(source, destination)
-
     monkeypatch.setattr(
-        "sentry_slam.slam_node.os.replace", failing_replace
+        "sentry_slam.slam_node.exchange_directories",
+        lambda *_args: (_ for _ in ()).throw(
+            OSError("injected directory commit failure")
+        ),
     )
     try:
         promote_staged_directory(staging, target)
@@ -116,6 +111,65 @@ def test_staged_directory_promotion_rolls_back_on_commit_failure(
         raise AssertionError("promotion failure must propagate")
     assert (target / "old.txt").read_text(encoding="utf-8") == "old\n"
     assert not (target / "new.txt").exists()
+
+
+def test_directory_exchange_is_atomically_observable(tmp_path):
+    target = tmp_path / "map"
+    target.mkdir()
+    (target / "generation.txt").write_text("old\n", encoding="utf-8")
+    staging = tmp_path / ".map.staging"
+    staging.mkdir()
+    (staging / "generation.txt").write_text("new\n", encoding="utf-8")
+    exchange_directories(staging, target)
+    assert (target / "generation.txt").read_text(encoding="utf-8") == "new\n"
+    assert (staging / "generation.txt").read_text(encoding="utf-8") == "old\n"
+    assert not (target / "temporary").exists()
+
+
+def test_abrupt_exit_after_exchange_leaves_complete_new_map(tmp_path):
+    target = tmp_path / "map"
+    target.mkdir()
+    (target / "generation.txt").write_text("old\n", encoding="utf-8")
+    staging = tmp_path / ".map.staging"
+    staging.mkdir()
+    (staging / "generation.txt").write_text("new\n", encoding="utf-8")
+    script = (
+        "import os,sys;"
+        "from sentry_slam.slam_node import exchange_directories;"
+        "exchange_directories(sys.argv[1],sys.argv[2]);"
+        "os._exit(0)"
+    )
+    completed = subprocess.run(
+        [sys.executable, "-c", script, str(staging), str(target)],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert (target / "generation.txt").read_text(encoding="utf-8") == "new\n"
+    assert (staging / "generation.txt").read_text(encoding="utf-8") == "old\n"
+
+
+def test_invalid_manifest_and_unsafe_paths_are_rejected(tmp_path):
+    (tmp_path / "map_manifest.json").write_text("{", encoding="utf-8")
+    assert verify_map_manifest(tmp_path)["status"] == "INVALID_MANIFEST"
+    manifest = {
+        "schema": "TAIHE-SENTRY-MAP-MANIFEST-002",
+        "complete_file_set": True,
+        "files": [
+            {
+                "path": "../escape",
+                "size_bytes": 0,
+                "sha256": "0" * 64,
+            }
+        ],
+    }
+    (tmp_path / "map_manifest.json").write_text(
+        json.dumps(manifest), encoding="utf-8"
+    )
+    result = verify_map_manifest(tmp_path)
+    assert result["status"] == "INVALID_MANIFEST"
+    assert "escapes" in result["error"]
 
 
 def test_formal_map_writes_require_explicit_override():

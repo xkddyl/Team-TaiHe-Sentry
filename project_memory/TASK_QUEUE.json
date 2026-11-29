@@ -1,8 +1,11 @@
 {
   "schema": "TAIHE-SENTRY-V0154-TASK-QUEUE-001",
-  "version": "V015.4-R1",
+  "version": "V015.4-R2",
   "generated_at": "2026-11-28T16:26:59.971051+00:00",
   "priority_order": [
+    "R2-COORDINATE-REVIEW",
+    "R2-CONTROLLED-ROS-SAFETY",
+    "R2-REPEATED-STRUCTURE-ICP",
     "R1-HUMAN-REVIEW",
     "R1-C01",
     "R1-C03",
@@ -26,6 +29,43 @@
     "V4-10",
     "V4-11",
     "V4-12"
+  ],
+  "validation_tasks": [
+    {
+      "id": "R2-COORDINATE-REVIEW",
+      "priority": "P0",
+      "status": "BLOCKED_PENDING_HUMAN_REVIEW",
+      "title": "base_link 到 SLAM 平面坐标变换",
+      "evidence": "runs/v015_4_r2_validation/COORDINATE_CONTRACT_AUDIT.json"
+    },
+    {
+      "id": "R2-CONTROLLED-ROS-SAFETY",
+      "priority": "P0",
+      "status": "NOT_TESTED_PENDING_SAFETY_APPROVAL",
+      "title": "受控 Isaac 安全故障注入与真实停车确认",
+      "evidence": "runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json"
+    },
+    {
+      "id": "R2-REPEATED-STRUCTURE-ICP",
+      "priority": "P0",
+      "status": "PENDING_HUMAN_REVIEW",
+      "title": "重复结构与错误对应 ICP 验证",
+      "evidence": "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+    },
+    {
+      "id": "R2-MESSAGE-INTEGRATION",
+      "priority": "P1",
+      "status": "LOCAL_PASS",
+      "title": "真实 ROS 消息级回归",
+      "evidence": "runs/v015_4_r2_validation/TEST_RESULT.json"
+    },
+    {
+      "id": "R2-MAP-TRANSACTION",
+      "priority": "P0",
+      "status": "PASS_WITH_LIMITS",
+      "title": "地图原子交换与故障路径",
+      "evidence": "ros2_ws/src/sentry_slam/test/test_map_persistence.py"
+    }
   ],
   "remediation_tasks": [
     {

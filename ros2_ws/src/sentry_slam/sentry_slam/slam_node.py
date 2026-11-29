@@ -8,6 +8,8 @@ not claim point-wise deskew or a tightly coupled Point-LIO implementation.
 from __future__ import annotations
 
 import csv
+import ctypes
+import errno
 import hashlib
 import json
 import math
@@ -157,29 +159,93 @@ def verify_map_manifest(directory):
             "status": "LEGACY_WITHOUT_MANIFEST",
             "missing": [],
             "hash_mismatches": [],
+            "size_mismatches": [],
+            "unexpected": [],
         }
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, TypeError) as exc:
         return {
             "status": "INVALID_MANIFEST",
             "error": str(exc),
             "missing": [],
             "hash_mismatches": [],
+            "unexpected": [],
+            "size_mismatches": [],
+        }
+    supported_schemas = {
+        "TAIHE-SENTRY-MAP-MANIFEST-001",
+        "TAIHE-SENTRY-MAP-MANIFEST-002",
+    }
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("schema") not in supported_schemas
+        or not isinstance(manifest.get("files"), list)
+    ):
+        return {
+            "status": "INVALID_MANIFEST",
+            "error": "unsupported or malformed manifest schema",
+            "missing": [],
+            "hash_mismatches": [],
+            "unexpected": [],
+            "size_mismatches": [],
         }
     listed = {
         str(row.get("path", ""))
         for row in manifest.get("files", [])
-        if row.get("path")
+        if isinstance(row, dict) and row.get("path")
     }
     missing = []
     mismatches = []
+    size_mismatches = []
+    directory_resolved = directory.resolve()
     for row in manifest.get("files", []):
-        path = directory / row["path"]
+        if not isinstance(row, dict):
+            return {
+                "status": "INVALID_MANIFEST",
+                "error": "manifest file entries must be objects",
+                "missing": [],
+                "hash_mismatches": [],
+                "unexpected": [],
+                "size_mismatches": [],
+            }
+        relative = str(row.get("path", ""))
+        expected_hash = str(row.get("sha256", ""))
+        expected_size = row.get("size_bytes")
+        candidate = (directory / relative).resolve()
+        try:
+            candidate.relative_to(directory_resolved)
+        except ValueError:
+            return {
+                "status": "INVALID_MANIFEST",
+                "error": f"manifest path escapes map directory: {relative}",
+                "missing": [],
+                "hash_mismatches": [],
+                "unexpected": [],
+                "size_mismatches": [],
+            }
+        if (
+            not relative
+            or len(expected_hash) != 64
+            or not isinstance(expected_size, int)
+            or expected_size < 0
+        ):
+            return {
+                "status": "INVALID_MANIFEST",
+                "error": f"invalid manifest row: {relative}",
+                "missing": [],
+                "hash_mismatches": [],
+                "unexpected": [],
+                "size_mismatches": [],
+            }
+        path = directory / relative
         if not path.is_file():
-            missing.append(row["path"])
-        elif sha256_file(path) != row["sha256"]:
-            mismatches.append(row["path"])
+            missing.append(relative)
+            continue
+        if path.stat().st_size != expected_size:
+            size_mismatches.append(relative)
+        if sha256_file(path) != expected_hash:
+            mismatches.append(relative)
     unexpected = sorted(
         str(path.relative_to(directory))
         for path in directory.rglob("*")
@@ -190,11 +256,17 @@ def verify_map_manifest(directory):
     return {
         "status": (
             "PASS"
-            if not missing and not mismatches and not unexpected
+            if (
+                not missing
+                and not mismatches
+                and not unexpected
+                and not size_mismatches
+            )
             else "FAIL"
         ),
         "missing": missing,
         "hash_mismatches": mismatches,
+        "size_mismatches": size_mismatches,
         "unexpected": unexpected,
         "manifest": manifest,
     }
@@ -283,6 +355,7 @@ def assess_registration_quality(
     minimum_correspondences,
     minimum_inlier_ratio,
     minimum_planar_condition_ratio,
+    minimum_normal_observability_ratio=0.0,
 ):
     """Measure correspondence support and geometric observability.
 
@@ -299,6 +372,7 @@ def assess_registration_quality(
     inlier_ratio = float(inlier_count) / max(1, len(source_world))
     eigenvalues = []
     condition_ratio = 0.0
+    normal_observability_ratio = 0.0
     points = source_world[valid]
     if len(points) >= 3:
         centered = points - points.mean(axis=0)
@@ -307,49 +381,79 @@ def assess_registration_quality(
         largest = float(eigenvalues[0])
         if largest > 0.0:
             condition_ratio = float(eigenvalues[1] / largest)
+            normal_observability_ratio = float(eigenvalues[2] / largest)
     accepted = (
         inlier_count >= int(minimum_correspondences)
         and inlier_ratio >= float(minimum_inlier_ratio)
         and condition_ratio >= float(minimum_planar_condition_ratio)
+        and normal_observability_ratio
+        >= float(minimum_normal_observability_ratio)
     )
     return {
         "status": "ACCEPTED" if accepted else "REJECTED",
         "correspondences": inlier_count,
         "inlier_ratio": inlier_ratio,
         "planar_condition_ratio": condition_ratio,
+        "normal_observability_ratio": normal_observability_ratio,
         "eigenvalues_desc": [float(value) for value in eigenvalues],
         "minimum_correspondences": int(minimum_correspondences),
         "minimum_inlier_ratio": float(minimum_inlier_ratio),
         "minimum_planar_condition_ratio": float(
             minimum_planar_condition_ratio
         ),
+        "minimum_normal_observability_ratio": float(
+            minimum_normal_observability_ratio
+        ),
         "repeated_structure_proof": "NOT_AVAILABLE",
         "global_pose_correctness_proof": "NOT_AVAILABLE",
     }
 
 
+def exchange_directories(left, right):
+    """Atomically exchange two existing directories on the same filesystem."""
+    left = Path(left)
+    right = Path(right)
+    libc = ctypes.CDLL(None, use_errno=True)
+    renameat2 = getattr(libc, "renameat2", None)
+    if renameat2 is None:
+        raise OSError(
+            errno.ENOTSUP,
+            "renameat2 is unavailable; refusing non-atomic map promotion",
+        )
+    renameat2.argtypes = [
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_uint,
+    ]
+    renameat2.restype = ctypes.c_int
+    at_fdcwd = -100
+    rename_exchange = 2
+    result = renameat2(
+        at_fdcwd,
+        os.fsencode(left),
+        at_fdcwd,
+        os.fsencode(right),
+        rename_exchange,
+    )
+    if result != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(left), str(right))
+
+
 def promote_staged_directory(staging, target):
-    """Replace a map directory with a staged copy and restore on failure."""
+    """Promote a map with a single atomic exchange when target exists."""
     staging = Path(staging)
     target = Path(target)
-    backup = target.parent / f".{target.name}.backup-{time.time_ns()}"
-    moved_existing = False
     try:
         if target.exists():
-            os.replace(target, backup)
-            moved_existing = True
-        os.replace(staging, target)
-        if moved_existing:
-            shutil.rmtree(backup)
-    except Exception:
-        if target.exists() and not staging.exists():
-            failed = target.parent / f".{target.name}.failed-{time.time_ns()}"
-            os.replace(target, failed)
-        if moved_existing and backup.exists() and not target.exists():
-            os.replace(backup, target)
-        raise
+            exchange_directories(staging, target)
+            # After the exchange, staging contains the old complete map.
+        else:
+            os.replace(staging, target)
     finally:
-        if staging.exists():
+        if staging.exists() and target.exists():
             shutil.rmtree(staging, ignore_errors=True)
 
 
@@ -409,8 +513,8 @@ def is_play_epoch_rollback(previous, current, threshold=0.5):
 
 
 class SlamNode(Node):
-    def __init__(self):
-        super().__init__("sentry_slam")
+    def __init__(self, **kwargs):
+        super().__init__("sentry_slam", **kwargs)
         defaults = {
             "map_frame": "map",
             "odom_frame": "odom",
@@ -422,6 +526,7 @@ class SlamNode(Node):
             "icp_min_points": 120,
             "icp_min_inlier_ratio": 0.35,
             "icp_min_planar_condition_ratio": 1.0e-4,
+            "icp_min_normal_observability_ratio": 1.0e-3,
             "map_voxel_size_m": 0.10,
             "map_max_points": 250000,
             "keyframe_translation_m": 0.20,
@@ -465,7 +570,7 @@ class SlamNode(Node):
                 str(PROJECT_ROOT / "maps/rmul2027_3v3_v015_3")
             ),
             "allow_formal_map_overwrite": False,
-            "profile_enabled": True,
+            "profile_enabled": False,
             "profile_csv": (
                 str(PROJECT_ROOT / "runs/slam_realtime/live_profile.csv")
             ),
@@ -729,6 +834,9 @@ class SlamNode(Node):
         if order == "BACKWARD":
             self.imu_backward_count += 1
             self.imu_history.clear()
+            self.imu_relative_yaw = 0.0
+            self.imu_yaw = 0.0
+            self.imu_yaw_offset = None
         elif order == "DUPLICATE":
             self.imu_duplicate_count += 1
             return
@@ -1654,6 +1762,11 @@ class SlamNode(Node):
                         "icp_min_planar_condition_ratio"
                     ).value
                 ),
+                float(
+                    self.get_parameter(
+                        "icp_min_normal_observability_ratio"
+                    ).value
+                ),
             )
             if (
                 rmse is None
@@ -2219,12 +2332,14 @@ class SlamNode(Node):
     def load_map(self, _request, response):
         directory = Path(self.get_parameter("map_directory").value)
         verified = verify_map_manifest(directory)
-        if verified["status"] == "FAIL":
+        if verified["status"] != "PASS":
             response.success = False
             response.message = (
-                "map manifest verification failed; "
+                "map manifest is not loadable; "
+                f"status={verified['status']} "
                 f"missing={verified['missing']} "
                 f"hash_mismatches={verified['hash_mismatches']} "
+                f"size_mismatches={verified['size_mismatches']} "
                 f"unexpected={verified['unexpected']}"
             )
             return response

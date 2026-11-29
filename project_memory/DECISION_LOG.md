@@ -86,3 +86,27 @@ blocked until the state machine and stop evidence receive human review.
 New runs use a unique run ID and write source/config/evaluation hashes,
 parameter snapshots and an immutable result below that run directory. Root
 `latest.json` is only a pointer.
+
+## D016 - Do not close R1 without an explicit base->SLAM frame
+
+R2 treats the physical base-frame vertical axis and SLAM planar pose as
+separate coordinate contracts. Until human review confirms the fixed rotation,
+occupancy geometry and historical reconstruction remain blocked.
+
+## D017 - Use atomic directory exchange
+
+Map candidate promotion uses Linux `renameat2(RENAME_EXCHANGE)` on a
+same-filesystem staging directory. This removes the old two-rename window in
+which neither the old nor the new complete map existed.
+
+## D018 - Watchdog must not wait for fresh sensor data
+
+Safety silence detection uses a wall-clock watchdog outside the per-sample
+callback. A stopped trajectory stream can therefore command zero motion and
+abort without a subsequent normal trajectory message.
+
+## D019 - Stop evidence is multi-source
+
+Stop PASS requires four wheel target and actual values, current control status,
+Ground Truth speed, PhysX speed and bounded timestamp age. A stale or missing
+source is a failure, not an unknown-to-PASS conversion.

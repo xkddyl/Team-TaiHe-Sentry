@@ -11,6 +11,7 @@ sentry_slam:
     icp_min_points: 120
     icp_min_inlier_ratio: 0.35
     icp_min_planar_condition_ratio: 0.0001
+    icp_min_normal_observability_ratio: 0.001
     map_voxel_size_m: 0.10
     map_max_points: 250000
     keyframe_translation_m: 0.20
@@ -52,6 +53,8 @@ sentry_slam:
     allow_legacy_pickle_keyframes: false
     formal_map_directory: maps/rmul2027_3v3_v015_3
     allow_formal_map_overwrite: false
+    profile_enabled: false
+    profile_csv: runs/slam_realtime/live_profile.csv
     map_directory: maps/rmul2027_3v3_v015_3
 
 sentry_slam_preprocess:

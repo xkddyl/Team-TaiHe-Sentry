@@ -1,0 +1,38 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-COORDINATE-CONTRACT-001",
+  "generated_at": "2026-11-29T09:13:19.978715+00:00",
+  "truth_sample_source": "runs/v014_1_speed/RESULT.json",
+  "truth_orientation_xyzw_as_recorded": [
+    0.0009222328662872314,
+    0.709159255027771,
+    -0.7050467729568481,
+    -0.0012169883120805025
+  ],
+  "base_minus_y_in_world": [
+    0.00040804741948036183,
+    -0.005816394859349927,
+    0.9999831332328635
+  ],
+  "base_plus_y_in_world": [
+    -0.00040804741948036183,
+    0.005816394859349927,
+    -0.9999831332328635
+  ],
+  "physical_chassis_up_local_axis": [
+    0.0,
+    -1.0,
+    0.0
+  ],
+  "physical_chassis_up_world_alignment": 0.9999831332328635,
+  "slam_pose_rotation_axis_observed": [
+    0.42798119543441066,
+    -0.5311443179598836,
+    0.0
+  ],
+  "slam_pose_uses_z_yaw_convention": true,
+  "slam_consumes_base_frame_points_directly": true,
+  "has_named_base_to_slam_transform": false,
+  "status": "FAIL_BASE_TO_SLAM_FRAME_ROTATION_MISSING",
+  "conclusion": "Physical base_link uses approximately local -Y as chassis-up, while SLAM applies a Z-up X-Y planar pose directly to base-frame points. A reviewed base->SLAM frame rotation is required before ray endpoint and occupancy geometry can be accepted.",
+  "human_review": "PENDING_HUMAN_REVIEW"
+}

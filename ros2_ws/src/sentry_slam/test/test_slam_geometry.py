@@ -258,6 +258,23 @@ def test_registration_quality_requires_support_and_geometry():
     assert degenerate["status"] == "REJECTED"
     assert degenerate["planar_condition_ratio"] < 1.0e-10
 
+    plane = np.asarray(
+        [[x, y, 0.0] for x in (-0.4, 0.0, 0.5) for y in (-0.3, 0.2, 0.7)],
+        dtype=float,
+    )
+    planar_degenerate = assess_registration_quality(
+        plane,
+        plane,
+        np.zeros(len(plane)),
+        0.2,
+        minimum_correspondences=6,
+        minimum_inlier_ratio=0.8,
+        minimum_planar_condition_ratio=1.0e-4,
+        minimum_normal_observability_ratio=1.0e-3,
+    )
+    assert planar_degenerate["status"] == "REJECTED"
+    assert planar_degenerate["normal_observability_ratio"] < 1.0e-10
+
 
 def test_icp_recovers_known_translation_on_asymmetric_cloud():
     source = np.asarray(
@@ -282,7 +299,7 @@ def test_icp_recovers_known_translation_on_asymmetric_cloud():
     node.map_tree = cKDTree(target)
     initial = np.eye(4)
     estimated, rmse, correspondences, history = node.icp(source, initial)
-    np.testing.assert_allclose(estimated[:3, 3], expected, atol=0.015)
-    assert rmse is not None and rmse < 0.02
+    np.testing.assert_allclose(estimated[:3, 3], expected, atol=1.0e-6)
+    assert rmse is not None and rmse < 1.0e-6
     assert correspondences >= 10
     assert history

@@ -1,0 +1,12 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-TIME-SOURCE-AUDIT-001",
+  "generated_at": "2026-11-29T09:14:20.199204+00:00",
+  "bridge_preserves_nonzero_input_stamp": true,
+  "bridge_fills_missing_stamp_from_clock": true,
+  "tf_isaac_raw_producer_python_files": [],
+  "rosbag2_evidence": "runs/v015_4_r2_validation/HISTORICAL_ACQUISITION_EVIDENCE_AUDIT.json",
+  "acquisition_time_proof": false,
+  "ground_truth_measurement_time_proof": false,
+  "status": "INCOMPLETE_ACQUISITION_TIME_PROOF",
+  "decision": "Do not claim dynamic synchronization or independent Ground Truth time truth from static bridge tests alone."
+}
