@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V0154-R2-ROS-FAULT-INJECTION-001",
-  "generated_at": "2026-11-29T09:16:13.690632+00:00",
+  "generated_at": "2026-11-29T09:23:39.109323+00:00",
   "status": "PASS",
   "scope": "Offline actual ROS message objects and DDS-independent safety logic; not physical stopping.",
   "checks": {

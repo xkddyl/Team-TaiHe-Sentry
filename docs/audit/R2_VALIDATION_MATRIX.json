@@ -8,6 +8,8 @@
   "test_receipt": "runs/v015_4_r2_validation/TEST_RESULT.json",
   "build_receipt": "runs/v015_4_r2_validation/BUILD_RESULT.json",
   "parameter_receipt": "manifests/ROS_PARAMETER_SNAPSHOT.json",
+  "ci_receipt": "runs/v015_4_r2_validation/GITHUB_CI_R2_RUN3_PASS.json",
+  "ci_status": "PASS_PURE_PYTHON_AND_ROS_MESSAGES",
   "items": [
     {
       "audit_id": "AUDIT-C01",

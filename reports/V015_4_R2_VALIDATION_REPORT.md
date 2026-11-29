@@ -135,7 +135,15 @@ R2 的本地测试包含实际 ROS 消息回调，不等于 Isaac 仿真。GitHu
 1. 纯 Python 静态、参数、安全、坐标和 provenance 测试。
 2. ROS 2 Jazzy 基础容器中的实际 ROS 消息冒烟。
 
-远端 CI 结果将在检查点推送后记录；本地测试回执已经固定。
+第一次 CI 发现坐标审计依赖未进入 Git 的历史回执；第二次发现仍依赖被忽略的
+正式地图目录，同时 ROS 容器未 source 环境。两次失败均已保留。第三次在提交
+`7dec314` 上，纯 Python 作业和 ROS 消息作业全部 PASS，参数审计工件已下载
+核验：
+
+- `runs/v015_4_r2_validation/GITHUB_CI_R2_RUN1_FAIL.json`
+- `runs/v015_4_r2_validation/GITHUB_CI_R2_RUN2_FAIL.json`
+- `runs/v015_4_r2_validation/GITHUB_CI_R2_RUN3_PASS.json`
+- `runs/v015_4_r2_validation/GITHUB_CI_ARTIFACT_CHECK.json`
 
 ## 7. 未完成与阻塞
 

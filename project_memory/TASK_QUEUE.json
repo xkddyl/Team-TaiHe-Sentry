@@ -55,9 +55,9 @@
     {
       "id": "R2-MESSAGE-INTEGRATION",
       "priority": "P1",
-      "status": "LOCAL_PASS",
+      "status": "LOCAL_PASS / REMOTE_ROS_MESSAGE_PASS",
       "title": "真实 ROS 消息级回归",
-      "evidence": "runs/v015_4_r2_validation/TEST_RESULT.json"
+      "evidence": "runs/v015_4_r2_validation/GITHUB_CI_R2_RUN3_PASS.json"
     },
     {
       "id": "R2-MAP-TRANSACTION",

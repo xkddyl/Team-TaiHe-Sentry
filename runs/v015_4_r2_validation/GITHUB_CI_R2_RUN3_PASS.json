@@ -1,0 +1,83 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-GITHUB-CI-RESULT-003",
+  "recorded_at": "2026-11-29T09:23:10.719263+00:00",
+  "run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46247076883",
+  "head_sha": "7dec314460cd485e9be3ae96e56bbe36f0ef060e",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "pure-logic",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pure-Python test dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Static checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pure logic tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload audit manifest",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "ros-message-contract",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "ROS message-level smoke",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "Pure Python checks plus ROS message objects in a ROS 2 Jazzy container; not Isaac simulation."
+}

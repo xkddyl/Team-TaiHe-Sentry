@@ -2,7 +2,7 @@
   "schema": "TAIHE-SENTRY-CHECKPOINT-004",
   "updated_at": "2026-11-29T09:20:00+00:00",
   "version": "V015.4-R2",
-  "git_commit": "PENDING_R2_COMMIT",
+  "git_commit": "7dec314",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
   "branch": "fix/v015.4-r2-validation",
   "task_id": "R2-COORDINATE-REVIEW",
@@ -23,7 +23,9 @@
   "next_action": "Resolve and approve the physical base_link to SLAM planar frame rotation before any map or motion acceptance.",
   "unit_test_status": "PASS_59_TESTS",
   "simulation_status": "NOT_TESTED",
-  "synced": false,
-  "unsynced": true,
-  "sync_note": "R2 evidence pending commit and push."
+  "synced": true,
+  "unsynced": false,
+  "sync_note": "R2 tested source/evidence is on origin/fix/v015.4-r2-validation; a final documentation-only checkpoint follows.",
+  "github_ci": "PASS_PURE_PYTHON_AND_ROS_MESSAGES",
+  "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46247076883"
 }

@@ -3,7 +3,9 @@
 AGENTS.md: OK
 BLOCKERS.md: OK
 CHANGELOG.md: OK
+CHECKPOINT_SYNC_STATUS.json: OK
 README.md: OK
+REMOTE_CHECKPOINT_INDEX.json: OK
 STATUS.json: OK
 TASKS.md: OK
 TEST_MATRIX.json: OK
@@ -32,6 +34,7 @@ ros2_ws/src/sentry_slam/test/test_parameter_contract.py: OK
 ros2_ws/src/sentry_slam/test/test_preprocess_ros_messages.py: OK
 ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py: OK
 ros2_ws/src/sentry_slam/test/test_slam_geometry.py: OK
+runs/v015_4_r2_validation/BASE_AXIS_REFERENCE.json: OK
 runs/v015_4_r2_validation/BUILD.log: OK
 runs/v015_4_r2_validation/BUILD_RESULT.json: OK
 runs/v015_4_r2_validation/COMPARISON_BASELINE.json: OK
@@ -40,8 +43,13 @@ runs/v015_4_r2_validation/COMPARISON_R1.npz: OK
 runs/v015_4_r2_validation/COMPARISON_RESULT.json: OK
 runs/v015_4_r2_validation/COORDINATE_CONTRACT_AUDIT.json: OK
 runs/v015_4_r2_validation/FORMAL_MAP_HASH_CHECK.txt: OK
+runs/v015_4_r2_validation/GITHUB_CI_ARTIFACT_CHECK.json: OK
+runs/v015_4_r2_validation/GITHUB_CI_R2_RUN1_FAIL.json: OK
+runs/v015_4_r2_validation/GITHUB_CI_R2_RUN2_FAIL.json: OK
+runs/v015_4_r2_validation/GITHUB_CI_R2_RUN3_PASS.json: OK
 runs/v015_4_r2_validation/HISTORICAL_ACQUISITION_EVIDENCE_AUDIT.json: OK
 runs/v015_4_r2_validation/LARGE_FILE_AUDIT_R2.json: OK
+runs/v015_4_r2_validation/MAP_AXIS_REFERENCE.json: OK
 runs/v015_4_r2_validation/R2_ARTIFACT_MANIFEST.json: OK
 runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json: OK
 runs/v015_4_r2_validation/ROS_MESSAGE_SMOKE.txt: OK
