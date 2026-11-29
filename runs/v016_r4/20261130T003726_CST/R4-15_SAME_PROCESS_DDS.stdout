@@ -1,0 +1,12 @@
+{
+  "schema": "TAIHE-SENTRY-V016-DDS-SMOKE-001",
+  "generated_at": "2026-11-29T16:47:31.126463+00:00",
+  "status": "DDS_TEST_PASS",
+  "topic": "/v016/dds_smoke",
+  "payload_sha256_source_length": 24,
+  "received_count": 1,
+  "test_class": "SAME_PROCESS_SELF_LOOPBACK",
+  "cross_process": false,
+  "isaac_communication": false,
+  "scope": "Same-process ROS 2 DDS self-loopback only; not cross-process, Isaac, or physical validation."
+}

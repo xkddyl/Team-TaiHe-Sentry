@@ -1,0 +1,19 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-05",
+  "status": "UNIT_TEST_PASS",
+  "production_path": [
+    "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
+  ],
+  "defect": "Candidate map save copied the previous directory into staging, allowing superseded files to survive into a new generation. Map manifest verification also accepted empty and duplicate path sets.",
+  "pre_fix_log": "runs/v016_r4/20261130T003726_CST/R4-05_PRE_FIX_FAIL.txt",
+  "pre_fix_result": "FAIL_2_TESTS",
+  "post_fix_log": "runs/v016_r4/20261130T003726_CST/R4-05_POST_FIX.txt",
+  "post_fix_result": "PASS_16_TESTS",
+  "formal_map_hash_check": "runs/v016_r4/20261130T003726_CST/R4-05_FORMAL_MAP_HASH_CHECK.txt",
+  "formal_map_status": "PASS_UNCHANGED",
+  "limits": [
+    "Fault injection used temporary synthetic map directories only.",
+    "The formal historical map was read and hash-checked, not modified."
+  ]
+}

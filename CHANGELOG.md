@@ -1,5 +1,20 @@
 # Changelog
 
+## V016-R4 Foundation Contract
+
+- Hardened measured stop evidence against nonfinite, reversed, duplicate and
+  sparse samples.
+- Bound release approval to authorized reviewers, commit, expiry and evidence
+  hashes, and wired the gate into GitHub release creation.
+- Prevented map generations from carrying superseded files.
+- Made asset restoration stage and verify before atomic promotion.
+- Fixed scan-time SLAM state composition and IMU odometry-time matching.
+- Fixed installed ROS launch resource lookup.
+- Strengthened configuration and dependency contracts.
+- Added separate same-process and cross-process DDS receipts.
+
+This remains a development checkpoint, not mentor acceptance.
+
 ## V016 Development Baseline - 2026-11-29
 
 - Restored R2 and created the isolated R3 remediation branch.

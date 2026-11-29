@@ -13,7 +13,7 @@
   "pre_fix_log": "runs/v016_r4/20261130T003726_CST/R4-04_PRE_FIX_FAIL.txt",
   "pre_fix_result": "FAIL_2_TESTS",
   "post_fix_log": "runs/v016_r4/20261130T003726_CST/R4-04_POST_FIX.txt",
-  "post_fix_result": "PASS_2_TESTS",
+  "post_fix_result": "PASS_3_TESTS",
   "default_development_gate": "runs/v016_r4/20261130T003726_CST/R4-04_DEVELOPMENT_GATE.json",
   "default_release_gate": "runs/v016_r4/20261130T003726_CST/R4-04_RELEASE_GATE.json",
   "release_gate_status": "BLOCKED_HUMAN_REVIEW_PENDING",

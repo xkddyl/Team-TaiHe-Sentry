@@ -1,0 +1,19 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-01",
+  "status": "STATIC_RESEARCH_COMPLETE_BLOCKED_PENDING_HUMAN_REVIEW",
+  "analysis": "docs/audit/R4_COORDINATE_CONTRACT.md",
+  "source_hashes": "runs/v016_r4/20261130T003726_CST/R4-01_SOURCE_HASHES.sha256",
+  "supported_findings": [
+    "The robot USD contains base, four steering/wheel chains, and gimbal links.",
+    "Preprocessing treats local -Y as approximately chassis-up.",
+    "Historical pose evidence maps local -Y to world +Z.",
+    "The committed formal keyframe poses use planar Z-yaw semantics."
+  ],
+  "not_applied": [
+    "No candidate base-to-SLAM rotation was written to runtime configuration.",
+    "No historical map was re-integrated.",
+    "No mechanical or student review was generated."
+  ],
+  "human_review": "PENDING_HUMAN_REVIEW"
+}

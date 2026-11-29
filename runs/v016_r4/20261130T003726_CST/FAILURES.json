@@ -1,0 +1,16 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-FAILURES-001",
+  "preserved_failures": [
+    "R4-03 pre-fix: reversed stop samples were sorted and incorrectly returned STOP_CONFIRMED.",
+    "R4-03 pre-fix: NaN speed was accepted and incorrectly returned STOP_CONFIRMED.",
+    "R4-04 pre-fix test interface could not emit a machine-readable rejection for malformed approval records.",
+    "R4-05 pre-fix: empty and duplicate-path map manifests returned PASS.",
+    "R4-05 pre-fix: a superseded file survived into a candidate map generation.",
+    "R4-06 pre-fix: empty asset manifest did not raise and therefore did not block restoration.",
+    "R4-09 pre-fix: CI bypassed requirements.lock and dependency manifest lacked layer ownership policy.",
+    "R4-10 pre-fix: installed launch resource lookup used parents[4] and resolved the wrong source path.",
+    "R4-12 pre-fix: missing safety fields and invalid profile/path types were not rejected.",
+    "R4-06 current local asset check remains BLOCKED because robot symlinks resolve outside assets/external."
+  ],
+  "not_deleted": true
+}

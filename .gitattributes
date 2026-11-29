@@ -1,0 +1,4 @@
+# Raw test and log receipts preserve original output, including trailing spaces.
+runs/v016_r4/**/*.txt -whitespace
+runs/v016_r4/**/*.log -whitespace
+runs/v016_r4/**/*.stdout -whitespace

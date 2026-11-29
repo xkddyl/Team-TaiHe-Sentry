@@ -1,10 +1,10 @@
 # V016 Engineering and Remote Recovery Rules
 
-This project is on `fix/v015.4-r3-remediation`, based on R2 commit
-`6429423` and frozen `dev/v015.4@28111f4`. Preserve every earlier candidate
-tree, original robot CAD, RMUL2027 arena source, OpenCalib source, formal map
-and historical receipt. Never write through shared hard links into a frozen
-baseline.
+This project is on `fix/v016-r4-foundation-contract`, based on frozen R3
+commit `30a79e4` and ultimately `dev/v015.4@28111f4`. Preserve every earlier
+candidate tree, original robot CAD, RMUL2027 arena source, OpenCalib source,
+formal map and historical receipt. Never write through shared hard links into
+a frozen baseline.
 
 ## New agent entry sequence
 
@@ -19,6 +19,9 @@ baseline.
    `reports/V015_4_R2_VALIDATION_REPORT.md`.
    For V016, read every `docs/v016/` file and
    `runs/v016_overnight/R3_CLOSURE_MATRIX.json`.
+   For R4, also read all `docs/audit/R4_*`,
+   `runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json`, and
+   `reports/V016_R4_REMEDIATION_REPORT.md`.
 2. Run `git status --short --branch`.
 3. Run `CHECK_ENVIRONMENT.sh` and `CHECK_PROJECT_STATE.sh`.
 4. Confirm local assets, release assets, and the task dependency graph.
@@ -81,7 +84,8 @@ baseline.
 
 ## Release classification
 
-V016 is `PARTIAL_COMPLETION`. It is not a stable release or mentor-approved
+V016-R4 is `PARTIAL_COMPLETION`. It is not a stable release or mentor-approved
 version. The physical `base_link` to SLAM planar-frame conversion remains
-blocked pending human review. Do not start V015.5, enable autonomy/RL, or merge
-this branch to `main`.
+blocked pending human review. The strengthened asset policy currently blocks
+the local external robot-asset symlink layout. Do not start V015.5, enable
+autonomy/RL, or merge this branch to `main`.

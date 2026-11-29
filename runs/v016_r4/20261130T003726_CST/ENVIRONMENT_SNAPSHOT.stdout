@@ -1,0 +1,26 @@
+{
+  "schema": "TAIHE-SENTRY-V016-ENVIRONMENT-SNAPSHOT-001",
+  "generated_at": "2026-11-29T16:49:15.232582+00:00",
+  "hostname": "xkddyl-ThinkBook-16-G6-IMH",
+  "username": "xkddyl",
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "cwd": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
+  "ros_distro_env": "jazzy",
+  "ros_domain_id_env": null,
+  "effective_ros_domain_id": 57,
+  "rmw_implementation_env": null,
+  "effective_rmw_implementation": "rmw_fastrtps_cpp",
+  "isaac_sim_root_env": null,
+  "effective_isaac_sim_root": "/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1",
+  "nvidia_smi": "595.99.02, NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 42, 0",
+  "memory_free_output": [
+    "total        used        free      shared  buff/cache   available",
+    "Mem:     33233457152  6465163264 18189152256  1183907840  9745903616 26768293888",
+    "Swap:     8589930496           0  8589930496"
+  ],
+  "git_head": "ca35a7190d9758b48b903fb384960be84880393a",
+  "git_branch": "fix/v016-r4-foundation-contract",
+  "scope": "Read-only environment inventory; hostname and username are evidence metadata, not runtime dependencies."
+}

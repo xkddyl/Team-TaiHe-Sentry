@@ -1,0 +1,36 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_installed_slam_config_is_resolved_from_package_share ___________
+
+    def test_installed_slam_config_is_resolved_from_package_share():
+>       from sentry_slam.resource_paths import slam_config_file
+E       ModuleNotFoundError: No module named 'sentry_slam.resource_paths'
+
+tests/test_launch_resource_paths.py:7: ModuleNotFoundError
+________ test_launch_files_do_not_infer_project_root_with_parents_index ________
+
+    def test_launch_files_do_not_infer_project_root_with_parents_index():
+        for relative in (
+            "ros2_ws/src/sentry_slam/launch/v015_slam.launch.py",
+            "ros2_ws/src/sentry_fusion/launch/v013_fusion.launch.py",
+        ):
+            text = (Path(__file__).resolve().parents[1] / relative).read_text(
+                encoding="utf-8"
+            )
+>           assert "parents[4]" not in text
+E           assert 'parents[4]' not in 'from pathli...]\n    )\n\n'
+E             'parents[4]' is contained here:
+E               resolve().parents[4])
+E                   parameters = [{"use_sim_time": True}]
+E                   return LaunchDescription(
+E                       [
+E                           Node(
+E                               package="sentry_slam",...
+E             
+E             ...Full output truncated (18 lines hidden), use '-vv' to show
+
+tests/test_launch_resource_paths.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_launch_resource_paths.py::test_installed_slam_config_is_resolved_from_package_share
+FAILED tests/test_launch_resource_paths.py::test_launch_files_do_not_infer_project_root_with_parents_index
+2 failed in 0.01s

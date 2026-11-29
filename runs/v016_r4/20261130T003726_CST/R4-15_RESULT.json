@@ -1,0 +1,27 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-15",
+  "status": "SAME_PROCESS_DDS_PASS_CROSS_PROCESS_DDS_PASS_ISAAC_NOT_TESTED",
+  "production_path": [
+    "tools/ros_dds_smoke_test.py",
+    "tools/ros_cross_process_dds_test.py",
+    ".github/workflows/v0154-core-audit.yml"
+  ],
+  "same_process": {
+    "test_class": "SAME_PROCESS_SELF_LOOPBACK",
+    "receipt": "runs/v016_r4/20261130T003726_CST/R4-15_SAME_PROCESS_DDS.json",
+    "status": "PASS"
+  },
+  "cross_process": {
+    "test_class": "TWO_PROCESS_ROS2_DDS",
+    "receipt": "runs/v016_r4/20261130T003726_CST/R4-15_CROSS_PROCESS_DDS/RESULT.json",
+    "status": "PASS",
+    "publisher_pid": 30143,
+    "subscriber_pid": 30126,
+    "received_count": 1,
+    "ros_domain_id": "193",
+    "rmw_implementation": "rmw_fastrtps_cpp"
+  },
+  "full_isaac_communication": "NOT_TESTED",
+  "physical_motion": false
+}

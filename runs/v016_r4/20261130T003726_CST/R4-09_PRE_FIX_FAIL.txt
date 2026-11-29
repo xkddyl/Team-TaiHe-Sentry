@@ -1,0 +1,28 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+___________ test_ci_installs_the_same_python_lock_used_by_validation ___________
+
+    def test_ci_installs_the_same_python_lock_used_by_validation():
+        workflow = (
+            ROOT / ".github/workflows/v0154-core-audit.yml"
+        ).read_text(encoding="utf-8")
+>       assert "pip install --requirement requirements.lock" in workflow
+E       AssertionError: assert 'pip install --requirement requirements.lock' in 'name: V016 Foundation Validation\n\non:\n  pull_request:\n    branches:\n      - main\n      - dev/v015.4\n      - fi...n          ROS_DOMAIN_ID=191 RMW_IMPLEMENTATION=rmw_fastrtps_cpp \\\n            python3 tools/ros_dds_smoke_test.py\n'
+
+tests/test_dependency_lock.py:33: AssertionError
+_____________ test_dependency_manifest_records_all_layer_ownership _____________
+
+    def test_dependency_manifest_records_all_layer_ownership():
+        lock = json.loads(
+            (ROOT / "manifests/V016_DEPENDENCY_LOCK.json").read_text()
+        )
+>       assert lock["dependency_policy"]["python_transitive"] == (
+            "CI environment only; validated with pip check"
+        )
+E       KeyError: 'dependency_policy'
+
+tests/test_dependency_lock.py:41: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_dependency_lock.py::test_ci_installs_the_same_python_lock_used_by_validation
+FAILED tests/test_dependency_lock.py::test_dependency_manifest_records_all_layer_ownership
+2 failed, 2 passed in 0.01s

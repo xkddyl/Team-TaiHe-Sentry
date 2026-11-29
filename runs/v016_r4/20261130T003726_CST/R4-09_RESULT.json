@@ -1,0 +1,25 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-09",
+  "status": "UNIT_TEST_PASS_LOCAL_ENVIRONMENT_PASS_WITH_LIMITS",
+  "production_path": [
+    ".github/workflows/v0154-core-audit.yml",
+    "requirements.lock",
+    "manifests/V016_DEPENDENCY_LOCK.json",
+    "scripts/check_dependency_layers.py"
+  ],
+  "defect": "CI installed an ad hoc unpinned package list instead of requirements.lock. The local checker only compared Python major/minor and did not verify dpkg, build-tool, ROS distribution or RMW versions.",
+  "pre_fix_log": "runs/v016_r4/20261130T003726_CST/R4-09_PRE_FIX_FAIL.txt",
+  "post_fix_unit_log": "runs/v016_r4/20261130T003726_CST/R4-09_POST_FIX_UNIT.txt",
+  "post_fix_result": "PASS_4_TESTS",
+  "environment_check": "runs/v016_r4/20261130T003726_CST/R4-09_DEPENDENCY_LAYER_CHECK.json",
+  "environment_status": "PASS_WITH_LIMITS",
+  "isolated_lock_install_log": "runs/v016_r4/20261130T003726_CST/R4-09_LOCK_INSTALL.log",
+  "isolated_pip_check": "runs/v016_r4/20261130T003726_CST/R4-09_PIP_CHECK.txt",
+  "isolated_lock_install_status": "PASS",
+  "limits": [
+    "ffmpeg remains absent and is outside static/unit acceptance.",
+    "Transitive Python dependencies are resolved in the CI virtual environment and checked with pip check; they are not vendored.",
+    "A full clean-system installation is NOT_TESTED."
+  ]
+}

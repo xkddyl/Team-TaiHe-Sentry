@@ -1,0 +1,62 @@
+.......F.......F                                                         [100%]
+=================================== FAILURES ===================================
+_____________ test_map_manifest_rejects_empty_and_duplicate_paths ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-15/test_map_manifest_rejects_empt0')
+
+    def test_map_manifest_rejects_empty_and_duplicate_paths(tmp_path):
+        manifest = {
+            "schema": "TAIHE-SENTRY-MAP-MANIFEST-002",
+            "complete_file_set": True,
+            "files": [],
+        }
+        (tmp_path / "map_manifest.json").write_text(
+            json.dumps(manifest), encoding="utf-8"
+        )
+>       assert verify_map_manifest(tmp_path)["status"] == "INVALID_MANIFEST"
+E       AssertionError: assert 'PASS' == 'INVALID_MANIFEST'
+E         - INVALID_MANIFEST
+E         + PASS
+
+ros2_ws/src/sentry_slam/test/test_map_persistence.py:184: AssertionError
+_________________ test_candidate_map_save_and_load_round_trip __________________
+
+slam_node = <sentry_slam.slam_node.SlamNode object at 0x7c8de44b20c0>
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-15/test_candidate_map_save_and_lo0')
+
+    def test_candidate_map_save_and_load_round_trip(slam_node, tmp_path):
+        candidate = tmp_path / "candidate"
+        candidate.mkdir()
+        (candidate / "superseded-generation.bin").write_bytes(b"stale")
+        slam_node.set_parameters(
+            [Parameter("map_directory", value=str(candidate))]
+        )
+        pose = SlamNode.pose_from_xyyaw([1.0, 2.0, 0.2], z=0.3)
+        slam_node.pose = pose
+        slam_node.keyframes = [
+            {
+                "stamp_s": 10.0,
+                "position": pose[:3, 3].tolist(),
+                "yaw_rad": 0.2,
+                "pose": pose.tolist(),
+                "sensor_origin_base": [0.2, -0.1, 0.3],
+                "sensor_origin_quality": "MEASUREMENT_TIME_TF",
+            }
+        ]
+        slam_node.keyframe_scans = [
+            np.asarray(
+                [[1.0, 0.0, 0.5], [2.0, 0.2, 0.8], [1.5, -0.3, 0.4]]
+            )
+        ]
+        response = slam_node.save_map(None, Trigger.Response())
+        assert response.success, response.message
+>       assert not (candidate / "superseded-generation.bin").exists()
+E       AssertionError: assert not True
+E        +  where True = <bound method Path.exists of PosixPath('/tmp/pytest-of-xkddyl/pytest-15/test_candidate_map_save_and_lo0/candidate/superseded-generation.bin')>()
+E        +    where <bound method Path.exists of PosixPath('/tmp/pytest-of-xkddyl/pytest-15/test_candidate_map_save_and_lo0/candidate/superseded-generation.bin')> = (PosixPath('/tmp/pytest-of-xkddyl/pytest-15/test_candidate_map_save_and_lo0/candidate') / 'superseded-generation.bin').exists
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:136: AssertionError
+=========================== short test summary info ============================
+FAILED ros2_ws/src/sentry_slam/test/test_map_persistence.py::test_map_manifest_rejects_empty_and_duplicate_paths
+FAILED ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_candidate_map_save_and_load_round_trip
+2 failed, 14 passed in 1.01s

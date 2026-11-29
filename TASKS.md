@@ -1,5 +1,18 @@
 # V015.4 Task Queue
 
+## V016-R4 Foundation Contract
+
+Canonical machine-readable queue:
+`project_memory/TASK_QUEUE.json` and
+`runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json`.
+
+- R4-01 is blocked pending mechanical review.
+- R4-07 remains human-only.
+- R4-06 is locally blocked by an asset-root-escaping symlink.
+- R4-13 retains unresolved third-party license status.
+- Other R4 development-side results retain the limits recorded in their
+  `runs/v016_r4/20261130T003726_CST/R4-*_RESULT.json` receipts.
+
 ## V016 Development Baseline / R3 Remediation
 
 | ID | Priority | Status | Task | Evidence |

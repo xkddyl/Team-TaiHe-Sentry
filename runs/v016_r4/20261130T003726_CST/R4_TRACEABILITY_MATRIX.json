@@ -1,0 +1,108 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TRACEABILITY-MATRIX-001",
+  "run_id": "20261130T003726_CST",
+  "starting_commit": "30a79e4ceecbb36bd8a2b2d6d020ee883f32442a",
+  "tested_code_commit": "39289a2",
+  "mentor_report": {
+    "id": "TAIHE-AUDIT-R3-20261130",
+    "source_file": null,
+    "status": "NOT_PRESENT_LOCALLY",
+    "fallback": "Executed from the task-book requirements without inventing missing details."
+  },
+  "tasks": [
+    {
+      "id": "R4-01",
+      "status": "STATIC_RESEARCH_COMPLETE_BLOCKED_PENDING_HUMAN_REVIEW",
+      "evidence": ["docs/audit/R4_COORDINATE_CONTRACT.md", "runs/v016_r4/20261130T003726_CST/R4-01_RESULT.json"]
+    },
+    {
+      "id": "R4-02",
+      "status": "UNIT_TEST_PASS_TIME_CONTRACT_PENDING_REVIEW",
+      "evidence": ["docs/audit/R4_TIME_SEMANTICS.md", "runs/v016_r4/20261130T003726_CST/R4-02_RESULT.json"]
+    },
+    {
+      "id": "R4-03",
+      "status": "UNIT_TEST_PASS_ROS_MESSAGE_TEST_PASS_PHYSICAL_NOT_TESTED",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-03_RESULT.json", "runs/v016_r4/20261130T003726_CST/R4-03_ROS_FAULT_INJECTION.json"]
+    },
+    {
+      "id": "R4-04",
+      "status": "UNIT_TEST_PASS_RELEASE_BLOCKED",
+      "evidence": ["config/human_review_authority.json", "runs/v016_r4/20261130T003726_CST/R4-04_RESULT.json"]
+    },
+    {
+      "id": "R4-05",
+      "status": "UNIT_TEST_PASS_FORMAL_MAP_UNCHANGED",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-05_RESULT.json", "runs/v016_r4/20261130T003726_CST/R4-05_FORMAL_MAP_HASH_CHECK.txt"]
+    },
+    {
+      "id": "R4-06",
+      "status": "UNIT_TEST_PASS_LOCAL_ASSET_BLOCKED",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-06_RESULT.json", "runs/v016_r4/20261130T003726_CST/R4-06_ASSET_ROOT_CHECK.json"]
+    },
+    {
+      "id": "R4-07",
+      "status": "PENDING_HUMAN_REVIEW",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-07_RESULT.json"]
+    },
+    {
+      "id": "R4-08",
+      "status": "STATIC_COVERAGE_ANALYSIS_COMPLETE",
+      "evidence": ["docs/audit/R4_ALGORITHM_COUNTEREXAMPLE_COVERAGE.md", "runs/v016_r4/20261130T003726_CST/R4-08_RESULT.json"]
+    },
+    {
+      "id": "R4-09",
+      "status": "UNIT_TEST_PASS_LOCAL_ENVIRONMENT_PASS_WITH_LIMITS",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-09_RESULT.json", "runs/v016_r4/20261130T003726_CST/R4-09_DEPENDENCY_LAYER_CHECK.json"]
+    },
+    {
+      "id": "R4-10",
+      "status": "UNIT_TEST_PASS_SOURCE_AND_INSTALLED_LAYOUT",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-10_RESULT.json"]
+    },
+    {
+      "id": "R4-11",
+      "status": "PASS_FROZEN_EVIDENCE_UNCHANGED",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-11_RESULT.json", "runs/v016_r4/20261130T003726_CST/R4-11_FROZEN_EVIDENCE_CHECK.txt"]
+    },
+    {
+      "id": "R4-12",
+      "status": "UNIT_TEST_PASS",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-12_RESULT.json", "runs/v016_r4/20261130T003726_CST/R4-12_EFFECTIVE_CONFIG.json"]
+    },
+    {
+      "id": "R4-13",
+      "status": "STATIC_REVIEW_COMPLETE_WITH_UNRESOLVED_LICENSES",
+      "evidence": ["docs/audit/R4_REFERENCE_LICENSE_REVIEW.md", "manifests/V016_REFERENCE_LICENSE_MATRIX.json"]
+    },
+    {
+      "id": "R4-14",
+      "status": "RUNTIME_PARAMETER_PASS",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-14_RESULT.json", "runs/v016_r4/20261130T003726_CST/R4-14_PARAMETER_SNAPSHOT/ROS_PARAMETER_SNAPSHOT.json"]
+    },
+    {
+      "id": "R4-15",
+      "status": "SAME_PROCESS_DDS_PASS_CROSS_PROCESS_DDS_PASS_ISAAC_NOT_TESTED",
+      "evidence": ["runs/v016_r4/20261130T003726_CST/R4-15_RESULT.json"]
+    }
+  ],
+  "mentor_items": [
+    {"id": "N22", "status": "UNIT_TEST_PASS_OFFLINE_ONLY", "task": "R4-03"},
+    {"id": "N23", "status": "UNIT_TEST_PASS_LOCAL_ASSET_BLOCKED", "task": "R4-06"},
+    {"id": "N24", "status": "STATIC_VERSION_LOCK_PRESENT_REMOTE_NOT_REDOWNLOADED", "task": "R4-06"},
+    {"id": "N25", "status": "LOCAL_ENVIRONMENT_PASS_WITH_LIMITS", "task": "R4-09"},
+    {"id": "N26", "status": "UNIT_TEST_PASS_CI_LOCKED_FULL_CLEAN_SYSTEM_NOT_TESTED", "task": "R4-09"},
+    {"id": "N27", "status": "UNIT_TEST_PASS_RELEASE_BLOCKED", "task": "R4-04"},
+    {"id": "N28", "status": "RUNTIME_PARAMETER_PASS", "task": "R4-14"},
+    {"id": "N29", "status": "UNIT_TEST_PASS_PHYSICAL_STOP_NOT_TESTED", "task": "R4-03"},
+    {"id": "N30", "status": "UNIT_TEST_PASS", "task": "R4-04"},
+    {"id": "N31", "status": "STATIC_ENTRYPOINT_WIRING_PASS_RELEASE_BLOCKED", "task": "R4-04"},
+    {"id": "N32", "status": "UNIT_TEST_PASS_LOCAL_ASSET_BLOCKED", "task": "R4-06"},
+    {"id": "N33", "status": "NOT_VERIFIED_MISSING_MENTOR_REPORT", "task": null},
+    {"id": "N34", "status": "NOT_VERIFIED_MISSING_MENTOR_REPORT", "task": null},
+    {"id": "N35", "status": "UNIT_TEST_PASS_REMOTE_RESTORE_NOT_RERUN", "task": "R4-06"},
+    {"id": "N36", "status": "NOT_VERIFIED_MISSING_MENTOR_REPORT", "task": null},
+    {"id": "N37", "status": "NOT_VERIFIED_MISSING_MENTOR_REPORT", "task": null},
+    {"id": "N38", "status": "NOT_VERIFIED_MISSING_MENTOR_REPORT", "task": null}
+  ]
+}

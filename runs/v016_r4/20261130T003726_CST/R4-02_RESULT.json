@@ -1,0 +1,24 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-02",
+  "status": "UNIT_TEST_PASS_TIME_CONTRACT_PENDING_REVIEW",
+  "production_path": [
+    "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
+  ],
+  "defects": [
+    "Scan-time ICP estimate was converted to map_to_odom using the latest callback odometry matrix rather than the odometry matrix interpolated at scan time.",
+    "Initial IMU yaw offset used the latest odometry sample without matching the IMU timestamp."
+  ],
+  "pre_fix_logs": [
+    "runs/v016_r4/20261130T003726_CST/R4-02_PRE_FIX_FAIL.txt",
+    "runs/v016_r4/20261130T003726_CST/R4-02_IMU_PRE_FIX_FAIL.txt"
+  ],
+  "post_fix_log": "runs/v016_r4/20261130T003726_CST/R4-02_POST_FIX.txt",
+  "post_fix_result": "PASS_21_TESTS",
+  "analysis": "docs/audit/R4_TIME_SEMANTICS.md",
+  "limits": [
+    "Actual sensor acquisition-time synchronization is NOT_TESTED.",
+    "Point-wise deskew remains NOT_APPLIED.",
+    "Ground Truth timestamp independence remains PENDING_HUMAN_REVIEW."
+  ]
+}

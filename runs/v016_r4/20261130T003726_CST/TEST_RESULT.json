@@ -1,0 +1,38 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TEST-RESULT-001",
+  "run_id": "20261130T003726_CST",
+  "tested_code_commit": "39289a2",
+  "status": "PASS",
+  "local_pytest": {
+    "tests": 87,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "runs/v016_r4/20261130T003726_CST/FINAL_PYTEST.txt",
+    "scope": "Static logic, synthetic unit tests, ROS message tests and ROS node tests."
+  },
+  "build": {
+    "status": "PASS",
+    "packages": ["sentry_slam", "sentry_fusion"],
+    "log": "runs/v016_r4/20261130T003726_CST/BUILD.log"
+  },
+  "runtime_parameters": {
+    "status": "PASS",
+    "receipt": "runs/v016_r4/20261130T003726_CST/R4-14_PARAMETER_SNAPSHOT/ROS_PARAMETER_SNAPSHOT.json"
+  },
+  "isolated_python_lock_install": {
+    "status": "PASS",
+    "pip_check": "runs/v016_r4/20261130T003726_CST/R4-09_PIP_CHECK.txt"
+  },
+  "dds": {
+    "same_process": "PASS",
+    "cross_process": "PASS",
+    "isaac_communication": "NOT_TESTED"
+  },
+  "not_tested": [
+    "Isaac full-stack behavior",
+    "Robot physical movement or stopping",
+    "Real hardware communication and calibration",
+    "Second physical computer recovery"
+  ]
+}

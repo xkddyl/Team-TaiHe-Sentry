@@ -1,14 +1,15 @@
 # S-ROS-FUSION-01 V016 Development Baseline
 
-Current remediation/architecture branch: `fix/v015.4-r3-remediation`,
-based on R2 commit `6429423` and frozen `dev/v015.4@28111f4`.
+Current remediation/architecture branch: `fix/v016-r4-foundation-contract`,
+based on frozen R3 commit `30a79e4` and ultimately `dev/v015.4@28111f4`.
 
-Current result: `PARTIAL_COMPLETION`, not mentor-accepted.
+Current result: `V016_R4_PARTIAL_COMPLETION`, not mentor-accepted.
 
-R3 completed the reference-project study, V016 architecture baseline,
-asset/dependency locks, fail-closed recovery checks and human release gate.
-Physical `base_link` to SLAM frame conversion remains blocked. No new
-long-distance motion was run.
+R4 completed production fixes for scan-time state composition, measured-stop
+evidence, evidence-bound human approval, map generations, staged assets,
+installed ROS resources, configuration safety and communication-test labels.
+Physical `base_link` to SLAM frame conversion, physical stopping, real
+hardware and human approval remain blocked or not tested.
 
 Start here:
 
@@ -19,6 +20,9 @@ Start here:
 - `docs/v016/01_ENGINEERING_BASELINE.md`
 - `docs/v016/05_ARCHITECTURE_DESIGN.md`
 - `reports/V016_OVERNIGHT_DEVELOPMENT_REPORT.md`
+- `reports/V016_R4_REMEDIATION_REPORT.md`
+- `reports/V016_R4_MENTOR_REVIEW.md`
+- `runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json`
 - `project_memory/NEXT_ACTION.md`
 
 Do not merge this branch to `main`, create a stable release, or start

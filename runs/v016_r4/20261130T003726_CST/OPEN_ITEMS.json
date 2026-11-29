@@ -1,0 +1,21 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-OPEN-ITEMS-001",
+  "overall_status": "PARTIAL_COMPLETION",
+  "items": [
+    {"id": "R4-01", "status": "BLOCKED_PENDING_HUMAN_REVIEW", "reason": "Mechanical axes and fixed base-to-SLAM rotation require human confirmation."},
+    {"id": "R4-02", "status": "PASS_WITH_LIMITS", "reason": "Message-level timing is fixed; acquisition-time synchronization is NOT_TESTED."},
+    {"id": "R4-03", "status": "PASS_WITH_LIMITS", "reason": "Offline and ROS-message stop evidence pass; physical stop is NOT_TESTED."},
+    {"id": "R4-04", "status": "PASS_WITH_LIMITS", "reason": "Release gate is fail closed, but no human authorization exists."},
+    {"id": "R4-05", "status": "PASS_WITH_LIMITS", "reason": "Synthetic map transaction tests pass; no new large map run was executed."},
+    {"id": "R4-06", "status": "BLOCKED_ASSET_MANIFEST_INVALID", "reason": "Current local robot asset symlink resolves outside the configured asset root."},
+    {"id": "R4-07", "status": "PENDING_HUMAN_REVIEW", "reason": "AI cannot provide defense, mechanical confirmation, signature or safety approval."},
+    {"id": "R4-08", "status": "STATIC_ANALYSIS_COMPLETE", "reason": "Independent global-pose truth remains unavailable."},
+    {"id": "R4-09", "status": "PASS_WITH_LIMITS", "reason": "ffmpeg missing and clean-system installation NOT_TESTED."},
+    {"id": "R4-10", "status": "PASS", "reason": "Source and installed launch layouts resolve package resources."},
+    {"id": "R4-11", "status": "PASS", "reason": "Frozen runs/v016_overnight tree unchanged from 30a79e4."},
+    {"id": "R4-12", "status": "PASS", "reason": "Default configuration passes the strengthened schema."},
+    {"id": "R4-13", "status": "OPEN", "reason": "Multiple reference modules have TODO or unverified licenses."},
+    {"id": "R4-14", "status": "PASS", "reason": "55/56/57 parameter coverage and temp path isolation pass."},
+    {"id": "R4-15", "status": "PASS_WITH_LIMITS", "reason": "Cross-process synthetic DDS passes; Isaac communication NOT_TESTED."}
+  ]
+}

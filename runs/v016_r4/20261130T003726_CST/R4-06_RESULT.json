@@ -1,0 +1,23 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-06",
+  "status": "UNIT_TEST_PASS_LOCAL_ASSET_BLOCKED",
+  "production_path": [
+    "scripts/fetch_remote_assets.sh",
+    "scripts/check_asset_root.py",
+    "scripts/promote_asset_staging.py",
+    "manifests/V016_ASSET_MANIFEST_POLICY.json"
+  ],
+  "defect": "The previous checker accepted an empty or partial manifest, duplicate keys, loosely coerced field types and no trusted policy digest. The restore script wrote into the destination asset root before final validation.",
+  "pre_fix_log": "runs/v016_r4/20261130T003726_CST/R4-06_PRE_FIX_FAIL.txt",
+  "post_fix_log": "runs/v016_r4/20261130T003726_CST/R4-06_POST_FIX.txt",
+  "post_fix_result": "PASS_7_TESTS",
+  "local_asset_check": "runs/v016_r4/20261130T003726_CST/R4-06_ASSET_ROOT_CHECK.json",
+  "local_asset_status": "BLOCKED_ASSET_MANIFEST_INVALID",
+  "local_asset_reason": "The active local assets/external/robot/Sentry_fixed_2 symlink resolves outside the asset root.",
+  "limits": [
+    "No remote asset download was performed.",
+    "The current local symlink layout must be repaired in an isolated recovered tree or replaced by an internal staged layout.",
+    "The staging promotion tests use synthetic metadata; they do not substitute for a new-machine recovery test."
+  ]
+}

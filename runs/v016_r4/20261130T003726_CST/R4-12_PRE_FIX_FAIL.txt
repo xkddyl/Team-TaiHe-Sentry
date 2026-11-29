@@ -1,0 +1,34 @@
+..FF                                                                     [100%]
+=================================== FAILURES ===================================
+__________ test_v016_config_rejects_missing_safety_types_and_profiles __________
+
+    def test_v016_config_rejects_missing_safety_types_and_profiles():
+        config = load_valid_config()
+        del config["safety"]["nonfinite_values_fault_stop"]
+        config["safety"]["sim_time_discontinuity_fault_stop"] = "false"
+        config["runtime_profiles"]["headless_mapping"]["camera_render"] = True
+        del config["runtime_profiles"]["headless_fusion"]
+        config["paths"]["run_root"] = 3
+        errors = validate(config)
+>       assert any("safety" in error for error in errors)
+E       assert False
+E        +  where False = any(<generator object test_v016_config_rejects_missing_safety_types_and_profiles.<locals>.<genexpr> at 0x7f474a16fe00>)
+
+tests/test_v016_config.py:50: AssertionError
+______ test_v016_config_rejects_missing_layer_owner_and_policy_categories ______
+
+    def test_v016_config_rejects_missing_layer_owner_and_policy_categories():
+        config = copy.deepcopy(load_valid_config())
+        config["layers"]["algorithms"]["owner"] = ""
+        config["layers"]["quality"]["packages"] = []
+        del config["module_policy"]["frozen"]
+        errors = validate(config)
+>       assert any("algorithms owner" in error for error in errors)
+E       assert False
+E        +  where False = any(<generator object test_v016_config_rejects_missing_layer_owner_and_policy_categories.<locals>.<genexpr> at 0x7f474a18cfb0>)
+
+tests/test_v016_config.py:62: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_v016_config.py::test_v016_config_rejects_missing_safety_types_and_profiles
+FAILED tests/test_v016_config.py::test_v016_config_rejects_missing_layer_owner_and_policy_categories
+2 failed, 2 passed in 0.04s

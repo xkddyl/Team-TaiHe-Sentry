@@ -1,14 +1,18 @@
 {
   "schema": "TAIHE-SENTRY-V016-STATUS-001",
-  "generated_at": "2026-11-29T15:55:00+00:00",
-  "version": "V016-DEVELOPMENT-BASELINE",
-  "branch": "fix/v015.4-r3-remediation",
+  "generated_at": "2026-11-29T16:55:00+00:00",
+  "version": "V016-R4-FOUNDATION-CONTRACT",
+  "branch": "fix/v016-r4-foundation-contract",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "overall_status": "V016_PARTIAL_COMPLETION",
+  "overall_status": "V016_R4_PARTIAL_COMPLETION",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "disaster_recovery": "REMOTE_CLEAN_RECOVERY_PASS",
   "cross_device_recovery": "NOT_TESTED",
   "handoff_checkpoint": "v015.3-handoff.3",
+  "r4_run_id": "20261130T003726_CST",
+  "r4_tested_code_commit": "39289a2",
+  "r4_report": "reports/V016_R4_REMEDIATION_REPORT.md",
+  "r4_traceability": "runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json",
   "tasks": [
     {
       "id": "01",

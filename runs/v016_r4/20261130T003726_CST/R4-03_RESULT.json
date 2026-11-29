@@ -15,6 +15,8 @@
   "post_fix_result": "PASS_6_TESTS",
   "ros_message_regression_log": "runs/v016_r4/20261130T003726_CST/R4-03_REGRESSION.txt",
   "ros_message_regression_result": "PASS_8_TESTS",
+  "ros_message_fault_injection": "runs/v016_r4/20261130T003726_CST/R4-03_ROS_FAULT_INJECTION.json",
+  "ros_message_fault_injection_status": "PASS",
   "preserved_intermediate_failure": "R4-03_POST_FIX_ATTEMPT1_FAIL.txt",
   "limits": [
     "No robot motion or Isaac simulation was started.",

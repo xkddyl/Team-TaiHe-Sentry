@@ -1,0 +1,15 @@
+
+==================================== ERRORS ====================================
+_____ ERROR collecting ros2_ws/src/sentry_slam/test/test_slam_geometry.py ______
+ImportError while importing test module '/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/ros2_ws/src/sentry_slam/test/test_slam_geometry.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+ros2_ws/src/sentry_slam/test/test_slam_geometry.py:5: in <module>
+    from sentry_slam.slam_node import (
+E   ImportError: cannot import name 'blend_map_to_odom' from 'sentry_slam.slam_node' (/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/ros2_ws/src/sentry_slam/sentry_slam/slam_node.py)
+=========================== short test summary info ============================
+ERROR ros2_ws/src/sentry_slam/test/test_slam_geometry.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.47s

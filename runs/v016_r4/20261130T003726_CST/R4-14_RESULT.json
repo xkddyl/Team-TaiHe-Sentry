@@ -1,0 +1,25 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-14",
+  "status": "RUNTIME_PARAMETER_PASS",
+  "production_path": [
+    "scripts/capture_runtime_parameters.sh",
+    "ros2_ws/src/sentry_slam/config/slam.yaml",
+    "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
+  ],
+  "defect": "Routine parameter capture overwrote fixed evidence paths and did not record whether temporary map and formal-map directories were isolated.",
+  "snapshot": "runs/v016_r4/20261130T003726_CST/R4-14_PARAMETER_SNAPSHOT/ROS_PARAMETER_SNAPSHOT.json",
+  "capture_log": "runs/v016_r4/20261130T003726_CST/R4-14_CAPTURE.stdout",
+  "result": {
+    "status": "PASS",
+    "source_default_count": 55,
+    "configured_count": 56,
+    "runtime_parameter_count": 57,
+    "parameter_mismatches": 0,
+    "path_isolation": "PASS"
+  },
+  "limits": [
+    "The node was started without Isaac or sensor motion.",
+    "This validates parameter resolution and temporary directory isolation, not algorithm behavior."
+  ]
+}

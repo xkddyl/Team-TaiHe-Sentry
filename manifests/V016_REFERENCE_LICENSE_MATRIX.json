@@ -1,0 +1,190 @@
+{
+  "schema": "TAIHE-SENTRY-V016-REFERENCE-LICENSE-MATRIX-001",
+  "generated_at": "2026-11-30T00:55:00+08:00",
+  "copy_policy": "Reference-only. No implementation source or asset from these repositories is copied into Team TaiHe.",
+  "references": [
+    {
+      "name": "BIT navi_minco_bit",
+      "url": "https://github.com/Walker152/navi_minco_bit",
+      "commit": "8288b7520ecb635bb27f16b0d49e3cf304f37a72",
+      "root_license": "Apache-2.0",
+      "components": [
+        {
+          "path": "src/perception/Point-LIO",
+          "declared_license": "BSD",
+          "license_file": "src/perception/Point-LIO/LICENSE",
+          "observed_terms": "BSD-3-Clause-style LOAM/Livox terms",
+          "status": "VERIFIED_LOCAL"
+        },
+        {
+          "path": "src/perception/Point-LIO/include/IKFoM",
+          "declared_license": "GPL-2.0",
+          "license_file": "src/perception/Point-LIO/include/IKFoM/LICENSE",
+          "status": "VERIFIED_LOCAL",
+          "restriction": "Do not copy into Apache-2.0/proprietary mixed code without legal review."
+        },
+        {
+          "path": "src/perception/rog_map",
+          "declared_license": "BSD",
+          "license_file": null,
+          "status": "DECLARED_ONLY_NO_MODULE_LICENSE_FILE_FOUND"
+        },
+        {
+          "path": "src/navigation/minco_planner",
+          "declared_license": "TODO: License declaration",
+          "license_file": null,
+          "embedded_licenses": [
+            "include/cereal/external/LICENSE",
+            "include/cereal/external/rapidjson/LICENSE"
+          ],
+          "status": "MODULE_LICENSE_NOT_VERIFIED"
+        },
+        {
+          "path": "src/navigation/minco_controller",
+          "declared_license": "Apache-2.0",
+          "license_file": null,
+          "embedded_licenses": [
+            "third_party/qpOASES/LICENSE"
+          ],
+          "embedded_license_observation": "LGPL-2.1 text",
+          "status": "DECLARED_WITH_THIRD_PARTY_NOTICE"
+        },
+        {
+          "path": "src/ros_interfaces",
+          "declared_license": "GPL 3.0",
+          "license_file": null,
+          "status": "DECLARED_GPL3_NO_COPY"
+        },
+        {
+          "path": "src/perception/livox_ros_driver2",
+          "declared_license": "MIT",
+          "license_file": null,
+          "status": "DECLARED_ONLY_NO_MODULE_LICENSE_FILE_FOUND"
+        },
+        {
+          "path": "src/decision/bt_manager",
+          "declared_license": "TODO: License declaration",
+          "status": "MODULE_LICENSE_NOT_VERIFIED"
+        },
+        {
+          "path": "src/navigation/communication",
+          "declared_license": "TODO",
+          "status": "MODULE_LICENSE_NOT_VERIFIED"
+        },
+        {
+          "path": "src/navigation/navi2_bringup",
+          "declared_license": "TODO: License declaration",
+          "status": "MODULE_LICENSE_NOT_VERIFIED"
+        },
+        {
+          "path": "src/perception/dbscan_cluster",
+          "declared_license": "TODO",
+          "status": "MODULE_LICENSE_NOT_VERIFIED"
+        },
+        {
+          "path": "src/perception/dual_lidar_calibration",
+          "declared_license": "Apache-2.0",
+          "status": "DECLARED_ONLY"
+        },
+        {
+          "path": "src/perception/icp_relocalization",
+          "declared_license": "Apache-2.0",
+          "status": "DECLARED_ONLY"
+        },
+        {
+          "path": "src/perception/msg_convert",
+          "declared_license": "Apache-2.0",
+          "status": "DECLARED_ONLY"
+        },
+        {
+          "path": "src/simulation/sentry_simulation",
+          "declared_license": "Apache-2.0",
+          "status": "DECLARED_ONLY"
+        },
+        {
+          "path": "src/utils/pcd2ele",
+          "declared_license": "TODO: License declaration",
+          "status": "MODULE_LICENSE_NOT_VERIFIED"
+        },
+        {
+          "path": "src/utils/pcd2esdf",
+          "declared_license": "TODO",
+          "status": "MODULE_LICENSE_NOT_VERIFIED"
+        },
+        {
+          "path": "src/utils/pcd2pgm",
+          "declared_license": "MIT",
+          "status": "DECLARED_ONLY"
+        }
+      ],
+      "submodules": {
+        "src/simulation": {
+          "commit": "be40e3dbf0c493db17e5d6f019697c2399546fa0",
+          "license": "NOT_VERIFIED_IN_LOCAL_CHECKOUT"
+        }
+      }
+    },
+    {
+      "name": "SMBU PolarBear pb2025_sentry_nav",
+      "url": "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav",
+      "commit": "8b23e297279a1eebba2f7a72659f2cd9e25c8c22",
+      "root_license": "Apache-2.0",
+      "root_packages": [
+        {"path": "fake_vel_transform", "license": "Apache-2.0"},
+        {"path": "ign_sim_pointcloud_tool", "license": "Apache-2.0"},
+        {"path": "loam_interface", "license": "Apache-2.0"},
+        {"path": "pb2025_nav_bringup", "license": "Apache-2.0"},
+        {"path": "pb2025_sentry_nav", "license": "Apache-2.0"},
+        {"path": "sensor_scan_generation", "license": "Apache-2.0"},
+        {"path": "terrain_analysis", "license": "BSD"},
+        {"path": "terrain_analysis_ext", "license": "BSD"}
+      ],
+      "submodule_checkout_status": "NOT_INITIALIZED_LOCALLY",
+      "submodules": {
+        "livox_ros_driver2": {
+          "commit": "524e14a1ec714e427bde729a8f869bb7acd8507d",
+          "github_license_detection": "NOASSERTION",
+          "observed_terms": "MIT plus Livox-specific vendor terms; full reuse terms NOT_VERIFIED"
+        },
+        "pb_nav2_plugins": {
+          "commit": "e6778ca44d9e88aa612a3c6c87d536a8cfa21705",
+          "license": "Apache-2.0"
+        },
+        "pb_omni_pid_pursuit_controller": {
+          "commit": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+          "license": "Apache-2.0"
+        },
+        "pb_teleop_twist_joy": {
+          "commit": "becf0f61b8453ef9b089cbad82e5cb2efe00c31e",
+          "license": "Apache-2.0"
+        },
+        "point_lio": {
+          "commit": "e85e79558cf746f6699888a54285fe48b3b0ac71",
+          "license": "BSD-3-Clause",
+          "github_detection": "NOASSERTION but license text is BSD-3-Clause"
+        },
+        "pointcloud_to_laserscan": {
+          "commit": "5efaa8ba391bf4450a02cc5bb794b586c9f7d267",
+          "license": "BSD-3-Clause"
+        },
+        "small_gicp_relocalization": {
+          "commit": "1df063ee6f67b592e1da47e2a21ded00321c0906",
+          "license": "Apache-2.0"
+        }
+      }
+    },
+    {
+      "name": "WMJ ISAAC-RM",
+      "url": "https://github.com/Awaker1/ISAAC-RM",
+      "commit": "9c70d1cc1fdd6eb71db53ade13172d1b5790a778",
+      "root_license": "GPL-3.0",
+      "repository_files_observed": [
+        "README.md",
+        "LICENSE"
+      ],
+      "implementation": "NOT_PRESENT_IN_PUBLIC_GIT",
+      "external_documentation": "NOT_ARCHIVED_OR_VERIFIED",
+      "copy_policy": "No source, model, USD or implementation claim."
+    }
+  ]
+}

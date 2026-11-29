@@ -135,5 +135,19 @@
     "release_gate": "BLOCKED_HUMAN_REVIEW_PENDING",
     "matrix": "runs/v016_overnight/R3_CLOSURE_MATRIX.json"
   },
+  "v016_r4_development": {
+    "overall_status": "PARTIAL_COMPLETION",
+    "tested_code_commit": "39289a2",
+    "tests": 87,
+    "test_result": "runs/v016_r4/20261130T003726_CST/TEST_RESULT.json",
+    "build": "PASS_sentry_slam_sentry_fusion",
+    "runtime_parameter": "PASS_55_56_57_PATH_ISOLATED",
+    "same_process_dds": "PASS",
+    "cross_process_dds": "PASS",
+    "isaac_communication": "NOT_TESTED",
+    "coordinate_contract": "BLOCKED_PENDING_HUMAN_REVIEW",
+    "local_asset_policy": "BLOCKED_ASSET_MANIFEST_INVALID",
+    "matrix": "runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json"
+  },
   "frozen_gates_preserved": true
 }

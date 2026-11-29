@@ -1,0 +1,18 @@
+{
+  "schema": "TAIHE-SENTRY-V016-CROSS-PROCESS-DDS-001",
+  "generated_at": "2026-11-29T16:47:44.693120+00:00",
+  "status": "DDS_CROSS_PROCESS_PASS",
+  "test_class": "TWO_PROCESS_ROS2_DDS",
+  "publisher_pid": 30143,
+  "subscriber_pid": 30126,
+  "subscriber_returncode": 0,
+  "publisher_returncode": 0,
+  "topic": "/v016/cross_process_smoke",
+  "payload_sha256": "816fbcb887f2f43977f474f1e11a83316fdc5b418cc83b64898ffb5131d3efd1",
+  "received_count": 1,
+  "ros_domain_id": "193",
+  "rmw_implementation": "rmw_fastrtps_cpp",
+  "isaac_communication": false,
+  "physical_motion": false,
+  "scope": "Two-process ROS 2 DDS synthetic-message transport only."
+}

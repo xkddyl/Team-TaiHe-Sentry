@@ -1,0 +1,21 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_imu_yaw_offset_uses_interpolated_odom_at_imu_stamp ____________
+
+slam_node = <sentry_slam.slam_node.SlamNode object at 0x72bcdd947320>
+
+    def test_imu_yaw_offset_uses_interpolated_odom_at_imu_stamp(slam_node):
+        slam_node.on_odom(_odometry_yaw(1.45, 0.20))
+        slam_node.on_odom(_odometry_yaw(1.55, 0.20))
+        slam_node.on_odom(_odometry_yaw(10.0, 1.0))
+        slam_node.on_imu(_imu(1.5, 0.0))
+        assert slam_node.imu_yaw_offset is not None
+>       assert abs(slam_node.imu_yaw_offset - 0.20) < 1e-9
+E       assert 0.8 < 1e-09
+E        +  where 0.8 = abs((1.0 - 0.2))
+E        +    where 1.0 = <sentry_slam.slam_node.SlamNode object at 0x72bcdd947320>.imu_yaw_offset
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_imu_yaw_offset_uses_interpolated_odom_at_imu_stamp
+1 failed in 0.47s

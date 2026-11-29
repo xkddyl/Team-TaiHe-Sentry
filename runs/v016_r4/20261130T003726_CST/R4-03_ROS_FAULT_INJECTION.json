@@ -1,0 +1,72 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-ROS-FAULT-INJECTION-001",
+  "generated_at": "2026-11-29T16:48:25.914505+00:00",
+  "status": "PASS",
+  "scope": "Offline actual ROS message objects and DDS-independent safety logic; not physical stopping.",
+  "checks": {
+    "good_stop_evidence_pass": true,
+    "stale_control_status_fails": true,
+    "stale_physx_fails": true,
+    "trajectory_silence_aborts": true,
+    "command_timeout_aborts": true,
+    "communication_loss_aborts": true,
+    "abnormal_exit_aborts": true,
+    "stale_control_status_aborts": true
+  },
+  "good_stop": {
+    "status": "PASS",
+    "reason": "STOP_CONFIRMED",
+    "confirmed_hold_s": 0.6000000000000001,
+    "final_truth_planar_speed_m_s": 0.0,
+    "final_physx_planar_speed_m_s": 0.0,
+    "final_wheel_actual_rad_s": {
+      "fl": 0.0,
+      "fr": 0.0,
+      "rl": 0.0,
+      "rr": 0.0
+    },
+    "final_wheel_targets": {
+      "fl": 0.0,
+      "fr": 0.0,
+      "rl": 0.0,
+      "rr": 0.0
+    },
+    "samples": 3,
+    "maximum_sample_gap_s": 0.5
+  },
+  "stale_control_status": {
+    "status": "FAIL",
+    "reason": "CONTROL_STATUS_STALE",
+    "confirmed_hold_s": 0.0
+  },
+  "stale_physx": {
+    "status": "FAIL",
+    "reason": "PHYSX_EVIDENCE_STALE",
+    "confirmed_hold_s": 0.0
+  },
+  "watchdog": {
+    "state": "FAULT_STOP",
+    "action": "PUBLISH_ZERO_AND_ABORT",
+    "reason": "TRAJECTORY_STREAM_STALE"
+  },
+  "command_timeout": {
+    "state": "STOP_REQUESTED",
+    "action": "PUBLISH_ZERO_AND_ABORT",
+    "reason": "COMMAND_TIMEOUT"
+  },
+  "communication_failure": {
+    "state": "FAULT_STOP",
+    "action": "PUBLISH_ZERO_AND_ABORT",
+    "reason": "COMMUNICATION_FAILURE"
+  },
+  "abnormal_exit": {
+    "state": "FAULT_STOP",
+    "action": "PUBLISH_ZERO_AND_ABORT",
+    "reason": "ABNORMAL_PROCESS_EXIT"
+  },
+  "stale_control_state": {
+    "state": "FAULT_STOP",
+    "action": "PUBLISH_ZERO_AND_ABORT",
+    "reason": "CONTROL_STATUS_STALE"
+  }
+}

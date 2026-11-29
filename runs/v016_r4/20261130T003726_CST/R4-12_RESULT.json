@@ -1,0 +1,20 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-12",
+  "status": "UNIT_TEST_PASS",
+  "production_path": [
+    "tools/v016_config.py",
+    "config/v016_project.yaml"
+  ],
+  "defect": "The previous validator did not require paths, profile types, layer contents, module policy categories, or explicit safety flags.",
+  "pre_fix_log": "runs/v016_r4/20261130T003726_CST/R4-12_PRE_FIX_FAIL.txt",
+  "pre_fix_result": "FAIL_2_TESTS",
+  "post_fix_log": "runs/v016_r4/20261130T003726_CST/R4-12_POST_FIX.txt",
+  "post_fix_result": "PASS_4_TESTS",
+  "effective_config": "runs/v016_r4/20261130T003726_CST/R4-12_EFFECTIVE_CONFIG.json",
+  "effective_config_status": "PASS",
+  "limits": [
+    "Schema validation does not prove that runtime consumers obey every contract.",
+    "Safety design remains PENDING_HUMAN_REVIEW."
+  ]
+}

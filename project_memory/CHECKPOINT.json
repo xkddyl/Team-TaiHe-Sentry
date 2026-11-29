@@ -1,11 +1,11 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-005",
-  "updated_at": "2026-11-29T15:46:00+00:00",
-  "version": "V016-DEVELOPMENT-BASELINE",
-  "git_commit": "a9c0627",
+  "updated_at": "2026-11-29T16:55:00+00:00",
+  "version": "V016-R4-FOUNDATION-CONTRACT",
+  "git_commit": "39289a2",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "branch": "fix/v015.4-r3-remediation",
-  "task_id": "R3-01",
+  "branch": "fix/v016-r4-foundation-contract",
+  "task_id": "R4-01",
   "task_status": "BLOCKED_PENDING_HUMAN_REVIEW",
   "completed_steps": [
     "R3/N22-N28 source and evidence audit",
@@ -18,16 +18,16 @@
     "complete runtime parameter snapshot coverage",
     "V016 project configuration contract"
   ],
-  "next_task": "R3-01",
-  "next_action": "Human review of base_link to SLAM planar frame; no mapping or motion acceptance before approval.",
-  "unit_test_status": "PASS_67_TESTS",
+  "next_task": "R4-07",
+  "next_action": "Human mechanical, safety, student-defense and responsible-owner review; repair the local asset-root symlink policy in an authorized recovery tree.",
+  "unit_test_status": "PASS_87_TESTS",
   "simulation_status": "NOT_TESTED",
   "synced": true,
   "unsynced": false,
   "sync_note": "R3/V016 tested source/evidence and the final documentation checkpoint are on origin/fix/v015.4-r3-remediation.",
   "github_ci": "PASS",
-  "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46279923127",
-  "final_documentation_commit": "5e69961194b0d577504b42e38916a36ef804f6f0",
-  "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46280278630",
-  "final_documentation_ci_status": "PASS"
+  "github_ci_run_url": null,
+  "final_documentation_commit": null,
+  "final_documentation_ci_run_url": null,
+  "final_documentation_ci_status": "PENDING"
 }

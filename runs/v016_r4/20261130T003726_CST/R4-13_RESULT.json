@@ -1,0 +1,15 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-13",
+  "status": "STATIC_REVIEW_COMPLETE_WITH_UNRESOLVED_LICENSES",
+  "matrix": "manifests/V016_REFERENCE_LICENSE_MATRIX.json",
+  "report": "docs/audit/R4_REFERENCE_LICENSE_REVIEW.md",
+  "unresolved": [
+    "Multiple BIT modules still declare TODO licenses.",
+    "BIT embedded third-party licenses differ from the root license.",
+    "PolarBear submodules are not initialized in the local research checkout.",
+    "livox_ros_driver2 has NOASSERTION/vendor terms requiring review.",
+    "WMJ implementation is not present in the public Git repository."
+  ],
+  "third_party_code_copied": false
+}

@@ -1,5 +1,16 @@
 # V015.4 Blockers
 
+## V016-R4
+
+- R4-01/R4-07: mechanical axis, student defense, responsible-owner signature
+  and safety approval remain `PENDING_HUMAN_REVIEW`.
+- R4-06: the current local `assets/external/robot/Sentry_fixed_2` symlink
+  resolves outside the configured asset root; the strengthened policy blocks it.
+- R4-13: multiple BIT and PolarBear modules have TODO or `NOASSERTION` license
+  status; no code may be imported.
+- Physical stop, Isaac full communication, hardware calibration and
+  cross-device recovery remain `NOT_TESTED`.
+
 - V016 R3-01: physical `base_link -> SLAM planar frame` conversion remains
   PENDING_HUMAN_REVIEW.
 - V016 R3-05: repeated-structure ICP ambiguity remains OPEN_NOT_VERIFIED.

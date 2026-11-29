@@ -1,0 +1,23 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-10",
+  "status": "PASS_SOURCE_AND_INSTALLED_LAYOUT",
+  "production_path": [
+    "ros2_ws/src/sentry_slam/sentry_slam/resource_paths.py",
+    "ros2_ws/src/sentry_slam/launch/v015_slam.launch.py",
+    "ros2_ws/src/sentry_fusion/launch/v013_fusion.launch.py",
+    "ros2_ws/src/sentry_fusion/package.xml"
+  ],
+  "defect": "Launch files inferred the project root with parents[4], which points to ros2_ws/ros2_ws/src after installation.",
+  "pre_fix_log": "runs/v016_r4/20261130T003726_CST/R4-10_PRE_FIX_FAIL.txt",
+  "post_fix_log": "runs/v016_r4/20261130T003726_CST/R4-10_POST_FIX.txt",
+  "post_fix_result": "PASS_2_TESTS",
+  "build": "PASS_sentry_slam_sentry_fusion",
+  "launch_resolution": [
+    "runs/v016_r4/20261130T003726_CST/R4-10_SLAM_LAUNCH_RESOLVE.txt",
+    "runs/v016_r4/20261130T003726_CST/R4-10_FUSION_LAUNCH_RESOLVE.txt"
+  ],
+  "limits": [
+    "Launch files were resolved with --show-args; full Isaac startup was not executed."
+  ]
+}
