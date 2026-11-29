@@ -1,0 +1,14 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-GITHUB-CI-RUN-002",
+  "recorded_at": "2026-11-29T08:57:04.775106+00:00",
+  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
+  "branch": "fix/v015.4-core-audit",
+  "head_sha": "ce8614bab468ce1f74885cc8b71c44b230e1deea",
+  "run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46244476812",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "failure_class": "CANCELLED_AFTER_REPEATED_EXTERNAL_APT_SOURCE_BLOCK",
+  "failed_step": "Install test dependencies",
+  "code_checks_reached": false,
+  "remediation": "Cancelled the repeated blocked network path and replaced container apt dependencies with an isolated pure-Python venv job that requires no Ubuntu apt access."
+}

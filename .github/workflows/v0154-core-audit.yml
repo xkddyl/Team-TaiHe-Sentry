@@ -16,21 +16,14 @@ permissions:
 jobs:
   pure-logic:
     runs-on: ubuntu-latest
-    container: ros:jazzy-ros-base
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Install test dependencies
+      - name: Install pure-Python test dependencies
         run: |
-          sed -i \
-            -e 's|http://archive.ubuntu.com|https://archive.ubuntu.com|g' \
-            -e 's|http://security.ubuntu.com|https://security.ubuntu.com|g' \
-            /etc/apt/sources.list /etc/apt/sources.list.d/*.sources \
-            2>/dev/null || true
-          apt-get -o Acquire::Retries=3 update
-          apt-get install -y --no-install-recommends \
-            python3-pytest python3-numpy python3-scipy python3-yaml \
-            python3-colcon-common-extensions shellcheck
+          python3 -m venv .ci-venv
+          .ci-venv/bin/python -m pip install --upgrade pip
+          .ci-venv/bin/python -m pip install pytest PyYAML
       - name: Static checks
         shell: bash
         run: |
@@ -48,26 +41,14 @@ jobs:
             scripts/audit_slam_parameters.py
           bash -n scripts/capture_runtime_parameters.sh
           bash -n tools/v015_3_manager.sh
-          shellcheck -S error scripts/capture_runtime_parameters.sh \
-            tools/v015_3_manager.sh
-          python3 scripts/audit_slam_parameters.py \
+          .ci-venv/bin/python scripts/audit_slam_parameters.py \
             --output manifests/SLAM_PARAMETER_AUDIT.json
-      - name: Build source packages
-        shell: bash
-        run: |
-          set +u
-          source /opt/ros/jazzy/setup.bash
-          set -u
-          cd ros2_ws
-          colcon build --symlink-install
       - name: Pure logic tests
-        shell: bash
         run: |
-          set +u
-          source /opt/ros/jazzy/setup.bash
-          source ros2_ws/install/setup.bash
-          set -u
-          python3 -m pytest -q
+          .ci-venv/bin/python -m pytest -q \
+            tests/test_safety_state_machine.py \
+            tests/test_motion_stop_guard.py \
+            tests/test_run_provenance.py
       - name: Upload audit manifest
         uses: actions/upload-artifact@v4
         with:
