@@ -24,6 +24,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.3"
+          cache: pip
+          cache-dependency-path: requirements.lock
       - name: Install pure-Python test dependencies
         run: |
           python3 -m venv .ci-venv
