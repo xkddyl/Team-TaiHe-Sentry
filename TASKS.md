@@ -1,5 +1,27 @@
 # V015.4 Task Queue
 
+## V015.4-R1 Core Remediation
+
+| ID | Priority | Status | Task | Evidence |
+|---|---|---|---|---|
+| R1-C01 | P0 | UNIT_TEST_PASS / BLOCKED_HISTORICAL / PENDING_HUMAN_REVIEW | 占据射线原点 | `runs/v015_4_r1_static_validation/HISTORICAL_ORIGIN_AUDIT.json` |
+| R1-C02 | P0 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / ROS_PARAMETER_PASS | 参数契约 | `manifests/ROS_PARAMETER_SNAPSHOT.json` |
+| R1-C03 | P0 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / SIMULATION_NOT_TESTED | SLAM 时间预测 | `ros2_ws/src/sentry_slam/test/test_slam_geometry.py` |
+| R1-C04 | P1 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / HUMAN_REVIEW_REQUIRED | 点云预处理语义 | `ros2_ws/src/sentry_slam/test/test_preprocess_helpers.py` |
+| R1-C05 | P0 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / HUMAN_REVIEW_REQUIRED | ICP 质量与退化 | `ros2_ws/src/sentry_slam/test/test_slam_geometry.py` |
+| R1-C06 | P0 | UNIT_TEST_PASS / SIMULATION_NOT_TESTED | 在线/历史同源语义 | `ros2_ws/src/sentry_slam/test/test_slam_geometry.py` |
+| R1-C07 | P0 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / HUMAN_REVIEW_REQUIRED | TF 与 Ground Truth 时间语义 | `ros2_ws/src/sentry_fusion/test/test_tf_timestamp_bridge.py` |
+| R1-C08 | P1 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / SIMULATION_NOT_TESTED | Fusion 有界队列 | `ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py` |
+| R1-C09 | P1 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS | Image.step 兼容 | `ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py` |
+| R1-C10 | P0 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / HUMAN_REVIEW_REQUIRED | 逐样本运动安全状态机 | `tests/test_safety_state_machine.py` |
+| R1-C11 | P0 | UNIT_TEST_PASS / IDEMPOTENT_STOPPED / LIVE_CONFIRMATION_NOT_TESTED | 停车确认 | `runs/v015_4_r1_static_validation/STOP_RECEIPT.json` |
+| R1-C12 | P0 | UNIT_TEST_PASS / COPY_MIGRATION_PASS / PENDING_HUMAN_REVIEW | 地图持久化保护 | `runs/v015_4_r1_static_validation/MAP_MIGRATION_RESULT.json` |
+| R1-C13 | P1 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / NEW_RUN_NOT_TESTED | 实验追溯 run_id | `tests/test_run_provenance.py` |
+| R1-R13 | P2 | PARTIAL | SLAM/Fusion 模块化 | `docs/audit/V015_4_CODE_AUDIT.md` |
+| R1-R14 | P1 | LOCAL_PASS / REMOTE_CI_NOT_YET_CONFIRMED | 自动化测试及 CI | `.github/workflows/v0154-core-audit.yml` |
+
+## V015.4 Feature Development Queue
+
 | ID | Priority | Status | Task | Evidence |
 |---|---|---|---|---|
 | V4-01 | P0 | REMOTE_CLEAN_RECOVERY_PASS | GitHub 灾难恢复最终验收 | `REMOTE_RECOVERY_RESULT.json` |

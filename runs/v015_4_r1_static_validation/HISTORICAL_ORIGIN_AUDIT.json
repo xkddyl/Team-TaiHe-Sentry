@@ -1,0 +1,13 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-HISTORICAL-ORIGIN-AUDIT-001",
+  "generated_at": "2026-11-29T08:39:05.500084+00:00",
+  "source": "maps/rmul2027_3v3_v015_3/keyframes/keyframes.json",
+  "keyframes": 152,
+  "with_sensor_origin_base": 0,
+  "with_measurement_time_quality": 0,
+  "missing_sensor_origin": 152,
+  "status": "BLOCKED_HISTORICAL_ORIGIN_UNAVAILABLE",
+  "decision": "Do not substitute the current mechanical pose for historical sensor origins.",
+  "required_next_action": "Obtain reviewed acquisition-time TF records or accept an explicitly labeled legacy-origin reconstruction.",
+  "human_review": "PENDING_HUMAN_REVIEW"
+}

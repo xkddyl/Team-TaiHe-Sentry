@@ -74,6 +74,59 @@ def make_cloud(frame_id, stamp, points):
     return cloud
 
 
+def filter_base_points(
+    points,
+    sensor_origin,
+    minimum_range_m,
+    maximum_range_m,
+    ground_filter_enabled=True,
+    ground_y_threshold_m=0.08,
+    self_filter_max_radius_m=0.0,
+    self_filter_y_min_m=-0.8,
+    self_filter_y_max_m=0.8,
+):
+    """Filter finite points in base axes: -Y is chassis-up."""
+    finite = np.isfinite(points).all(axis=1)
+    finite_points = points[finite]
+    origin = np.asarray(sensor_origin, dtype=float)
+    range_m = np.linalg.norm(finite_points - origin, axis=1)
+    range_ok = (
+        (range_m >= float(minimum_range_m))
+        & (range_m <= float(maximum_range_m))
+    )
+    filtered = finite_points[range_ok]
+    ground = (
+        filtered[:, 1] > float(ground_y_threshold_m)
+        if ground_filter_enabled
+        else np.zeros(len(filtered), dtype=bool)
+    )
+    filtered = filtered[~ground]
+    inside_robot = np.zeros(len(filtered), dtype=bool)
+    if float(self_filter_max_radius_m) > 0.0:
+        radial = np.hypot(
+            filtered[:, 0] - origin[0],
+            filtered[:, 2] - origin[2],
+        )
+        inside_robot = (
+            (radial <= float(self_filter_max_radius_m))
+            & (filtered[:, 1] >= float(self_filter_y_min_m))
+            & (filtered[:, 1] <= float(self_filter_y_max_m))
+        )
+        filtered = filtered[~inside_robot]
+    return filtered, {
+        "raw_count": int(len(points)),
+        "finite_count": int(finite.sum()),
+        "range_count": int(range_ok.sum()),
+        "ground_removed_count": int(ground.sum()),
+        "self_filtered_count": int(inside_robot.sum()),
+        "self_filter_status": (
+            "GEOMETRIC_CYLINDER"
+            if float(self_filter_max_radius_m) > 0.0
+            else "DISABLED_NO_VERIFIED_FULL_ROBOT_ENVELOPE"
+        ),
+    }
+
+
 class PreprocessNode(Node):
     def __init__(self):
         super().__init__("sentry_slam_preprocess")
@@ -85,6 +138,11 @@ class PreprocessNode(Node):
         self.declare_parameter("maximum_range_m", 25.0)
         self.declare_parameter("voxel_size_m", 0.08)
         self.declare_parameter("maximum_cloud_age_s", 0.50)
+        self.declare_parameter("ground_filter_enabled", True)
+        self.declare_parameter("ground_y_threshold_m", 0.08)
+        self.declare_parameter("self_filter_max_radius_m", 0.0)
+        self.declare_parameter("self_filter_y_min_m", -0.8)
+        self.declare_parameter("self_filter_y_max_m", 0.8)
         sensor_qos = QoSProfile(
             reliability=QoSReliabilityPolicy.BEST_EFFORT,
             history=QoSHistoryPolicy.KEEP_LAST,
@@ -209,25 +267,21 @@ class PreprocessNode(Node):
         points = point_cloud2.read_points_numpy(
             cloud, field_names=("x", "y", "z"), skip_nans=True
         ).astype(np.float64)
-        finite = np.isfinite(points).all(axis=1)
-        points = points[finite]
         rotation = quaternion_matrix(transform_msg.transform.rotation)
         translation = transform_msg.transform.translation
         offset = np.array([translation.x, translation.y, translation.z])
         base_points = points @ rotation.T + offset
-        range_m = np.linalg.norm(base_points, axis=1)
-        range_ok = (
-            (range_m >= float(self.get_parameter("minimum_range_m").value))
-            & (range_m <= float(self.get_parameter("maximum_range_m").value))
+        base_points, filter_stats = filter_base_points(
+            base_points,
+            offset,
+            self.get_parameter("minimum_range_m").value,
+            self.get_parameter("maximum_range_m").value,
+            self.get_parameter("ground_filter_enabled").value,
+            self.get_parameter("ground_y_threshold_m").value,
+            self.get_parameter("self_filter_max_radius_m").value,
+            self.get_parameter("self_filter_y_min_m").value,
+            self.get_parameter("self_filter_y_max_m").value,
         )
-        base_points = base_points[range_ok]
-        # In this CAD's base_link axes, -Y is chassis-up. Local +Y values
-        # greater than 0.08 m are the floor plane and would dominate scan ICP.
-        ground = base_points[:, 1] > 0.08
-        base_points = base_points[~ground]
-        # The 0.35 m near-field cutoff is below the CAD-confirmed robot
-        # envelope around the inverted MID-360 and its blind region.
-        inside_robot = np.zeros(len(base_points), dtype=bool)
         filtered = voxel_downsample(
             base_points,
             float(self.get_parameter("voxel_size_m").value),
@@ -245,13 +299,13 @@ class PreprocessNode(Node):
             "status": "OK",
             "frame": self.frames,
             "stamp_s": stamp_seconds(cloud.header.stamp),
-            "raw_count": int(len(points)),
-            "finite_count": int(finite.sum()),
-            "range_count": int(range_ok.sum()),
-            "self_filtered_count": int(inside_robot.sum()),
-            "ground_removed_count": int(ground.sum()),
+            **filter_stats,
             "filtered_count": int(len(filtered)),
             "voxel_size_m": float(self.get_parameter("voxel_size_m").value),
+            "ground_axis": "-Y is chassis-up; +Y is ground direction",
+            "ground_y_threshold_m": float(
+                self.get_parameter("ground_y_threshold_m").value
+            ),
             "processing_ms": elapsed_ms,
             "rejected_tf": self.rejected_tf,
             "rejected_stale": self.rejected_stale,

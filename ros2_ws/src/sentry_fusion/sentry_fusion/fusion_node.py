@@ -75,11 +75,30 @@ def image_array(message):
         "bgr8": 3,
         "rgba8": 4,
         "bgra8": 4,
+        "mono8": 1,
     }.get(message.encoding)
     if channels is None:
         raise ValueError(f"unsupported camera encoding: {message.encoding}")
-    array = np.frombuffer(bytes(message.data), dtype=np.uint8)
-    return array.reshape(message.height, message.width, channels)
+    row_payload = int(message.width) * channels
+    row_step = int(message.step or row_payload)
+    if row_step < row_payload:
+        raise ValueError(
+            f"Image.step {row_step} is smaller than packed row {row_payload}"
+        )
+    expected_size = int(message.height) * row_step
+    if len(message.data) < expected_size:
+        raise ValueError(
+            f"Image data has {len(message.data)} bytes; "
+            f"expected at least {expected_size}"
+        )
+    rows = np.frombuffer(bytes(message.data), dtype=np.uint8)
+    rows = rows[:expected_size].reshape(int(message.height), row_step)
+    packed = rows[:, :row_payload]
+    if channels == 1:
+        return packed.reshape(int(message.height), int(message.width))
+    return packed.reshape(
+        int(message.height), int(message.width), channels
+    )
 
 
 def nearest_message(messages, target_stamp, maximum_delta):
@@ -93,6 +112,13 @@ def nearest_message(messages, target_stamp, maximum_delta):
     )
     delta = abs(stamp_seconds(item.header.stamp) - target_stamp)
     return (item, delta) if delta <= maximum_delta else (None, delta)
+
+
+def bounded_append(queue, value):
+    """Append and report whether a bounded deque evicted an old item."""
+    dropped = queue.maxlen is not None and len(queue) >= queue.maxlen
+    queue.append(value)
+    return dropped
 
 
 def pack_rgb(rgb):
@@ -288,6 +314,10 @@ class SentryFusionNode(Node):
         self.declare_parameter("colorize_without_occlusion_filter", False)
         self.declare_parameter("max_tf_clock_skew_s", 0.5)
         self.declare_parameter("camera_k_match_tolerance_px", 1.0)
+        self.declare_parameter("cloud_queue_maxlen", 60)
+        self.declare_parameter("image_queue_maxlen", 5)
+        self.declare_parameter("camera_info_queue_maxlen", 5)
+        self.declare_parameter("max_clouds_per_callback", 1)
 
         sensor_qos = QoSProfile(
             reliability=QoSReliabilityPolicy.BEST_EFFORT,
@@ -304,9 +334,17 @@ class SentryFusionNode(Node):
             history=QoSHistoryPolicy.KEEP_LAST,
             depth=2,
         )
-        self.images = deque(maxlen=5)
-        self.camera_infos = deque(maxlen=5)
-        self.clouds = deque(maxlen=60)
+        self.images = deque(
+            maxlen=int(self.get_parameter("image_queue_maxlen").value)
+        )
+        self.camera_infos = deque(
+            maxlen=int(
+                self.get_parameter("camera_info_queue_maxlen").value
+            )
+        )
+        self.clouds = deque(
+            maxlen=int(self.get_parameter("cloud_queue_maxlen").value)
+        )
         self.tf_retry_stamps = set()
         self.buffer = Buffer(cache_time=Duration(seconds=30.0))
         self.calibration_mode = str(
@@ -465,6 +503,11 @@ class SentryFusionNode(Node):
             "exact_or_interpolated_tf_lookups": 0,
             "approximate_fallback_lookups": 0,
             "strict_tf_rejections": 0,
+            "image_queue_dropped": 0,
+            "camera_info_queue_dropped": 0,
+            "cloud_queue_dropped": 0,
+            "queue_head_rotations": 0,
+            "queued_clouds_processed_per_callback_max": 0,
         }
         self.fusion_sequence = 0
         self.get_logger().info(
@@ -622,18 +665,21 @@ class SentryFusionNode(Node):
             return transform, lag_s, "APPROXIMATE_FALLBACK"
 
     def on_image(self, message):
-        self.images.append(message)
+        if bounded_append(self.images, message):
+            self.stats["image_queue_dropped"] += 1
         self.try_process_queued_cloud()
 
     def on_camera_info(self, message):
-        self.camera_infos.append(message)
+        if bounded_append(self.camera_infos, message):
+            self.stats["camera_info_queue_dropped"] += 1
         self.try_process_queued_cloud()
 
     def on_cloud(self, cloud):
         self.stats["clouds_received"] += 1
         if cloud.header.frame_id != "mid360_link":
             self.stats["invalid_frame_count"] += 1
-        self.clouds.append(cloud)
+        if bounded_append(self.clouds, cloud):
+            self.stats["cloud_queue_dropped"] += 1
         self.try_process_queued_cloud()
 
     def try_process_queued_cloud(self):
@@ -643,7 +689,11 @@ class SentryFusionNode(Node):
             self.get_parameter("max_camera_lidar_delta_s").value
         )
         processed = 0
-        while self.clouds:
+        max_processed = max(
+            1,
+            int(self.get_parameter("max_clouds_per_callback").value),
+        )
+        while self.clouds and processed < max_processed:
             earliest_image = stamp_seconds(
                 min(
                     self.images,
@@ -701,9 +751,15 @@ class SentryFusionNode(Node):
                 cloud, image, image_delta, info, info_delta
             )
             if not success:
-                self.clouds.insert(matched_index, cloud)
+                if bounded_append(self.clouds, cloud):
+                    self.stats["cloud_queue_dropped"] += 1
+                self.stats["queue_head_rotations"] += 1
                 return
             processed += 1
+        self.stats["queued_clouds_processed_per_callback_max"] = max(
+            self.stats["queued_clouds_processed_per_callback_max"],
+            processed,
+        )
 
     def process_cloud(self, cloud, image, image_delta, info, info_delta):
         started = time.monotonic()
@@ -1402,6 +1458,19 @@ class SentryFusionNode(Node):
                 "processing_ms_p99": processing_ms_p99,
                 "processing_samples": len(self.stats["processing_ms"]),
                 "cloud_queue_depth": len(self.clouds),
+                "image_queue_depth": len(self.images),
+                "camera_info_queue_depth": len(self.camera_infos),
+                "image_queue_dropped": self.stats["image_queue_dropped"],
+                "camera_info_queue_dropped": self.stats[
+                    "camera_info_queue_dropped"
+                ],
+                "cloud_queue_dropped": self.stats["cloud_queue_dropped"],
+                "queue_head_rotations": self.stats[
+                    "queue_head_rotations"
+                ],
+                "queued_clouds_processed_per_callback_max": self.stats[
+                    "queued_clouds_processed_per_callback_max"
+                ],
                 "clouds_received": self.stats["clouds_received"],
                 "clouds_published": self.stats["clouds_published"],
                 "time_sync_rejections": self.stats[

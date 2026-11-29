@@ -1,5 +1,23 @@
 # Changelog
 
+## V015.4-R1 Core Audit Remediation - 2026-11-29
+
+- Added AUDIT-C01-C13 source audit and layered remediation matrix.
+- Corrected occupancy sensor-origin semantics and exposed missing historical
+  origins as blocked rather than guessed.
+- Aligned source/YAML/installed/runtime parameters and captured a live ROS dump.
+- Added bounded stamped prediction, ICP observability checks, explicit
+  preprocessing semantics and same-input occupancy tests.
+- Preserved TF input stamps, rejected stale mixed-time messages and added
+  Ground Truth time-quality reporting.
+- Added bounded Fusion queues, `Image.step` support and queue statistics.
+- Moved route safety checks into per-sample state-machine decisions.
+- Added measured stop confirmation, formal-map write protection, safe keyframe
+  scan migration and unique experiment run manifests.
+- Added 40 pure-logic tests and GitHub Actions CI.
+- Overall status remains partial acceptance; simulation and human review are
+  not claimed as complete.
+
 ## V015.3 Development Handoff - 2026-11-28
 
 - Occupancy keyframe-history rebuild and per-keyframe audit.

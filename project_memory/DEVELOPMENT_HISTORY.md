@@ -58,3 +58,31 @@ protection, source CAD discovery, and different-path backup migration.
 
 The final classification is Development Handoff / Pre-release / Partial
 Acceptance. It is not a stable release.
+
+## V015.4
+
+Completed a development audit of the V015.3-derived SLAM/Fusion stack. The
+recorded feature round measured 38.34 m real motion, but retained FAIL gates
+for ATE, full-field occupancy coverage, timestamp matching, camera throughput,
+independent occlusion generalization and dynamic pixel truth. The audit found
+additional source-level defects in ray origin semantics, parameter defaults,
+time prediction, TF stamp rewriting, image row padding, map persistence and
+safety checks.
+
+## V015.4-R1
+
+Created `fix/v015.4-core-audit` from the frozen V015.4 commit `28111f4`.
+Implemented correction and offline verification for AUDIT-C01 through C13:
+measurement-time LiDAR origins, parameter contracts, bounded timestamp
+interpolation, explicit preprocessing semantics, ICP observability checks,
+same-input occupancy comparisons, TF stamp preservation, bounded fusion
+queues, `Image.step`, per-sample safety decisions, measured stop confirmation,
+formal-map write protection, safe keyframe scan migration and unique run
+provenance.
+
+The round produced 40 passing pure-logic tests, a successful two-package ROS
+build, a 53-parameter live ROS snapshot and a byte-for-byte formal-map hash
+census. Historical origins remain unavailable for all 152 keyframes. No new
+long-distance motion or full Isaac simulation was performed. Overall status is
+`V015_4_R1_CORE_REMEDIATION_PARTIAL_ACCEPTANCE`; human safety and mathematical
+review remains pending.

@@ -1,8 +1,23 @@
 {
   "schema": "TAIHE-SENTRY-V0154-TASK-QUEUE-001",
-  "version": "V015.4",
+  "version": "V015.4-R1",
   "generated_at": "2026-11-28T16:26:59.971051+00:00",
   "priority_order": [
+    "R1-HUMAN-REVIEW",
+    "R1-C01",
+    "R1-C03",
+    "R1-C05",
+    "R1-C10",
+    "R1-C11",
+    "R1-C12",
+    "R1-C07",
+    "R1-C06",
+    "R1-C08",
+    "R1-C04",
+    "R1-C09",
+    "R1-C13",
+    "R1-R13",
+    "R1-R14",
     "V4-06",
     "V4-07",
     "V4-09",
@@ -11,6 +26,120 @@
     "V4-10",
     "V4-11",
     "V4-12"
+  ],
+  "remediation_tasks": [
+    {
+      "id": "R1-HUMAN-REVIEW",
+      "priority": "P0",
+      "status": "PENDING_HUMAN_REVIEW",
+      "title": "坐标、时间、ICP、占据、控制安全与科研设计人工复核",
+      "evidence": "docs/audit/HUMAN_REVIEW_REQUIRED.md"
+    },
+    {
+      "id": "R1-C01",
+      "priority": "P0",
+      "status": "UNIT_TEST_PASS / BLOCKED_HISTORICAL_ORIGIN_UNAVAILABLE / PENDING_HUMAN_REVIEW",
+      "title": "占据射线原点",
+      "evidence": "runs/v015_4_r1_static_validation/HISTORICAL_ORIGIN_AUDIT.json"
+    },
+    {
+      "id": "R1-C02",
+      "priority": "P0",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS / ROS_PARAMETER_PASS",
+      "title": "参数契约",
+      "evidence": "manifests/ROS_PARAMETER_SNAPSHOT.json"
+    },
+    {
+      "id": "R1-C03",
+      "priority": "P0",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS / SIMULATION_NOT_TESTED",
+      "title": "SLAM 时间预测",
+      "evidence": "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+    },
+    {
+      "id": "R1-C04",
+      "priority": "P1",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS / PENDING_HUMAN_REVIEW",
+      "title": "点云预处理语义",
+      "evidence": "ros2_ws/src/sentry_slam/test/test_preprocess_helpers.py"
+    },
+    {
+      "id": "R1-C05",
+      "priority": "P0",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS / PENDING_HUMAN_REVIEW",
+      "title": "ICP 质量与退化",
+      "evidence": "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+    },
+    {
+      "id": "R1-C06",
+      "priority": "P0",
+      "status": "UNIT_TEST_PASS / SIMULATION_NOT_TESTED",
+      "title": "在线与历史同源语义",
+      "evidence": "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+    },
+    {
+      "id": "R1-C07",
+      "priority": "P0",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS / PENDING_HUMAN_REVIEW",
+      "title": "TF 与 Ground Truth 时间语义",
+      "evidence": "ros2_ws/src/sentry_fusion/test/test_tf_timestamp_bridge.py"
+    },
+    {
+      "id": "R1-C08",
+      "priority": "P1",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS / SIMULATION_NOT_TESTED",
+      "title": "Fusion 有界队列",
+      "evidence": "ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py"
+    },
+    {
+      "id": "R1-C09",
+      "priority": "P1",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS",
+      "title": "Image.step 兼容",
+      "evidence": "ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py"
+    },
+    {
+      "id": "R1-C10",
+      "priority": "P0",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS / PENDING_HUMAN_REVIEW",
+      "title": "逐样本运动安全状态机",
+      "evidence": "tests/test_safety_state_machine.py"
+    },
+    {
+      "id": "R1-C11",
+      "priority": "P0",
+      "status": "UNIT_TEST_PASS / IDEMPOTENT_STOPPED / LIVE_CONFIRMATION_NOT_TESTED",
+      "title": "停车确认",
+      "evidence": "runs/v015_4_r1_static_validation/STOP_RECEIPT.json"
+    },
+    {
+      "id": "R1-C12",
+      "priority": "P0",
+      "status": "UNIT_TEST_PASS / COPY_MIGRATION_PASS / PENDING_HUMAN_REVIEW",
+      "title": "地图持久化保护",
+      "evidence": "runs/v015_4_r1_static_validation/MAP_MIGRATION_RESULT.json"
+    },
+    {
+      "id": "R1-C13",
+      "priority": "P1",
+      "status": "STATIC_FIX_VERIFIED / UNIT_TEST_PASS / NEW_RUN_NOT_TESTED",
+      "title": "实验追溯 run_id",
+      "evidence": "tests/test_run_provenance.py"
+    },
+    {
+      "id": "R1-R13",
+      "priority": "P2",
+      "status": "PARTIAL",
+      "title": "模块化",
+      "evidence": "docs/audit/V015_4_CODE_AUDIT.md"
+    },
+    {
+      "id": "R1-R14",
+      "priority": "P1",
+      "status": "LOCAL_PASS / REMOTE_CI_NOT_YET_CONFIRMED",
+      "title": "自动化测试与 CI",
+      "evidence": ".github/workflows/v0154-core-audit.yml"
+    }
   ],
   "tasks": [
     {

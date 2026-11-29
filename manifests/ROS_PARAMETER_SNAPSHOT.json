@@ -1,0 +1,328 @@
+{
+  "schema": "TAIHE-SENTRY-ROS-PARAMETER-SNAPSHOT-001",
+  "generated_at": "2026-11-29T08:43:20.981318+00:00",
+  "status": "PASS",
+  "configured_sha256": "5b80d61602e54bf99307d7306a057b7369bba94e386ac81f952940efa5cf82a9",
+  "installed_config_sha256": "5b80d61602e54bf99307d7306a057b7369bba94e386ac81f952940efa5cf82a9",
+  "runtime_dump": "manifests/ROS_PARAMETER_DUMP.yaml",
+  "rows": [
+    {
+      "parameter": "allow_formal_map_overwrite",
+      "config_value": false,
+      "runtime_value": false,
+      "consistent": true
+    },
+    {
+      "parameter": "allow_legacy_pickle_keyframes",
+      "config_value": false,
+      "runtime_value": false,
+      "consistent": true
+    },
+    {
+      "parameter": "base_frame",
+      "config_value": "base_link",
+      "runtime_value": "base_link",
+      "consistent": true
+    },
+    {
+      "parameter": "constrain_planar",
+      "config_value": true,
+      "runtime_value": true,
+      "consistent": true
+    },
+    {
+      "parameter": "enable_loop_closure",
+      "config_value": true,
+      "runtime_value": true,
+      "consistent": true
+    },
+    {
+      "parameter": "enable_pose_graph",
+      "config_value": true,
+      "runtime_value": true,
+      "consistent": true
+    },
+    {
+      "parameter": "formal_map_directory",
+      "config_value": "maps/rmul2027_3v3_v015_3",
+      "runtime_value": "/tmp/tmp.Lph0wVOlVT/formal",
+      "consistent": true
+    },
+    {
+      "parameter": "icp_correction_trust",
+      "config_value": 0.05,
+      "runtime_value": 0.05,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_iterations",
+      "config_value": 18,
+      "runtime_value": 18,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_max_correspondence_m",
+      "config_value": 0.65,
+      "runtime_value": 0.65,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_inlier_ratio",
+      "config_value": 0.35,
+      "runtime_value": 0.35,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_planar_condition_ratio",
+      "config_value": 0.0001,
+      "runtime_value": 0.0001,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_points",
+      "config_value": 120,
+      "runtime_value": 120,
+      "consistent": true
+    },
+    {
+      "parameter": "imu_yaw_weight",
+      "config_value": 1.0,
+      "runtime_value": 1.0,
+      "consistent": true
+    },
+    {
+      "parameter": "keyframe_rotation_rad",
+      "config_value": 0.3,
+      "runtime_value": 0.3,
+      "consistent": true
+    },
+    {
+      "parameter": "keyframe_translation_m",
+      "config_value": 0.2,
+      "runtime_value": 0.2,
+      "consistent": true
+    },
+    {
+      "parameter": "lidar_frame",
+      "config_value": "mid360_link",
+      "runtime_value": "mid360_link",
+      "consistent": true
+    },
+    {
+      "parameter": "loop_correction_max_rotation_rad",
+      "config_value": 0.2,
+      "runtime_value": 0.2,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_correction_max_translation_m",
+      "config_value": 0.2,
+      "runtime_value": 0.2,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_keyframe_voxel_size_m",
+      "config_value": 0.1,
+      "runtime_value": 0.1,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_min_age_s",
+      "config_value": 8.0,
+      "runtime_value": 8.0,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_min_correspondences",
+      "config_value": 100,
+      "runtime_value": 100,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_rmse_max_m",
+      "config_value": 0.08,
+      "runtime_value": 0.08,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_search_radius_m",
+      "config_value": 1.2,
+      "runtime_value": 1.2,
+      "consistent": true
+    },
+    {
+      "parameter": "map_directory",
+      "config_value": "maps/rmul2027_3v3_v015_3",
+      "runtime_value": "/tmp/tmp.Lph0wVOlVT/map",
+      "consistent": true
+    },
+    {
+      "parameter": "map_frame",
+      "config_value": "map",
+      "runtime_value": "map",
+      "consistent": true
+    },
+    {
+      "parameter": "map_max_points",
+      "config_value": 250000,
+      "runtime_value": 250000,
+      "consistent": true
+    },
+    {
+      "parameter": "map_voxel_size_m",
+      "config_value": 0.1,
+      "runtime_value": 0.1,
+      "consistent": true
+    },
+    {
+      "parameter": "max_accumulated_rotation_rad",
+      "config_value": 0.25,
+      "runtime_value": 0.25,
+      "consistent": true
+    },
+    {
+      "parameter": "max_accumulated_translation_m",
+      "config_value": 0.25,
+      "runtime_value": 0.25,
+      "consistent": true
+    },
+    {
+      "parameter": "max_imu_interpolation_gap_s",
+      "config_value": 0.12,
+      "runtime_value": 0.12,
+      "consistent": true
+    },
+    {
+      "parameter": "max_odom_interpolation_gap_s",
+      "config_value": 0.15,
+      "runtime_value": 0.15,
+      "consistent": true
+    },
+    {
+      "parameter": "minimum_overwrite_keyframes",
+      "config_value": 20,
+      "runtime_value": 20,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_clamp_max",
+      "config_value": 4.0,
+      "runtime_value": 4.0,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_clamp_min",
+      "config_value": -4.0,
+      "runtime_value": -4.0,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_free_log_odds",
+      "config_value": -0.35,
+      "runtime_value": -0.35,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_free_threshold",
+      "config_value": -0.85,
+      "runtime_value": -0.85,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_height_m",
+      "config_value": 1.5,
+      "runtime_value": 1.5,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_x_m",
+      "config_value": 8.0,
+      "runtime_value": 8.0,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_y_m",
+      "config_value": 6.0,
+      "runtime_value": 6.0,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_height_m",
+      "config_value": 0.12,
+      "runtime_value": 0.12,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_x_m",
+      "config_value": -8.0,
+      "runtime_value": -8.0,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_y_m",
+      "config_value": -6.0,
+      "runtime_value": -6.0,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_occupied_log_odds",
+      "config_value": 0.75,
+      "runtime_value": 0.75,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_occupied_threshold",
+      "config_value": 0.62,
+      "runtime_value": 0.62,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_ray_stride",
+      "config_value": 1,
+      "runtime_value": 1,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_resolution_m",
+      "config_value": 0.1,
+      "runtime_value": 0.1,
+      "consistent": true
+    },
+    {
+      "parameter": "odom_frame",
+      "config_value": "odom",
+      "runtime_value": "odom",
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_max_iterations",
+      "config_value": 100,
+      "runtime_value": 100,
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_optimize_online",
+      "config_value": false,
+      "runtime_value": false,
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_robust_loss",
+      "config_value": "soft_l1",
+      "runtime_value": "soft_l1",
+      "consistent": true
+    },
+    {
+      "parameter": "use_sim_time",
+      "config_value": true,
+      "runtime_value": true,
+      "consistent": true
+    },
+    {
+      "parameter": "voxel_size_m",
+      "config_value": 0.12,
+      "runtime_value": 0.12,
+      "consistent": true
+    }
+  ]
+}

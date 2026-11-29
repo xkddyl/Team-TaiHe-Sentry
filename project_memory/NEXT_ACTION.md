@@ -1,13 +1,22 @@
 # Next Action
 
-The highest-priority open task is `V4-06` occupancy correctness and coverage.
+The highest-priority task is `R1-HUMAN-REVIEW`.
 
-1. Preserve the V015.3 formal 152-keyframe/215-edge map.
-2. Re-plan a three-lane route with at least 0.5 m safety margin.
-3. Run HEADLESS_MAPPING against a new candidate map directory.
-4. Evaluate time matching, ATE, RPE, and frozen-region coverage.
-5. After route safety passes, optimize camera writer throughput.
-6. Independent dynamic projection remains BLOCKED until independent moving truth exists.
+1. Review `docs/audit/HUMAN_REVIEW_REQUIRED.md`.
+2. Confirm the LiDAR/base coordinate derivation and the decision not to guess
+   missing origins for the historical 152 keyframes.
+3. Confirm SLAM time interpolation, TF stamp semantics, ICP quality thresholds
+   and the occupancy model.
+4. Approve a bounded low-speed simulation plan for stop confirmation, time
+   rollback, communication loss and queue fault injection.
+5. Only after that review, run a separately receipted controlled simulation.
+6. Do not execute a new long-distance motion route before safety approval.
+7. Do not merge `fix/v015.4-core-audit` to `main`; V015.4-R1 is not a stable
+   release.
 
-Do not merge `dev/v015.4` to `main` while status is
-`V015_4_PARTIAL_ACCEPTANCE_FAIL`.
+Current evidence:
+
+- `docs/audit/V015_4_CODE_AUDIT.md`
+- `docs/audit/REMEDIATION_MATRIX.json`
+- `reports/V015_4_R1_REMEDIATION_REPORT.md`
+- `runs/v015_4_r1_static_validation/UNIT_TEST_RESULT.json`

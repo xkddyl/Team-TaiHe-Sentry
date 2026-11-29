@@ -1,0 +1,9 @@
+{
+  "schema": "TAIHE-SENTRY-V0153-STOP-RECEIPT-001",
+  "generated_at": "2026-11-29T08:39:45.769173+00:00",
+  "active_compute_before_stop": false,
+  "stop_confirmation_status": "NOT_APPLICABLE_NO_ACTIVE_COMPUTE",
+  "stop_confirmation_ok": null,
+  "project_processes_stopped": true,
+  "status": "STOPPED"
+}

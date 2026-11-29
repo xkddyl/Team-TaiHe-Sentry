@@ -1,0 +1,156 @@
+{
+  "schema": "TAIHE-SENTRY-SLAM-PARAMETER-AUDIT-001",
+  "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+  "config": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/ros2_ws/src/sentry_slam/config/slam.yaml",
+  "status": "PASS",
+  "rows": [
+    {
+      "parameter": "lidar_frame",
+      "python_default": "mid360_link",
+      "yaml_value": "mid360_link",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "voxel_size_m",
+      "python_default": 0.12,
+      "yaml_value": 0.12,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_max_correspondence_m",
+      "python_default": 0.65,
+      "yaml_value": 0.65,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_iterations",
+      "python_default": 18,
+      "yaml_value": 18,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_points",
+      "python_default": 120,
+      "yaml_value": 120,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_inlier_ratio",
+      "python_default": 0.35,
+      "yaml_value": 0.35,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_planar_condition_ratio",
+      "python_default": 0.0001,
+      "yaml_value": 0.0001,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "map_voxel_size_m",
+      "python_default": 0.1,
+      "yaml_value": 0.1,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "keyframe_translation_m",
+      "python_default": 0.2,
+      "yaml_value": 0.2,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "keyframe_rotation_rad",
+      "python_default": 0.3,
+      "yaml_value": 0.3,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "loop_keyframe_voxel_size_m",
+      "python_default": 0.1,
+      "yaml_value": 0.1,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "enable_pose_graph",
+      "python_default": true,
+      "yaml_value": true,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_optimize_online",
+      "python_default": false,
+      "yaml_value": false,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_resolution_m",
+      "python_default": 0.1,
+      "yaml_value": 0.1,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_height_m",
+      "python_default": 0.12,
+      "yaml_value": 0.12,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_height_m",
+      "python_default": 1.5,
+      "yaml_value": 1.5,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_ray_stride",
+      "python_default": 1,
+      "yaml_value": 1,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "minimum_overwrite_keyframes",
+      "python_default": 20,
+      "yaml_value": 20,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "allow_legacy_pickle_keyframes",
+      "python_default": false,
+      "yaml_value": false,
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "formal_map_directory",
+      "python_default": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3",
+      "yaml_value": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3",
+      "configured_override": true,
+      "consistent": true
+    },
+    {
+      "parameter": "allow_formal_map_overwrite",
+      "python_default": false,
+      "yaml_value": false,
+      "configured_override": true,
+      "consistent": true
+    }
+  ],
+  "note": "This is a source/config static contract audit. A ROS parameter dump from a live node is still required for runtime evidence."
+}

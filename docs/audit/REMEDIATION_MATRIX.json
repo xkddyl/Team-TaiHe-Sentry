@@ -1,0 +1,248 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-REMEDIATION-MATRIX-001",
+  "version": "V015.4-R1",
+  "branch": "fix/v015.4-core-audit",
+  "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
+  "overall_status": "V015_4_R1_CORE_REMEDIATION_PARTIAL_ACCEPTANCE",
+  "evidence_levels": {
+    "static": "STATIC_FIX_VERIFIED",
+    "unit": "UNIT_TEST_PASS",
+    "simulation": "SIMULATION_TEST_PASS",
+    "failure": "FAIL",
+    "blocked": "BLOCKED",
+    "human": "PENDING_HUMAN_REVIEW",
+    "not_tested": "NOT_TESTED"
+  },
+  "items": [
+    {
+      "audit_id": "AUDIT-C01",
+      "remediation_id": "R02",
+      "title": "占据地图射线原点错误",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "BLOCKED_HISTORICAL_ORIGIN_UNAVAILABLE",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "在线积分改为使用 LiDAR 测量时刻的 base_link <- mid360_link 平移；历史关键帧缺少采集时传感器原点时拒绝猜测。历史 152 帧均无 sensor_origin_base，精确历史重建不可完成。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py",
+        "runs/v015_4_r1_static_validation/HISTORICAL_ORIGIN_AUDIT.json"
+      ],
+      "remaining": "需要采集时刻 TF 证据或经人工批准的 legacy-origin 重建口径。"
+    },
+    {
+      "audit_id": "AUDIT-C02",
+      "remediation_id": "R01",
+      "title": "配置文件与代码默认参数不一致",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "PASS_PARAMETER_SNAPSHOT",
+      "human_review": "NOT_REQUIRED_FOR_CONFIG_CONTRACT",
+      "summary": "对齐关键 Python/YAML 参数，增加静态契约测试与真实 ROS 参数快照；53 个已声明参数一致，安装配置哈希与源码配置一致。",
+      "evidence": [
+        "manifests/SLAM_PARAMETER_AUDIT.json",
+        "manifests/ROS_PARAMETER_SNAPSHOT.json",
+        "manifests/ROS_PARAMETER_DUMP.yaml",
+        "ros2_ws/src/sentry_slam/test/test_parameter_contract.py"
+      ],
+      "remaining": "历史 3.07 倍实验缺少有效配置快照和源码提交，原始结果保留但证据等级为不足。"
+    },
+    {
+      "audit_id": "AUDIT-C03",
+      "remediation_id": "R03",
+      "title": "SLAM 前端时间同步机制不完整",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "增加带时间戳的 odom/IMU 有界历史、非外推插值、乱序/重复/回拨计数及超间隙预测拒绝；未证明逐点 deskew。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+      ],
+      "remaining": "需要受控仿真验证 Play epoch、掉线和真实传感器时序。"
+    },
+    {
+      "audit_id": "AUDIT-C04",
+      "remediation_id": "R08",
+      "title": "点云预处理存在未实现功能与固定几何假设",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "距离过滤改为相对传感器中心；自车过滤状态显式化，默认禁用完整包络过滤；地面轴仍为代码约定的 -Y 朝上，需机械几何复核。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py",
+        "ros2_ws/src/sentry_slam/test/test_preprocess_helpers.py"
+      ],
+      "remaining": "完整机器人自车几何包络与地面轴需要基于批准机械资产的独立验证。"
+    },
+    {
+      "audit_id": "AUDIT-C05",
+      "remediation_id": "R09",
+      "title": "ICP 几何退化及可靠性判断不足",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "新增内点率、协方差特征值和平面条件比门限，并加入已知平移配准测试；重复结构和全局位姿正确性仍明确标记 NOT_AVAILABLE。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+      ],
+      "remaining": "icp_correction_trust=0.05 的历史依据不足；需独立退化场景和人工数学模型复核。"
+    },
+    {
+      "audit_id": "AUDIT-C06",
+      "remediation_id": "R10",
+      "title": "在线建图与历史重建数据语义不一致",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "同输入在线积分与历史重建的单元测试一致；实际历史链路仍使用过滤后并按 0.1 m 降采样的关键帧，不能宣称与在线原始输入严格相同。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py",
+        "runs/occupancy_reconstruction/RESULT.json"
+      ],
+      "remaining": "需要新的受控同源采集比较，明确降采样信息损失。"
+    },
+    {
+      "audit_id": "AUDIT-C07",
+      "remediation_id": "R04",
+      "title": "TF 时间戳重写及 Ground Truth 时间语义风险",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "桥接器仅补齐缺失 stamp，保留非零输入 stamp，拒绝超时钟偏差消息，记录有限审计日志并发布时间质量状态。",
+      "evidence": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/tf_timestamp_bridge.py",
+        "ros2_ws/src/sentry_fusion/test/test_tf_timestamp_bridge.py"
+      ],
+      "remaining": "Isaac 原始 TF 生成时刻和 Ground Truth 独立时钟语义仍需运行审计与人工确认。"
+    },
+    {
+      "audit_id": "AUDIT-C08",
+      "remediation_id": "R11",
+      "title": "融合队列积压及队首阻塞风险",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "NOT_REQUIRED_FOR_BOUNDED_QUEUE_MECHANISM",
+      "summary": "队列容量参数化，显式统计驱逐、队首轮换和每回调最大处理量；失败帧移入队尾而不阻塞后续帧。",
+      "evidence": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py",
+        "ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py"
+      ],
+      "remaining": "需要受控离线/Headless 积压故障注入确认运行统计。"
+    },
+    {
+      "audit_id": "AUDIT-C09",
+      "remediation_id": "R12",
+      "title": "图像解析未完整支持 Image.step",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "NOT_REQUIRED_FOR_IMAGE_LAYOUT",
+      "summary": "解析器支持行填充、mono8、长度检查、step 小于 packed row 拒绝及未知编码拒绝。",
+      "evidence": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py",
+        "ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py"
+      ],
+      "remaining": "非 8-bit 编码仍需按实际相机输出明确支持或拒绝策略。"
+    },
+    {
+      "audit_id": "AUDIT-C10",
+      "remediation_id": "R05",
+      "title": "运动安全监控属于阶段后检查",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "新增逐样本安全状态机并接入多区域路线回调；越界、速度、通信、异常退出立即零指令中止。",
+      "evidence": [
+        "tools/safety_state_machine.py",
+        "tools/run_v015_mapping_route.py",
+        "tools/run_v015_4_multiregion_mapping.py",
+        "tests/test_safety_state_machine.py"
+      ],
+      "remaining": "人工安全复核前不执行新的长距离运动；需要故障注入仿真。"
+    },
+    {
+      "audit_id": "AUDIT-C11",
+      "remediation_id": "R05",
+      "title": "停止脚本未强制确认实际停车",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "PASS_WITH_LIMITS_IDEMPOTENT_NO_ACTIVE_COMPUTE",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "停止管理器要求四轮零目标与实测速度稳定窗口；无活动计算时返回幂等 STOPPED。活动仿真中的真实停止确认本轮未执行。",
+      "evidence": [
+        "tools/confirm_motion_stop.py",
+        "tools/motion_stop_guard.py",
+        "tools/v015_3_manager.sh",
+        "runs/v015_4_r1_static_validation/STOP_RECEIPT.json",
+        "runs/v015_4_r1_static_validation/STOP_CONFIRMATION_NO_TOPICS.json",
+        "tests/test_motion_stop_guard.py"
+      ],
+      "remaining": "活动场景下的停止确认、通信中断与进程异常属于 BLOCKED_BY_HUMAN_SAFETY_REVIEW/NOT_TESTED。"
+    },
+    {
+      "audit_id": "AUDIT-C12",
+      "remediation_id": "R06",
+      "title": "正式地图写入及反序列化保护不足",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "PASS_WITH_LIMITS_COPY_MIGRATION",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "summary": "正式地图默认拒绝覆盖；候选地图通过完整目录 staging/备份/目录切换提交；完整文件 manifest、额外文件检测、安全 NPZ 和偏移校验已实现。",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+        "ros2_ws/src/sentry_slam/test/test_map_persistence.py",
+        "tools/migrate_keyframe_scans_v2.py",
+        "runs/v015_4_r1_static_validation/MAP_MIGRATION_RESULT.json",
+        "runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256"
+      ],
+      "remaining": "正式地图文件集合仍保留 legacy object-array 扫描；需人工批准后迁移并提升为新的正式地图。"
+    },
+    {
+      "audit_id": "AUDIT-C13",
+      "remediation_id": "R07",
+      "title": "实验数据及候选地图存在覆盖风险",
+      "source_confirmed": true,
+      "static_status": "STATIC_FIX_VERIFIED",
+      "unit_status": "UNIT_TEST_PASS",
+      "runtime_status": "NOT_TESTED",
+      "human_review": "NOT_REQUIRED_FOR_TRACEABILITY_MECHANISM",
+      "summary": "新增唯一 run_id 会话目录、源码/配置/脚本哈希、参数快照和最新检查点指针；历史 RESULT.json 不被覆盖。",
+      "evidence": [
+        "tools/run_provenance.py",
+        "tools/run_v015_4_multiregion_mapping.py",
+        "tools/run_v015_4_timeout_stop.py",
+        "tests/test_run_provenance.py"
+      ],
+      "remaining": "本轮未启动新的长时间实车/仿真实验，因此没有新 run_id 运行回执。"
+    }
+  ],
+  "global_evidence": {
+    "unit_tests": "runs/v015_4_r1_static_validation/UNIT_TEST_RESULT.json",
+    "build": "runs/v015_4_r1_static_validation/BUILD_RESULT.json",
+    "parameter_static": "manifests/SLAM_PARAMETER_AUDIT.json",
+    "parameter_runtime": "manifests/ROS_PARAMETER_SNAPSHOT.json",
+    "formal_map_hashes": "runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256",
+    "stop_receipt": "runs/v015_4_r1_static_validation/STOP_RECEIPT.json"
+  }
+}

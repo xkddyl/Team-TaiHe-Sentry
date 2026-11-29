@@ -38,6 +38,15 @@ mode_values() {
 stop_project_compute() {
   source "$ROOT/tools/v015_3_common.sh"
   v0152_source_ros
+  local active_before_stop=0
+  local stop_confirmation_ok=1
+  local stop_confirmation_status="NOT_APPLICABLE_NO_ACTIVE_COMPUTE"
+  if v0152_port_open \
+    || v0152_pid_alive "$V0152_RUNTIME/isaac.pid" \
+    || v0152_pid_alive "$V0152_RUNTIME/ros2_launch.pid"; then
+    active_before_stop=1
+    stop_confirmation_status="NOT_CONFIRMED"
+  fi
   timeout 5 ros2 topic pub --once /sentry/cmd_vel geometry_msgs/msg/Twist \
     '{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}' \
     >/dev/null 2>&1 || true
@@ -61,6 +70,20 @@ open(path, "w", encoding="utf-8").write(json.dumps({
     "timestamp_utc": datetime.now(timezone.utc).isoformat(),
 }, indent=2) + "\n")
 PY
+  fi
+  if [[ "$active_before_stop" == "1" ]] \
+    && v0152_pid_alive "$V0152_RUNTIME/ros2_launch.pid"; then
+    if timeout 18 python3 tools/confirm_motion_stop.py \
+      --output "$V0152_RUNTIME/stop_confirmation.json" \
+      >"$V0152_RUNTIME/stop_confirmation.log" 2>&1; then
+      stop_confirmation_status="STOP_CONFIRMED"
+    else
+      stop_confirmation_ok=0
+      stop_confirmation_status="STOP_CONFIRMATION_UNAVAILABLE_OR_FAILED"
+    fi
+  elif [[ "$active_before_stop" == "1" ]]; then
+    stop_confirmation_ok=0
+    stop_confirmation_status="STOP_CONFIRMATION_UNAVAILABLE_NO_ROS_PROCESS"
   fi
   if v0152_pid_alive "$V0152_RUNTIME/recording.pid"; then
     recording_pid="$(tr -dc '0-9' < "$V0152_RUNTIME/recording.pid")"
@@ -102,6 +125,40 @@ PY
     fi
   fi
   rm -f "$V0152_RUNTIME/isaac.pid" "$V0152_RUNTIME/ros2_launch.pid"
+  local processes_stopped=1
+  if v0152_port_open; then
+    processes_stopped=0
+  fi
+  python3 - "$V0152_RUNTIME/stop_receipt.json" \
+    "$active_before_stop" "$stop_confirmation_ok" \
+    "$stop_confirmation_status" "$processes_stopped" <<'PY'
+import json
+import sys
+from datetime import datetime, timezone
+path, active, confirmed, confirmation_status, stopped = sys.argv[1:]
+active = active == "1"
+confirmed = confirmed == "1"
+stopped = stopped == "1"
+payload = {
+    "schema": "TAIHE-SENTRY-V0153-STOP-RECEIPT-001",
+    "generated_at": datetime.now(timezone.utc).isoformat(),
+    "active_compute_before_stop": active,
+    "stop_confirmation_status": confirmation_status,
+    "stop_confirmation_ok": confirmed if active else None,
+    "project_processes_stopped": stopped,
+    "status": (
+        "STOPPED"
+        if stopped and (confirmed or not active)
+        else "STOP_FAILED"
+    ),
+}
+open(path, "w", encoding="utf-8").write(
+    json.dumps(payload, indent=2) + "\n"
+)
+PY
+  if [[ "$processes_stopped" != "1" ]] || [[ "$stop_confirmation_ok" != "1" ]]; then
+    return 1
+  fi
 }
 
 start_mode() {

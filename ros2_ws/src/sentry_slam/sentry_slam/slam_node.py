@@ -8,9 +8,11 @@ not claim point-wise deskew or a tightly coupled Point-LIO implementation.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
 import os
+import shutil
 import time
 from collections import deque
 from datetime import datetime, timezone
@@ -21,6 +23,7 @@ import rclpy
 from geometry_msgs.msg import Point, TransformStamped
 from nav_msgs.msg import OccupancyGrid, Odometry, Path as NavPath
 from visualization_msgs.msg import Marker, MarkerArray
+from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.qos import (
     QoSDurabilityPolicy,
@@ -28,15 +31,17 @@ from rclpy.qos import (
     QoSProfile,
     QoSReliabilityPolicy,
 )
+from rclpy.time import Time
 from scipy.spatial import cKDTree
-from scipy.spatial.transform import Rotation
+from scipy.spatial.transform import Rotation, Slerp
 from scipy.optimize import least_squares
 from sensor_msgs.msg import PointCloud2, PointField
 from sensor_msgs_py import point_cloud2
 from sensor_msgs.msg import Imu
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
-from tf2_ros import TransformBroadcaster
+from tf2_ros import Buffer, TransformBroadcaster, TransformException
+from tf2_msgs.msg import TFMessage
 
 
 PROJECT_ROOT = Path(
@@ -137,8 +142,270 @@ def make_cloud(frame_id, stamp, points):
     return cloud
 
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_map_manifest(directory):
+    manifest_path = directory / "map_manifest.json"
+    if not manifest_path.is_file():
+        return {
+            "status": "LEGACY_WITHOUT_MANIFEST",
+            "missing": [],
+            "hash_mismatches": [],
+        }
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return {
+            "status": "INVALID_MANIFEST",
+            "error": str(exc),
+            "missing": [],
+            "hash_mismatches": [],
+        }
+    listed = {
+        str(row.get("path", ""))
+        for row in manifest.get("files", [])
+        if row.get("path")
+    }
+    missing = []
+    mismatches = []
+    for row in manifest.get("files", []):
+        path = directory / row["path"]
+        if not path.is_file():
+            missing.append(row["path"])
+        elif sha256_file(path) != row["sha256"]:
+            mismatches.append(row["path"])
+    unexpected = sorted(
+        str(path.relative_to(directory))
+        for path in directory.rglob("*")
+        if path.is_file()
+        and path.name != "map_manifest.json"
+        and str(path.relative_to(directory)) not in listed
+    )
+    return {
+        "status": (
+            "PASS"
+            if not missing and not mismatches and not unexpected
+            else "FAIL"
+        ),
+        "missing": missing,
+        "hash_mismatches": mismatches,
+        "unexpected": unexpected,
+        "manifest": manifest,
+    }
+
+
+def interpolate_stamped_transform(history, stamp, maximum_gap_s):
+    """Interpolate a timestamped SE(3) history without extrapolation."""
+    if not history:
+        return None, None
+    rows = sorted(
+        (
+            (float(value), np.asarray(matrix, dtype=np.float64))
+            for value, matrix in history
+        ),
+        key=lambda item: item[0],
+    )
+    for value, matrix in rows:
+        if abs(value - stamp) <= 1.0e-9:
+            return matrix.copy(), "EXACT"
+    before = None
+    after = None
+    for value, matrix in rows:
+        if value <= stamp:
+            before = (value, matrix)
+        elif after is None:
+            after = (value, matrix)
+            break
+    if before is not None and after is not None:
+        gap = after[0] - before[0]
+        if gap <= maximum_gap_s and gap > 1.0e-9:
+            alpha = (stamp - before[0]) / gap
+            rotations = Rotation.from_matrix(
+                [before[1][:3, :3], after[1][:3, :3]]
+            )
+            slerp = Slerp([0.0, 1.0], rotations)(alpha)
+            result = np.eye(4)
+            result[:3, :3] = slerp.as_matrix()
+            result[:3, 3] = (
+                (1.0 - alpha) * before[1][:3, 3]
+                + alpha * after[1][:3, 3]
+            )
+            return result, "INTERPOLATED"
+    nearest = min(rows, key=lambda item: abs(item[0] - stamp))
+    if abs(nearest[0] - stamp) <= maximum_gap_s:
+        return nearest[1].copy(), "NEAREST"
+    return None, None
+
+
+def interpolate_stamped_yaw(history, stamp, maximum_gap_s):
+    if not history:
+        return None, None
+    rows = sorted(
+        ((float(value), float(yaw)) for value, yaw in history),
+        key=lambda item: item[0],
+    )
+    for value, yaw in rows:
+        if abs(value - stamp) <= 1.0e-9:
+            return float(yaw), "EXACT"
+    before = after = None
+    for value, yaw in rows:
+        if value <= stamp:
+            before = (value, yaw)
+        elif after is None:
+            after = (value, yaw)
+            break
+    if before is not None and after is not None:
+        gap = after[0] - before[0]
+        if gap <= maximum_gap_s and gap > 1.0e-9:
+            alpha = (stamp - before[0]) / gap
+            delta = math.atan2(
+                math.sin(after[1] - before[1]),
+                math.cos(after[1] - before[1]),
+            )
+            return float(before[1] + alpha * delta), "INTERPOLATED"
+    nearest = min(rows, key=lambda item: abs(item[0] - stamp))
+    if abs(nearest[0] - stamp) <= maximum_gap_s:
+        return float(nearest[1]), "NEAREST"
+    return None, None
+
+
+def assess_registration_quality(
+    source_world,
+    target_world,
+    distances,
+    maximum_correspondence_m,
+    minimum_correspondences,
+    minimum_inlier_ratio,
+    minimum_planar_condition_ratio,
+):
+    """Measure correspondence support and geometric observability.
+
+    This is a conservative rejection aid, not proof of global correctness.
+    Repeated structures still require independent evaluation.
+    """
+    source_world = np.asarray(source_world, dtype=np.float64)
+    target_world = np.asarray(target_world, dtype=np.float64)
+    distances = np.asarray(distances, dtype=np.float64)
+    valid = np.isfinite(distances) & (
+        distances <= float(maximum_correspondence_m)
+    )
+    inlier_count = int(valid.sum())
+    inlier_ratio = float(inlier_count) / max(1, len(source_world))
+    eigenvalues = []
+    condition_ratio = 0.0
+    points = source_world[valid]
+    if len(points) >= 3:
+        centered = points - points.mean(axis=0)
+        covariance = centered.T @ centered / max(1, len(points) - 1)
+        eigenvalues = np.linalg.eigvalsh(covariance)[::-1]
+        largest = float(eigenvalues[0])
+        if largest > 0.0:
+            condition_ratio = float(eigenvalues[1] / largest)
+    accepted = (
+        inlier_count >= int(minimum_correspondences)
+        and inlier_ratio >= float(minimum_inlier_ratio)
+        and condition_ratio >= float(minimum_planar_condition_ratio)
+    )
+    return {
+        "status": "ACCEPTED" if accepted else "REJECTED",
+        "correspondences": inlier_count,
+        "inlier_ratio": inlier_ratio,
+        "planar_condition_ratio": condition_ratio,
+        "eigenvalues_desc": [float(value) for value in eigenvalues],
+        "minimum_correspondences": int(minimum_correspondences),
+        "minimum_inlier_ratio": float(minimum_inlier_ratio),
+        "minimum_planar_condition_ratio": float(
+            minimum_planar_condition_ratio
+        ),
+        "repeated_structure_proof": "NOT_AVAILABLE",
+        "global_pose_correctness_proof": "NOT_AVAILABLE",
+    }
+
+
+def promote_staged_directory(staging, target):
+    """Replace a map directory with a staged copy and restore on failure."""
+    staging = Path(staging)
+    target = Path(target)
+    backup = target.parent / f".{target.name}.backup-{time.time_ns()}"
+    moved_existing = False
+    try:
+        if target.exists():
+            os.replace(target, backup)
+            moved_existing = True
+        os.replace(staging, target)
+        if moved_existing:
+            shutil.rmtree(backup)
+    except Exception:
+        if target.exists() and not staging.exists():
+            failed = target.parent / f".{target.name}.failed-{time.time_ns()}"
+            os.replace(target, failed)
+        if moved_existing and backup.exists() and not target.exists():
+            os.replace(backup, target)
+        raise
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging, ignore_errors=True)
+
+
+def formal_map_write_allowed(target, formal, allow_overwrite):
+    return allow_overwrite or Path(target).resolve() != Path(formal).resolve()
+
+
+def load_contiguous_keyframe_scans(path):
+    with np.load(Path(path), allow_pickle=False) as payload:
+        if "points" not in payload or "offsets" not in payload:
+            raise ValueError("keyframe scan archive requires points and offsets")
+        points = np.asarray(payload["points"], dtype=np.float32)
+        offsets = np.asarray(payload["offsets"], dtype=np.int64)
+    if points.ndim != 2 or points.shape[1] != 3:
+        raise ValueError("keyframe scan points must have shape (N, 3)")
+    if offsets.ndim != 1 or len(offsets) < 2:
+        raise ValueError("keyframe scan offsets must be a 1D boundary array")
+    if offsets[0] != 0 or offsets[-1] != len(points):
+        raise ValueError("keyframe scan offsets do not cover all points")
+    if np.any(np.diff(offsets) < 0):
+        raise ValueError("keyframe scan offsets must be monotonic")
+    return [
+        np.asarray(
+            points[offsets[index] : offsets[index + 1]],
+            dtype=np.float64,
+        )
+        for index in range(len(offsets) - 1)
+    ]
+
+
 def yaw_angle(matrix):
     return math.atan2(matrix[1, 0], matrix[0, 0])
+
+
+def sensor_origin_in_map(pose, sensor_origin_base):
+    pose = np.asarray(pose, dtype=np.float64)
+    origin_base = np.asarray(sensor_origin_base, dtype=np.float64)
+    return pose[:3, :3] @ origin_base + pose[:3, 3]
+
+
+def classify_stamp_sequence(previous, current, tolerance=1.0e-9):
+    if previous is None:
+        return "FIRST"
+    delta = float(current) - float(previous)
+    if delta > tolerance:
+        return "FORWARD"
+    if delta < -tolerance:
+        return "BACKWARD"
+    return "DUPLICATE"
+
+
+def is_play_epoch_rollback(previous, current, threshold=0.5):
+    return (
+        previous is not None
+        and float(current) + float(threshold) < float(previous)
+    )
 
 
 class SlamNode(Node):
@@ -148,13 +415,16 @@ class SlamNode(Node):
             "map_frame": "map",
             "odom_frame": "odom",
             "base_frame": "base_link",
+            "lidar_frame": "mid360_link",
             "voxel_size_m": 0.12,
             "icp_max_correspondence_m": 0.65,
             "icp_iterations": 18,
             "icp_min_points": 120,
+            "icp_min_inlier_ratio": 0.35,
+            "icp_min_planar_condition_ratio": 1.0e-4,
             "map_voxel_size_m": 0.10,
             "map_max_points": 250000,
-            "keyframe_translation_m": 0.60,
+            "keyframe_translation_m": 0.20,
             "keyframe_rotation_rad": 0.30,
             "loop_search_radius_m": 1.20,
             "loop_min_age_s": 8.0,
@@ -169,6 +439,8 @@ class SlamNode(Node):
             "max_accumulated_translation_m": 0.25,
             "max_accumulated_rotation_rad": 0.25,
             "imu_yaw_weight": 1.0,
+            "max_odom_interpolation_gap_s": 0.15,
+            "max_imu_interpolation_gap_s": 0.12,
             "enable_pose_graph": True,
             "pose_graph_optimize_online": False,
             "pose_graph_robust_loss": "soft_l1",
@@ -188,6 +460,11 @@ class SlamNode(Node):
             "occupancy_occupied_threshold": 0.62,
             "occupancy_free_threshold": -0.85,
             "minimum_overwrite_keyframes": 20,
+            "allow_legacy_pickle_keyframes": False,
+            "formal_map_directory": (
+                str(PROJECT_ROOT / "maps/rmul2027_3v3_v015_3")
+            ),
+            "allow_formal_map_overwrite": False,
             "profile_enabled": True,
             "profile_csv": (
                 str(PROJECT_ROOT / "runs/slam_realtime/live_profile.csv")
@@ -214,6 +491,16 @@ class SlamNode(Node):
         self.map_to_odom = np.eye(4)
         self.latest_odom_matrix = None
         self.latest_odom_stamp = None
+        self.odom_history = deque(maxlen=100)
+        self.imu_history = deque(maxlen=200)
+        self.prediction_time_quality = "UNKNOWN"
+        self.prediction_time_delta_s = None
+        self.prediction_time_usable = False
+        self.time_rejections = 0
+        self.odom_backward_count = 0
+        self.odom_duplicate_count = 0
+        self.imu_backward_count = 0
+        self.imu_duplicate_count = 0
         self.imu_yaw = None
         self.imu_stamp = None
         self.imu_yaw_offset = None
@@ -225,6 +512,7 @@ class SlamNode(Node):
         self.rejected = 0
         self.icp_rejections = 0
         self.last_icp_correction = None
+        self.last_icp_quality = {}
         self.last_scan = None
         self.keyframes = []
         self.keyframe_scans = []
@@ -270,6 +558,11 @@ class SlamNode(Node):
             self._profile_writer.writeheader()
         self.occupancy_log_odds = None
         self.occupancy_observed = None
+        self.occupancy_origin_legacy_keyframes = 0
+        self.occupancy_origin_missing_frames = 0
+        self.occupancy_origin_quality = "UNKNOWN"
+        self.tf_buffer = Buffer(cache_time=Duration(seconds=30.0))
+        self.static_transforms = []
         self.path = NavPath()
         self.path.header.frame_id = self.get_parameter("map_frame").value
         self.cloud_subscription = self.create_subscription(
@@ -277,6 +570,21 @@ class SlamNode(Node):
             "/sentry/slam/points_filtered",
             self.on_cloud,
             sensor_qos,
+        )
+        reliable_tf = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=50,
+        )
+        static_tf = QoSProfile(
+            reliability=QoSReliabilityPolicy.RELIABLE,
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=100,
+            durability=QoSDurabilityPolicy.TRANSIENT_LOCAL,
+        )
+        self.create_subscription(TFMessage, "/tf", self.on_tf, reliable_tf)
+        self.create_subscription(
+            TFMessage, "/tf_static", self.on_tf_static, static_tf
         )
         self.create_subscription(
             Odometry, "/sentry/odom", self.on_odom, reliable
@@ -333,6 +641,16 @@ class SlamNode(Node):
         self.map_to_odom = np.eye(4)
         self.latest_odom_matrix = None
         self.latest_odom_stamp = None
+        self.odom_history.clear()
+        self.imu_history.clear()
+        self.prediction_time_quality = "UNKNOWN"
+        self.prediction_time_delta_s = None
+        self.prediction_time_usable = False
+        self.time_rejections = 0
+        self.odom_backward_count = 0
+        self.odom_duplicate_count = 0
+        self.imu_backward_count = 0
+        self.imu_duplicate_count = 0
         self.imu_yaw = None
         self.imu_stamp = None
         self.imu_yaw_offset = None
@@ -345,6 +663,7 @@ class SlamNode(Node):
         self.rejected = 0
         self.icp_rejections = 0
         self.last_icp_correction = None
+        self.last_icp_quality = {}
         self.keyframes = []
         self.keyframe_scans = []
         self.loop_candidates = []
@@ -354,6 +673,9 @@ class SlamNode(Node):
         self.pose_graph_history = []
         self.occupancy_log_odds = None
         self.occupancy_observed = None
+        self.occupancy_origin_legacy_keyframes = 0
+        self.occupancy_origin_missing_frames = 0
+        self.occupancy_origin_quality = "UNKNOWN"
         self.path.poses = []
         clear_marker = Marker()
         clear_marker.header.frame_id = self.get_parameter("map_frame").value
@@ -369,11 +691,21 @@ class SlamNode(Node):
     def on_odom(self, message):
         position = message.pose.pose.position
         rotation = message.pose.pose.orientation
-        self.latest_odom_stamp = stamp_seconds(message.header.stamp)
-        self.latest_odom_matrix = transform_matrix(
+        stamp_value = stamp_seconds(message.header.stamp)
+        matrix = transform_matrix(
             [position.x, position.y, position.z],
             [rotation.x, rotation.y, rotation.z, rotation.w],
         )
+        order = classify_stamp_sequence(self.latest_odom_stamp, stamp_value)
+        if order == "BACKWARD":
+            self.odom_backward_count += 1
+            self.odom_history.clear()
+        elif order == "DUPLICATE":
+            self.odom_duplicate_count += 1
+            return
+        self.latest_odom_stamp = stamp_value
+        self.latest_odom_matrix = matrix
+        self.odom_history.append((stamp_value, matrix))
         # Publish the same transform owners at wheel-odometry cadence so
         # time-stamped fusion lookups do not have to wait for the next LiDAR
         # scan. This still uses only the estimated/SLAM-owned transforms.
@@ -393,6 +725,13 @@ class SlamNode(Node):
 
     def on_imu(self, message):
         stamp_value = stamp_seconds(message.header.stamp)
+        order = classify_stamp_sequence(self.imu_last_stamp, stamp_value)
+        if order == "BACKWARD":
+            self.imu_backward_count += 1
+            self.imu_history.clear()
+        elif order == "DUPLICATE":
+            self.imu_duplicate_count += 1
+            return
         if self.imu_last_stamp is not None:
             dt = stamp_value - self.imu_last_stamp
             if 0.0 < dt <= 0.20 and math.isfinite(
@@ -406,17 +745,77 @@ class SlamNode(Node):
         self.imu_last_stamp = stamp_value
         self.imu_yaw = self.imu_relative_yaw
         self.imu_stamp = stamp_value
+        self.imu_history.append((stamp_value, self.imu_relative_yaw))
         if self.imu_yaw_offset is None and self.latest_odom_matrix is not None:
             odom_yaw = yaw_angle(self.latest_odom_matrix)
             self.imu_yaw_offset = odom_yaw - self.imu_yaw
 
-    def predict(self):
+    def on_tf(self, message):
+        for transform in message.transforms:
+            self.tf_buffer.set_transform(transform, "v015_slam")
+
+    def on_tf_static(self, message):
+        for transform in message.transforms:
+            self.static_transforms.append(transform)
+            self.tf_buffer.set_transform_static(
+                transform, "v015_slam_static"
+            )
+
+    def reset_tf_buffer_for_epoch(self):
+        self.tf_buffer = Buffer(cache_time=Duration(seconds=30.0))
+        for transform in self.static_transforms:
+            self.tf_buffer.set_transform_static(
+                transform, "v015_slam_static_replay"
+            )
+
+    def lidar_origin_in_base(self, stamp_value):
+        try:
+            transform = self.tf_buffer.lookup_transform(
+                self.get_parameter("base_frame").value,
+                self.get_parameter("lidar_frame").value,
+                Time(nanoseconds=int(round(stamp_value * 1.0e9))),
+                timeout=Duration(seconds=0.05),
+            )
+        except (TransformException, ValueError):
+            return None, "MISSING"
+        translation = transform.transform.translation
+        return (
+            np.asarray(
+                [translation.x, translation.y, translation.z],
+                dtype=float,
+            ),
+            "MEASUREMENT_TIME_TF",
+        )
+
+    def predict(self, stamp_value):
         if self.latest_odom_matrix is None:
-            return self.pose.copy()
-        predicted = self.map_to_odom @ self.latest_odom_matrix
-        if self.imu_yaw is not None and self.imu_yaw_offset is not None:
+            self.prediction_time_quality = "NO_ODOM"
+            self.prediction_time_usable = False
+            return None
+        odom_matrix, odom_quality = interpolate_stamped_transform(
+            self.odom_history,
+            stamp_value,
+            float(self.get_parameter("max_odom_interpolation_gap_s").value),
+        )
+        if odom_matrix is None:
+            self.prediction_time_quality = "ODOM_OUT_OF_GAP_REJECTED"
+            self.prediction_time_delta_s = float(
+                stamp_value - self.latest_odom_stamp
+            )
+            self.prediction_time_usable = False
+            return None
+        self.prediction_time_delta_s = float(
+            stamp_value - self.latest_odom_stamp
+        )
+        predicted = self.map_to_odom @ odom_matrix
+        imu_yaw, imu_quality = interpolate_stamped_yaw(
+            self.imu_history,
+            stamp_value,
+            float(self.get_parameter("max_imu_interpolation_gap_s").value),
+        )
+        if imu_yaw is not None and self.imu_yaw_offset is not None:
             wheel_yaw = yaw_angle(predicted)
-            imu_target = self.imu_yaw + self.imu_yaw_offset
+            imu_target = imu_yaw + self.imu_yaw_offset
             delta = math.atan2(
                 math.sin(imu_target - wheel_yaw),
                 math.cos(imu_target - wheel_yaw),
@@ -431,6 +830,10 @@ class SlamNode(Node):
                     [0.0, 0.0, 1.0],
                 ]
             )
+        self.prediction_time_quality = (
+            f"{odom_quality}+IMU_{imu_quality or 'OUT_OF_GAP'}"
+        )
+        self.prediction_time_usable = True
         return predicted
 
     def icp(self, source, initial_pose):
@@ -454,7 +857,9 @@ class SlamNode(Node):
             mask &= distances <= trim
             current_points = transformed[mask]
             target_points = self.map_points[indices[mask]]
-            if len(current_points) < 20:
+            if len(current_points) < max(
+                3, int(self.get_parameter("icp_min_points").value)
+            ):
                 return current, None, int(mask.sum()), history
             source_mean = current_points.mean(axis=0)
             target_mean = target_points.mean(axis=0)
@@ -1030,6 +1435,8 @@ class SlamNode(Node):
     def rebuild_occupancy_from_keyframes(self):
         self.occupancy_log_odds = None
         self.occupancy_observed = None
+        self.occupancy_origin_legacy_keyframes = 0
+        self.occupancy_arrays()
         for keyframe, scan in zip(
             self.keyframes, self.keyframe_scans, strict=False
         ):
@@ -1037,9 +1444,20 @@ class SlamNode(Node):
                 continue
             pose = np.asarray(keyframe["pose"], dtype=np.float64)
             world = scan @ pose[:3, :3].T + pose[:3, 3]
-            self.integrate_occupancy(world, pose[:3, 3])
+            origin_base = keyframe.get("sensor_origin_base")
+            if origin_base is None or len(origin_base) != 3:
+                self.occupancy_origin_legacy_keyframes += 1
+                continue
+            sensor_origin_world = sensor_origin_in_map(pose, origin_base)
+            self.integrate_occupancy(world, sensor_origin_world)
 
-    def register_keyframe(self, stamp_value, source=None):
+    def register_keyframe(
+        self,
+        stamp_value,
+        source=None,
+        sensor_origin_base=None,
+        origin_quality="MISSING",
+    ):
         position = self.pose[:3, 3]
         current_yaw = yaw_angle(self.pose)
         previous_index = len(self.keyframes) - 1
@@ -1087,6 +1505,14 @@ class SlamNode(Node):
                     "position": position.tolist(),
                     "yaw_rad": float(current_yaw),
                     "pose": self.pose.tolist(),
+                    "sensor_origin_base": (
+                        np.asarray(
+                            sensor_origin_base, dtype=float
+                        ).tolist()
+                        if sensor_origin_base is not None
+                        else None
+                    ),
+                    "sensor_origin_quality": origin_quality,
                 }
             )
             if source is not None:
@@ -1156,10 +1582,8 @@ class SlamNode(Node):
         )
         self._last_cloud_callback_wall = started
         stamp_value = stamp_seconds(cloud.header.stamp)
-        if (
-            self.last_cloud_stamp is not None
-            and stamp_value + 0.5 < self.last_cloud_stamp
-        ):
+        if is_play_epoch_rollback(self.last_cloud_stamp, stamp_value):
+            self.reset_tf_buffer_for_epoch()
             self.clear_slam_state()
             return
         self.last_cloud_stamp = stamp_value
@@ -1176,8 +1600,28 @@ class SlamNode(Node):
         if len(source) < 20:
             return
         self.last_scan = source
-        predicted = self.predict()
+        predicted = self.predict(stamp_value)
         predict_done = time.monotonic()
+        if predicted is None or not self.prediction_time_usable:
+            self.time_rejections += 1
+            self.status_publisher.publish(
+                String(
+                    data=json.dumps(
+                        {
+                            "status": "REJECTED_UNTRUSTED_PREDICTION_TIME",
+                            "stamp_s": stamp_value,
+                            "prediction_time_quality": (
+                                self.prediction_time_quality
+                            ),
+                            "prediction_lidar_odom_delta_s": (
+                                self.prediction_time_delta_s
+                            ),
+                            "time_rejections": self.time_rejections,
+                        }
+                    )
+                )
+            )
+            return
         if not self.initialized:
             estimated = predicted
             rmse = None
@@ -1188,10 +1632,34 @@ class SlamNode(Node):
             estimated, rmse, correspondences, history = self.icp(
                 source, predicted
             )
+            transformed = (
+                estimated[:3, :3] @ source.T
+            ).T + estimated[:3, 3]
+            distances, _ = self.map_tree.query(transformed, k=1)
+            self.last_icp_quality = assess_registration_quality(
+                transformed,
+                self.map_points,
+                distances,
+                float(
+                    self.get_parameter(
+                        "icp_max_correspondence_m"
+                    ).value
+                ),
+                int(self.get_parameter("icp_min_points").value),
+                float(
+                    self.get_parameter("icp_min_inlier_ratio").value
+                ),
+                float(
+                    self.get_parameter(
+                        "icp_min_planar_condition_ratio"
+                    ).value
+                ),
+            )
             if (
                 rmse is None
                 or correspondences
                 < int(self.get_parameter("icp_min_points").value)
+                or self.last_icp_quality["status"] != "ACCEPTED"
             ):
                 self.rejected += 1
                 estimated = predicted
@@ -1269,7 +1737,14 @@ class SlamNode(Node):
         self.map_to_odom[:3, :3] = filtered_rotation
         self.map_to_odom[:3, 3] = filtered_translation
         self.pose = self.map_to_odom @ self.latest_odom_matrix
-        self.register_keyframe(stamp_value, source)
+        current_pose = self.pose.copy()
+        origin_base, origin_quality = self.lidar_origin_in_base(stamp_value)
+        self.register_keyframe(
+            stamp_value,
+            source,
+            sensor_origin_base=origin_base,
+            origin_quality=origin_quality,
+        )
         keyframe_done = time.monotonic()
         backend_ms = self._last_backend_ms
         self._last_backend_ms = 0.0
@@ -1278,7 +1753,13 @@ class SlamNode(Node):
         ).T + self.pose[:3, 3]
         self.update_map(world_points)
         map_done = time.monotonic()
-        self.integrate_occupancy(world_points, self.pose[:3, 3])
+        if origin_base is not None:
+            sensor_origin_world = sensor_origin_in_map(
+                current_pose, origin_base
+            )
+            self.integrate_occupancy(world_points, sensor_origin_world)
+        else:
+            self.occupancy_origin_missing_frames += 1
         occupancy_done = time.monotonic()
         self.frames += 1
         self.publish_map(cloud.header.stamp)
@@ -1339,6 +1820,10 @@ class SlamNode(Node):
                 if self.occupancy_observed is not None
                 else 0
             ),
+            "occupancy_origin_quality": origin_quality,
+            "occupancy_origin_missing_frames": (
+                self.occupancy_origin_missing_frames
+            ),
             "last_loop": (
                 self.loop_candidates[-1] if self.loop_candidates else None
             ),
@@ -1354,7 +1839,13 @@ class SlamNode(Node):
             "imu_yaw_weight": float(
                 self.get_parameter("imu_yaw_weight").value
             ),
+            "prediction_time_quality": self.prediction_time_quality,
+            "prediction_lidar_odom_delta_s": self.prediction_time_delta_s,
+            "odom_backward_count": self.odom_backward_count,
+            "odom_duplicate_count": self.odom_duplicate_count,
             "icp_history": history,
+            "icp_quality": self.last_icp_quality,
+            "time_rejections": self.time_rejections,
         }
         self.status_publisher.publish(String(data=json.dumps(status)))
         self.diagnostics_publisher.publish(
@@ -1493,8 +1984,28 @@ class SlamNode(Node):
         )
 
     def save_map(self, _request, response):
-        directory = Path(self.get_parameter("map_directory").value)
-        existing_keyframe_file = directory / "keyframes/keyframes.json"
+        target_directory = Path(
+            self.get_parameter("map_directory").value
+        ).resolve()
+        formal_directory = Path(
+            self.get_parameter("formal_map_directory").value
+        ).resolve()
+        if not formal_map_write_allowed(
+            target_directory,
+            formal_directory,
+            bool(
+                self.get_parameter("allow_formal_map_overwrite").value
+            ),
+        ):
+            response.success = False
+            response.message = (
+                "refused formal-map overwrite; configure a candidate "
+                "map_directory and use a reviewed promotion"
+            )
+            return response
+        existing_keyframe_file = (
+            target_directory / "keyframes/keyframes.json"
+        )
         existing_keyframe_count = 0
         if existing_keyframe_file.is_file():
             try:
@@ -1519,7 +2030,14 @@ class SlamNode(Node):
                 f"{len(self.keyframes)} live keyframes"
             )
             return response
-        directory.mkdir(parents=True, exist_ok=True)
+        target_directory.parent.mkdir(parents=True, exist_ok=True)
+        directory = target_directory.parent / (
+            f".{target_directory.name}.staging-{time.time_ns()}"
+        )
+        if target_directory.exists():
+            shutil.copytree(target_directory, directory)
+        else:
+            directory.mkdir(parents=True, exist_ok=False)
         if self.keyframes and self.keyframe_scans:
             if self._pose_graph_dirty:
                 self.optimize_pose_graph("map_save")
@@ -1533,6 +2051,7 @@ class SlamNode(Node):
                 force=True,
             )
         if len(self.map_points) == 0:
+            shutil.rmtree(directory, ignore_errors=True)
             response.success = False
             response.message = "map is empty"
             return response
@@ -1579,12 +2098,29 @@ class SlamNode(Node):
             json.dumps(self.keyframes, indent=2) + "\n", encoding="utf-8"
         )
         if self.keyframe_scans:
-            scan_rows = np.empty(len(self.keyframe_scans), dtype=object)
-            for index, scan in enumerate(self.keyframe_scans):
-                scan_rows[index] = np.asarray(scan, dtype=np.float32)
+            concatenated = np.concatenate(
+                [
+                    np.asarray(scan, dtype=np.float32).reshape(-1, 3)
+                    for scan in self.keyframe_scans
+                ],
+                axis=0,
+            )
+            offsets = np.concatenate(
+                (
+                    np.asarray([0], dtype=np.int64),
+                    np.cumsum(
+                        [
+                            len(scan)
+                            for scan in self.keyframe_scans
+                        ],
+                        dtype=np.int64,
+                    ),
+                )
+            )
             np.savez_compressed(
-                keyframe_dir / "keyframe_scans.npz",
-                scans=scan_rows,
+                keyframe_dir / "keyframe_scans_v2.npz",
+                points=concatenated,
+                offsets=offsets,
             )
         (directory / "pose_graph.json").write_text(
             json.dumps(
@@ -1634,35 +2170,113 @@ class SlamNode(Node):
             "occupancy_free_threshold_log_odds": float(
                 self.get_parameter("occupancy_free_threshold").value
             ),
+            "occupancy_origin_semantics": (
+                "LiDAR measurement origin transformed from base_link at "
+                "the keyframe acquisition timestamp"
+            ),
+            "occupancy_origin_legacy_keyframes": int(
+                self.occupancy_origin_legacy_keyframes
+            ),
         }
         (directory / "map_metadata.yaml").write_text(
             json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
         )
+        for stale in (
+            directory / "map_manifest.json",
+            directory / "map_manifest.json.tmp",
+        ):
+            stale.unlink(missing_ok=True)
+        manifest_rows = []
+        for path in sorted(directory.rglob("*")):
+            if path.is_file():
+                manifest_rows.append(
+                    {
+                        "path": str(path.relative_to(directory)),
+                        "size_bytes": path.stat().st_size,
+                        "sha256": sha256_file(path),
+                    }
+                )
+        manifest_path = directory / "map_manifest.json.tmp"
+        manifest_path.write_text(
+            json.dumps(
+                {
+                    "schema": "TAIHE-SENTRY-MAP-MANIFEST-002",
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                    "complete_file_set": True,
+                    "files": manifest_rows,
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        os.replace(manifest_path, directory / "map_manifest.json")
+        promote_staged_directory(directory, target_directory)
         response.success = True
-        response.message = str(directory)
+        response.message = str(target_directory)
         return response
 
     def load_map(self, _request, response):
         directory = Path(self.get_parameter("map_directory").value)
+        verified = verify_map_manifest(directory)
+        if verified["status"] == "FAIL":
+            response.success = False
+            response.message = (
+                "map manifest verification failed; "
+                f"missing={verified['missing']} "
+                f"hash_mismatches={verified['hash_mismatches']} "
+                f"unexpected={verified['unexpected']}"
+            )
+            return response
         map_file = directory / "global_map.npy"
         if not map_file.is_file():
             response.success = False
             response.message = "global_map.npy missing"
             return response
-        self.map_points = np.load(map_file).astype(np.float64)
+        self.map_points = np.load(
+            map_file, allow_pickle=False
+        ).astype(np.float64)
+        if self.map_points.ndim != 2 or self.map_points.shape[1] != 3:
+            response.success = False
+            response.message = "global_map.npy must have shape (N, 3)"
+            return response
         self.map_tree = cKDTree(self.map_points)
         keyframe_file = directory / "keyframes/keyframes.json"
         if keyframe_file.is_file():
             self.keyframes = json.loads(
                 keyframe_file.read_text(encoding="utf-8")
             )
-        scans_file = directory / "keyframes/keyframe_scans.npz"
+        scans_file = (
+            directory / "keyframes/keyframe_scans_v2.npz"
+        )
+        if not scans_file.is_file():
+            scans_file = directory / "keyframes/keyframe_scans.npz"
         if scans_file.is_file():
-            with np.load(scans_file, allow_pickle=True) as payload:
-                self.keyframe_scans = [
-                    np.asarray(scan, dtype=np.float64)
-                    for scan in payload["scans"]
-                ]
+            try:
+                self.keyframe_scans = load_contiguous_keyframe_scans(
+                    scans_file
+                )
+            except (OSError, ValueError) as exc:
+                if not bool(
+                    self.get_parameter(
+                        "allow_legacy_pickle_keyframes"
+                    ).value
+                ):
+                    response.success = False
+                    response.message = (
+                        "unsafe or unsupported keyframe scan format: "
+                        f"{exc}; run migrate_keyframe_scans_v2.py"
+                    )
+                    return response
+                self.get_logger().warning(
+                    "Controlled legacy pickle load enabled for "
+                    f"{scans_file}"
+                )
+                with np.load(scans_file, allow_pickle=True) as payload:
+                    self.keyframe_scans = [
+                        np.asarray(scan, dtype=np.float64)
+                        for scan in payload["scans"]
+                    ]
         graph_file = directory / "pose_graph.json"
         if graph_file.is_file():
             graph = json.loads(graph_file.read_text(encoding="utf-8"))
@@ -1685,7 +2299,9 @@ class SlamNode(Node):
             f"loaded {len(self.map_points)} points, "
             f"{len(self.keyframes)} keyframes, "
             f"{len(self.pose_graph_edges)} pose-graph edges; "
-            f"rebuilt {int(self.occupancy_observed.sum())} known cells"
+            f"rebuilt {int(self.occupancy_observed.sum())} known cells; "
+            f"legacy-origin keyframes "
+            f"{self.occupancy_origin_legacy_keyframes}"
         )
         return response
 

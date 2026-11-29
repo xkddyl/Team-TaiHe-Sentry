@@ -46,6 +46,8 @@ runs/slam_realtime/live_profile.csv
 !runs/pose_graph/**
 !runs/multi_region_mapping/
 !runs/multi_region_mapping/**
+!runs/v015_4_r1_static_validation/
+!runs/v015_4_r1_static_validation/**
 maintenance/
 reports.zip
 reports/*_FULL_ENGINEERING_REPORT.html

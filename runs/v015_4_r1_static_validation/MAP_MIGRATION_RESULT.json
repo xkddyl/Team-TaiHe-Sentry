@@ -1,0 +1,25 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-MAP-MIGRATION-RESULT-001",
+  "generated_at": "2026-11-29T08:38:56.426614+00:00",
+  "status": "PASS",
+  "source_map": "maps/rmul2027_3v3_v015_3",
+  "source_map_modified": false,
+  "working_copy_only": true,
+  "safe_scans_loaded": 152,
+  "safe_scan_points": 24336,
+  "manifest_verification": {
+    "status": "PASS",
+    "missing": [],
+    "hash_mismatches": [],
+    "unexpected": []
+  },
+  "migration_log": [
+    "{",
+    "  \"status\": \"KEYFRAME_SCAN_SAFE_MIGRATION_PASS\",",
+    "  \"keyframes\": 152,",
+    "  \"points\": 24336,",
+    "  \"output\": \"/tmp/tmp.okiu64yPNn/map/keyframes/keyframe_scans_v2.npz\",",
+    "  \"sha256\": \"984edf60bfcdd03cb251fa3e05ac07395c111ff4f07ceb4aab7cd4fcc3ef82ee\"",
+    "}"
+  ]
+}

@@ -17,6 +17,8 @@ from rclpy.parameter import Parameter
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Bool, String
 
+from run_provenance import begin_run, finish_run
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "runs/timeout_stop"
@@ -49,6 +51,16 @@ def wheel_map(names, values):
 
 def main() -> int:
     OUTPUT.mkdir(parents=True, exist_ok=True)
+    run_directory = begin_run(
+        OUTPUT,
+        "timeout_stop",
+        [
+            ROOT / "tools/v014_motion_runtime.py",
+            ROOT / "tools/run_v015_4_timeout_stop.py",
+            ROOT / "config/S_ROS_FUSION_01_V014_2.json",
+        ],
+        CONFIG["control"],
+    )
     rclpy.init()
     node = rclpy.create_node(
         "v015_4_timeout_stop",
@@ -218,7 +230,8 @@ def main() -> int:
     estop_publisher.publish(Bool(data=False))
     publish()
 
-    with (OUTPUT / "TRANSITION_SAMPLES.csv").open(
+    samples_path = run_directory / "TRANSITION_SAMPLES.csv"
+    with samples_path.open(
         "w", encoding="utf-8", newline=""
     ) as stream:
         writer = csv.DictWriter(
@@ -293,11 +306,13 @@ def main() -> int:
         "final_wheel_targets": final_targets,
         "final_physx_planar_speed_m_s": final_physx_speed,
         "final_ground_truth_planar_speed_m_s": final_truth_speed,
-        "samples_csv": str(OUTPUT / "TRANSITION_SAMPLES.csv"),
+        "samples_csv": str(samples_path),
     }
-    (OUTPUT / "RESULT.json").write_text(
-        json.dumps(result, indent=2, allow_nan=False) + "\n",
-        encoding="utf-8",
+    finish_run(
+        run_directory,
+        result,
+        result["status"],
+        failure_reason=None if all(checks.values()) else "STOP_OR_SWERVE_GATE_FAILED",
     )
     print(json.dumps(result, indent=2, allow_nan=False))
     node.destroy_node()

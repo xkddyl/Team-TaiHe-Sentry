@@ -1,14 +1,18 @@
-# V015.3 Engineering and Remote Recovery Rules
+# V015.4-R1 Engineering and Remote Recovery Rules
 
-This project is an isolated derivative of V015.2. Preserve every earlier
-candidate tree, original robot CAD, RMUL2027 arena source, and OpenCalib source.
-Never write through shared hard links into a frozen baseline.
+This project is on `fix/v015.4-core-audit`, based on frozen
+`dev/v015.4@28111f4`. Preserve every earlier candidate tree, original robot
+CAD, RMUL2027 arena source, OpenCalib source, formal map and historical
+receipt. Never write through shared hard links into a frozen baseline.
 
 ## New agent entry sequence
 
 1. Read `README.md`, `project_memory/PROJECT_CONTEXT.md`,
    `project_memory/CURRENT_STATE.json`, `project_memory/TASK_QUEUE.json`,
-   `project_memory/CHECKPOINT.json`, and `project_memory/NEXT_ACTION.md`.
+   `project_memory/CHECKPOINT.json`, `project_memory/NEXT_ACTION.md`,
+   `docs/audit/V015_4_CODE_AUDIT.md`,
+   `docs/audit/REMEDIATION_MATRIX.json`, and
+   `docs/audit/HUMAN_REVIEW_REQUIRED.md`.
 2. Run `git status --short --branch`.
 3. Run `CHECK_ENVIRONMENT.sh` and `CHECK_PROJECT_STATE.sh`.
 4. Confirm local assets, release assets, and the task dependency graph.
@@ -25,6 +29,7 @@ Never write through shared hard links into a frozen baseline.
 - Never run two full Isaac Sim instances for this project.
 - Before stopping or changing modes, command zero linear velocity, zero yaw
   rate, and verify zero wheel targets.
+- Missing stop evidence is a failure, not a PASS.
 - Stop only processes whose ownership is proven by PID, cwd, command line, or
   V015.3 PID files.
 
@@ -39,6 +44,7 @@ Never write through shared hard links into a frozen baseline.
 - Dynamic pixel RMS requires independent point or image correspondence.
 - Real camera/LiDAR/IMU calibration remains `BLOCKED` until hardware data is
   supplied.
+- Do not execute a new long-distance route before human safety review.
 
 ## Preservation and reporting
 
@@ -46,6 +52,9 @@ Never write through shared hard links into a frozen baseline.
 - Never lower a frozen threshold or rewrite a receipt to obtain PASS.
 - Every acceptance claim cites a machine-readable receipt from an actual run.
 - Every formal module has a complete Chinese engineering report.
+- Distinguish `STATIC_FIX_VERIFIED`, `UNIT_TEST_PASS`,
+  `SIMULATION_TEST_PASS`, `FAIL`, `BLOCKED`, `NOT_TESTED` and
+  `PENDING_HUMAN_REVIEW`; never collapse them into one PASS.
 - Distinguish wall time, simulation time, source sensor rate, algorithm rate,
   and video container FPS.
 - Update project memory, task queue, and checkpoint at the end of every stage.
@@ -63,6 +72,6 @@ Never write through shared hard links into a frozen baseline.
 
 ## Release classification
 
-V015.3 is `DEVELOPMENT_HANDOFF_PRE_RELEASE_PARTIAL_ACCEPTANCE`. It is not a
-stable release. V015.4 algorithm development must not start in this handoff
-round.
+V015.4-R1 is `CORE_REMEDIATION_PARTIAL_ACCEPTANCE`. It is not a stable release.
+Do not start V015.5 features or merge the remediation branch to `main` without
+human review and an explicit merge decision.

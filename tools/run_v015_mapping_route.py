@@ -267,7 +267,7 @@ class RouteNode(Node):
             raise RuntimeError(f"SLAM reset failed: {future.result().message}")
         self.slam_history.clear()
 
-    def wait_sim_phase(self, duration, command):
+    def wait_sim_phase(self, duration, command, sample_callback=None):
         initial_stamp = stamp(self.latest["truth"])
         start = None
         wall_deadline = time.monotonic() + max(90.0, duration * 45.0 + 20.0)
@@ -290,42 +290,43 @@ class RouteNode(Node):
                 slam_stamp,
                 slam_time_match_method,
             ) = self.slam_pose_at(current)
-            samples.append(
-                {
-                    "sim_s": current,
-                    "truth_position": pose(self.latest["truth"])[0].tolist(),
-                    "truth_quaternion_xyzw": pose(self.latest["truth"])[1].tolist(),
-                    "slam_position": slam_position.tolist(),
-                    "slam_quaternion_xyzw": slam_quaternion.tolist(),
-                    "slam_stamp_s": slam_stamp,
-                    "slam_time_match_method": slam_time_match_method,
-                    "slam_raw_latest_stamp_s": stamp(self.latest["slam_odom"]),
-                    "odom_twist": [
-                        self.latest["odom"].twist.twist.linear.x,
-                        self.latest["odom"].twist.twist.linear.y,
-                        self.latest["odom"].twist.twist.angular.z,
-                    ],
-                    "wheel_contacts": self.latest["status"].get(
-                        "wheel_contacts", {}
-                    ),
-                    "wheel_actual_rad_s": self.latest["status"].get(
-                        "wheel_actual_rad_s", {}
-                    ),
-                    "wheel_target_rad_s": self.latest["status"].get(
-                        "wheel_target_rad_s", {}
-                    ),
-                    "steer_actual_rad": self.latest["status"].get(
-                        "steer_actual_rad", {}
-                    ),
-                    "alignment_ready": self.latest["status"].get(
-                        "alignment_ready"
-                    ),
-                    "status_simulation_time_s": self.latest["status"].get(
-                        "simulation_time_s"
-                    ),
-                    "status": self.latest["status"],
-                }
-            )
+            sample = {
+                "sim_s": current,
+                "truth_position": pose(self.latest["truth"])[0].tolist(),
+                "truth_quaternion_xyzw": pose(self.latest["truth"])[1].tolist(),
+                "slam_position": slam_position.tolist(),
+                "slam_quaternion_xyzw": slam_quaternion.tolist(),
+                "slam_stamp_s": slam_stamp,
+                "slam_time_match_method": slam_time_match_method,
+                "slam_raw_latest_stamp_s": stamp(self.latest["slam_odom"]),
+                "odom_twist": [
+                    self.latest["odom"].twist.twist.linear.x,
+                    self.latest["odom"].twist.twist.linear.y,
+                    self.latest["odom"].twist.twist.angular.z,
+                ],
+                "wheel_contacts": self.latest["status"].get(
+                    "wheel_contacts", {}
+                ),
+                "wheel_actual_rad_s": self.latest["status"].get(
+                    "wheel_actual_rad_s", {}
+                ),
+                "wheel_target_rad_s": self.latest["status"].get(
+                    "wheel_target_rad_s", {}
+                ),
+                "steer_actual_rad": self.latest["status"].get(
+                    "steer_actual_rad", {}
+                ),
+                "alignment_ready": self.latest["status"].get(
+                    "alignment_ready"
+                ),
+                "status_simulation_time_s": self.latest["status"].get(
+                    "simulation_time_s"
+                ),
+                "status": self.latest["status"],
+            }
+            if sample_callback is not None:
+                sample_callback(sample)
+            samples.append(sample)
             if current - start >= duration:
                 return samples
         raise RuntimeError(f"simulation phase timed out at {duration}s")

@@ -1,4 +1,26 @@
-# S-ROS-FUSION-01 V015.3
+# S-ROS-FUSION-01 V015.4-R1
+
+Current remediation branch: `fix/v015.4-core-audit`, based on frozen
+`dev/v015.4@28111f4`.
+
+Current result: `V015_4_R1_CORE_REMEDIATION_PARTIAL_ACCEPTANCE`.
+
+The R1 round completed static fixes and 40 pure-logic tests for the
+AUDIT-C01-C13 source findings. Coordinate math, SLAM timing, TF/Ground Truth
+semantics, ICP degeneracy, occupancy semantics, control safety and research
+design remain `PENDING_HUMAN_REVIEW`. No new long-distance motion was run.
+
+Start here:
+
+- `docs/audit/V015_4_CODE_AUDIT.md`
+- `docs/audit/REMEDIATION_MATRIX.json`
+- `docs/audit/HUMAN_REVIEW_REQUIRED.md`
+- `reports/V015_4_R1_REMEDIATION_REPORT.md`
+- `project_memory/NEXT_ACTION.md`
+
+Do not merge this branch to `main` or describe it as a stable release.
+
+## V015.3 base
 
 Headless-first V015.3 derivative of the frozen V015.2 tree. This candidate
 contains corrected keyframe-history occupancy rebuilds, ground-truth-isolated

@@ -99,5 +99,17 @@
       "evidence": "STATUS.json"
     }
   ],
+  "remediation": {
+    "unit_test_status": "UNIT_TEST_PASS",
+    "unit_tests": 40,
+    "build_status": "STATIC_FIX_VERIFIED",
+    "runtime_parameter_snapshot": "PASS",
+    "simulation_status": "NOT_TESTED",
+    "human_review": "PENDING_HUMAN_REVIEW",
+    "historical_origin": "BLOCKED_HISTORICAL_ORIGIN_UNAVAILABLE",
+    "copy_map_migration": "PASS",
+    "idempotent_no_active_stop": "STOPPED",
+    "evidence": "docs/audit/REMEDIATION_MATRIX.json"
+  },
   "frozen_gates_preserved": true
 }

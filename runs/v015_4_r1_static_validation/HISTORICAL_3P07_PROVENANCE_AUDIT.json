@@ -1,0 +1,24 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-3P07-PROVENANCE-AUDIT-001",
+  "generated_at": "2026-11-29T08:39:14.280958+00:00",
+  "recorded_observation_density_ratio": 3.072557471264368,
+  "historical_result_modified": false,
+  "historical_config_snapshot_present": false,
+  "historical_source_commit_present": false,
+  "current_files_for_reference_only": [
+    {
+      "path": "ros2_ws/src/sentry_slam/config/slam.yaml",
+      "sha256": "5b80d61602e54bf99307d7306a057b7369bba94e386ac81f952940efa5cf82a9"
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+      "sha256": "8de3956959de7bd380cdd147c9812a4918ab5ebd62c234559f960b628a62550b"
+    },
+    {
+      "path": "runs/occupancy_reconstruction/RESULT.json",
+      "sha256": "b3c93d6e648ab29eb9dd8ffc5f147e8db50229d98febfc6913a64ab9ec46a003"
+    }
+  ],
+  "status": "EVIDENCE_INSUFFICIENT_HISTORICAL_EFFECTIVE_CONFIG_UNPROVEN",
+  "decision": "Do not rewrite the historical 3.07x receipt or claim its exact effective parameter source."
+}

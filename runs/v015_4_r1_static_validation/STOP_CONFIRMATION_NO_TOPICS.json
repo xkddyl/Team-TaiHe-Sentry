@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "reason": "NO_STOP_EVIDENCE",
+  "confirmed_hold_s": 0.0,
+  "schema": "TAIHE-SENTRY-STOP-CONFIRMATION-001",
+  "timestamp_utc": "2026-11-29T08:42:19.924698+00:00",
+  "rejected_status_messages": 0,
+  "topics_available": {
+    "ground_truth_odom": false,
+    "control_status": false,
+    "physx_root_twist": false
+  }
+}

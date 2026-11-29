@@ -1,0 +1,10 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-UNIT-TEST-RESULT-001",
+  "generated_at": "2026-11-29T08:43:15.063373+00:00",
+  "status": "UNIT_TEST_PASS",
+  "tests": 40,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "junit": "runs/v015_4_r1_static_validation/pytest.xml"
+}

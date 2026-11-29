@@ -1,0 +1,13 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-BUILD-RESULT-001",
+  "generated_at": "2026-11-29T08:43:10.694083+00:00",
+  "status": "STATIC_FIX_VERIFIED",
+  "packages": [
+    "sentry_fusion",
+    "sentry_slam"
+  ],
+  "log": "runs/v015_4_r1_static_validation/BUILD.log",
+  "summary": [
+    "Summary: 2 packages finished [1.38s]"
+  ]
+}

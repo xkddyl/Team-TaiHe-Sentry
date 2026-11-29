@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import json
 import math
 from collections import deque
+from pathlib import Path
 
 import rclpy
 from nav_msgs.msg import Odometry
@@ -15,7 +17,60 @@ from rclpy.qos import (
     QoSReliabilityPolicy,
 )
 from rosgraph_msgs.msg import Clock
+from std_msgs.msg import String
 from tf2_msgs.msg import TFMessage
+
+
+def stamp_ns(stamp):
+    return int(stamp.sec) * 1_000_000_000 + int(stamp.nanosec)
+
+
+def stamp_within_skew(stamp, clock, maximum_skew_s):
+    value = stamp_ns(stamp)
+    return value <= 0 or abs(value - int(clock)) <= int(
+        float(maximum_skew_s) * 1_000_000_000
+    )
+
+
+def clock_epoch_changed(previous_ns, current_ns, rollback_threshold_s=0.5):
+    return (
+        int(previous_ns) > 0
+        and int(current_ns)
+        + int(float(rollback_threshold_s) * 1_000_000_000)
+        < int(previous_ns)
+    )
+
+
+def prepare_timestamped_tf_message(message, clock_ns, maximum_skew_s):
+    """Fill only missing TF stamps and reject stale mixed-time messages."""
+    output = copy.deepcopy(message)
+    missing = []
+    stale = []
+    for index, transform in enumerate(output.transforms):
+        original_ns = stamp_ns(transform.header.stamp)
+        if original_ns <= 0:
+            missing.append(index)
+            stamp_sec, stamp_nanosec = divmod(
+                int(clock_ns), 1_000_000_000
+            )
+            transform.header.stamp.sec = stamp_sec
+            transform.header.stamp.nanosec = stamp_nanosec
+        elif not stamp_within_skew(
+            transform.header.stamp,
+            clock_ns,
+            maximum_skew_s,
+        ):
+            stale.append(index)
+    return output, {
+        "status": "REJECTED_CLOCK_SKEW" if stale else "ACCEPTED",
+        "missing_input_stamp_indices": missing,
+        "stale_input_stamp_indices": stale,
+        "quality": (
+            "RESTAMPED_MISSING_AT_RECEIPT"
+            if missing
+            else "PRESERVED_INPUT_STAMP"
+        ),
+    }
 
 
 class TfTimestampBridge(Node):
@@ -27,6 +82,16 @@ class TfTimestampBridge(Node):
         self.declare_parameter(
             "ground_truth_tf_topic", "/tf_ground_truth"
         )
+        self.declare_parameter("timestamp_policy", "restamp_missing_only")
+        self.declare_parameter("max_clock_skew_s", 0.5)
+        self.declare_parameter(
+            "audit_path", "runtime/tf_timestamp_audit.jsonl"
+        )
+        self.declare_parameter(
+            "time_quality_topic",
+            "/sentry/ground_truth/time_quality",
+        )
+        self.declare_parameter("audit_max_records", 1000)
         qos = QoSProfile(
             reliability=QoSReliabilityPolicy.BEST_EFFORT,
             history=QoSHistoryPolicy.KEEP_LAST,
@@ -40,7 +105,8 @@ class TfTimestampBridge(Node):
         self.latest_clock = None
         self.forwarded = 0
         self.rejected_no_clock = 0
-        self.last_output_ns = 0
+        self.stats = {"rejected_clock_skew_messages": 0}
+        self.last_clock_epoch_ns = 0
         self.last_odom = None
         self.odom_pose_history = deque(maxlen=40)
         self.velocity_window_s = 0.10
@@ -55,6 +121,11 @@ class TfTimestampBridge(Node):
             self.get_parameter("ground_truth_tf_topic").value,
             output_qos,
         )
+        self.time_quality_publisher = self.create_publisher(
+            String,
+            self.get_parameter("time_quality_topic").value,
+            output_qos,
+        )
         self.create_subscription(
             Clock, "/clock", self.on_clock, qos
         )
@@ -64,6 +135,18 @@ class TfTimestampBridge(Node):
             self.on_tf,
             qos,
         )
+        self.audit_path = Path(
+            self.get_parameter("audit_path").value
+        )
+        if str(self.get_parameter("timestamp_policy").value) != (
+            "restamp_missing_only"
+        ):
+            raise ValueError(
+                "unsupported timestamp_policy; only "
+                "restamp_missing_only is allowed"
+            )
+        self.audit_path.parent.mkdir(parents=True, exist_ok=True)
+        self.audit_written = 0
 
     def on_clock(self, message):
         self.latest_clock = message.clock
@@ -76,20 +159,21 @@ class TfTimestampBridge(Node):
             int(self.latest_clock.sec) * 1_000_000_000
             + int(self.latest_clock.nanosec)
         )
-        if clock_ns + 500_000_000 < self.last_output_ns:
-            # Isaac's IsaacReadSimulationTime resets on Stop. Start a new
-            # monotonic epoch instead of forcing new transforms into the old
-            # playback timestamp range.
-            self.last_output_ns = clock_ns
+        if clock_epoch_changed(self.last_clock_epoch_ns, clock_ns):
             self.last_odom = None
-        if clock_ns <= self.last_output_ns:
-            clock_ns = self.last_output_ns + 1
-        self.last_output_ns = clock_ns
-        stamp_sec, stamp_nanosec = divmod(clock_ns, 1_000_000_000)
-        raw_output = copy.deepcopy(message)
-        for transform in raw_output.transforms:
-            transform.header.stamp.sec = stamp_sec
-            transform.header.stamp.nanosec = stamp_nanosec
+            self.odom_pose_history.clear()
+        self.last_clock_epoch_ns = clock_ns
+        raw_output, timestamp_status = prepare_timestamped_tf_message(
+            message,
+            clock_ns,
+            float(self.get_parameter("max_clock_skew_s").value),
+        )
+        missing_count = len(
+            timestamp_status["missing_input_stamp_indices"]
+        )
+        if timestamp_status["status"] != "ACCEPTED":
+            self.stats["rejected_clock_skew_messages"] += 1
+            return
         output = copy.deepcopy(raw_output)
         ground_truth_only = None
         if bool(self.get_parameter("drop_world_base_from_tf").value):
@@ -114,7 +198,36 @@ class TfTimestampBridge(Node):
             self.publisher.publish(output)
         if ground_truth_only is not None and ground_truth_only.transforms:
             self.ground_truth_tf_publisher.publish(ground_truth_only)
+            self.time_quality_publisher.publish(
+                String(
+                    data=json.dumps(
+                        {
+                            "quality": (
+                                timestamp_status["quality"]
+                            ),
+                            "input_stamp_missing_count": missing_count,
+                            "input_stamp_stale_count": len(
+                                timestamp_status[
+                                    "stale_input_stamp_indices"
+                                ]
+                            ),
+                            "clock_ns": clock_ns,
+                        },
+                        separators=(",", ":"),
+                    )
+                )
+            )
         self.publish_ground_truth(raw_output)
+        self.audit_timestamps(
+            message,
+            raw_output,
+            clock_ns,
+            (
+                "RESTAMPED_MISSING_INPUT_STAMP"
+                if missing_count
+                else "PRESERVED_INPUT_STAMP"
+            ),
+        )
         self.forwarded += 1
 
     def publish_ground_truth(self, message):
@@ -202,6 +315,40 @@ class TfTimestampBridge(Node):
                     odometry.twist.covariance[index * 6 + index] = 0.002
         self.last_odom = self.odom_pose_history[-1]
         self.odometry_publisher.publish(odometry)
+
+    def audit_timestamps(self, original, output, clock_ns, policy):
+        limit = int(self.get_parameter("audit_max_records").value)
+        if self.audit_written >= limit:
+            return
+        with self.audit_path.open("a", encoding="utf-8") as stream:
+            for source, emitted in zip(
+                original.transforms, output.transforms
+            ):
+                if self.audit_written >= limit:
+                    break
+                original_ns = (
+                    int(source.header.stamp.sec) * 1_000_000_000
+                    + int(source.header.stamp.nanosec)
+                )
+                output_ns = (
+                    int(emitted.header.stamp.sec) * 1_000_000_000
+                    + int(emitted.header.stamp.nanosec)
+                )
+                stream.write(
+                    json.dumps(
+                        {
+                            "parent": emitted.header.frame_id,
+                            "child": emitted.child_frame_id,
+                            "clock_ns": clock_ns,
+                            "input_stamp_ns": original_ns,
+                            "output_stamp_ns": output_ns,
+                            "policy": policy,
+                        },
+                        separators=(",", ":"),
+                    )
+                    + "\n"
+                )
+                self.audit_written += 1
 
 
 def main(args=None):

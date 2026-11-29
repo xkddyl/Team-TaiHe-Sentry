@@ -1,0 +1,149 @@
+import hashlib
+import json
+import os
+
+import numpy as np
+import pytest
+
+from sentry_slam.slam_node import (
+    formal_map_write_allowed,
+    load_contiguous_keyframe_scans,
+    promote_staged_directory,
+    verify_map_manifest,
+)
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_map_manifest_detects_missing_and_modified_files(tmp_path):
+    (tmp_path / "global_map.pcd").write_text("map\n", encoding="utf-8")
+    manifest = {
+        "schema": "TAIHE-SENTRY-MAP-MANIFEST-001",
+        "files": [
+            {
+                "path": "global_map.pcd",
+                "size_bytes": 4,
+                "sha256": sha256(tmp_path / "global_map.pcd"),
+            },
+            {
+                "path": "map.pgm",
+                "size_bytes": 1,
+                "sha256": "0" * 64,
+            },
+        ],
+    }
+    (tmp_path / "map_manifest.json").write_text(
+        json.dumps(manifest), encoding="utf-8"
+    )
+    result = verify_map_manifest(tmp_path)
+    assert result["status"] == "FAIL"
+    assert result["missing"] == ["map.pgm"]
+
+    (tmp_path / "map.pgm").write_bytes(b"x")
+    (tmp_path / "global_map.pcd").write_text("bad\n", encoding="utf-8")
+    result = verify_map_manifest(tmp_path)
+    assert result["status"] == "FAIL"
+    assert "global_map.pcd" in result["hash_mismatches"]
+    assert result["unexpected"] == []
+
+
+def test_map_manifest_rejects_unlisted_file(tmp_path):
+    tracked = tmp_path / "tracked.txt"
+    tracked.write_text("tracked\n", encoding="utf-8")
+    manifest = {
+        "schema": "TAIHE-SENTRY-MAP-MANIFEST-002",
+        "complete_file_set": True,
+        "files": [
+            {
+                "path": "tracked.txt",
+                "size_bytes": tracked.stat().st_size,
+                "sha256": sha256(tracked),
+            }
+        ],
+    }
+    (tmp_path / "map_manifest.json").write_text(
+        json.dumps(manifest), encoding="utf-8"
+    )
+    assert verify_map_manifest(tmp_path)["status"] == "PASS"
+    (tmp_path / "unexpected.tmp").write_text("x", encoding="utf-8")
+    result = verify_map_manifest(tmp_path)
+    assert result["status"] == "FAIL"
+    assert result["unexpected"] == ["unexpected.tmp"]
+
+
+def test_staged_directory_promotion_replaces_complete_file_set(tmp_path):
+    target = tmp_path / "map"
+    target.mkdir()
+    (target / "old.txt").write_text("old\n", encoding="utf-8")
+    staging = tmp_path / ".map.staging"
+    staging.mkdir()
+    (staging / "new.txt").write_text("new\n", encoding="utf-8")
+    promote_staged_directory(staging, target)
+    assert (target / "new.txt").read_text(encoding="utf-8") == "new\n"
+    assert not (target / "old.txt").exists()
+    assert not staging.exists()
+
+
+def test_staged_directory_promotion_rolls_back_on_commit_failure(
+    tmp_path, monkeypatch
+):
+    target = tmp_path / "map"
+    target.mkdir()
+    (target / "old.txt").write_text("old\n", encoding="utf-8")
+    staging = tmp_path / ".map.staging"
+    staging.mkdir()
+    (staging / "new.txt").write_text("new\n", encoding="utf-8")
+    real_replace = os.replace
+    calls = 0
+
+    def failing_replace(source, destination):
+        nonlocal calls
+        calls += 1
+        if calls == 2:
+            raise OSError("injected directory commit failure")
+        return real_replace(source, destination)
+
+    monkeypatch.setattr(
+        "sentry_slam.slam_node.os.replace", failing_replace
+    )
+    try:
+        promote_staged_directory(staging, target)
+    except OSError as exc:
+        assert "injected" in str(exc)
+    else:
+        raise AssertionError("promotion failure must propagate")
+    assert (target / "old.txt").read_text(encoding="utf-8") == "old\n"
+    assert not (target / "new.txt").exists()
+
+
+def test_formal_map_writes_require_explicit_override():
+    assert not formal_map_write_allowed(
+        "/project/maps/formal", "/project/maps/formal", False
+    )
+    assert formal_map_write_allowed(
+        "/project/maps/formal", "/project/maps/formal", True
+    )
+    assert formal_map_write_allowed(
+        "/project/maps/candidate", "/project/maps/formal", False
+    )
+
+
+def test_safe_keyframe_scan_loader_rejects_bad_offsets(tmp_path):
+    good = tmp_path / "good.npz"
+    np.savez(
+        good,
+        points=np.asarray([[0, 0, 0], [1, 0, 0]], dtype=np.float32),
+        offsets=np.asarray([0, 1, 2], dtype=np.int64),
+    )
+    scans = load_contiguous_keyframe_scans(good)
+    assert [len(scan) for scan in scans] == [1, 1]
+    bad = tmp_path / "bad.npz"
+    np.savez(
+        bad,
+        points=np.asarray([[0, 0, 0]], dtype=np.float32),
+        offsets=np.asarray([0, 2], dtype=np.int64),
+    )
+    with pytest.raises(ValueError, match="do not cover"):
+        load_contiguous_keyframe_scans(bad)

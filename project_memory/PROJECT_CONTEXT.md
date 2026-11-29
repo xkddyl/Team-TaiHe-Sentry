@@ -3,8 +3,9 @@
 ## Mission
 
 Team TaiHe's RoboMaster 2027 autonomous sentry is developed in Isaac Sim 6.0.1
-with ROS 2 Jazzy. The current line ends at V015.3. V015.4 development has not
-started. The robot uses an 11-link and 10-active-DOF four-swerve chassis,
+with ROS 2 Jazzy. The active line is V015.4-R1 core remediation on
+`fix/v015.4-core-audit`, based on frozen V015.4 commit `28111f4`. V015.5
+development is paused. The robot uses an 11-link and 10-active-DOF four-swerve chassis,
 center yaw/pitch gimbal, industrial camera, RTX MID-360S engineering surrogate,
 and MID-360S IMU.
 
@@ -44,4 +45,8 @@ Core outputs are `/sentry/odom`, `/sentry/slam/odom`, `/map`,
 
 Full-field coverage, timestamp matching, camera throughput, and timeout-stop
 remain open. Dynamic pixel accuracy and real-hardware calibration are blocked.
-See `BLOCKERS.md`.
+All 152 historical formal keyframes lack a measurement-time sensor origin, so
+exact historical occupancy reconstruction is blocked. Coordinate, SLAM timing,
+TF/Ground Truth semantics, ICP degeneracy, occupancy semantics and control
+safety remain under human review. See `BLOCKERS.md` and
+`docs/audit/HUMAN_REVIEW_REQUIRED.md`.

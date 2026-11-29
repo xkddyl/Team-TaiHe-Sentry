@@ -19,6 +19,12 @@ from run_v015_2_full_mapping import (
     rigid_align,
 )
 from run_v015_mapping_route import json_safe, interpolate_history_at_samples
+from run_provenance import begin_run, finish_run
+from safety_state_machine import (
+    SafetyLimits,
+    SafetyObservation,
+    SafetyStateMachine,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +33,11 @@ MAP_DIRECTORY = ROOT / "maps/rmul2027_3v3_v015_4_candidate"
 FORMAL_MAP = ROOT / "maps/rmul2027_3v3_v015_3"
 CRITERIA = json.loads(
     (ROOT / "config/V015_2_ACCEPTANCE_CRITERIA.json").read_text(
+        encoding="utf-8"
+    )
+)
+RUNTIME_CONFIG = json.loads(
+    (ROOT / "config/S_ROS_FUSION_01_V014_2.json").read_text(
         encoding="utf-8"
     )
 )
@@ -41,12 +52,49 @@ def hash_file(path):
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     MAP_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    run_directory = begin_run(
+        OUTPUT,
+        "multi_region_mapping",
+        [
+            ROOT / "ros2_ws/src/sentry_slam/sentry_slam",
+            ROOT / "ros2_ws/src/sentry_slam/config/slam.yaml",
+            ROOT / "config/S_ROS_FUSION_01_V014_2.json",
+            ROOT / "config/V015_2_ACCEPTANCE_CRITERIA.json",
+            ROOT / "tools/run_v015_4_multiregion_mapping.py",
+            ROOT / "tools/run_v015_2_full_mapping.py",
+            ROOT / "tools/run_v015_mapping_route.py",
+            ROOT / "tools/safety_state_machine.py",
+        ],
+        {
+            "map_directory": str(MAP_DIRECTORY),
+            "criteria": CRITERIA,
+            "runtime_control": RUNTIME_CONFIG["control"],
+            "safety_corridor_m": {
+                "min_x": 3.5,
+                "max_x": 5.8,
+                "min_y": -3.5,
+                "max_y": 0.5,
+            },
+        },
+    )
     formal_before = {
         name: hash_file(FORMAL_MAP / name)
         for name in ("keyframes/keyframes.json", "pose_graph.json")
     }
     rclpy.init()
     node = FullMappingNode()
+    safety = SafetyStateMachine(
+        SafetyLimits(
+            min_x_m=3.5,
+            max_x_m=5.8,
+            min_y_m=-3.5,
+            max_y_m=0.5,
+            command_timeout_s=float(
+                RUNTIME_CONFIG["control"]["command_timeout_s"]
+            ),
+            maximum_planar_speed_m_s=0.65,
+        )
+    )
     phases = []
     interrupted = None
     save_message = None
@@ -71,6 +119,7 @@ def main():
         node.spin_for(0.5)
         node.reset_slam()
         node.spin_for(0.8)
+        safety.start()
         route = [("SAFE_BACK_EDGE", (-0.35, 0.0, 0.0), 1.5)]
         route.append(("SHIFT_TO_RIGHT_LANE", (0.0, -0.30, 0.0), 2.0))
         for lane in range(3):
@@ -99,7 +148,41 @@ def main():
                 )
         for name, command, duration in route:
             node.wait_alignment(command)
-            samples = node.wait_sim_phase(duration, command)
+            def check_sample(sample):
+                status = sample["status"]
+                targets = status.get("wheel_target_rad_s", {})
+                truth_velocity = node.latest["truth"].twist.twist
+                decision = safety.observe(
+                    SafetyObservation(
+                        sim_time_s=float(sample["sim_s"]),
+                        x_m=float(sample["truth_position"][0]),
+                        y_m=float(sample["truth_position"][1]),
+                        planar_speed_m_s=float(
+                            np.hypot(
+                                truth_velocity.linear.x,
+                                truth_velocity.linear.y,
+                            )
+                        ),
+                        command_age_s=0.0,
+                        wheel_targets=tuple(
+                            float(value) for value in targets.values()
+                        ),
+                        communication_ok=all(
+                            node.latest[key] is not None
+                            for key in node.required_topics
+                        ),
+                    )
+                )
+                if decision.action == "PUBLISH_ZERO_AND_ABORT":
+                    node.publish((0.0, 0.0, 0.0))
+                    raise RuntimeError(
+                        f"real-time safety abort in {name}: "
+                        f"{decision.reason}"
+                    )
+
+            samples = node.wait_sim_phase(
+                duration, command, sample_callback=check_sample
+            )
             truth = np.asarray(
                 [row["truth_position"] for row in samples], dtype=float
             )
@@ -138,7 +221,7 @@ def main():
                 "trajectory_samples": samples,
             }
             phases.append(json_safe(phase))
-            (OUTPUT / "RESULT.partial.json").write_text(
+            (run_directory / "RESULT.partial.json").write_text(
                 json.dumps(
                     {
                         "status": "V015_4_MULTIREGION_IN_PROGRESS",
@@ -270,9 +353,11 @@ def main():
         "checks": checks,
         "phases": phases,
     }
-    (OUTPUT / "RESULT.json").write_text(
-        json.dumps(json_safe(result), indent=2, allow_nan=False) + "\n",
-        encoding="utf-8",
+    finish_run(
+        run_directory,
+        json_safe(result),
+        result["status"],
+        failure_reason=interrupted,
     )
     print(
         json.dumps(

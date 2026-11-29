@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+set +u
+source /opt/ros/jazzy/setup.bash
+source "$ROOT/ros2_ws/install/setup.bash"
+set -u
+export ROS_DOMAIN_ID=197
+export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+
+tmpdir="$(mktemp -d)"
+node_pid=""
+cleanup() {
+  if [[ -n "$node_pid" ]] && kill -0 "$node_pid" 2>/dev/null; then
+    kill -INT "$node_pid" 2>/dev/null || true
+    for _ in $(seq 1 20); do
+      kill -0 "$node_pid" 2>/dev/null || break
+      sleep 0.1
+    done
+  fi
+  rm -rf -- "$tmpdir"
+}
+trap cleanup EXIT
+
+ros2 run sentry_slam slam --ros-args \
+  --params-file "$ROOT/ros2_ws/src/sentry_slam/config/slam.yaml" \
+  -p profile_enabled:=false \
+  -p map_directory:="$tmpdir/map" \
+  -p formal_map_directory:="$tmpdir/formal" \
+  >"$tmpdir/node.log" 2>&1 &
+node_pid=$!
+
+node_seen=0
+for _ in $(seq 1 80); do
+  if ros2 node list --no-daemon --spin-time 1 2>/dev/null \
+    | grep -qx '/sentry_slam'; then
+    node_seen=1
+    break
+  fi
+  if ! kill -0 "$node_pid" 2>/dev/null; then
+    break
+  fi
+  sleep 0.25
+done
+
+if [[ "$node_seen" != "1" ]]; then
+  mkdir -p manifests
+  python3 - "$ROOT/manifests/ROS_PARAMETER_SNAPSHOT.json" "$tmpdir/node.log" <<'PY'
+import json
+import sys
+from datetime import datetime, timezone
+path, log_path = sys.argv[1:]
+payload = {
+    "schema": "TAIHE-SENTRY-ROS-PARAMETER-SNAPSHOT-001",
+    "generated_at": datetime.now(timezone.utc).isoformat(),
+    "status": "FAIL",
+    "reason": "NODE_NOT_OBSERVED",
+    "node_log_tail": open(log_path, encoding="utf-8", errors="replace").read()[-4000:],
+}
+open(path, "w", encoding="utf-8").write(json.dumps(payload, indent=2) + "\n")
+PY
+  exit 1
+fi
+
+ros2 param dump /sentry_slam --no-daemon --spin-time 2 \
+  >"$tmpdir/runtime.yaml"
+mkdir -p manifests
+cp "$tmpdir/runtime.yaml" manifests/ROS_PARAMETER_DUMP.yaml
+
+installed_config="$ROOT/ros2_ws/install/sentry_slam/share/sentry_slam/config/slam.yaml"
+python3 - "$ROOT/ros2_ws/src/sentry_slam/config/slam.yaml" \
+  "$installed_config" "$tmpdir/runtime.yaml" \
+  "$ROOT/manifests/ROS_PARAMETER_SNAPSHOT.json" <<'PY'
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+configured_path, installed_path, runtime_path, output = map(Path, sys.argv[1:])
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+configured = yaml.safe_load(configured_path.read_text(encoding="utf-8"))
+configured = configured["sentry_slam"]["ros__parameters"]
+runtime = yaml.safe_load(runtime_path.read_text(encoding="utf-8"))
+runtime = runtime.get("/sentry_slam", {}).get("ros__parameters", runtime.get("ros__parameters", {}))
+overrides = {
+    "profile_enabled": False,
+    "map_directory": "CAPTURE_OVERRIDE",
+    "formal_map_directory": "CAPTURE_OVERRIDE",
+}
+rows = []
+for name, value in sorted(configured.items()):
+    actual = runtime.get(name, "MISSING")
+    expected = overrides.get(name, value)
+    consistent = (
+        actual != "MISSING"
+        if expected == "CAPTURE_OVERRIDE"
+        else actual == expected
+    )
+    rows.append({
+        "parameter": name,
+        "config_value": value,
+        "runtime_value": actual,
+        "consistent": consistent,
+    })
+installed_sha = sha256(installed_path) if installed_path.is_file() else "MISSING"
+configured_sha = sha256(configured_path)
+payload = {
+    "schema": "TAIHE-SENTRY-ROS-PARAMETER-SNAPSHOT-001",
+    "generated_at": datetime.now(timezone.utc).isoformat(),
+    "status": "PASS" if all(row["consistent"] for row in rows) and installed_sha == configured_sha else "FAIL",
+    "configured_sha256": configured_sha,
+    "installed_config_sha256": installed_sha,
+    "runtime_dump": "manifests/ROS_PARAMETER_DUMP.yaml",
+    "rows": rows,
+}
+output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+raise SystemExit(0 if payload["status"] == "PASS" else 1)
+PY

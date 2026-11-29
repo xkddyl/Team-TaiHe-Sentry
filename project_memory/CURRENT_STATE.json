@@ -1,10 +1,20 @@
 {
-  "schema": "TAIHE-SENTRY-V0154-STATUS-001",
-  "generated_at": "2026-11-28T16:26:59.971051+00:00",
-  "version": "V015.4",
-  "branch": "dev/v015.4",
-  "overall_status": "V015_4_PARTIAL_ACCEPTANCE_FAIL",
-  "classification": "DEVELOPMENT_CHECKPOINT_NOT_STABLE",
+  "schema": "TAIHE-SENTRY-V0154-R1-STATUS-001",
+  "generated_at": "2026-11-29T08:45:00+00:00",
+  "version": "V015.4-R1",
+  "branch": "fix/v015.4-core-audit",
+  "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
+  "overall_status": "V015_4_R1_CORE_REMEDIATION_PARTIAL_ACCEPTANCE",
+  "classification": "STATIC_AND_UNIT_VERIFIED_SIMULATION_NOT_TESTED_HUMAN_REVIEW_PENDING",
+  "remediation_matrix": "docs/audit/REMEDIATION_MATRIX.json",
+  "core_audit_report": "docs/audit/V015_4_CODE_AUDIT.md",
+  "remediation_report": "reports/V015_4_R1_REMEDIATION_REPORT.md",
+  "unit_test_status": "UNIT_TEST_PASS",
+  "unit_tests": 40,
+  "build_status": "STATIC_FIX_VERIFIED",
+  "runtime_parameter_snapshot": "PASS",
+  "isaac_simulation_status": "NOT_TESTED",
+  "human_review": "PENDING_HUMAN_REVIEW",
   "disaster_recovery": "REMOTE_CLEAN_RECOVERY_PASS",
   "cross_device_recovery": "NOT_TESTED",
   "handoff_checkpoint": "v015.3-handoff.3",
@@ -110,6 +120,7 @@
     "state": "STOPPED",
     "isaac_running": false,
     "rviz_running": false,
-    "camera_monitor_running": false
+    "camera_monitor_running": false,
+    "stop_receipt": "runs/v015_4_r1_static_validation/STOP_RECEIPT.json"
   }
 }

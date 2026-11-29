@@ -1,0 +1,70 @@
+name: V015.4 Core Audit
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev/v015.4
+      - fix/v015.4-core-audit
+  push:
+    branches:
+      - fix/v015.4-core-audit
+
+permissions:
+  contents: read
+
+jobs:
+  pure-logic:
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            python3-pytest python3-numpy python3-scipy python3-yaml \
+            python3-colcon-common-extensions shellcheck
+      - name: Static checks
+        shell: bash
+        run: |
+          python3 -m py_compile \
+            ros2_ws/src/sentry_slam/sentry_slam/slam_node.py \
+            ros2_ws/src/sentry_slam/sentry_slam/preprocess.py \
+            ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py \
+            ros2_ws/src/sentry_fusion/sentry_fusion/tf_timestamp_bridge.py \
+            tools/safety_state_machine.py \
+            tools/motion_stop_guard.py \
+            tools/confirm_motion_stop.py \
+            tools/run_provenance.py \
+            tools/run_v015_4_multiregion_mapping.py \
+            tools/run_v015_4_timeout_stop.py \
+            scripts/audit_slam_parameters.py
+          bash -n scripts/capture_runtime_parameters.sh
+          bash -n tools/v015_3_manager.sh
+          shellcheck -S error scripts/capture_runtime_parameters.sh \
+            tools/v015_3_manager.sh
+          python3 scripts/audit_slam_parameters.py \
+            --output manifests/SLAM_PARAMETER_AUDIT.json
+      - name: Build source packages
+        shell: bash
+        run: |
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          set -u
+          cd ros2_ws
+          colcon build --symlink-install
+      - name: Pure logic tests
+        shell: bash
+        run: |
+          set +u
+          source /opt/ros/jazzy/setup.bash
+          source ros2_ws/install/setup.bash
+          set -u
+          python3 -m pytest -q
+      - name: Upload audit manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: v0154-parameter-audit
+          path: manifests/SLAM_PARAMETER_AUDIT.json
