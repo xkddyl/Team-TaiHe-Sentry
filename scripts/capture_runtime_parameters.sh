@@ -3,6 +3,15 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+RUN_DIR="${SENTRY_PARAMETER_RUN_DIR:-$ROOT/runs/parameter_snapshots/$(date -u +%Y%m%dT%H%M%SZ)}"
+SNAPSHOT_PATH="$RUN_DIR/ROS_PARAMETER_SNAPSHOT.json"
+DUMP_PATH="$RUN_DIR/ROS_PARAMETER_DUMP.yaml"
+if [[ -e "$RUN_DIR" ]]; then
+  echo "Refusing to overwrite parameter evidence: $RUN_DIR" >&2
+  exit 3
+fi
+mkdir -p "$(dirname "$RUN_DIR")"
+mkdir "$RUN_DIR"
 set +u
 source /opt/ros/jazzy/setup.bash
 source "$ROOT/ros2_ws/install/setup.bash"
@@ -46,8 +55,7 @@ for _ in $(seq 1 80); do
 done
 
 if [[ "$node_seen" != "1" ]]; then
-  mkdir -p manifests
-  python3 - "$ROOT/manifests/ROS_PARAMETER_SNAPSHOT.json" "$tmpdir/node.log" <<'PY'
+  python3 - "$SNAPSHOT_PATH" "$tmpdir/node.log" <<'PY'
 import json
 import sys
 from datetime import datetime, timezone
@@ -66,8 +74,7 @@ fi
 
 ros2 param dump /sentry_slam --no-daemon --spin-time 2 \
   >"$tmpdir/runtime.yaml"
-mkdir -p manifests
-python3 - "$tmpdir/runtime.yaml" manifests/ROS_PARAMETER_DUMP.yaml <<'PY'
+python3 - "$tmpdir/runtime.yaml" "$DUMP_PATH" <<'PY'
 import sys
 from pathlib import Path
 source, destination = map(Path, sys.argv[1:])
@@ -80,7 +87,7 @@ PY
 installed_config="$ROOT/ros2_ws/install/sentry_slam/share/sentry_slam/config/slam.yaml"
 python3 - "$ROOT" "$ROOT/ros2_ws/src/sentry_slam/config/slam.yaml" \
   "$installed_config" "$tmpdir/runtime.yaml" \
-  "$ROOT/manifests/ROS_PARAMETER_SNAPSHOT.json" <<'PY'
+  "$SNAPSHOT_PATH" "$DUMP_PATH" "$RUN_DIR" "$tmpdir" <<'PY'
 import hashlib
 import json
 import sys
@@ -90,9 +97,13 @@ from pathlib import Path
 import yaml
 
 root = Path(sys.argv[1])
-configured_path, installed_path, runtime_path, output = map(
-    Path, sys.argv[2:]
-)
+configured_path = Path(sys.argv[2])
+installed_path = Path(sys.argv[3])
+runtime_path = Path(sys.argv[4])
+output = Path(sys.argv[5])
+dump_path = Path(sys.argv[6])
+run_dir = Path(sys.argv[7])
+capture_root = Path(sys.argv[8]).resolve()
 sys.path.insert(0, str(root / "scripts"))
 from audit_slam_parameters import source_defaults
 
@@ -153,6 +164,19 @@ unexpected_runtime = sorted(
 inconsistent = [
     row["parameter"] for row in rows if not row["consistent"]
 ]
+map_directory = Path(str(runtime.get("map_directory", ""))).resolve()
+formal_map_directory = Path(
+    str(runtime.get("formal_map_directory", ""))
+).resolve()
+path_isolation_errors = []
+if map_directory == formal_map_directory:
+    path_isolation_errors.append("map and formal map directories are equal")
+if map_directory.parent != capture_root:
+    path_isolation_errors.append("map directory is outside capture temp root")
+if formal_map_directory.parent != capture_root:
+    path_isolation_errors.append(
+        "formal map directory is outside capture temp root"
+    )
 installed_sha = sha256(installed_path) if installed_path.is_file() else "MISSING"
 configured_sha = sha256(configured_path)
 payload = {
@@ -164,11 +188,20 @@ payload = {
         and not missing_from_runtime
         and not unexpected_runtime
         and installed_sha == configured_sha
+        and not path_isolation_errors
         else "FAIL"
     ),
     "configured_sha256": configured_sha,
     "installed_config_sha256": installed_sha,
-    "runtime_dump": "manifests/ROS_PARAMETER_DUMP.yaml",
+    "runtime_dump": str(dump_path),
+    "parameter_run_dir": str(run_dir),
+    "capture_temporary_root": str(capture_root),
+    "map_directory": str(map_directory),
+    "formal_map_directory": str(formal_map_directory),
+    "path_isolation": (
+        "PASS" if not path_isolation_errors else "FAIL"
+    ),
+    "path_isolation_errors": path_isolation_errors,
     "source_default_count": len(defaults),
     "configured_count": len(configured),
     "runtime_parameter_count": len(runtime),

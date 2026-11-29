@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -15,7 +16,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DOCUMENT = ROOT / "docs/audit/HUMAN_REVIEW_REQUIRED.md"
 DEFAULT_AUTHORITY = ROOT / "config/human_review_authority.json"
-DEFAULT_OUTPUT = ROOT / "runs/v016_overnight/HUMAN_REVIEW_GATE.json"
+DEFAULT_OUTPUT = (
+    ROOT
+    / "runs/human_review_gate"
+    / (
+        datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        + f"-{os.getpid()}.json"
+    )
+)
 REQUIRED_REVIEWS = (
     "COORDINATE_CONTRACT",
     "SLAM_TIME_MODEL",

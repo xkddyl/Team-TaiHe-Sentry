@@ -7,11 +7,13 @@ on:
       - dev/v015.4
       - fix/v015.4-core-audit
       - fix/v015.4-r3-remediation
+      - fix/v016-r4-foundation-contract
   push:
     branches:
       - fix/v015.4-core-audit
       - fix/v015.4-r2-validation
       - fix/v015.4-r3-remediation
+      - fix/v016-r4-foundation-contract
 
 permissions:
   contents: read
@@ -26,7 +28,9 @@ jobs:
         run: |
           python3 -m venv .ci-venv
           .ci-venv/bin/python -m pip install --upgrade pip
-          .ci-venv/bin/python -m pip install pytest PyYAML numpy scipy
+          .ci-venv/bin/python -m pip install \
+            --requirement requirements.lock
+          .ci-venv/bin/python -m pip check
       - name: Static checks
         shell: bash
         run: |
@@ -47,16 +51,17 @@ jobs:
             scripts/check_human_review_gate.py \
             scripts/capture_environment_snapshot.py \
             tools/ros_dds_smoke_test.py \
+            tools/ros_cross_process_dds_test.py \
             tools/v016_config.py
           bash -n scripts/capture_runtime_parameters.sh
           bash -n tools/v015_3_manager.sh
           .ci-venv/bin/python scripts/audit_slam_parameters.py \
-            --output manifests/SLAM_PARAMETER_AUDIT.json
+            --output /tmp/SLAM_PARAMETER_AUDIT.json
           .ci-venv/bin/python tools/v016_config.py \
-            --output runs/v016_overnight/EFFECTIVE_CONFIG.json
+            --output /tmp/EFFECTIVE_CONFIG.json
           .ci-venv/bin/python scripts/check_human_review_gate.py \
             --development \
-            --output runs/v016_overnight/HUMAN_REVIEW_GATE_DEVELOPMENT.json
+            --output /tmp/HUMAN_REVIEW_GATE_DEVELOPMENT.json
       - name: Pure logic tests
         run: |
           .ci-venv/bin/python -m pytest -q \
@@ -68,24 +73,45 @@ jobs:
             tests/test_human_review_gate.py \
             tests/test_dependency_lock.py \
             tests/test_icp_repeated_structure.py \
-            tests/test_v016_config.py
+            tests/test_v016_config.py \
+            tests/test_asset_promotion.py \
+            tests/test_asset_restore_staging.py
       - name: Upload audit manifest
         uses: actions/upload-artifact@v4
         with:
           name: v0154-parameter-audit
-          path: manifests/SLAM_PARAMETER_AUDIT.json
+          path: /tmp/SLAM_PARAMETER_AUDIT.json
 
   ros-message-contract:
     runs-on: ubuntu-latest
     container: ros:jazzy-ros-base
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: ROS message-level smoke
+      - name: Install ROS test dependencies
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install -y \
+            python3-numpy python3-pytest python3-scipy python3-yaml
+      - name: Build workspace and run ROS integration tests
         shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install \
+            --packages-select sentry_slam sentry_fusion \
+            --event-handlers console_cohesion+
+          source install/setup.bash
+          python3 -m pytest -q \
+            ros2_ws/src/sentry_slam/test \
+            ros2_ws/src/sentry_fusion/test \
+            tests/test_launch_resource_paths.py \
+            tests/test_ros_message_evidence.py
           python3 tests/ros_message/ros_message_smoke.py
-          python3 tools/run_r2_ros_fault_injection.py
+          python3 tools/run_r2_ros_fault_injection.py \
+            --output /tmp/R2_ROS_FAULT_INJECTION.json
           ROS_DOMAIN_ID=191 RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
             python3 tools/ros_dds_smoke_test.py
+          ROS_DOMAIN_ID=192 RMW_IMPLEMENTATION=rmw_fastrtps_cpp \
+            python3 tools/ros_cross_process_dds_test.py \
+              --run-dir /tmp/v016-cross-process-dds

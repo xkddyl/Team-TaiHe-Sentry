@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import argparse
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,7 +23,14 @@ from safety_state_machine import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json"
+DEFAULT_OUTPUT = (
+    ROOT
+    / "runs/ros_fault_injection"
+    / (
+        datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        + f"-{os.getpid()}.json"
+    )
+)
 LIMITS = SafetyLimits(
     min_x_m=3.5,
     max_x_m=5.8,
@@ -95,6 +104,11 @@ def observation(
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+    if args.output.exists():
+        raise SystemExit(f"refusing to overwrite fault receipt: {args.output}")
     good = [
         build_stop_sample(truth(t), control_status(t), physx(t), t)
         for t in (1.0, 1.1, 1.6)
@@ -174,8 +188,8 @@ def main():
         "abnormal_exit": exit_result.__dict__,
         "stale_control_state": status_result.__dict__,
     }
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))
     raise SystemExit(0 if payload["status"] == "PASS" else 1)
 

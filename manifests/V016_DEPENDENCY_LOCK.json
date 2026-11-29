@@ -67,6 +67,14 @@
     "nvidia_driver": "595.99.02",
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8188 MiB"
   },
+  "dependency_policy": {
+    "system_packages": "Ubuntu apt packages pinned to observed dpkg versions and revalidated after installation",
+    "python_direct": "requirements.lock is installed directly by CI and validated with pip check",
+    "python_transitive": "CI environment only; validated with pip check",
+    "ros_packages": "Declared in package.xml and resolved from ROS 2 Jazzy",
+    "build_tools": "Revalidated against recorded CMake, GCC, and colcon-core versions",
+    "isaac_runtime": "Operator-supplied compatible installation; version checked through ISAAC_SIM_ROOT"
+  },
   "missing_optional_tools": {
     "ffmpeg": "NOT_FOUND_IN_PATH; video/transcode acceptance is BLOCKED until installed."
   },

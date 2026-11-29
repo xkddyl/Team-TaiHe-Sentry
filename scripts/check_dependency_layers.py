@@ -5,8 +5,11 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import importlib.metadata
 import json
 import os
+import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -16,12 +19,49 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LOCK = ROOT / "manifests/V016_DEPENDENCY_LOCK.json"
-DEFAULT_OUTPUT = ROOT / "runs/v016_overnight/DEPENDENCY_LAYER_CHECK.json"
+DEFAULT_OUTPUT = (
+    ROOT
+    / "runs/dependency_checks"
+    / (
+        datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        + f"-{os.getpid()}.json"
+    )
+)
 
 
 def command_version(command):
     executable = shutil.which(command)
     return {"command": command, "found": executable is not None, "path": executable}
+
+
+def output(command):
+    executable = shutil.which(command)
+    if executable is None:
+        return None
+    completed = subprocess.run(
+        [executable, *(
+            ("-dumpfullversion",) if command == "gcc" else ("--version",)
+        )],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    if completed.returncode != 0:
+        return None
+    return completed.stdout.splitlines()[0].strip()
+
+
+def dpkg_version(package):
+    executable = shutil.which("dpkg-query")
+    if executable is None:
+        return None
+    completed = subprocess.run(
+        [executable, "-W", "-f=${Version}", package],
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    return completed.stdout.strip() if completed.returncode == 0 else None
 
 
 def parse_requirements(path):
@@ -47,7 +87,9 @@ def main():
     checks = {
         "system": {},
         "python": {},
+        "build": {},
         "ros": {},
+        "ros_environment": {},
         "workspace": {},
         "optional": {},
     }
@@ -66,12 +108,18 @@ def main():
     checks["optional"]["ffmpeg"] = command_version("ffmpeg")
 
     expected_python = str(lock["operating_system"]["python"])
+    os_release = platform.freedesktop_os_release()
+    expected_os = str(lock["operating_system"]["version"])
+    actual_os = os_release.get("VERSION", "").split(" (", 1)[0]
+    checks["system"]["os"] = {
+        "expected": expected_os,
+        "actual": actual_os,
+        "matches": actual_os == expected_os,
+    }
     checks["system"]["python"] = {
         "expected": expected_python,
         "actual": platform_python(),
-        "matches": platform_python().startswith(
-            ".".join(expected_python.split(".")[:2])
-        ),
+        "matches": platform_python() == expected_python,
     }
     module_alias = {"PyYAML": "yaml", "opencv": "cv2"}
     expected_modules = dict(lock["python_system_packages"])
@@ -86,7 +134,18 @@ def main():
             "expected": expected["version"],
             "actual": actual,
             "matches": str(actual) == str(expected["version"]),
+            "dpkg_expected": expected.get("dpkg_version"),
+            "dpkg_actual": dpkg_version(
+                {
+                    "PyYAML": "python3-yaml",
+                    "opencv": "python3-opencv",
+                }.get(name, f"python3-{name.lower()}")
+            ),
         }
+        checks["python"][name]["dpkg_matches"] = (
+            checks["python"][name]["dpkg_expected"]
+            == checks["python"][name]["dpkg_actual"]
+        )
     for name, version in requirements.items():
         module_name = module_alias.get(name, name)
         try:
@@ -102,6 +161,49 @@ def main():
                 "matches": str(actual) == str(version),
             },
         )
+
+    build_versions = {
+        "cmake": (
+            output("cmake") or "",
+            lock["build_tools"]["cmake"],
+        ),
+        "gcc": (
+            output("gcc") or "",
+            lock["build_tools"]["gcc"],
+        ),
+    }
+    for tool, (actual, expected) in build_versions.items():
+        actual_match = re.search(r"\d+(?:\.\d+)+", actual)
+        checks["build"][tool] = {
+            "actual": actual,
+            "expected": expected,
+            "matches": (
+                actual_match is not None and actual_match.group(0) == expected
+            ),
+        }
+    try:
+        colcon_version = importlib.metadata.version("colcon-core")
+    except importlib.metadata.PackageNotFoundError:
+        colcon_version = None
+    checks["build"]["colcon-core"] = {
+        "actual": colcon_version,
+        "expected": lock["build_tools"]["colcon-core"],
+        "matches": colcon_version == lock["build_tools"]["colcon-core"],
+    }
+    checks["ros_environment"]["ros_distro"] = {
+        "expected": lock["ros"]["distribution"],
+        "actual": os.environ.get("ROS_DISTRO", "NOT_SET"),
+        "matches": os.environ.get("ROS_DISTRO") == lock["ros"]["distribution"],
+    }
+    rmw_actual = os.environ.get(
+        "RMW_IMPLEMENTATION",
+        lock["ros"]["rmw_implementation"],
+    )
+    checks["ros_environment"]["rmw_implementation"] = {
+        "expected": lock["ros"]["rmw_implementation"],
+        "actual": rmw_actual,
+        "matches": rmw_actual == lock["ros"]["rmw_implementation"],
+    }
 
     for package in lock["ros"]["packages"]:
         ros2 = shutil.which("ros2") or "/opt/ros/jazzy/bin/ros2"
@@ -149,11 +251,27 @@ def main():
     }
 
     hard_failures = []
-    for layer in ("system", "python", "ros", "workspace"):
+    for layer in (
+        "system",
+        "python",
+        "build",
+        "ros",
+        "ros_environment",
+        "workspace",
+    ):
         for name, row in checks[layer].items():
             if name == "ffmpeg":
                 continue
-            if layer == "python" and not row.get("matches", False):
+            if layer == "python" and not (
+                row.get("matches", False)
+                and row.get("dpkg_matches", True)
+            ):
+                hard_failures.append(f"{layer}.{name}")
+            elif layer == "build" and not row.get("matches", False):
+                hard_failures.append(f"{layer}.{name}")
+            elif layer == "ros_environment" and not row.get(
+                "matches", False
+            ):
                 hard_failures.append(f"{layer}.{name}")
             elif layer == "system" and not (
                 row.get("found", row.get("matches", False))
