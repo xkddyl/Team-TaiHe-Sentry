@@ -4,6 +4,7 @@
   "version": "V015.4-R1",
   "branch": "fix/v015.4-core-audit",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
+  "remediation_source_commit": "871cd0c",
   "overall_status": "V015_4_R1_CORE_REMEDIATION_PARTIAL_ACCEPTANCE",
   "classification": "STATIC_AND_UNIT_VERIFIED_SIMULATION_NOT_TESTED_HUMAN_REVIEW_PENDING",
   "remediation_matrix": "docs/audit/REMEDIATION_MATRIX.json",

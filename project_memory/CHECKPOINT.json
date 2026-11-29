@@ -2,7 +2,7 @@
   "schema": "TAIHE-SENTRY-CHECKPOINT-003",
   "updated_at": "2026-11-29T08:45:00+00:00",
   "version": "V015.4-R1",
-  "git_commit": "PENDING_REMEDIATION_COMMIT",
+  "git_commit": "871cd0c",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
   "branch": "fix/v015.4-core-audit",
   "task_id": "R1-HUMAN-REVIEW",
@@ -28,5 +28,6 @@
   "unit_test_status": "UNIT_TEST_PASS",
   "simulation_status": "NOT_TESTED",
   "synced": false,
-  "unsynced": true
+  "unsynced": true,
+  "sync_note": "Source/evidence commit exists locally; remote push verification pending."
 }
