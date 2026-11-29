@@ -95,3 +95,61 @@ def test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped():
         ),
     ]
     assert evaluate_stop_evidence(spinning)["reason"] == "STOP_NOT_OBSERVED"
+
+
+def test_stop_rejects_reversed_duplicate_and_sparse_samples():
+    targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+    ordered = [
+        sample(1.0, 0.0, targets),
+        sample(1.1, 0.0, targets),
+        sample(1.6, 0.0, targets),
+    ]
+    assert (
+        evaluate_stop_evidence(list(reversed(ordered)))["reason"]
+        == "NON_MONOTONIC_SIM_TIME"
+    )
+    duplicate = [
+        sample(1.0, 0.0, targets),
+        sample(1.0, 0.0, targets),
+        sample(1.6, 0.0, targets),
+    ]
+    assert (
+        evaluate_stop_evidence(duplicate)["reason"]
+        == "NON_MONOTONIC_SIM_TIME"
+    )
+    sparse = [
+        sample(1.0, 0.0, targets),
+        sample(100.0, 0.0, targets),
+    ]
+    assert evaluate_stop_evidence(sparse)["reason"] == "STOP_EVIDENCE_GAP"
+
+
+def test_stop_rejects_nonfinite_and_incomplete_evidence():
+    targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+    nonfinite = [
+        sample(1.0, float("nan"), targets),
+        sample(1.1, 0.0, targets),
+        sample(1.6, 0.0, targets),
+    ]
+    assert (
+        evaluate_stop_evidence(nonfinite)["reason"]
+        == "NONFINITE_STOP_EVIDENCE"
+    )
+    nonfinite_actual = [
+        sample(
+            1.0,
+            0.0,
+            targets,
+            actual={"fl": 0.0, "fr": float("inf"), "rl": 0.0, "rr": 0.0},
+        )
+    ]
+    assert (
+        evaluate_stop_evidence(nonfinite_actual)["reason"]
+        == "NONFINITE_STOP_EVIDENCE"
+    )
+    missing_speed = [sample(1.0, 0.0, targets)]
+    del missing_speed[0]["physx_planar_speed_m_s"]
+    assert (
+        evaluate_stop_evidence(missing_speed)["reason"]
+        == "INCOMPLETE_STOP_EVIDENCE"
+    )

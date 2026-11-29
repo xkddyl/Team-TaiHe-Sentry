@@ -32,6 +32,7 @@ def main():
     )
     parser.add_argument("--timeout-wall-s", type=float, default=12.0)
     parser.add_argument("--minimum-hold-s", type=float, default=0.4)
+    parser.add_argument("--maximum-sample-gap-s", type=float, default=0.5)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     rclpy.init()
@@ -93,6 +94,7 @@ def main():
         maximum_wheel_target_rad_s=1.0e-3,
         maximum_wheel_actual_rad_s=0.10,
         maximum_evidence_age_s=0.50,
+        maximum_sample_gap_s=float(args.maximum_sample_gap_s),
         minimum_hold_s=float(args.minimum_hold_s),
     )
     result.update(
