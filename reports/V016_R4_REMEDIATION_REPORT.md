@@ -113,6 +113,17 @@ map 与 formal-map 目录均位于独立临时根。
 
 正式地图：17 个冻结文件 SHA-256 全部通过。
 
+远程 CI：
+`https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196`
+在提交 `cb52b2ba95a8ef38729314547c6b9c07a134e0dd` 上通过。
+`pure-logic` 使用锁文件安装并用 `pip check` 验证；`ros-message-contract`
+完成两个 ROS 包重建、节点/消息测试、故障注入及两份 DDS 回执。
+
+前三轮 CI 失败均保留：首轮 ROS 容器缺 `python3-opencv`；第二轮默认
+Python 3.14 与锁定的 SciPy ABI 不兼容；第三轮 `setup-python` 无 Ubuntu
+26.04 的精确 `3.12.3` 补丁版本。最终使用 3.12 系列由 CI 实际选版并通过，
+本机环境检查仍独立验证完整 `3.12.3`。
+
 原始证据：
 `runs/v016_r4/20261130T003726_CST/`。
 

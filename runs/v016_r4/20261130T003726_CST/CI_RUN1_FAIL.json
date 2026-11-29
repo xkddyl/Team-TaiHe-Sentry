@@ -1,0 +1,16 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-CI-FAILURE-001",
+  "run_id": 46286606367,
+  "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46286606367",
+  "head_sha": "7617c8ac54490c3a2785d94a779922126e2f9981",
+  "status": "cancelled_after_environment_failure",
+  "ros_message_contract": {
+    "status": "FAIL",
+    "reason": "python3-opencv missing in the ROS container; fusion image tests failed during collection"
+  },
+  "pure_logic": {
+    "status": "CANCELLED",
+    "reason": "Superseded after dependency-install delay and ROS failure"
+  },
+  "preserved_log": "runs/v016_r4/20261130T003726_CST/CI_RUN1_ROS_JOB.log"
+}

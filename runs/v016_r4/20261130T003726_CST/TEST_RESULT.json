@@ -2,6 +2,12 @@
   "schema": "TAIHE-SENTRY-V016-R4-TEST-RESULT-001",
   "run_id": "20261130T003726_CST",
   "tested_code_commit": "39289a2",
+  "remote_ci": {
+    "status": "PASS",
+    "run": "runs/v016_r4/20261130T003726_CST/CI_RUN4_PASS.json",
+    "head_sha": "cb52b2ba95a8ef38729314547c6b9c07a134e0dd",
+    "jobs": ["pure-logic", "ros-message-contract"]
+  },
   "status": "PASS",
   "local_pytest": {
     "tests": 87,

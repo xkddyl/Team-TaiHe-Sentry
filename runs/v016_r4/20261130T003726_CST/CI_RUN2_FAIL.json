@@ -1,0 +1,15 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-CI-FAILURE-001",
+  "run_id": 46286940633,
+  "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46286940633",
+  "head_sha": "f7cf61d87eb5ae339110956397761aed8d253e80",
+  "ros_message_contract": {
+    "status": "PASS",
+    "scope": "ROS package rebuild, node/message tests, fault injection and both DDS checks"
+  },
+  "pure_logic": {
+    "status": "FAIL",
+    "reason": "ubuntu-latest defaulted to Python 3.14; SciPy 1.11.4 had no compatible binary wheel and source metadata generation failed in old Cython ABI compatibility."
+  },
+  "preserved_log": "runs/v016_r4/20261130T003726_CST/CI_RUN2_PURE_LOG.txt"
+}

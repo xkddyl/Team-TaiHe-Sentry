@@ -1,0 +1,16 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-CI-FAILURE-001",
+  "run_id": 46287629358,
+  "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287629358",
+  "head_sha": "abe448ce7b4d76fe16f44391c678ce4dac00c9b1",
+  "status": "cancelled_after_setup_failure",
+  "pure_logic": {
+    "status": "FAIL",
+    "reason": "actions/setup-python could not find exact patch version 3.12.3 for Ubuntu 26.04"
+  },
+  "ros_message_contract": {
+    "status": "CANCELLED",
+    "reason": "Superseded after pure-logic setup failure"
+  },
+  "status_receipt": "runs/v016_r4/20261130T003726_CST/CI_RUN3_STATUS.json"
+}

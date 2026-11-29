@@ -2,7 +2,7 @@
   "schema": "TAIHE-SENTRY-CHECKPOINT-005",
   "updated_at": "2026-11-29T16:55:00+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
-  "git_commit": "39289a2",
+  "git_commit": "cb52b2b",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
   "branch": "fix/v016-r4-foundation-contract",
   "task_id": "R4-01",
@@ -26,8 +26,8 @@
   "unsynced": false,
   "sync_note": "R3/V016 tested source/evidence and the final documentation checkpoint are on origin/fix/v015.4-r3-remediation.",
   "github_ci": "PASS",
-  "github_ci_run_url": null,
+  "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196",
   "final_documentation_commit": null,
   "final_documentation_ci_run_url": null,
-  "final_documentation_ci_status": "PENDING"
+  "final_documentation_ci_status": "REMOTE_SOURCE_CI_PASS_FINAL_DOCS_PENDING"
 }

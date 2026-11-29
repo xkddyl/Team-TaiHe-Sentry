@@ -1,0 +1,377 @@
+﻿2026-11-29T16:58:21.3942550Z Current runner version: '2.338.2'
+2026-11-29T16:58:21.3980229Z ##[group]Runner Image Provisioner
+2026-11-29T16:58:21.3981875Z Hosted Compute Agent
+2026-11-29T16:58:21.3982884Z Version: 20261111.635
+2026-11-29T16:58:21.3984162Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T16:58:21.3985763Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T16:58:21.3986929Z Worker ID: {bb31f982-181c-4125-ae2d-8140807f217a}
+2026-11-29T16:58:21.3988317Z Region: westus
+2026-11-29T16:58:21.3989233Z Cloud: Azure
+2026-11-29T16:58:21.3990221Z ##[endgroup]
+2026-11-29T16:58:21.3992845Z ##[group]Operating System
+2026-11-29T16:58:21.3994024Z Ubuntu
+2026-11-29T16:58:21.3995533Z 26.04.1
+2026-11-29T16:58:21.3996495Z LTS
+2026-11-29T16:58:21.3997523Z ##[endgroup]
+2026-11-29T16:58:21.3998570Z ##[group]Runner Image
+2026-11-29T16:58:21.3999648Z Image: ubuntu-26.04
+2026-11-29T16:58:21.4000821Z Version: 20261122.9.1
+2026-11-29T16:58:21.4003128Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T16:58:21.4006390Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T16:58:21.4008212Z ##[endgroup]
+2026-11-29T16:58:21.4010328Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T16:58:21.4013081Z Contents: read
+2026-11-29T16:58:21.4014250Z Metadata: read
+2026-11-29T16:58:21.4015569Z ##[endgroup]
+2026-11-29T16:58:21.4019555Z Secret source: Actions
+2026-11-29T16:58:21.4021317Z Cache mode: write
+2026-11-29T16:58:21.4022582Z Prepare workflow directory
+2026-11-29T16:58:21.4723617Z Prepare all required actions
+2026-11-29T16:58:21.4799902Z Getting action download info
+2026-11-29T16:58:21.8320783Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T16:58:21.9471863Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T16:58:22.1552077Z Complete job name: pure-logic
+2026-11-29T16:58:22.2533053Z ##[group]Run actions/checkout@v4
+2026-11-29T16:58:22.2534313Z with:
+2026-11-29T16:58:22.2534960Z   repository: xkddyl/Team-TaiHe-Sentry
+2026-11-29T16:58:22.2538946Z   token: ***
+2026-11-29T16:58:22.2539382Z   ssh-strict: true
+2026-11-29T16:58:22.2539820Z   ssh-user: git
+2026-11-29T16:58:22.2540267Z   persist-credentials: true
+2026-11-29T16:58:22.2540758Z   clean: true
+2026-11-29T16:58:22.2541200Z   sparse-checkout-cone-mode: true
+2026-11-29T16:58:22.2541724Z   fetch-depth: 1
+2026-11-29T16:58:22.2542153Z   fetch-tags: false
+2026-11-29T16:58:22.2542603Z   show-progress: true
+2026-11-29T16:58:22.2543045Z   lfs: false
+2026-11-29T16:58:22.2543460Z   submodules: false
+2026-11-29T16:58:22.2543908Z   set-safe-directory: true
+2026-11-29T16:58:22.2544419Z   allow-unsafe-pr-checkout: false
+2026-11-29T16:58:22.2545346Z ##[endgroup]
+2026-11-29T16:58:22.6307407Z Syncing repository: xkddyl/Team-TaiHe-Sentry
+2026-11-29T16:58:22.6311253Z ##[group]Getting Git version info
+2026-11-29T16:58:22.6313090Z Working directory is '/home/runner/work/Team-TaiHe-Sentry/Team-TaiHe-Sentry'
+2026-11-29T16:58:22.6316388Z [command]/usr/bin/git version
+2026-11-29T16:58:22.6317504Z git version 2.56.1
+2026-11-29T16:58:22.6343500Z ##[endgroup]
+2026-11-29T16:58:22.6365617Z Temporarily overriding HOME='/home/runner/work/_temp/ea8b959e-53e3-4da4-89fa-bbb78614d92b' before making global git config changes
+2026-11-29T16:58:22.6396700Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T16:58:22.6411732Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Team-TaiHe-Sentry/Team-TaiHe-Sentry
+2026-11-29T16:58:22.6416502Z Deleting the contents of '/home/runner/work/Team-TaiHe-Sentry/Team-TaiHe-Sentry'
+2026-11-29T16:58:22.6419092Z ##[group]Initializing the repository
+2026-11-29T16:58:22.6420818Z [command]/usr/bin/git init /home/runner/work/Team-TaiHe-Sentry/Team-TaiHe-Sentry
+2026-11-29T16:58:22.6599635Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T16:58:22.6609046Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T16:58:22.6612498Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T16:58:22.6637095Z hint: call:
+2026-11-29T16:58:22.6643265Z hint:
+2026-11-29T16:58:22.6644951Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T16:58:22.6646611Z hint:
+2026-11-29T16:58:22.6648169Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T16:58:22.6650435Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T16:58:22.6652230Z hint:
+2026-11-29T16:58:22.6653204Z hint: 	git branch -m <name>
+2026-11-29T16:58:22.6654251Z hint:
+2026-11-29T16:58:22.6656996Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T16:58:22.7942881Z Initialized empty Git repository in /home/runner/work/Team-TaiHe-Sentry/Team-TaiHe-Sentry/.git/
+2026-11-29T16:58:22.8046308Z [command]/usr/bin/git remote add origin https://github.com/xkddyl/Team-TaiHe-Sentry
+2026-11-29T16:58:22.8057838Z ##[endgroup]
+2026-11-29T16:58:22.8060015Z ##[group]Disabling automatic garbage collection
+2026-11-29T16:58:22.8061950Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T16:58:22.8066700Z ##[endgroup]
+2026-11-29T16:58:22.8068529Z ##[group]Setting up auth
+2026-11-29T16:58:22.8070297Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T16:58:22.8075761Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T16:58:22.8086555Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T16:58:22.8137694Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T16:58:22.8455374Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T16:58:22.8496282Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T16:58:22.8823501Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T16:58:22.8877010Z ##[endgroup]
+2026-11-29T16:58:22.8879359Z ##[group]Fetching the repository
+2026-11-29T16:58:22.8885969Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f7cf61d87eb5ae339110956397761aed8d253e80:refs/remotes/origin/fix/v016-r4-foundation-contract
+2026-11-29T16:58:24.2332674Z From https://github.com/xkddyl/Team-TaiHe-Sentry
+2026-11-29T16:58:24.2335478Z  * [new ref]         f7cf61d87eb5ae339110956397761aed8d253e80 -> origin/fix/v016-r4-foundation-contract
+2026-11-29T16:58:24.2339528Z ##[endgroup]
+2026-11-29T16:58:24.2340792Z ##[group]Determining the checkout info
+2026-11-29T16:58:24.2342404Z ##[endgroup]
+2026-11-29T16:58:24.2348488Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T16:58:24.2412205Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T16:58:24.2456945Z ##[group]Checking out the ref
+2026-11-29T16:58:24.2458361Z [command]/usr/bin/git checkout --progress --force -B fix/v016-r4-foundation-contract refs/remotes/origin/fix/v016-r4-foundation-contract
+2026-11-29T16:58:24.4310866Z Switched to a new branch 'fix/v016-r4-foundation-contract'
+2026-11-29T16:58:24.4328501Z branch 'fix/v016-r4-foundation-contract' set up to track 'origin/fix/v016-r4-foundation-contract'.
+2026-11-29T16:58:24.4332706Z ##[endgroup]
+2026-11-29T16:58:24.4435704Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T16:58:24.4455654Z f7cf61d87eb5ae339110956397761aed8d253e80
+2026-11-29T16:58:24.4720100Z ##[group]Run python3 -m venv .ci-venv
+2026-11-29T16:58:24.4720645Z [36;1mpython3 -m venv .ci-venv[0m
+2026-11-29T16:58:24.4721414Z [36;1m.ci-venv/bin/python -m pip install --upgrade pip[0m
+2026-11-29T16:58:24.4721860Z [36;1m.ci-venv/bin/python -m pip install \[0m
+2026-11-29T16:58:24.4722267Z [36;1m  --requirement requirements.lock[0m
+2026-11-29T16:58:24.4722650Z [36;1m.ci-venv/bin/python -m pip check[0m
+2026-11-29T16:58:24.4760196Z shell: /usr/bin/bash -e {0}
+2026-11-29T16:58:24.4760541Z ##[endgroup]
+2026-11-29T16:58:27.3947593Z Requirement already satisfied: pip in ./.ci-venv/lib/python3.14/site-packages (25.1.1)
+2026-11-29T16:58:27.4427758Z Collecting pip
+2026-11-29T16:58:27.4679806Z   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-11-29T16:58:27.4768529Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-11-29T16:58:27.5054225Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 104.8 MB/s eta 0:00:00
+2026-11-29T16:58:27.5192909Z Installing collected packages: pip
+2026-11-29T16:58:27.5194090Z   Attempting uninstall: pip
+2026-11-29T16:58:27.5214886Z     Found existing installation: pip 25.1.1
+2026-11-29T16:58:27.5505042Z     Uninstalling pip-25.1.1:
+2026-11-29T16:58:27.5552036Z       Successfully uninstalled pip-25.1.1
+2026-11-29T16:58:28.4515985Z Successfully installed pip-26.3
+2026-11-29T16:58:28.9826655Z Collecting numpy==1.26.4 (from -r requirements.lock (line 3))
+2026-11-29T16:58:29.0053748Z   Downloading numpy-1.26.4.tar.gz (15.8 MB)
+2026-11-29T16:58:29.1136488Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.8/15.8 MB 162.6 MB/s  0:00:00
+2026-11-29T16:58:30.6762190Z   Installing build dependencies: started
+2026-11-29T16:58:31.5373901Z   Installing build dependencies: finished with status 'done'
+2026-11-29T16:58:31.5380300Z   Getting requirements to build wheel: started
+2026-11-29T16:58:31.7270605Z   Getting requirements to build wheel: finished with status 'done'
+2026-11-29T16:58:31.7278984Z   Preparing metadata (pyproject.toml): started
+2026-11-29T16:59:31.7674109Z   Preparing metadata (pyproject.toml): still running...
+2026-11-29T17:00:35.3794490Z   Preparing metadata (pyproject.toml): still running...
+2026-11-29T17:01:35.4372890Z   Preparing metadata (pyproject.toml): still running...
+2026-11-29T17:02:37.5385862Z   Preparing metadata (pyproject.toml): still running...
+2026-11-29T17:03:40.2248195Z   Preparing metadata (pyproject.toml): still running...
+2026-11-29T17:04:42.0645840Z   Preparing metadata (pyproject.toml): still running...
+2026-11-29T17:04:47.3377314Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-11-29T17:04:47.4451936Z Collecting scipy==1.11.4 (from -r requirements.lock (line 4))
+2026-11-29T17:04:47.5347783Z   Downloading scipy-1.11.4.tar.gz (56.3 MB)
+2026-11-29T17:04:52.5066788Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 11.3 MB/s  0:00:04
+2026-11-29T17:04:55.0846599Z   Installing build dependencies: started
+2026-11-29T17:04:57.7658198Z   Installing build dependencies: finished with status 'done'
+2026-11-29T17:04:57.7665866Z   Getting requirements to build wheel: started
+2026-11-29T17:04:57.9446255Z   Getting requirements to build wheel: finished with status 'done'
+2026-11-29T17:04:57.9448478Z   Preparing metadata (pyproject.toml): started
+2026-11-29T17:04:59.9736083Z   Preparing metadata (pyproject.toml): finished with status 'error'
+2026-11-29T17:04:59.9802485Z   error: subprocess-exited-with-error
+2026-11-29T17:04:59.9803013Z   
+2026-11-29T17:04:59.9816457Z   × Preparing metadata (pyproject.toml) did not run successfully.
+2026-11-29T17:04:59.9817449Z   │ exit code: 1
+2026-11-29T17:04:59.9818096Z   ╰─> [196 lines of output]
+2026-11-29T17:04:59.9820751Z       + meson setup /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq -Dbuildtype=release -Db_ndebug=if-release -Db_vscrt=md --native-file=/tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq/meson-python-native-file.ini
+2026-11-29T17:04:59.9823829Z       The Meson build system
+2026-11-29T17:04:59.9824421Z       Version: 1.12.1
+2026-11-29T17:04:59.9825311Z       Source dir: /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d
+2026-11-29T17:04:59.9826846Z       Build dir: /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq
+2026-11-29T17:04:59.9827908Z       Build type: native build
+2026-11-29T17:04:59.9828510Z       Project name: SciPy
+2026-11-29T17:04:59.9829043Z       Project version: 1.11.4
+2026-11-29T17:04:59.9829869Z       C compiler for the host machine: cc (gcc 15.2.0 "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+2026-11-29T17:04:59.9830968Z       C linker for the host machine: cc ld.bfd 2.46
+2026-11-29T17:04:59.9831986Z       C++ compiler for the host machine: c++ (gcc 15.2.0 "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+2026-11-29T17:04:59.9853475Z       C++ linker for the host machine: c++ ld.bfd 2.46
+2026-11-29T17:04:59.9860870Z       
+2026-11-29T17:04:59.9861761Z       ../meson.build:1:0: ERROR: Compiler cython cannot compile programs.
+2026-11-29T17:04:59.9862619Z       
+2026-11-29T17:04:59.9866135Z       A full log can be found at /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq/meson-logs/meson-log.txt
+2026-11-29T17:04:59.9868378Z ##[group]==== CI platform detected, click here for meson-log.txt contents. ====
+2026-11-29T17:04:59.9869411Z       Build started at 2026-11-29T17:04:58.891908
+2026-11-29T17:04:59.9870480Z       Main binary: /home/runner/work/Team-TaiHe-Sentry/Team-TaiHe-Sentry/.ci-venv/bin/python
+2026-11-29T17:04:59.9872591Z       Build Options: -Dbuildtype=release -Db_ndebug=if-release -Db_vscrt=md --native-file=/tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq/meson-python-native-file.ini
+2026-11-29T17:04:59.9874400Z       Python system: Linux
+2026-11-29T17:04:59.9875424Z       The Meson build system
+2026-11-29T17:04:59.9876111Z       Version: 1.12.1
+2026-11-29T17:04:59.9876991Z       Source dir: /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d
+2026-11-29T17:04:59.9878335Z       Build dir: /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq
+2026-11-29T17:04:59.9879470Z       Build type: native build
+2026-11-29T17:04:59.9880155Z       Project name: SciPy
+2026-11-29T17:04:59.9880906Z       Project version: 1.11.4
+2026-11-29T17:04:59.9881574Z       -----------
+2026-11-29T17:04:59.9882239Z       Detecting compiler via: `cc --version` -> 0
+2026-11-29T17:04:59.9882974Z       stdout:
+2026-11-29T17:04:59.9883564Z       cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+2026-11-29T17:04:59.9884354Z       Copyright (C) 2025 Free Software Foundation, Inc.
+2026-11-29T17:04:59.9885609Z       This is free software; see the source for copying conditions.  There is NO
+2026-11-29T17:04:59.9887043Z       warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-11-29T17:04:59.9888003Z       -----------
+2026-11-29T17:04:59.9888638Z       Running command: -cpp -x c -E -dM -
+2026-11-29T17:04:59.9889449Z       -----
+2026-11-29T17:04:59.9890002Z       -----------
+2026-11-29T17:04:59.9890610Z       Detecting linker via: `cc -Wl,--version` -> 0
+2026-11-29T17:04:59.9891144Z       stdout:
+2026-11-29T17:04:59.9891514Z       GNU ld (GNU Binutils for Ubuntu) 2.46
+2026-11-29T17:04:59.9892054Z       Copyright (C) 2026 Free Software Foundation, Inc.
+2026-11-29T17:04:59.9892783Z       This program is free software; you may redistribute it under the terms of
+2026-11-29T17:04:59.9893665Z       the GNU General Public License version 3 or (at your option) a later version.
+2026-11-29T17:04:59.9894389Z       This program has absolutely no warranty.
+2026-11-29T17:04:59.9897382Z       -----------
+2026-11-29T17:04:59.9897717Z       stderr:
+2026-11-29T17:04:59.9898082Z       collect2 version 15.2.0
+2026-11-29T17:04:59.9905813Z       /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0NxXOq.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib --version -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o
+2026-11-29T17:04:59.9913226Z       -----------
+2026-11-29T17:04:59.9914018Z       Sanity check compiler command line: cc -o sanity_check_for_c.exe sanity_check_for_c.c -D_FILE_OFFSET_BITS=64
+2026-11-29T17:04:59.9915545Z       Sanity check compile stdout:
+2026-11-29T17:04:59.9915987Z       
+2026-11-29T17:04:59.9916302Z       -----
+2026-11-29T17:04:59.9916663Z       Sanity check compile stderr:
+2026-11-29T17:04:59.9917095Z       
+2026-11-29T17:04:59.9917389Z       -----
+2026-11-29T17:04:59.9917850Z       Sanity check built target output for host machine c compiler
+2026-11-29T17:04:59.9919203Z        -- Running test binary command:  /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq/meson-private/sanity_check_for_c.exe
+2026-11-29T17:04:59.9920456Z       -----------
+2026-11-29T17:04:59.9921496Z       Sanity check: `/tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq/meson-private/sanity_check_for_c.exe` -> 0
+2026-11-29T17:04:59.9922625Z        -- stdout:
+2026-11-29T17:04:59.9922965Z       
+2026-11-29T17:04:59.9923273Z        -- stderr:
+2026-11-29T17:04:59.9923603Z       
+2026-11-29T17:04:59.9923918Z        -- returncode: 0
+2026-11-29T17:04:59.9924565Z       C compiler for the host machine: cc (gcc 15.2.0 "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+2026-11-29T17:04:59.9925526Z       C linker for the host machine: cc ld.bfd 2.46
+2026-11-29T17:04:59.9926045Z       -----------
+2026-11-29T17:04:59.9926467Z       Detecting archiver via: `gcc-ar --version` -> 0
+2026-11-29T17:04:59.9926982Z       stdout:
+2026-11-29T17:04:59.9927352Z       GNU ar (GNU Binutils for Ubuntu) 2.46
+2026-11-29T17:04:59.9927907Z       Copyright (C) 2026 Free Software Foundation, Inc.
+2026-11-29T17:04:59.9928667Z       This program is free software; you may redistribute it under the terms of
+2026-11-29T17:04:59.9929586Z       the GNU General Public License version 3 or (at your option) any later version.
+2026-11-29T17:04:59.9930345Z       This program has absolutely no warranty.
+2026-11-29T17:04:59.9930854Z       -----------
+2026-11-29T17:04:59.9931214Z       -----------
+2026-11-29T17:04:59.9931635Z       Detecting compiler via: `c++ --version` -> 0
+2026-11-29T17:04:59.9932147Z       stdout:
+2026-11-29T17:04:59.9932507Z       c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+2026-11-29T17:04:59.9933052Z       Copyright (C) 2025 Free Software Foundation, Inc.
+2026-11-29T17:04:59.9933782Z       This is free software; see the source for copying conditions.  There is NO
+2026-11-29T17:04:59.9934677Z       warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-11-29T17:04:59.9935666Z       -----------
+2026-11-29T17:04:59.9936065Z       Running command: -cpp -x c++ -E -dM -
+2026-11-29T17:04:59.9936550Z       -----
+2026-11-29T17:04:59.9936885Z       -----------
+2026-11-29T17:04:59.9937327Z       Detecting linker via: `c++ -Wl,--version` -> 0
+2026-11-29T17:04:59.9937844Z       stdout:
+2026-11-29T17:04:59.9938212Z       GNU ld (GNU Binutils for Ubuntu) 2.46
+2026-11-29T17:04:59.9938961Z       Copyright (C) 2026 Free Software Foundation, Inc.
+2026-11-29T17:04:59.9939726Z       This program is free software; you may redistribute it under the terms of
+2026-11-29T17:04:59.9940844Z       the GNU General Public License version 3 or (at your option) a later version.
+2026-11-29T17:04:59.9941606Z       This program has absolutely no warranty.
+2026-11-29T17:04:59.9942099Z       -----------
+2026-11-29T17:04:59.9942437Z       stderr:
+2026-11-29T17:04:59.9942785Z       collect2 version 15.2.0
+2026-11-29T17:04:59.9949666Z       /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/15/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/15/lto-wrapper -plugin-opt=-fresolution=/tmp/ccvZ08qB.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -z now -z relro /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/15 -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/15/../../.. -L/lib -L/usr/lib --version -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o
+2026-11-29T17:04:59.9956670Z       -----------
+2026-11-29T17:04:59.9957503Z       Sanity check compiler command line: c++ -o sanity_check_for_cpp.exe sanity_check_for_cpp.cpp -D_FILE_OFFSET_BITS=64
+2026-11-29T17:04:59.9958450Z       Sanity check compile stdout:
+2026-11-29T17:04:59.9958882Z       
+2026-11-29T17:04:59.9959188Z       -----
+2026-11-29T17:04:59.9959544Z       Sanity check compile stderr:
+2026-11-29T17:04:59.9959969Z       
+2026-11-29T17:04:59.9960284Z       -----
+2026-11-29T17:04:59.9960774Z       Sanity check built target output for host machine cpp compiler
+2026-11-29T17:04:59.9962187Z        -- Running test binary command:  /tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq/meson-private/sanity_check_for_cpp.exe
+2026-11-29T17:04:59.9963438Z       -----------
+2026-11-29T17:04:59.9964466Z       Sanity check: `/tmp/pip-install-djragm1t/scipy_d0dd07bbdd994761aeb44d4696d6672d/.mesonpy-y_anoncq/meson-private/sanity_check_for_cpp.exe` -> 0
+2026-11-29T17:04:59.9965879Z        -- stdout:
+2026-11-29T17:04:59.9966192Z       
+2026-11-29T17:04:59.9966491Z        -- stderr:
+2026-11-29T17:04:59.9966812Z       
+2026-11-29T17:04:59.9967113Z        -- returncode: 0
+2026-11-29T17:04:59.9967750Z       C++ compiler for the host machine: c++ (gcc 15.2.0 "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+2026-11-29T17:04:59.9968565Z       C++ linker for the host machine: c++ ld.bfd 2.46
+2026-11-29T17:04:59.9969090Z       -----------
+2026-11-29T17:04:59.9969505Z       Detecting compiler via: `cython -V` -> 0
+2026-11-29T17:04:59.9969996Z       stderr:
+2026-11-29T17:04:59.9970347Z       Cython version 0.29.37
+2026-11-29T17:04:59.9970746Z       -----------
+2026-11-29T17:04:59.9971580Z       Sanity check transpiler command line: cython --fast-fail -o sanity_check_for_cython.c sanity_check_for_cython.pyx -3
+2026-11-29T17:04:59.9972552Z       Sanity check transpiler stdout:
+2026-11-29T17:04:59.9972989Z       
+2026-11-29T17:04:59.9973298Z       -----
+2026-11-29T17:04:59.9973648Z       Sanity check transpiler stderr:
+2026-11-29T17:04:59.9974085Z       
+2026-11-29T17:04:59.9974390Z       -----
+2026-11-29T17:04:59.9975105Z       Pkg-config binary missing from cross or native file, or env var undefined.
+2026-11-29T17:04:59.9975873Z       Trying a default Pkg-config fallback at pkg-config
+2026-11-29T17:04:59.9976512Z       Found pkg-config: YES (/usr/bin/pkg-config) 2.5.1
+2026-11-29T17:04:59.9977615Z       Determining dependency 'python3' with pkg-config executable '/usr/bin/pkg-config'
+2026-11-29T17:04:59.9978428Z       env[PKG_CONFIG_PATH]:
+2026-11-29T17:04:59.9978883Z       env[PKG_CONFIG]: /usr/bin/pkg-config
+2026-11-29T17:04:59.9979541Z       -----------
+2026-11-29T17:04:59.9979999Z       Called: `/usr/bin/pkg-config --modversion python3` -> 0
+2026-11-29T17:04:59.9980631Z       stdout:
+2026-11-29T17:04:59.9980940Z       3.14
+2026-11-29T17:04:59.9981260Z       -----------
+2026-11-29T17:04:59.9981614Z       env[PKG_CONFIG_PATH]:
+2026-11-29T17:04:59.9982056Z       env[PKG_CONFIG]: /usr/bin/pkg-config
+2026-11-29T17:04:59.9982501Z       -----------
+2026-11-29T17:04:59.9982931Z       Called: `/usr/bin/pkg-config --cflags python3` -> 0
+2026-11-29T17:04:59.9983455Z       stdout:
+2026-11-29T17:04:59.9983967Z       -I/usr/include/python3.14 -I/usr/include/x86_64-linux-gnu/python3.14
+2026-11-29T17:04:59.9984598Z       -----------
+2026-11-29T17:04:59.9985154Z       env[PKG_CONFIG_ALLOW_SYSTEM_LIBS]: 1
+2026-11-29T17:04:59.9985647Z       env[PKG_CONFIG_PATH]:
+2026-11-29T17:04:59.9986072Z       env[PKG_CONFIG]: /usr/bin/pkg-config
+2026-11-29T17:04:59.9986527Z       -----------
+2026-11-29T17:04:59.9986949Z       Called: `/usr/bin/pkg-config --libs python3` -> 0
+2026-11-29T17:04:59.9987497Z       env[PKG_CONFIG_PATH]:
+2026-11-29T17:04:59.9987929Z       env[PKG_CONFIG]: /usr/bin/pkg-config
+2026-11-29T17:04:59.9988384Z       -----------
+2026-11-29T17:04:59.9988803Z       Called: `/usr/bin/pkg-config --libs python3` -> 0
+2026-11-29T17:04:59.9989354Z       Run-time dependency python3 found: YES 3.14
+2026-11-29T17:04:59.9989910Z       checking compilation of transpiled source:
+2026-11-29T17:04:59.9991579Z       Sanity check compiler command line: cc -o sanity_check_for_cython.so sanity_check_for_cython.c -D_FILE_OFFSET_BITS=64 -fPIC -I/usr/include/python3.14 -I/usr/include/x86_64-linux-gnu/python3.14 -shared -Wl,--allow-shlib-undefined
+2026-11-29T17:04:59.9993236Z       Sanity check compile stdout:
+2026-11-29T17:04:59.9993674Z       
+2026-11-29T17:04:59.9993998Z       -----
+2026-11-29T17:04:59.9994347Z       Sanity check compile stderr:
+2026-11-29T17:04:59.9995967Z       sanity_check_for_cython.c:828:1: warning: ‘Py_UNICODE’ is deprecated [-Wdeprecated-declarations]
+2026-11-29T17:04:59.9997093Z         828 | static CYTHON_INLINE size_t __Pyx_Py_UNICODE_strlen(const Py_UNICODE *u) {
+2026-11-29T17:04:59.9997799Z             | ^~~~~~
+2026-11-29T17:04:59.9998465Z       sanity_check_for_cython.c: In function ‘__Pyx_Py_UNICODE_strlen’:
+2026-11-29T17:04:59.9999634Z       sanity_check_for_cython.c:829:5: warning: ‘Py_UNICODE’ is deprecated [-Wdeprecated-declarations]
+2026-11-29T17:05:00.0000492Z         829 |     const Py_UNICODE *u_end = u;
+2026-11-29T17:05:00.0000965Z             |     ^~~~~
+2026-11-29T17:05:00.0001602Z       sanity_check_for_cython.c: In function ‘__Pyx_PyInt_As_long’:
+2026-11-29T17:05:00.0002824Z       sanity_check_for_cython.c:2220:27: error: too few arguments to function ‘_PyLong_AsByteArray’; expected 6, have 5
+2026-11-29T17:05:00.0003869Z        2220 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+2026-11-29T17:05:00.0004503Z             |                           ^~~~~~~~~~~~~~~~~~~
+2026-11-29T17:05:00.0005349Z       In file included from /usr/include/python3.14/longobject.h:171,
+2026-11-29T17:05:00.0006048Z                        from /usr/include/python3.14/Python.h:84,
+2026-11-29T17:05:00.0006650Z                        from sanity_check_for_cython.c:6:
+2026-11-29T17:05:00.0007363Z       /usr/include/python3.14/cpython/longobject.h:84:17: note: declared here
+2026-11-29T17:05:00.0008166Z          84 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+2026-11-29T17:05:00.0008761Z             |                 ^~~~~~~~~~~~~~~~~~~
+2026-11-29T17:05:00.0009501Z       sanity_check_for_cython.c: In function ‘__Pyx_PyInt_As_int’:
+2026-11-29T17:05:00.0010721Z       sanity_check_for_cython.c:2416:27: error: too few arguments to function ‘_PyLong_AsByteArray’; expected 6, have 5
+2026-11-29T17:05:00.0012093Z        2416 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
+2026-11-29T17:05:00.0012775Z             |                           ^~~~~~~~~~~~~~~~~~~
+2026-11-29T17:05:00.0013665Z       /usr/include/python3.14/cpython/longobject.h:84:17: note: declared here
+2026-11-29T17:05:00.0014482Z          84 | PyAPI_FUNC(int) _PyLong_AsByteArray(PyLongObject* v,
+2026-11-29T17:05:00.0015266Z             |                 ^~~~~~~~~~~~~~~~~~~
+2026-11-29T17:05:00.0015726Z       
+2026-11-29T17:05:00.0016044Z       -----
+2026-11-29T17:05:00.0016370Z       
+2026-11-29T17:05:00.0016868Z       ../meson.build:1:0: ERROR: Compiler cython cannot compile programs.
+2026-11-29T17:05:00.0017493Z       
+2026-11-29T17:05:00.0018205Z ##[endgroup]
+2026-11-29T17:05:00.0018542Z       
+2026-11-29T17:05:00.0018873Z       [end of output]
+2026-11-29T17:05:00.0019239Z   
+2026-11-29T17:05:00.0019825Z   note: This error originates from a subprocess, and is likely not a problem with pip.
+2026-11-29T17:05:00.0020627Z error: metadata-generation-failed
+2026-11-29T17:05:00.0020951Z 
+2026-11-29T17:05:00.0021342Z × Encountered error while generating package metadata.
+2026-11-29T17:05:00.0021948Z ╰─> scipy
+2026-11-29T17:05:00.0022161Z 
+2026-11-29T17:05:00.0022455Z note: This is an issue with the package mentioned above, not pip.
+2026-11-29T17:05:00.0023085Z hint: See above for details.
+2026-11-29T17:05:01.2047345Z ##[error]Process completed with exit code 1.
+2026-11-29T17:05:01.2209818Z Post job cleanup.
+2026-11-29T17:05:01.3242205Z [command]/usr/bin/git version
+2026-11-29T17:05:01.3310473Z git version 2.56.1
+2026-11-29T17:05:01.3371284Z Temporarily overriding HOME='/home/runner/work/_temp/08c71a28-9614-4910-b671-0c6ac243d6d3' before making global git config changes
+2026-11-29T17:05:01.3374454Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T17:05:01.3387741Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Team-TaiHe-Sentry/Team-TaiHe-Sentry
+2026-11-29T17:05:01.3451208Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T17:05:01.3537335Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T17:05:01.4126758Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T17:05:01.4196673Z http.https://github.com/.extraheader
+2026-11-29T17:05:01.4256260Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T17:05:01.4366605Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T17:05:01.4880946Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T17:05:01.5019251Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T17:05:01.5611161Z Cleaning up orphan processes
+2026-11-29T17:05:01.5985189Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

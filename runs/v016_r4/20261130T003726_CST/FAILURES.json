@@ -10,7 +10,10 @@
     "R4-09 pre-fix: CI bypassed requirements.lock and dependency manifest lacked layer ownership policy.",
     "R4-10 pre-fix: installed launch resource lookup used parents[4] and resolved the wrong source path.",
     "R4-12 pre-fix: missing safety fields and invalid profile/path types were not rejected.",
-    "R4-06 current local asset check remains BLOCKED because robot symlinks resolve outside assets/external."
+    "R4-06 current local asset check remains BLOCKED because robot symlinks resolve outside assets/external.",
+    "CI run 46286606367: ROS container lacked python3-opencv; fusion tests failed during collection.",
+    "CI run 46286940633: pure-logic ran under Python 3.14 and the locked SciPy source ABI failed.",
+    "CI run 46287629358: setup-python did not provide exact patch 3.12.3 for Ubuntu 26.04."
   ],
   "not_deleted": true
 }

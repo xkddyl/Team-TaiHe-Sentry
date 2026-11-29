@@ -1,23 +1,23 @@
 {
-  "schema": "TAIHE-SENTRY-REMOTE-CHECKPOINT-INDEX-005",
-  "generated_at": "2026-11-29T15:46:00+00:00",
+  "schema": "TAIHE-SENTRY-REMOTE-CHECKPOINT-INDEX-006",
+  "generated_at": "2026-11-29T17:10:00+00:00",
   "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
-  "development_branch": "fix/v015.4-r3-remediation",
-  "source_checkpoint_commit": "f5d16b4c3c6b6806cf7db4e6702c1f81caa5ad2b",
-  "remote_evidence_commit": "a9c0627bca82b278ae5e414efac6958b768ee463",
-  "final_documentation_commit": "5e69961194b0d577504b42e38916a36ef804f6f0",
+  "development_branch": "fix/v016-r4-foundation-contract",
+  "starting_audit_commit": "30a79e4ceecbb36bd8a2b2d6d020ee883f32442a",
+  "source_checkpoint_commit": "39289a2",
+  "remote_evidence_commit": "cb52b2ba95a8ef38729314547c6b9c07a134e0dd",
   "remote_contains_source_checkpoint": true,
   "checkpoint_tag": "v015.3-handoff.3",
   "asset_release_tag": "v015.3-handoff.2",
   "checkpoint_release_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/releases/tag/v015.3-handoff.3",
-  "overall_status": "V016_PARTIAL_COMPLETION",
-  "next_task": "R3-01",
+  "overall_status": "V016_R4_PARTIAL_COMPLETION",
+  "next_task": "R4-01/R4-07",
   "ci_workflow": "V016 Foundation Validation",
-  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46279923127",
+  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196",
   "ci_status_at_checkpoint": "PASS",
-  "ci_scope": "PURE_PYTHON_ROS_MESSAGES_AND_DDS",
-  "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46280278630",
-  "final_documentation_ci_status": "PASS",
+  "ci_scope": "LOCKED_PYTHON_ROS_BUILD_NODE_MESSAGES_AND_DDS",
+  "final_documentation_ci_run_url": "PENDING_FINAL_DOCS_RUN",
+  "final_documentation_ci_status": "PENDING",
   "assets": {
     "source": "Git",
     "large_assets": "reuse v015.3-handoff.2 with SHA-256"
@@ -25,5 +25,6 @@
   "cross_device_recovery": "NOT_TESTED",
   "simulation": "NOT_TESTED",
   "human_review": "PENDING_HUMAN_REVIEW",
-  "release_gate": "BLOCKED"
+  "release_gate": "BLOCKED",
+  "r4_evidence": "runs/v016_r4/20261130T003726_CST/"
 }
