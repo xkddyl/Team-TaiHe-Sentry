@@ -1,3 +1,5 @@
+import inspect
+
 import numpy as np
 from scipy.spatial import cKDTree
 from types import SimpleNamespace
@@ -5,6 +7,7 @@ from types import SimpleNamespace
 from sentry_slam.slam_node import (
     SlamNode,
     assess_registration_quality,
+    blend_map_to_odom,
     classify_stamp_sequence,
     inverse_transform,
     interpolate_stamped_transform,
@@ -211,6 +214,36 @@ def test_timestamped_predictors_interpolate_without_extrapolation():
     )
     assert quality == "INTERPOLATED"
     assert abs(reordered[0, 3] - 1.25) < 1e-12
+
+
+def test_map_to_odom_uses_scan_time_odom_not_latest_callback_odom():
+    scan_odom = np.eye(4)
+    scan_odom[0, 3] = 1.0
+    estimated = np.eye(4)
+    estimated[0, 3] = 2.0
+    latest_odom = np.eye(4)
+    latest_odom[0, 3] = 9.0
+    result = blend_map_to_odom(
+        current_map_to_odom=np.eye(4),
+        estimated_pose=estimated,
+        scan_time_odom=scan_odom,
+        correction_trust=1.0,
+        maximum_translation_m=10.0,
+        maximum_rotation_rad=10.0,
+    )
+    np.testing.assert_allclose(result[:3, 3], [1.0, 0.0, 0.0])
+    replay_with_latest = blend_map_to_odom(
+        current_map_to_odom=np.eye(4),
+        estimated_pose=estimated,
+        scan_time_odom=latest_odom,
+        correction_trust=1.0,
+        maximum_translation_m=10.0,
+        maximum_rotation_rad=10.0,
+    )
+    assert not np.allclose(result, replay_with_latest)
+    source = inspect.getsource(SlamNode.on_cloud)
+    assert "self.prediction_odom_matrix" in source
+    assert "estimated @ inverse_transform(self.latest_odom_matrix)" not in source
 
 
 def test_timestamp_sequence_classifies_duplicate_backward_and_epoch_reset():

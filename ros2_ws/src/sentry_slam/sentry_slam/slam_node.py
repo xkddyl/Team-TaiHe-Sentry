@@ -181,6 +181,11 @@ def verify_map_manifest(directory):
         not isinstance(manifest, dict)
         or manifest.get("schema") not in supported_schemas
         or not isinstance(manifest.get("files"), list)
+        or not manifest.get("files")
+        or (
+            manifest.get("schema") == "TAIHE-SENTRY-MAP-MANIFEST-002"
+            and manifest.get("complete_file_set") is not True
+        )
     ):
         return {
             "status": "INVALID_MANIFEST",
@@ -190,11 +195,21 @@ def verify_map_manifest(directory):
             "unexpected": [],
             "size_mismatches": [],
         }
-    listed = {
+    listed_rows = [
         str(row.get("path", ""))
         for row in manifest.get("files", [])
         if isinstance(row, dict) and row.get("path")
-    }
+    ]
+    if len(listed_rows) != len(set(listed_rows)):
+        return {
+            "status": "INVALID_MANIFEST",
+            "error": "duplicate map manifest paths",
+            "missing": [],
+            "hash_mismatches": [],
+            "unexpected": [],
+            "size_mismatches": [],
+        }
+    listed = set(listed_rows)
     missing = []
     mismatches = []
     size_mismatches = []
@@ -227,7 +242,9 @@ def verify_map_manifest(directory):
         if (
             not relative
             or len(expected_hash) != 64
+            or any(character not in "0123456789abcdef" for character in expected_hash)
             or not isinstance(expected_size, int)
+            or isinstance(expected_size, bool)
             or expected_size < 0
         ):
             return {
@@ -494,6 +511,43 @@ def sensor_origin_in_map(pose, sensor_origin_base):
     return pose[:3, :3] @ origin_base + pose[:3, 3]
 
 
+def blend_map_to_odom(
+    current_map_to_odom,
+    estimated_pose,
+    scan_time_odom,
+    correction_trust,
+    maximum_translation_m,
+    maximum_rotation_rad,
+):
+    """Blend a scan-time estimate without using a later odometry sample."""
+    current = np.asarray(current_map_to_odom, dtype=np.float64)
+    estimated = np.asarray(estimated_pose, dtype=np.float64)
+    scan_odom = np.asarray(scan_time_odom, dtype=np.float64)
+    if current.shape != (4, 4) or estimated.shape != (4, 4) or scan_odom.shape != (4, 4):
+        raise ValueError("map/odometry blend inputs must be 4x4 matrices")
+    trust = float(correction_trust)
+    if not math.isfinite(trust) or not 0.0 <= trust <= 1.0:
+        raise ValueError("correction trust must be finite and in [0, 1]")
+    candidate = estimated @ inverse_transform(scan_odom)
+    filtered_translation = current[:3, 3] + trust * (
+        candidate[:3, 3] - current[:3, 3]
+    )
+    translation_norm = float(np.linalg.norm(filtered_translation))
+    if translation_norm > float(maximum_translation_m):
+        filtered_translation *= float(maximum_translation_m) / translation_norm
+    relative_rotation = current[:3, :3].T @ candidate[:3, :3]
+    rotation_delta = Rotation.from_matrix(relative_rotation).as_rotvec() * trust
+    delta_norm = float(np.linalg.norm(rotation_delta))
+    if delta_norm > float(maximum_rotation_rad):
+        rotation_delta *= float(maximum_rotation_rad) / delta_norm
+    result = np.eye(4)
+    result[:3, :3] = current[:3, :3] @ Rotation.from_rotvec(
+        rotation_delta
+    ).as_matrix()
+    result[:3, 3] = filtered_translation
+    return result
+
+
 def classify_stamp_sequence(previous, current, tolerance=1.0e-9):
     if previous is None:
         return "FIRST"
@@ -601,6 +655,7 @@ class SlamNode(Node):
         self.prediction_time_quality = "UNKNOWN"
         self.prediction_time_delta_s = None
         self.prediction_time_usable = False
+        self.prediction_odom_matrix = None
         self.time_rejections = 0
         self.odom_backward_count = 0
         self.odom_duplicate_count = 0
@@ -751,6 +806,7 @@ class SlamNode(Node):
         self.prediction_time_quality = "UNKNOWN"
         self.prediction_time_delta_s = None
         self.prediction_time_usable = False
+        self.prediction_odom_matrix = None
         self.time_rejections = 0
         self.odom_backward_count = 0
         self.odom_duplicate_count = 0
@@ -854,9 +910,20 @@ class SlamNode(Node):
         self.imu_yaw = self.imu_relative_yaw
         self.imu_stamp = stamp_value
         self.imu_history.append((stamp_value, self.imu_relative_yaw))
-        if self.imu_yaw_offset is None and self.latest_odom_matrix is not None:
-            odom_yaw = yaw_angle(self.latest_odom_matrix)
-            self.imu_yaw_offset = odom_yaw - self.imu_yaw
+        if self.imu_yaw_offset is None:
+            odom_at_imu, _ = interpolate_stamped_transform(
+                self.odom_history,
+                stamp_value,
+                float(
+                    self.get_parameter(
+                        "max_odom_interpolation_gap_s"
+                    ).value
+                ),
+            )
+            if odom_at_imu is not None:
+                self.imu_yaw_offset = (
+                    yaw_angle(odom_at_imu) - self.imu_yaw
+                )
 
     def on_tf(self, message):
         for transform in message.transforms:
@@ -896,6 +963,7 @@ class SlamNode(Node):
         )
 
     def predict(self, stamp_value):
+        self.prediction_odom_matrix = None
         if self.latest_odom_matrix is None:
             self.prediction_time_quality = "NO_ODOM"
             self.prediction_time_usable = False
@@ -942,6 +1010,7 @@ class SlamNode(Node):
             f"{odom_quality}+IMU_{imu_quality or 'OUT_OF_GAP'}"
         )
         self.prediction_time_usable = True
+        self.prediction_odom_matrix = odom_matrix
         return predicted
 
     def icp(self, source, initial_pose):
@@ -1813,43 +1882,24 @@ class SlamNode(Node):
                 self.icp_rejections += 1
                 estimated = predicted
         icp_done = time.monotonic()
-        candidate_map_to_odom = estimated @ inverse_transform(
-            self.latest_odom_matrix
+        if self.prediction_odom_matrix is None:
+            self.time_rejections += 1
+            return
+        self.map_to_odom = blend_map_to_odom(
+            self.map_to_odom,
+            estimated,
+            self.prediction_odom_matrix,
+            float(self.get_parameter("icp_correction_trust").value),
+            float(
+                self.get_parameter(
+                    "max_accumulated_translation_m"
+                ).value
+            ),
+            float(
+                self.get_parameter("max_accumulated_rotation_rad").value
+            ),
         )
-        trust = float(self.get_parameter("icp_correction_trust").value)
-        candidate_translation = candidate_map_to_odom[:3, 3]
-        filtered_translation = self.map_to_odom[:3, 3] + trust * (
-            candidate_translation - self.map_to_odom[:3, 3]
-        )
-        translation_limit = float(
-            self.get_parameter("max_accumulated_translation_m").value
-        )
-        translation_norm = float(np.linalg.norm(filtered_translation))
-        if translation_norm > translation_limit:
-            filtered_translation *= translation_limit / translation_norm
-
-        relative_rotation = (
-            self.map_to_odom[:3, :3].T
-            @ candidate_map_to_odom[:3, :3]
-        )
-        rotation_delta = Rotation.from_matrix(
-            relative_rotation
-        ).as_rotvec()
-        rotation_delta *= trust
-        rotation_limit = float(
-            self.get_parameter("max_accumulated_rotation_rad").value
-        )
-        delta_norm = float(np.linalg.norm(rotation_delta))
-        if delta_norm > rotation_limit:
-            rotation_delta *= rotation_limit / delta_norm
-        filtered_rotation = (
-            self.map_to_odom[:3, :3]
-            @ Rotation.from_rotvec(rotation_delta).as_matrix()
-        )
-        self.map_to_odom = np.eye(4)
-        self.map_to_odom[:3, :3] = filtered_rotation
-        self.map_to_odom[:3, 3] = filtered_translation
-        self.pose = self.map_to_odom @ self.latest_odom_matrix
+        self.pose = self.map_to_odom @ self.prediction_odom_matrix
         current_pose = self.pose.copy()
         origin_base, origin_quality = self.lidar_origin_in_base(stamp_value)
         self.register_keyframe(
@@ -2147,10 +2197,11 @@ class SlamNode(Node):
         directory = target_directory.parent / (
             f".{target_directory.name}.staging-{time.time_ns()}"
         )
-        if target_directory.exists():
-            shutil.copytree(target_directory, directory)
-        else:
-            directory.mkdir(parents=True, exist_ok=False)
+        # A saved map is one complete generation. Copying the old directory
+        # would carry superseded files into the next manifest and could mix
+        # generations. The atomic exchange below preserves the old generation
+        # until the new complete directory is ready.
+        directory.mkdir(parents=True, exist_ok=False)
         if self.keyframes and self.keyframe_scans:
             if self._pose_graph_dirty:
                 self.optimize_pose_graph("map_save")

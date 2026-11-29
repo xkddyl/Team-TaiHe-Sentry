@@ -172,6 +172,33 @@ def test_invalid_manifest_and_unsafe_paths_are_rejected(tmp_path):
     assert "escapes" in result["error"]
 
 
+def test_map_manifest_rejects_empty_and_duplicate_paths(tmp_path):
+    manifest = {
+        "schema": "TAIHE-SENTRY-MAP-MANIFEST-002",
+        "complete_file_set": True,
+        "files": [],
+    }
+    (tmp_path / "map_manifest.json").write_text(
+        json.dumps(manifest), encoding="utf-8"
+    )
+    assert verify_map_manifest(tmp_path)["status"] == "INVALID_MANIFEST"
+
+    tracked = tmp_path / "tracked.txt"
+    tracked.write_text("tracked\n", encoding="utf-8")
+    row = {
+        "path": "tracked.txt",
+        "size_bytes": tracked.stat().st_size,
+        "sha256": sha256(tracked),
+    }
+    manifest["files"] = [row, dict(row)]
+    (tmp_path / "map_manifest.json").write_text(
+        json.dumps(manifest), encoding="utf-8"
+    )
+    result = verify_map_manifest(tmp_path)
+    assert result["status"] == "INVALID_MANIFEST"
+    assert "duplicate" in result["error"]
+
+
 def test_formal_map_writes_require_explicit_override():
     assert not formal_map_write_allowed(
         "/project/maps/formal", "/project/maps/formal", False

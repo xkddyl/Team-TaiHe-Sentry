@@ -42,6 +42,13 @@ def _odometry(stamp_s):
     return message
 
 
+def _odometry_yaw(stamp_s, yaw):
+    message = _odometry(stamp_s)
+    message.pose.pose.orientation.z = np.sin(yaw / 2.0)
+    message.pose.pose.orientation.w = np.cos(yaw / 2.0)
+    return message
+
+
 def _imu(stamp_s, z_rate):
     message = Imu()
     message.header.stamp.sec = int(stamp_s)
@@ -71,6 +78,15 @@ def test_imu_backward_resets_yaw_history(slam_node):
     assert slam_node.imu_relative_yaw == 0.0
     assert slam_node.imu_yaw == 0.0
     assert len(slam_node.imu_history) == 1
+
+
+def test_imu_yaw_offset_uses_interpolated_odom_at_imu_stamp(slam_node):
+    slam_node.on_odom(_odometry_yaw(1.45, 0.20))
+    slam_node.on_odom(_odometry_yaw(1.55, 0.20))
+    slam_node.on_odom(_odometry_yaw(10.0, 1.0))
+    slam_node.on_imu(_imu(1.5, 0.0))
+    assert slam_node.imu_yaw_offset is not None
+    assert abs(slam_node.imu_yaw_offset - 0.20) < 1e-9
 
 
 def test_static_tf_message_resolves_measurement_time_lidar_origin(slam_node):
@@ -109,6 +125,8 @@ def test_save_service_refuses_formal_map_target(slam_node):
 
 def test_candidate_map_save_and_load_round_trip(slam_node, tmp_path):
     candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    (candidate / "superseded-generation.bin").write_bytes(b"stale")
     slam_node.set_parameters(
         [Parameter("map_directory", value=str(candidate))]
     )
@@ -131,6 +149,7 @@ def test_candidate_map_save_and_load_round_trip(slam_node, tmp_path):
     ]
     response = slam_node.save_map(None, Trigger.Response())
     assert response.success, response.message
+    assert not (candidate / "superseded-generation.bin").exists()
     assert verify_map_manifest(candidate)["status"] == "PASS"
 
     slam_node.clear_slam_state()
