@@ -1,80 +1,46 @@
-# V015.4-R2 人工复核门禁
+# V015.4/V016 人工复核记录
 
-状态：`PENDING_HUMAN_REVIEW`
+审核状态：`PENDING_HUMAN_REVIEW`
 
-本文件只登记必须由人工复核的设计与安全事项。AI 整改、单元测试和静态
-检查不能代替导师签字、学生答辩或真实机器人部署批准。
+<!-- required-reviews: COORDINATE_CONTRACT, SLAM_TIME_MODEL, TF_GROUND_TRUTH, ICP_DEGENERACY, OCCUPANCY_MODEL, CONTROL_SAFETY, MAP_TRANSACTION, RESEARCH_DESIGN -->
 
-## 1. 坐标变换与占据射线
+本文件是发布门禁的机器可读审批记录，不是 AI 可代填的验收表。只有
+`config/human_review_authority.json` 中明确授权的人工复核人才能填写。
+每行必须记录其实际复核的完整 40 位提交 SHA、带时区的 UTC 时间和一个真实
+证据文件及其 SHA-256。
 
-- 复核 `base_link <- mid360_link` 在 LiDAR 测量时刻的平移提取方式。
-- 复核 `sensor_origin_in_map(pose, origin_base)` 的旋转和平移乘法顺序。
-- 复核历史 152 个关键帧缺少 `sensor_origin_base` 时拒绝重建的决定。
-- 禁止把当前机械姿态回填为历史姿态。
-- 证据：`runs/v015_4_r1_static_validation/HISTORICAL_ORIGIN_AUDIT.json`。
+发布前必须：
 
-## 2. SLAM 时间与状态估计
+1. 将第一行状态改为 `APPROVED`。
+2. 为全部 8 个审核 ID 各填写且只填写一行。
+3. 结论填写精确值 `APPROVED`；`REJECTED`、`PENDING` 或空白均阻断。
+4. 复核日期不得早于门禁最大有效期，也不得位于未来。
+5. 审核提交必须与发布门禁指定的 reviewed commit 一致。
+6. 证据必须位于项目内，文件存在且 SHA-256 一致。
 
-- 复核有界轮速插值、IMU 航向插值、最大间隙门限和超间隙帧拒绝策略。
-- 复核 Play epoch、时间回拨、重复消息和传感器掉线时的状态重置。
-- 复核使用 LiDAR 测量时刻预测的数学定义。
-- 当前没有可信逐点时间，因此 deskew 必须保持 `NOT_APPLIED`。
+| 审核ID | 审核项 | 复核人ID | 日期(UTC) | 结论 | 审核提交 | 证据 | 证据SHA256 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| COORDINATE_CONTRACT | 坐标变换与机械轴 |  |  |  |  |  |  |
+| SLAM_TIME_MODEL | SLAM时间与状态估计 |  |  |  |  |  |  |
+| TF_GROUND_TRUTH | TF与Ground Truth时间语义 |  |  |  |  |  |  |
+| ICP_DEGENERACY | ICP几何退化 |  |  |  |  |  |  |
+| OCCUPANCY_MODEL | 概率占据地图模型 |  |  |  |  |  |  |
+| CONTROL_SAFETY | 控制与停车安全 |  |  |  |  |  |  |
+| MAP_TRANSACTION | 地图事务与文件系统 |  |  |  |  |  |  |
+| RESEARCH_DESIGN | 科研实验设计 |  |  |  |  |  |  |
 
-## 3. TF 与 Ground Truth 时间语义
+## 人工复核范围
 
-- 复核 Isaac 原始 TF stamp 的实际产生时刻。
-- 复核缺失 stamp 仅以接收时刻 `/clock` 补齐这一策略。
-- 复核 Ground Truth 与 `/clock`、机械状态采集之间的独立性。
-- 复核 `RESTAMPED_MISSING_AT_RECEIPT` 不得被解释为真实测量时刻同步。
+- 坐标：核对机械模型、TF、传感器原点、雷达测量原点和历史关键帧证据。
+- 时间：区分采集、发布、接收、处理和仿真 epoch；确认不外推、不猜测。
+- Ground Truth：确认只用于独立评价，不进入估计器和回环。
+- ICP：确认小 RMSE 不代替全局位姿正确性，重复结构得到独立反例覆盖。
+- 占据地图：确认未知保留、高度带交集及真实观测语义。
+- 控制安全：确认 NaN、超时、通信失败、稀疏/倒序停车证据均 fail closed。
+- 地图事务：确认完整文件集合、原子交换和失败恢复。
+- 科研：确认冻结门限、独立真值、失败回执及历史指标未被改写。
 
-## 4. ICP 几何退化与可信度
+## 责任边界
 
-- 复核内点率和源点协方差条件比门限的物理含义。
-- 复核已知平移测试不足以覆盖重复结构、长走廊和对称场地。
-- 复核 `icp_correction_trust=0.05` 的历史依据。
-- 小 RMSE 单独不得作为定位正确证明。
-
-## 5. 概率占据地图模型
-
-- 复核三维高度带截取、二维投影、Bresenham 射线和端点分类。
-- 复核未知区域保留、自由空间更新和遮挡障碍清除语义。
-- 历史 152 帧缺少传感器原点，精确历史重建仍为 `BLOCKED`。
-
-## 6. 控制安全
-
-- 复核逐样本安全状态机的边界、速度、通信和异常退出策略。
-- 复核停止确认的四轮目标、实测速度和稳定窗口门限。
-- 新的长距离物理运动在人工签字前禁止执行。
-- 本轮只执行了离线故障注入单元测试及“无活动计算”的幂等停止测试。
-
-## 7. R2 新增阻断
-
-- 物理 `base_link` 实测为约局部 `-Y` 朝上；SLAM 当前仍按 Z-up X-Y 平面
-  直接转换 base-frame 点。必须确认并实现/否定 `base_link -> SLAM` 固定旋转。
-- 停止确认必须同时使用四轮 target、四轮 actual、Ground Truth、PhysX 和
-  新鲜度时间戳；任何一项缺失均不得判定 PASS。
-- 轨迹消息完全停止必须由 wall-clock watchdog 触发，不得依赖下一条正常消息。
-- 地图原子交换依赖同文件系统 `renameat2(RENAME_EXCHANGE)`；需确认正式部署
-  文件系统和备份策略。
-- 历史 152 帧没有 rosbag2、采集时 TF 和机械状态，历史原点恢复保持 BLOCKED。
-
-## 7. 科研实验与贡献
-
-- 历史 3.07 倍观测密度实验缺少可证明的有效配置快照和源码提交，不能补写。
-- 所有算法正确性、内部代价、独立精度、性能和稳定性必须分层报告。
-- 学生个人贡献、独立掌握程度及答辩由人工完成，AI 不填写签字。
-
-## 签字栏
-
-以下栏目保持空白，未由 AI 代签：
-
-| 项目 | 复核人 | 日期 | 结论 |
-| --- | --- | --- | --- |
-| 坐标变换 |  |  |  |
-| SLAM 时间与状态估计 |  |  |  |
-| TF/Ground Truth |  |  |  |
-| ICP 退化 |  |  |  |
-| 占据地图模型 |  |  |  |
-| 控制安全 |  |  |  |
-| 地图事务与文件系统 |  |  |  |
-| 科研实验设计 |  |  |  |
+AI 开发代理不得填写复核人、日期、证据或结论。学生独立答辩、机械核对、
+负责人签署和现场安全审批均保持 `PENDING_HUMAN_REVIEW`。

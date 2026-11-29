@@ -1,0 +1,42 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+___________ test_stop_rejects_reversed_duplicate_and_sparse_samples ____________
+
+    def test_stop_rejects_reversed_duplicate_and_sparse_samples():
+        targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+        ordered = [
+            sample(1.0, 0.0, targets),
+            sample(1.1, 0.0, targets),
+            sample(1.6, 0.0, targets),
+        ]
+>       assert (
+            evaluate_stop_evidence(list(reversed(ordered)))["reason"]
+            == "NON_MONOTONIC_SIM_TIME"
+        )
+E       AssertionError: assert 'STOP_CONFIRMED' == 'NON_MONOTONIC_SIM_TIME'
+E         - NON_MONOTONIC_SIM_TIME
+E         + STOP_CONFIRMED
+
+tests/test_motion_stop_guard.py:107: AssertionError
+_____________ test_stop_rejects_nonfinite_and_incomplete_evidence ______________
+
+    def test_stop_rejects_nonfinite_and_incomplete_evidence():
+        targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+        nonfinite = [
+            sample(1.0, float("nan"), targets),
+            sample(1.1, 0.0, targets),
+            sample(1.6, 0.0, targets),
+        ]
+>       assert (
+            evaluate_stop_evidence(nonfinite)["reason"]
+            == "NONFINITE_STOP_EVIDENCE"
+        )
+E       AssertionError: assert 'STOP_CONFIRMED' == 'NONFINITE_STOP_EVIDENCE'
+E         - NONFINITE_STOP_EVIDENCE
+E         + STOP_CONFIRMED
+
+tests/test_motion_stop_guard.py:134: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_motion_stop_guard.py::test_stop_rejects_reversed_duplicate_and_sparse_samples
+FAILED tests/test_motion_stop_guard.py::test_stop_rejects_nonfinite_and_incomplete_evidence
+2 failed, 4 passed in 0.02s

@@ -7,6 +7,8 @@ TAG="${SENTRY_RELEASE_TAG:-v015.3-handoff.2}"
 TARGET="${1:-main}"
 cd "$ROOT"
 
+"$ROOT/RELEASE_READINESS_GATE.sh"
+
 if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
   echo "Release already exists: $TAG" >&2
   exit 3

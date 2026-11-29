@@ -1,0 +1,19 @@
+...F..                                                                   [100%]
+=================================== FAILURES ===================================
+_______ test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped _______
+
+    def test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped():
+        targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+        moving = [
+            sample(1.0, 0.0, targets, physx_speed=0.2),
+            sample(1.6, 0.0, targets, physx_speed=0.2),
+        ]
+>       assert evaluate_stop_evidence(moving)["reason"] == "STOP_NOT_OBSERVED"
+E       AssertionError: assert 'STOP_EVIDENCE_GAP' == 'STOP_NOT_OBSERVED'
+E         - STOP_NOT_OBSERVED
+E         + STOP_EVIDENCE_GAP
+
+tests/test_motion_stop_guard.py:82: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_motion_stop_guard.py::test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped
+1 failed, 5 passed in 0.02s

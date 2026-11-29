@@ -1,0 +1,5 @@
+{
+  "schema": "TAIHE-SENTRY-HUMAN-REVIEW-AUTHORITY-001",
+  "policy": "Only project owners may add authorized human reviewer IDs. This file grants no approval by itself.",
+  "reviewers": []
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R4-TASK-RESULT-001",
+  "task_id": "R4-03",
+  "status": "UNIT_TEST_PASS",
+  "production_path": [
+    "tools/v015_3_manager.sh",
+    "tools/confirm_motion_stop.py",
+    "tools/ros_message_evidence.py",
+    "tools/motion_stop_guard.py"
+  ],
+  "defect": "The stop evaluator sorted input before checking monotonicity, accepted nonfinite speed values, lacked a maximum evidence gap, and could raise on incomplete rows.",
+  "pre_fix_log": "runs/v016_r4/20261130T003726_CST/R4-03_PRE_FIX_FAIL.txt",
+  "pre_fix_result": "FAIL_2_TESTS",
+  "post_fix_log": "runs/v016_r4/20261130T003726_CST/R4-03_POST_FIX.txt",
+  "post_fix_result": "PASS_6_TESTS",
+  "ros_message_regression_log": "runs/v016_r4/20261130T003726_CST/R4-03_REGRESSION.txt",
+  "ros_message_regression_result": "PASS_8_TESTS",
+  "preserved_intermediate_failure": "R4-03_POST_FIX_ATTEMPT1_FAIL.txt",
+  "limits": [
+    "No robot motion or Isaac simulation was started.",
+    "Physical stopping remains NOT_TESTED pending human safety approval."
+  ]
+}

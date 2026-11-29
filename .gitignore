@@ -52,6 +52,8 @@ runs/slam_realtime/live_profile.csv
 !runs/v015_4_r2_validation/**
 !runs/v016_overnight/
 !runs/v016_overnight/**
+!runs/v016_r4/
+!runs/v016_r4/**
 maintenance/
 reports.zip
 reports/*_FULL_ENGINEERING_REPORT.html

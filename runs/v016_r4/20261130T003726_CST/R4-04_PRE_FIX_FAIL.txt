@@ -1,0 +1,71 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_human_review_gate_fails_closed_on_invalid_or_unapproved_records _____
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_human_review_gate_fails_c0')
+
+    def test_human_review_gate_fails_closed_on_invalid_or_unapproved_records(
+        tmp_path,
+    ):
+        empty = tmp_path / "empty.md"
+        empty.write_text("", encoding="utf-8")
+>       completed, result = invoke(tmp_path, empty)
+
+tests/test_human_review_gate.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_human_review_gate.py:101: in invoke
+    return completed, json.loads(output.read_text(encoding="utf-8"))
+/usr/lib/python3.12/pathlib.py:1029: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_human_review_gate_fails_c0/gate.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-xkddyl/pytest-8/test_human_review_gate_fails_c0/gate.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+__________ test_human_review_gate_allows_only_complete_valid_approval __________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_human_review_gate_allows_0')
+
+    def test_human_review_gate_allows_only_complete_valid_approval(tmp_path):
+        document = write_review(tmp_path)
+>       completed, result = invoke(tmp_path, document)
+
+tests/test_human_review_gate.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_human_review_gate.py:101: in invoke
+    return completed, json.loads(output.read_text(encoding="utf-8"))
+/usr/lib/python3.12/pathlib.py:1029: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_human_review_gate_allows_0/gate.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-xkddyl/pytest-8/test_human_review_gate_allows_0/gate.json'
+
+/usr/lib/python3.12/pathlib.py:1015: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_human_review_gate.py::test_human_review_gate_fails_closed_on_invalid_or_unapproved_records
+FAILED tests/test_human_review_gate.py::test_human_review_gate_allows_only_complete_valid_approval
+2 failed in 0.13s
