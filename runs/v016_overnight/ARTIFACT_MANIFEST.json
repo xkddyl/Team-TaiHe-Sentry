@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V016-ARTIFACT-MANIFEST-001",
-  "generated_at": "2026-11-29T15:42:26.701741+00:00",
+  "generated_at": "2026-11-29T15:46:12.714357+00:00",
   "starting_commit": "642942376903ef2b5693aefc1ab1c3673605400e",
   "branch": "fix/v015.4-r3-remediation",
   "overall_status": "PARTIAL_COMPLETION",
@@ -135,7 +135,7 @@
     {
       "path": "manifests/ASSET_ROOT_CHECK.json",
       "size_bytes": 7858,
-      "sha256": "894def73b8282260e50f1e3504b21acc189a5ac2b06f407bf850714b2a19d12d"
+      "sha256": "7f90e7320d633c5c504bf004b636677e52c571707af65a948f7adf2da08c301f"
     },
     {
       "path": "manifests/ROS_PARAMETER_DUMP.yaml",
@@ -164,13 +164,13 @@
     },
     {
       "path": "project_memory/CHECKPOINT.json",
-      "size_bytes": 1111,
-      "sha256": "26c424301d14880fbb05a5aa63e201b9d9e261311ffd70b55cf9f59ce81032d5"
+      "size_bytes": 1288,
+      "sha256": "787f667828de2e25ab58c9f4388cf97be851d535caa0acc7cbf9212dcb0a3be8"
     },
     {
       "path": "project_memory/CURRENT_STATE.json",
-      "size_bytes": 6305,
-      "sha256": "8b2976221ea9c65b4d9597b402cc1f02cb940375c3645d264312ed59f0e221e8"
+      "size_bytes": 6461,
+      "sha256": "a5014fd0f6897db2e11920104d2cd8f85cbd80e1c59c694bafa5e37d1476bd88"
     },
     {
       "path": "project_memory/DECISION_LOG.md",
@@ -209,8 +209,8 @@
     },
     {
       "path": "reports/V016_OVERNIGHT_DEVELOPMENT_REPORT.md",
-      "size_bytes": 5624,
-      "sha256": "42afaa5a17d1883071c149c63b416b2e846f543760fba571ada5f94e0fc2e42b"
+      "size_bytes": 6370,
+      "sha256": "63e1f0e1f37ba8b55314a2f86b78c5d629c60ee6977ab2d4094c231cb45ce5d2"
     },
     {
       "path": "requirements.lock",
@@ -250,7 +250,7 @@
     {
       "path": "runs/v016_overnight/DEPENDENCY_LAYER_CHECK.json",
       "size_bytes": 4251,
-      "sha256": "03187959c028ee2339f3dee74cfb48c9a31bf7639a58d05e98ffaf04195c35dd"
+      "sha256": "dae12cf3ece9cbd67009705ad2802bac7901c42534223d38586710c9bdfa88a9"
     },
     {
       "path": "runs/v016_overnight/EFFECTIVE_CONFIG.json",
@@ -269,8 +269,8 @@
     },
     {
       "path": "runs/v016_overnight/FINAL_RESOURCE_STATE.json",
-      "size_bytes": 592,
-      "sha256": "727dd9b1187726129cd57761d0f2cdd38204da908c65c61153f610ba93c976c7"
+      "size_bytes": 681,
+      "sha256": "4f396bfec44391c97d430ca0daa3d4f87cb7a8c6fedd24bcc891d54a41dc7c60"
     },
     {
       "path": "runs/v016_overnight/FORMAL_MAP_HASH_CHECK.txt",
@@ -278,9 +278,19 @@
       "sha256": "911f93265a2f45c007cf1dfcfb61b2014ada4fe0e263bd3800b9d2b89bfab518"
     },
     {
+      "path": "runs/v016_overnight/GITHUB_CI_ARTIFACT_CHECK.json",
+      "size_bytes": 287,
+      "sha256": "b89d39f28ce8b33a52895848de9605ec021098eaf989d506dc07c33da2edf02b"
+    },
+    {
       "path": "runs/v016_overnight/GITHUB_CI_RUN1_FAIL.json",
       "size_bytes": 794,
       "sha256": "e6b0da7ab5edb4f5805761c56ac987a0054153c3b7b75ab7ccb52aa59f337cba"
+    },
+    {
+      "path": "runs/v016_overnight/GITHUB_CI_RUN2_PASS.json",
+      "size_bytes": 575,
+      "sha256": "f2ae943c735fa2aad1e144c70c60768e7a9db7b01e1c8b9d382b39cb191e40cd"
     },
     {
       "path": "runs/v016_overnight/HUMAN_REVIEW_GATE_DEVELOPMENT.json",
@@ -427,5 +437,6 @@
       "size_bytes": 2974,
       "sha256": "3fb4612d4ff7bd7e36bad0593618771e8a13ca970ebc3ae80766a6038f908ff7"
     }
-  ]
+  ],
+  "tested_source_commit": "a9c0627bca82b278ae5e414efac6958b768ee463"
 }

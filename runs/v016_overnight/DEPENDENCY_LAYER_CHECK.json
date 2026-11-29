@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V016-DEPENDENCY-LAYER-CHECK-001",
-  "generated_at": "2026-11-29T15:39:19.524419+00:00",
+  "generated_at": "2026-11-29T15:46:03.381584+00:00",
   "status": "PASS_WITH_LIMITS",
   "hard_failures": [],
   "optional_missing": [

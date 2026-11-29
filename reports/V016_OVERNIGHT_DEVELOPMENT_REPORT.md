@@ -22,6 +22,7 @@ R3-01–R3-07 成果，也没有覆盖任何历史版本。
 | 起始分支 | `fix/v015.4-r2-validation` |
 | 起始提交 | `642942376903ef2b5693aefc1ab1c3673605400e` |
 | 开发分支 | `fix/v015.4-r3-remediation` |
+| 已验证源码提交 | `a9c0627bca82b278ae5e414efac6958b768ee463` |
 | OS | Ubuntu 24.04.5 |
 | ROS | Jazzy |
 | Isaac Sim | 6.0.1 |
@@ -120,6 +121,20 @@ source /opt/ros/jazzy/setup.bash
 source ros2_ws/install/setup.bash
 python3 -m pytest -q
 ```
+
+远程 GitHub Actions 的最终源码验证运行：
+
+- URL：`https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46279923127`
+- 提交：`a9c0627bca82b278ae5e414efac6958b768ee463`
+- 结果：`PASS`
+- 作业：`pure-logic`、`ros-message-contract`
+- 范围：纯 Python 静态/逻辑测试、ROS 消息测试和隔离 DDS 冒烟；不包含
+  Isaac Sim、物理运动、硬件标定或跨设备恢复。
+
+首次 CI 运行 `46279783322` 因新增依赖测试尚未纳入 Git 而失败；失败回执
+`runs/v016_overnight/GITHUB_CI_RUN1_FAIL.json` 被保留。修复提交
+`a9c0627` 的第二次运行通过，回执为
+`runs/v016_overnight/GITHUB_CI_RUN2_PASS.json`。
 
 ## 6. 未执行或阻断
 

@@ -1,15 +1,15 @@
 {
-  "schema": "TAIHE-SENTRY-CHECKPOINT-SYNC-STATUS-003",
-  "updated_at": "2026-11-29T09:24:00+00:00",
-  "branch": "fix/v015.4-r2-validation",
-  "local_source_commit": "1495bf4",
-  "remote_source_commit": "7dec314460cd485e9be3ae96e56bbe36f0ef060e",
+  "schema": "TAIHE-SENTRY-CHECKPOINT-SYNC-STATUS-004",
+  "updated_at": "2026-11-29T15:46:00+00:00",
+  "branch": "fix/v015.4-r3-remediation",
+  "local_source_commit": "f5d16b4",
+  "remote_source_commit": "a9c0627bca82b278ae5e414efac6958b768ee463",
   "state": "SYNCED_CI_PASS",
   "cross_device_recovery": "NOT_TESTED",
-  "note": "Tested source/evidence commit is remotely reachable. A final documentation-only checkpoint commit follows.",
-  "remote_verified_checkpoint_commit": "7dec314460cd485e9be3ae96e56bbe36f0ef060e",
+  "note": "Tested source/evidence commit is remotely reachable; the final documentation-only checkpoint is included on this branch.",
+  "remote_verified_checkpoint_commit": "a9c0627bca82b278ae5e414efac6958b768ee463",
   "remote_verify_result": "PASS",
-  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46247076883",
+  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46279923127",
   "ci_status": "PASS",
-  "ci_scope": "PURE_PYTHON_AND_ROS_MESSAGES"
+  "ci_scope": "PURE_PYTHON_ROS_MESSAGES_AND_DDS"
 }

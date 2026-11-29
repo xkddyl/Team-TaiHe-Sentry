@@ -1,0 +1,19 @@
+{
+  "schema": "TAIHE-SENTRY-V016-GITHUB-CI-RUN2-PASS-001",
+  "recorded_at": "2026-11-29T15:43:09.998990+00:00",
+  "run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46279923127",
+  "head_sha": "a9c0627bca82b278ae5e414efac6958b768ee463",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "ros-message-contract",
+      "conclusion": "success"
+    },
+    {
+      "name": "pure-logic",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Pure Python static/logic tests plus ROS message and DDS smoke; not Isaac simulation."
+}

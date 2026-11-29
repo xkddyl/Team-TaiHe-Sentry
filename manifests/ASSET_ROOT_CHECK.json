@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V016-ASSET-ROOT-CHECK-001",
-  "generated_at": "2026-11-29T15:39:06.710697+00:00",
+  "generated_at": "2026-11-29T15:46:00.700599+00:00",
   "asset_root": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/assets/external",
   "manifest": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/manifests/V016_ASSET_MANIFEST.json",
   "manifest_sha256": "8165e35ddd1644136a29410546377db08949270d66ad489b5ff048f92e538ad0",

@@ -1,8 +1,8 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-005",
-  "updated_at": "2026-11-29T15:55:00+00:00",
+  "updated_at": "2026-11-29T15:46:00+00:00",
   "version": "V016-DEVELOPMENT-BASELINE",
-  "git_commit": "PENDING_R3_COMMIT",
+  "git_commit": "a9c0627",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
   "branch": "fix/v015.4-r3-remediation",
   "task_id": "R3-01",
@@ -22,7 +22,9 @@
   "next_action": "Human review of base_link to SLAM planar frame; no mapping or motion acceptance before approval.",
   "unit_test_status": "PASS_67_TESTS",
   "simulation_status": "NOT_TESTED",
-  "synced": false,
-  "unsynced": true,
-  "sync_note": "R3/V016 evidence pending commit and push."
+  "synced": true,
+  "unsynced": false,
+  "sync_note": "R3/V016 tested source/evidence and the final documentation checkpoint are on origin/fix/v015.4-r3-remediation.",
+  "github_ci": "PASS",
+  "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46279923127"
 }

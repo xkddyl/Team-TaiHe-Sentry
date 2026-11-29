@@ -53,7 +53,9 @@ runs/v016_overnight/ENVIRONMENT_SNAPSHOT.json: OK
 runs/v016_overnight/FAILURES.json: OK
 runs/v016_overnight/FINAL_RESOURCE_STATE.json: OK
 runs/v016_overnight/FORMAL_MAP_HASH_CHECK.txt: OK
+runs/v016_overnight/GITHUB_CI_ARTIFACT_CHECK.json: OK
 runs/v016_overnight/GITHUB_CI_RUN1_FAIL.json: OK
+runs/v016_overnight/GITHUB_CI_RUN2_PASS.json: OK
 runs/v016_overnight/HUMAN_REVIEW_GATE_DEVELOPMENT.json: OK
 runs/v016_overnight/HUMAN_REVIEW_GATE_RELEASE.json: OK
 runs/v016_overnight/LARGE_FILE_AUDIT.json: OK
