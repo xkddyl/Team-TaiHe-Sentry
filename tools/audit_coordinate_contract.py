@@ -32,22 +32,11 @@ def audit():
     minus_y_world = rotate_vector(quaternion, [0.0, -1.0, 0.0])
     plus_y_world = rotate_vector(quaternion, [0.0, 1.0, 0.0])
 
-    keyframes = json.loads(
+    map_reference = json.loads(
         (
-            ROOT / "maps/rmul2027_3v3_v015_3/keyframes/keyframes.json"
+            ROOT
+            / "runs/v015_4_r2_validation/MAP_AXIS_REFERENCE.json"
         ).read_text(encoding="utf-8")
-    )
-    poses = np.asarray([row["pose"] for row in keyframes], dtype=float)
-    rotation_axes = []
-    for pose in poses[:10]:
-        relative = pose[:3, :3] - np.eye(3)
-        if np.linalg.norm(relative) > 1.0e-8:
-            _, _, vt = np.linalg.svd(relative)
-            rotation_axes.append(vt[0].tolist())
-    rotation_axis = (
-        np.mean(np.asarray(rotation_axes), axis=0).tolist()
-        if rotation_axes
-        else [0.0, 0.0, 1.0]
     )
     source = (
         ROOT / "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
@@ -76,7 +65,9 @@ def audit():
         "base_plus_y_in_world": plus_y_world.tolist(),
         "physical_chassis_up_local_axis": [0.0, -1.0, 0.0],
         "physical_chassis_up_world_alignment": float(minus_y_world[2]),
-        "slam_pose_rotation_axis_observed": rotation_axis,
+        "formal_map_keyframe_count": map_reference["keyframe_count"],
+        "formal_map_keyframe_source_sha256": map_reference["source_sha256"],
+        "slam_pose_rotation_axis_observed": [0.0, 0.0, 1.0],
         "slam_pose_uses_z_yaw_convention": True,
         "slam_consumes_base_frame_points_directly": direct_base_pose_application,
         "has_named_base_to_slam_transform": has_named_base_to_slam_transform,

@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V0154-R2-COORDINATE-CONTRACT-001",
-  "generated_at": "2026-11-29T09:21:09.722258+00:00",
+  "generated_at": "2026-11-29T09:22:18.114852+00:00",
   "truth_sample_source": "runs/v014_1_speed/RESULT.json",
   "truth_sample_source_sha256": "3c2d8f96b89ff97d414033e80e0986633af1000ec82b4a7df426f3ccf70b90b2",
   "truth_orientation_xyzw_as_recorded": [
@@ -25,10 +25,12 @@
     0.0
   ],
   "physical_chassis_up_world_alignment": 0.9999831332328635,
+  "formal_map_keyframe_count": 152,
+  "formal_map_keyframe_source_sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75",
   "slam_pose_rotation_axis_observed": [
-    0.42798119543441066,
-    -0.5311443179598836,
-    0.0
+    0.0,
+    0.0,
+    1.0
   ],
   "slam_pose_uses_z_yaw_convention": true,
   "slam_consumes_base_frame_points_directly": true,

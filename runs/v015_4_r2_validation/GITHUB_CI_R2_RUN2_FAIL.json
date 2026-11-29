@@ -1,0 +1,29 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-GITHUB-CI-RUN2-FAIL-001",
+  "recorded_at": "2026-11-29T09:22:13.043297+00:00",
+  "run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46246983547",
+  "head_sha": "6a638d4773d4db9d329f2e18228cc8f383bcd7ca",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "pure-logic",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Pure logic tests"
+      ]
+    },
+    {
+      "name": "ros-message-contract",
+      "conclusion": "success",
+      "failed_steps": []
+    }
+  ],
+  "failures": [
+    {
+      "job": "pure-logic",
+      "reason": "coordinate audit still read ignored formal map keyframes absent from clean clone"
+    }
+  ],
+  "remediation": "Committed a compact map-axis reference receipt instead of reading ignored maps/."
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-MAP-AXIS-REFERENCE-001",
+  "source": "maps/rmul2027_3v3_v015_3/keyframes/keyframes.json",
+  "source_sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75",
+  "keyframe_count": 152,
+  "first_ten_relative_rotation_axes": [
+    [
+      0.9732489894677301,
+      0.22975292054736118,
+      0.0
+    ],
+    [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      0.9238795325112867,
+      0.3826834323650898,
+      0.0
+    ],
+    [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    [
+      0.3826834323650898,
+      -0.9238795325112867,
+      -0.0
+    ]
+  ],
+  "pose_matrix_form": "4x4 column-vector map_from_base with rotation about Z for planar yaw"
+}
