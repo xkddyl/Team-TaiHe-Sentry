@@ -125,7 +125,11 @@ TF 桥接器保留非零输入 stamp，仅对缺失 stamp 使用接收时刻 `/c
 编译、配置审计、shell 检查和 pytest。第一次远端运行因 Ubuntu HTTP 软件源
 网络超时在依赖安装步骤失败，尚未进入代码检查；该失败回执保留在
 `runs/v015_4_r1_static_validation/GITHUB_CI_RUN1_FAIL.json`。工作流改为
-HTTPS 软件源后重试，第二次结果单独记录。
+HTTPS 软件源后第二次仍被外部网络阻塞并记录为取消。第三次改为不依赖系统
+apt 的纯 Python CI，在提交 `b1b0f6d` 上、
+[run 46245011216](https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46245011216)
+全部步骤 PASS，参数审计工件也已下载核验。该结果只覆盖纯逻辑与静态检查，
+不代表 Isaac 物理仿真通过。
 
 ## 4. 失败与阻塞保留
 
@@ -158,3 +162,13 @@ cd ros2_ws && colcon build --symlink-install
 本轮完成了核心代码的正确性修复、自动化证据和可回退的持久化保护。由于
 人工安全门禁和历史原点数据缺失，不能把本轮描述为完整 V015.4 稳定版或
 完整物理仿真通过。整改分支不得在未复核情况下自动合并到 `main`。
+
+## 8. GitHub 检查点
+
+- 仓库：`https://github.com/xkddyl/Team-TaiHe-Sentry`
+- 分支：`fix/v015.4-core-audit`
+- 已测试源码/证据提交：`b1b0f6dba02425d6647235541171c83c11bd4204`
+- CI：`PASS`，仅限静态检查与纯逻辑
+- CI：`https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46245011216`
+- 未修改 `main` 和 `dev/v015.4`。
+- 未创建稳定版本标签。

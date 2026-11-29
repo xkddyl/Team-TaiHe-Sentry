@@ -4,7 +4,7 @@
   "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
   "development_branch": "fix/v015.4-core-audit",
   "source_checkpoint_commit": "871cd0c",
-  "remote_evidence_commit": "06d6b3cabcd22d9254ec0dad76b5b8af67741eae",
+  "remote_evidence_commit": "b1b0f6dba02425d6647235541171c83c11bd4204",
   "remote_contains_source_checkpoint": true,
   "checkpoint_tag": "v015.3-handoff.3",
   "asset_release_tag": "v015.3-handoff.2",
@@ -12,11 +12,14 @@
   "overall_status": "V015_4_R1_CORE_REMEDIATION_PARTIAL_ACCEPTANCE",
   "next_task": "R1-HUMAN-REVIEW",
   "ci_workflow": "V015.4 Core Audit",
-  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46244016524",
-  "ci_status_at_checkpoint": "IN_PROGRESS",
+  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46245011216",
+  "ci_status_at_checkpoint": "PASS",
+  "ci_scope": "PURE_LOGIC_ONLY",
   "assets": {
     "source": "Git",
     "large_assets": "reuse v015.3-handoff.2 with SHA-256"
   },
-  "cross_device_recovery": "NOT_TESTED"
+  "cross_device_recovery": "NOT_TESTED",
+  "simulation": "NOT_TESTED",
+  "human_review": "PENDING_HUMAN_REVIEW"
 }

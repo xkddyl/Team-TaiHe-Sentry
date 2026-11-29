@@ -1,0 +1,12 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-GITHUB-CI-ARTIFACT-001",
+  "status": "PASS",
+  "run_id": 46245011216,
+  "files": [
+    {
+      "path": "SLAM_PARAMETER_AUDIT.json",
+      "size_bytes": 4243,
+      "sha256": "b73c69fe1dbbeadb93c3569d597d6d59bca8e65afde3a4f6afe3934bf9ed4d0e"
+    }
+  ]
+}

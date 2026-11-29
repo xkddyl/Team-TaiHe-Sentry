@@ -3,12 +3,13 @@
   "updated_at": "2026-11-29T08:45:00+00:00",
   "branch": "fix/v015.4-core-audit",
   "local_source_commit": "871cd0c",
-  "remote_source_commit": "06d6b3cabcd22d9254ec0dad76b5b8af67741eae",
-  "state": "REMOTE_SYNCED_CI_IN_PROGRESS",
+  "remote_source_commit": "b1b0f6dba02425d6647235541171c83c11bd4204",
+  "state": "SYNCED_CI_PASS",
   "cross_device_recovery": "NOT_TESTED",
-  "note": "Source and evidence commits are remotely reachable; GitHub Actions is still running.",
-  "remote_verified_checkpoint_commit": "06d6b3cabcd22d9254ec0dad76b5b8af67741eae",
+  "note": "Tested source/evidence commit is remotely reachable. A final documentation-only checkpoint commit follows.",
+  "remote_verified_checkpoint_commit": "b1b0f6dba02425d6647235541171c83c11bd4204",
   "remote_verify_result": "PASS",
-  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46244016524",
-  "ci_status": "IN_PROGRESS"
+  "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46245011216",
+  "ci_status": "PASS",
+  "ci_scope": "PURE_LOGIC_ONLY"
 }

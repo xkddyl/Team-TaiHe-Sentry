@@ -1,19 +1,22 @@
 {
   "schema": "TAIHE-SENTRY-V0154-R1-ARTIFACT-MANIFEST-001",
-  "generated_at": "2026-11-29T08:44:08.046593+00:00",
+  "generated_at": "2026-11-29T08:58:13.390663+00:00",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
   "remediation_source_commit": "871cd0c",
+  "tested_remote_commit": "b1b0f6dba02425d6647235541171c83c11bd4204",
+  "ci_result": "runs/v015_4_r1_static_validation/GITHUB_CI_RUN3_PASS.json",
   "evidence_levels": {
     "static": "STATIC_FIX_VERIFIED",
     "unit": "UNIT_TEST_PASS",
+    "github_ci": "PASS_PURE_LOGIC_ONLY",
     "simulation": "NOT_TESTED",
     "human": "PENDING_HUMAN_REVIEW"
   },
   "files": [
     {
       "path": ".github/workflows/v0154-core-audit.yml",
-      "size_bytes": 2221,
-      "sha256": "5b5ccdc4563eaa822a156b37a9380bbdcba8f362657b10fc68155156a2b37598"
+      "size_bytes": 1851,
+      "sha256": "0e2868f2c1766789cf97dba1f9c76e1271cb2c3fd8cc609a9550398ae7149dae"
     },
     {
       "path": ".gitignore",
@@ -36,24 +39,34 @@
       "sha256": "b71730c588a09d3bb9a98a8aa09fe714de169f5e92e336086ebd194c577114df"
     },
     {
+      "path": "CHECKPOINT_SYNC_STATUS.json",
+      "size_bytes": 697,
+      "sha256": "49c0237120e6c4f04779daee48b1e1c3c232351e7c196ed7811aff69c8a42ccb"
+    },
+    {
       "path": "README.md",
       "size_bytes": 2078,
       "sha256": "2797016fc4b9aaf84a23a053e031d3dd1485a36869c2d9ebda82a80ce97dfc0d"
     },
     {
+      "path": "REMOTE_CHECKPOINT_INDEX.json",
+      "size_bytes": 1074,
+      "sha256": "cfdb645d041e1d42a91f3bed89fb5249350f622da1d6e3095d18157348a46d44"
+    },
+    {
       "path": "STATUS.json",
-      "size_bytes": 5189,
-      "sha256": "8ed4a2a7ef62abb7cc8aec2b9a788a6bbc3256de0877ba6cb520756f0e19c69c"
+      "size_bytes": 5311,
+      "sha256": "8baa29202266e5b080cb1db7dabc018fab6b801a7fbfcc28ea84cd15cd431dfa"
     },
     {
       "path": "TASKS.md",
-      "size_bytes": 3515,
-      "sha256": "112c7d5f0d369242cf6ace50397383fa898a52d1e091c7957c807609484badce"
+      "size_bytes": 3521,
+      "sha256": "b062ee077656225ff15fa41bf17710bb55e871b42694b27e10aab5f0443dcb0e"
     },
     {
       "path": "TEST_MATRIX.json",
-      "size_bytes": 4682,
-      "sha256": "1f83eca86a7e013d1552bd234c66f6110ad92c4c137a3b080cec3e7521c9bc2b"
+      "size_bytes": 4823,
+      "sha256": "50556af06aa692907d3a6f84e8184b8e48c7f69e4c2d80cf5da420a089f77658"
     },
     {
       "path": "docs/audit/HUMAN_REVIEW_REQUIRED.md",
@@ -62,13 +75,13 @@
     },
     {
       "path": "docs/audit/REMEDIATION_MATRIX.json",
-      "size_bytes": 11902,
-      "sha256": "5db36dd62509afc8eae89ed2010337f3d07a28c3e6e1eef07078274fe010b84b"
+      "size_bytes": 12158,
+      "sha256": "ef0d9dc73427897e08ac136b5f56fc32f7b7c797f3eb0403344f3ec10c218c02"
     },
     {
       "path": "docs/audit/V015_4_CODE_AUDIT.md",
-      "size_bytes": 9021,
-      "sha256": "d3e190f41e319f29f4fab674ca6884de8e0d7994e9dd243407ee0a866a174a41"
+      "size_bytes": 9687,
+      "sha256": "4bd4e58e2b9d0ee0ca6bc814ce5afc6ae9790e54b03ac756074522ea73bc544c"
     },
     {
       "path": "manifests/ROS_PARAMETER_DUMP.yaml",
@@ -84,6 +97,16 @@
       "path": "manifests/SLAM_PARAMETER_AUDIT.json",
       "size_bytes": 4575,
       "sha256": "3619426878703b29b696a5a8977241c96a4804308bef9ec404bb791744407214"
+    },
+    {
+      "path": "project_memory/CHECKPOINT.json",
+      "size_bytes": 1591,
+      "sha256": "bb1718b25c7b715617469a3f1a5b56aece23a95e006b99b711dc17ea0e3dc62b"
+    },
+    {
+      "path": "project_memory/CURRENT_STATE.json",
+      "size_bytes": 5504,
+      "sha256": "57e1773328d562673e9afcc9f4f61e7351d9eeebadbfc449b06571c668752e6b"
     },
     {
       "path": "project_memory/DECISION_LOG.md",
@@ -112,8 +135,8 @@
     },
     {
       "path": "project_memory/TASK_QUEUE.json",
-      "size_bytes": 9959,
-      "sha256": "ae136f678e70754024a79584d281a851335484bba97240b855f0746051add1b4"
+      "size_bytes": 9965,
+      "sha256": "b84b635aac92a317a8f660be2ef840dbef450477149038f53737138271e0618d"
     },
     {
       "path": "pytest.ini",
@@ -122,8 +145,8 @@
     },
     {
       "path": "reports/V015_4_R1_REMEDIATION_REPORT.md",
-      "size_bytes": 6947,
-      "sha256": "88dded2a819f1e0877af76b387b693877e9506ddcc27694ca21c4427e2aa6fb0"
+      "size_bytes": 7887,
+      "sha256": "09de50505f2e9288ff3aeeec4cf26726a1a7984634b9472f53edee45372df08d"
     },
     {
       "path": "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py",
@@ -206,6 +229,26 @@
       "sha256": "911f93265a2f45c007cf1dfcfb61b2014ada4fe0e263bd3800b9d2b89bfab518"
     },
     {
+      "path": "runs/v015_4_r1_static_validation/GITHUB_CI_ARTIFACT_CHECK.json",
+      "size_bytes": 290,
+      "sha256": "c612f5b3a442ab82133f109e35efe194ee56d8ca8136d982defb241bf68f63a1"
+    },
+    {
+      "path": "runs/v015_4_r1_static_validation/GITHUB_CI_RUN1_FAIL.json",
+      "size_bytes": 2223,
+      "sha256": "3cfceed05240639f01f84d7ef5a33c1d3e0211cad29ae34f89beadd25fa59382"
+    },
+    {
+      "path": "runs/v015_4_r1_static_validation/GITHUB_CI_RUN2_CANCELLED.json",
+      "size_bytes": 737,
+      "sha256": "ee4f6d3d28dd8bfe4c5279e3e2fdcfe19b2ded1654f6b6679c27ef8995722c8b"
+    },
+    {
+      "path": "runs/v015_4_r1_static_validation/GITHUB_CI_RUN3_PASS.json",
+      "size_bytes": 1495,
+      "sha256": "99b12f38f93914d12b6948b28fabd4b656e40a03a3382fb17e43cf7073c9ad00"
+    },
+    {
       "path": "runs/v015_4_r1_static_validation/HISTORICAL_3P07_PROVENANCE_AUDIT.json",
       "size_bytes": 1007,
       "sha256": "325e52036e919575c74c9123e921b1a46c82cde29647fe0d0ddd3ae715216e7b"
@@ -218,7 +261,7 @@
     {
       "path": "runs/v015_4_r1_static_validation/LARGE_FILE_AUDIT_R1.json",
       "size_bytes": 181,
-      "sha256": "3572bcaa1517a340694c691a3349ae5d3edf74a18085cf58633e8a6d0c34c105"
+      "sha256": "b3ce7f0981567d87be5a7b20f516fcd8b50d23dfdb39e8d4ae56397f1eee1e14"
     },
     {
       "path": "runs/v015_4_r1_static_validation/MAP_MIGRATION_RESULT.json",
@@ -228,7 +271,7 @@
     {
       "path": "runs/v015_4_r1_static_validation/SECRET_SCAN_R1.json",
       "size_bytes": 354,
-      "sha256": "01ab085bfcfa58036c97d7ad3683bd36fafa7ad2c08991f331530bc1bc063e7b"
+      "sha256": "108e9c3d6926ce7d68c84e569528d5db97e15e2cd130365462a385e25e2cc962"
     },
     {
       "path": "runs/v015_4_r1_static_validation/STOP_CONFIRMATION_NO_TOPICS.json",
@@ -324,16 +367,6 @@
       "path": "tools/v015_3_manager.sh",
       "size_bytes": 9752,
       "sha256": "381c05029b20a132846c0f79519b6d4ea74c909a7cec2e06f564d5f073782025"
-    },
-    {
-      "path": "project_memory/CHECKPOINT.json",
-      "size_bytes": 1416,
-      "sha256": "75b16bd5c85023781435bf8f69a2c9139031b44fea989e7e11155bcfafd03e65"
-    },
-    {
-      "path": "project_memory/CURRENT_STATE.json",
-      "size_bytes": 5288,
-      "sha256": "6e839850476b4f4bfa0ef7ae471ad885e501e431d49bf2220d358a10e88e609a"
     }
   ]
 }

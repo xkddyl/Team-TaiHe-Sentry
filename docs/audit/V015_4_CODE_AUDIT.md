@@ -115,8 +115,15 @@ JUnit：`runs/v015_4_r1_static_validation/pytest.xml`，40 tests，0 failures，
 
 GitHub Actions 第一次运行在依赖安装步骤因 Ubuntu HTTP 软件源网络超时失败，
 未进入代码检查。该失败保留在
-`runs/v015_4_r1_static_validation/GITHUB_CI_RUN1_FAIL.json`。工作流随后将
-软件源改为 HTTPS 并重试；重试结果单独记录，不能覆盖第一次失败。
+`runs/v015_4_r1_static_validation/GITHUB_CI_RUN1_FAIL.json`。第二次 HTTPS
+重试仍受外部软件源阻塞，保存为
+`GITHUB_CI_RUN2_CANCELLED.json` 后改为不依赖系统 apt 的纯 Python CI。
+
+第三次运行 `46245011216` 在提交 `b1b0f6d` 上 PASS，静态检查、纯逻辑测试和
+参数审计工件上传均成功。回执：
+`runs/v015_4_r1_static_validation/GITHUB_CI_RUN3_PASS.json`、
+`GITHUB_CI_ARTIFACT_CHECK.json`。该 CI 只证明无 ROS/Isaac 的纯逻辑层，
+不等于物理仿真验收。
 
 ## 5. 未关闭事项
 

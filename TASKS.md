@@ -18,7 +18,7 @@
 | R1-C12 | P0 | UNIT_TEST_PASS / COPY_MIGRATION_PASS / PENDING_HUMAN_REVIEW | 地图持久化保护 | `runs/v015_4_r1_static_validation/MAP_MIGRATION_RESULT.json` |
 | R1-C13 | P1 | STATIC_FIX_VERIFIED / UNIT_TEST_PASS / NEW_RUN_NOT_TESTED | 实验追溯 run_id | `tests/test_run_provenance.py` |
 | R1-R13 | P2 | PARTIAL | SLAM/Fusion 模块化 | `docs/audit/V015_4_CODE_AUDIT.md` |
-| R1-R14 | P1 | LOCAL_PASS / REMOTE_CI_NOT_YET_CONFIRMED | 自动化测试及 CI | `.github/workflows/v0154-core-audit.yml` |
+| R1-R14 | P1 | LOCAL_PASS / REMOTE_CI_PASS | 自动化测试及 CI | `runs/v015_4_r1_static_validation/GITHUB_CI_RUN3_PASS.json` |
 
 ## V015.4 Feature Development Queue
 

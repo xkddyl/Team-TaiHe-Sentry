@@ -1,0 +1,54 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R1-GITHUB-CI-RESULT-003",
+  "recorded_at": "2026-11-29T08:57:33.830748+00:00",
+  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry",
+  "branch": "fix/v015.4-core-audit",
+  "head_sha": "b1b0f6dba02425d6647235541171c83c11bd4204",
+  "run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46245011216",
+  "status": "completed",
+  "conclusion": "success",
+  "job": "pure-logic",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install pure-Python test dependencies",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Static checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Pure logic tests",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Upload audit manifest",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Static Python checks, parameter source/config audit, pure logic safety/provenance tests and parameter audit artifact. This is not Isaac/GPU simulation."
+}

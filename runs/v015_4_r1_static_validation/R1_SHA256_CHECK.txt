@@ -3,7 +3,9 @@
 AGENTS.md: OK
 BLOCKERS.md: OK
 CHANGELOG.md: OK
+CHECKPOINT_SYNC_STATUS.json: OK
 README.md: OK
+REMOTE_CHECKPOINT_INDEX.json: OK
 STATUS.json: OK
 TASKS.md: OK
 TEST_MATRIX.json: OK
@@ -39,6 +41,10 @@ runs/v015_4_r1_static_validation/BUILD_RESULT.json: OK
 runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256: OK
 runs/v015_4_r1_static_validation/FORMAL_MAP_CHECK.txt: OK
 runs/v015_4_r1_static_validation/FORMAL_MAP_FINAL_CHECK.txt: OK
+runs/v015_4_r1_static_validation/GITHUB_CI_ARTIFACT_CHECK.json: OK
+runs/v015_4_r1_static_validation/GITHUB_CI_RUN1_FAIL.json: OK
+runs/v015_4_r1_static_validation/GITHUB_CI_RUN2_CANCELLED.json: OK
+runs/v015_4_r1_static_validation/GITHUB_CI_RUN3_PASS.json: OK
 runs/v015_4_r1_static_validation/HISTORICAL_3P07_PROVENANCE_AUDIT.json: OK
 runs/v015_4_r1_static_validation/HISTORICAL_ORIGIN_AUDIT.json: OK
 runs/v015_4_r1_static_validation/LARGE_FILE_AUDIT_R1.json: OK

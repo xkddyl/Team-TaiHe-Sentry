@@ -136,9 +136,9 @@
     {
       "id": "R1-R14",
       "priority": "P1",
-      "status": "LOCAL_PASS / REMOTE_CI_NOT_YET_CONFIRMED",
+      "status": "LOCAL_PASS / REMOTE_CI_PASS",
       "title": "自动化测试与 CI",
-      "evidence": ".github/workflows/v0154-core-audit.yml"
+      "evidence": "runs/v015_4_r1_static_validation/GITHUB_CI_RUN3_PASS.json"
     }
   ],
   "tasks": [

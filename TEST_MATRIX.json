@@ -104,6 +104,8 @@
     "unit_tests": 40,
     "build_status": "STATIC_FIX_VERIFIED",
     "runtime_parameter_snapshot": "PASS",
+    "github_ci": "PASS_ON_PURE_LOGIC_ONLY",
+    "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46245011216",
     "simulation_status": "NOT_TESTED",
     "human_review": "PENDING_HUMAN_REVIEW",
     "historical_origin": "BLOCKED_HISTORICAL_ORIGIN_UNAVAILABLE",
