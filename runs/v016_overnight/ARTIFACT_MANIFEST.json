@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V016-ARTIFACT-MANIFEST-001",
-  "generated_at": "2026-11-29T15:46:12.714357+00:00",
+  "generated_at": "2026-11-29T15:47:19.720785+00:00",
   "starting_commit": "642942376903ef2b5693aefc1ab1c3673605400e",
   "branch": "fix/v015.4-r3-remediation",
   "overall_status": "PARTIAL_COMPLETION",
@@ -164,13 +164,13 @@
     },
     {
       "path": "project_memory/CHECKPOINT.json",
-      "size_bytes": 1288,
-      "sha256": "787f667828de2e25ab58c9f4388cf97be851d535caa0acc7cbf9212dcb0a3be8"
+      "size_bytes": 1515,
+      "sha256": "1e70aa1d7da0acd0d3e4e08076a8c8ae29f84ec005223af09ef1ac4693d14caf"
     },
     {
       "path": "project_memory/CURRENT_STATE.json",
-      "size_bytes": 6461,
-      "sha256": "a5014fd0f6897db2e11920104d2cd8f85cbd80e1c59c694bafa5e37d1476bd88"
+      "size_bytes": 6688,
+      "sha256": "65a57e98be86d4d43d2dda7b3c0f714817b517ab80b5373db7f4da41fb66f65d"
     },
     {
       "path": "project_memory/DECISION_LOG.md",
@@ -209,8 +209,8 @@
     },
     {
       "path": "reports/V016_OVERNIGHT_DEVELOPMENT_REPORT.md",
-      "size_bytes": 6370,
-      "sha256": "63e1f0e1f37ba8b55314a2f86b78c5d629c60ee6977ab2d4094c231cb45ce5d2"
+      "size_bytes": 6554,
+      "sha256": "6aacce3cb558df3431bd523d4a4e3e8b6a2be35ef9f16e8350f4d10aa3eb97ee"
     },
     {
       "path": "requirements.lock",
@@ -281,6 +281,11 @@
       "path": "runs/v016_overnight/GITHUB_CI_ARTIFACT_CHECK.json",
       "size_bytes": 287,
       "sha256": "b89d39f28ce8b33a52895848de9605ec021098eaf989d506dc07c33da2edf02b"
+    },
+    {
+      "path": "runs/v016_overnight/GITHUB_CI_FINAL_DOCS_PASS.json",
+      "size_bytes": 708,
+      "sha256": "2f1dae9fc3cbe3316afa0306d6c7f9850dc4e128e9e9e63bfa68fdba3eca3410"
     },
     {
       "path": "runs/v016_overnight/GITHUB_CI_RUN1_FAIL.json",
@@ -438,5 +443,6 @@
       "sha256": "3fb4612d4ff7bd7e36bad0593618771e8a13ca970ebc3ae80766a6038f908ff7"
     }
   ],
-  "tested_source_commit": "a9c0627bca82b278ae5e414efac6958b768ee463"
+  "tested_source_commit": "a9c0627bca82b278ae5e414efac6958b768ee463",
+  "final_documentation_commit": "5e69961194b0d577504b42e38916a36ef804f6f0"
 }

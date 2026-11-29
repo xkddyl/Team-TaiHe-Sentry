@@ -136,6 +136,10 @@ python3 -m pytest -q
 `a9c0627` 的第二次运行通过，回执为
 `runs/v016_overnight/GITHUB_CI_RUN2_PASS.json`。
 
+最终文档/检查点提交 `5e69961194b0d577504b42e38916a36ef804f6f0`
+的远程运行 `46280278630` 同样通过，回执为
+`runs/v016_overnight/GITHUB_CI_FINAL_DOCS_PASS.json`。
+
 ## 6. 未执行或阻断
 
 - base_link 到 SLAM 平面帧未批准。

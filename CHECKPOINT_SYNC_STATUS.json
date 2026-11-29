@@ -11,5 +11,8 @@
   "remote_verify_result": "PASS",
   "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46279923127",
   "ci_status": "PASS",
-  "ci_scope": "PURE_PYTHON_ROS_MESSAGES_AND_DDS"
+  "ci_scope": "PURE_PYTHON_ROS_MESSAGES_AND_DDS",
+  "final_documentation_commit": "5e69961194b0d577504b42e38916a36ef804f6f0",
+  "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46280278630",
+  "final_documentation_ci_status": "PASS"
 }
