@@ -125,5 +125,15 @@
     "human_review": "PENDING_HUMAN_REVIEW",
     "matrix": "docs/audit/R2_VALIDATION_MATRIX.json"
   },
+  "v016_development": {
+    "overall_status": "PARTIAL_COMPLETION",
+    "tests": 65,
+    "test_scope": "STATIC_CHECK + UNIT_TEST + ROS_MESSAGE_TEST",
+    "simulation_test": "NOT_TESTED",
+    "hardware_test": "NOT_TESTED",
+    "cross_device_recovery": "NOT_TESTED",
+    "release_gate": "BLOCKED_HUMAN_REVIEW_PENDING",
+    "matrix": "runs/v016_overnight/R3_CLOSURE_MATRIX.json"
+  },
   "frozen_gates_preserved": true
 }

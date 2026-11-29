@@ -1,0 +1,115 @@
+{
+  "schema": "TAIHE-SENTRY-V016-EFFECTIVE-CONFIG-001",
+  "generated_at": "2026-11-29T15:39:06.788997+00:00",
+  "status": "PASS",
+  "errors": [],
+  "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/config/v016_project.yaml",
+  "config": {
+    "schema": "TAIHE-SENTRY-V016-PROJECT-CONFIG-001",
+    "version": "V016-DEVELOPMENT-BASELINE",
+    "classification": "NOT_MENTOR_ACCEPTED",
+    "paths": {
+      "project_root": ".",
+      "asset_root": "./assets/external",
+      "map_root": "./maps",
+      "run_root": "./runs",
+      "report_root": "./reports"
+    },
+    "runtime_profiles": {
+      "headless_mapping": {
+        "isaac_gui": false,
+        "camera_render": false,
+        "fusion": false,
+        "rviz": false,
+        "ground_truth_estimator_input": false
+      },
+      "headless_fusion": {
+        "isaac_gui": false,
+        "camera_render": true,
+        "fusion": true,
+        "rviz": false,
+        "ground_truth_estimator_input": false
+      },
+      "gui_inspection": {
+        "isaac_gui": true,
+        "camera_render": true,
+        "fusion": true,
+        "rviz": true,
+        "ground_truth_estimator_input": false
+      }
+    },
+    "layers": {
+      "simulation_assets": {
+        "packages": [
+          "assets.external",
+          "scenes"
+        ],
+        "owner": "Isaac simulation"
+      },
+      "hardware_abstraction": {
+        "packages": [
+          "sensors",
+          "swerve_controller"
+        ],
+        "owner": "hardware adapter"
+      },
+      "algorithms": {
+        "packages": [
+          "sentry_slam",
+          "sentry_fusion"
+        ],
+        "owner": "algorithms"
+      },
+      "runtime_safety": {
+        "packages": [
+          "process_manager",
+          "safety_state_machine",
+          "motion_stop_guard"
+        ],
+        "owner": "runtime safety"
+      },
+      "experiment_management": {
+        "packages": [
+          "run_provenance",
+          "artifact_manifests"
+        ],
+        "owner": "experiment and recovery"
+      },
+      "quality": {
+        "packages": [
+          "pytest",
+          "ros_message_tests",
+          "github_actions"
+        ],
+        "owner": "quality"
+      }
+    },
+    "module_policy": {
+      "retain": {
+        "sentry_slam": "Existing evidence-producing SLAM baseline; coordinate contract remains blocked.",
+        "sentry_fusion": "Existing camera/LiDAR projection and sparse-depth baseline.",
+        "runtime_safety": "Keep process ownership and multi-source stop evidence."
+      },
+      "adapt": {
+        "sensor_abstraction": "Add explicit frame, timestamp and QoS contracts.",
+        "calibration_manager": "Separate simulation truth from hardware calibration.",
+        "map_persistence": "Keep atomic promotion, retain legacy evidence read-only."
+      },
+      "future_replace": {
+        "slam_frontend": "Replace only after mentor admission and independent ICP degeneration validation.",
+        "autonomy_stack": "Not authorized in this round."
+      },
+      "frozen": {
+        "robot_model": "Preserve approved mechanical/USD assets.",
+        "formal_map_v015_3": "Preserve as historical evidence, not an acceptance claim.",
+        "acceptance_criteria": "Preserve frozen thresholds."
+      }
+    },
+    "safety": {
+      "nonfinite_values_fault_stop": true,
+      "sim_time_discontinuity_fault_stop": true,
+      "missing_stop_evidence_is_failure": true,
+      "long_distance_motion_requires_human_review": true
+    }
+  }
+}

@@ -3,9 +3,11 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -13,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSET_ROOT = Path(
     os.environ.get("SENTRY_ASSET_ROOT", ROOT / "assets/external")
 ).resolve()
+DEFAULT_MANIFEST = ROOT / "manifests/V016_ASSET_MANIFEST.json"
 
 
 def sha256(path):
@@ -23,86 +26,54 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def main():
-    required = {
-        "robot_base_usd": (
-            ASSET_ROOT
-            / "robot/Sentry_fixed_2/Sentry_fixed.usda",
-            None,
-        ),
-        "robot_payload": (
-            ASSET_ROOT
-            / "robot/Sentry_fixed_2/payloads/base.usda",
-            None,
-        ),
-        "upstream_v013": (
-            ASSET_ROOT
-            / "upstream/S-ROS-FUSION-01/scenes/"
-            "Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
-            None,
-        ),
-        "upstream_v014": (
-            ASSET_ROOT
-            / "upstream/S-ROS-FUSION-01-V014/scenes/"
-            "Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
-            None,
-        ),
-        "upstream_v015": (
-            ASSET_ROOT
-            / "upstream/S-ROS-FUSION-01-V015/scenes/"
-            "Sentry_V015_RMUL2027_3V3.usda",
-            None,
-        ),
-        "official_field_model": (
-            ASSET_ROOT
-            / "field/raw/simulators/rmul2027-3v3/"
-            "rm_map_equipment/arena/model.usdc",
-            "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
-        ),
-        "official_field_scene": (
-            ASSET_ROOT / "field/scenes/rmul2027_arena.usda",
-            None,
-        ),
-        "official_field_scene_raw_resolution": (
-            ASSET_ROOT
-            / "field/scenes/raw/simulators/rmul2027-3v3/"
-            "rm_map_equipment/arena/model.usdc",
-            "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
-        ),
-        "opencalib_four_hole": (
-            ASSET_ROOT
-            / "opencalib/assets/joint_four_hole/joint_four_hole.usdc",
-            None,
-        ),
-        "opencalib_five_hole": (
-            ASSET_ROOT
-            / "opencalib/assets/factory_five_hole/factory_five_hole.usdc",
-            None,
-        ),
-    }
+def verify(asset_root, manifest_path):
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    if manifest.get("schema") != "TAIHE-SENTRY-V016-ASSET-MANIFEST-001":
+        raise ValueError("unsupported asset manifest schema")
+    if not isinstance(manifest.get("files"), list):
+        raise ValueError("asset manifest files must be a list")
     rows = {}
-    for name, (path, expected_hash) in required.items():
+    root = Path(asset_root).resolve()
+    for item in manifest["files"]:
+        name = str(item["key"])
+        relative = Path(str(item["path"]))
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(
+                f"asset manifest path escapes root: {relative}"
+            )
+        path = root / relative
+        expected_hash = str(item["sha256"])
+        expected_size = int(item["size_bytes"])
         actual_hash = sha256(path) if path.is_file() else None
+        actual_size = path.stat().st_size if path.is_file() else None
         rows[name] = {
             "path": str(path),
             "exists": path.is_file(),
             "sha256": actual_hash,
             "expected_sha256": expected_hash,
+            "size_bytes": actual_size,
+            "expected_size_bytes": expected_size,
             "hash_matches": (
-                expected_hash is None
-                or (actual_hash is not None and actual_hash == expected_hash)
+                actual_hash is not None and actual_hash == expected_hash
             ),
+            "size_matches": actual_size == expected_size,
+            "source_class": item.get("source_class"),
+            "pinned_version": item.get("pinned_version"),
+            "required": item.get("required", "required"),
         }
-    result = {
-        "schema": "TAIHE-SENTRY-ASSET-ROOT-CHECK-001",
-        "asset_root": str(ASSET_ROOT),
+    blocked = any(
+        row["required"] == "required"
+        and not (row["exists"] and row["hash_matches"] and row["size_matches"])
+        for row in rows.values()
+    )
+    return {
+        "schema": "TAIHE-SENTRY-V016-ASSET-ROOT-CHECK-001",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "asset_root": str(root),
+        "manifest": str(Path(manifest_path).resolve()),
+        "manifest_sha256": sha256(Path(manifest_path)),
         "status": (
-            "PASS"
-            if all(
-                row["exists"] and row["hash_matches"]
-                for row in rows.values()
-            )
-            else "FAIL"
+            "BLOCKED_ASSET_VALIDATION_FAILED" if blocked else "PASS"
         ),
         "checks": rows,
         "official_field_note": (
@@ -110,13 +81,49 @@ def main():
             "is verified against the upstream public Release."
         ),
     }
-    output = ROOT / "manifests/ASSET_ROOT_CHECK.json"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--asset-root",
+        type=Path,
+        default=ASSET_ROOT,
+    )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=Path(
+            os.environ.get("SENTRY_ASSET_MANIFEST", DEFAULT_MANIFEST)
+        ),
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "manifests/ASSET_ROOT_CHECK.json",
+    )
+    args = parser.parse_args()
+    asset_root = args.asset_root.resolve()
+    manifest = args.manifest.resolve()
+    try:
+        result = verify(asset_root, manifest)
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        result = {
+            "schema": "TAIHE-SENTRY-V016-ASSET-ROOT-CHECK-001",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "asset_root": str(asset_root),
+            "manifest": str(manifest),
+            "status": "BLOCKED_ASSET_MANIFEST_INVALID",
+            "error": str(exc),
+            "checks": {},
+        }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
         json.dumps(result, indent=2) + "\n",
         encoding="utf-8",
     )
     print(json.dumps(result))
+    raise SystemExit(0 if result["status"] == "PASS" else 1)
 
 
 if __name__ == "__main__":

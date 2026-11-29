@@ -1,0 +1,183 @@
+{
+  "schema": "TAIHE-SENTRY-V016-R3-CLOSURE-MATRIX-001",
+  "generated_at": "2026-11-29T15:50:00+00:00",
+  "mentor_audit": "TAIHE-AUDIT-R2-20261129",
+  "overall_status": "PARTIAL_COMPLETION",
+  "items": [
+    {
+      "id": "R3-01",
+      "status": "BLOCKED_PENDING_HUMAN_REVIEW",
+      "title": "坐标契约与机械轴",
+      "evidence": [
+        "docs/audit/R2_INDEPENDENT_REVIEW.md",
+        "runs/v015_4_r2_validation/COORDINATE_CONTRACT_AUDIT.json"
+      ],
+      "closed": false,
+      "remaining": "Physical base_link to SLAM planar frame rotation is not approved."
+    },
+    {
+      "id": "R3-02",
+      "status": "PASS_WITH_LIMITS",
+      "title": "采集时间、epoch 与跨模块状态",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py",
+        "ros2_ws/src/sentry_fusion/test/test_tf_timestamp_bridge.py",
+        "tools/safety_state_machine.py"
+      ],
+      "closed": false,
+      "remaining": "Actual acquisition-time synchronization is NOT_TESTED."
+    },
+    {
+      "id": "R3-03",
+      "status": "PASS_WITH_LIMITS",
+      "title": "停车证据、安全状态和故障处理",
+      "evidence": [
+        "runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json",
+        "tests/test_motion_stop_guard.py"
+      ],
+      "closed": false,
+      "remaining": "Physical stop remains NOT_TESTED pending safety approval."
+    },
+    {
+      "id": "R3-04",
+      "status": "PASS_WITH_LIMITS",
+      "title": "地图保存、事务、完整性与资产保护",
+      "evidence": [
+        "ros2_ws/src/sentry_slam/test/test_map_persistence.py",
+        "ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py",
+        "manifests/V016_ASSET_MANIFEST.json"
+      ],
+      "closed": false,
+      "remaining": "Historical legacy map promotion waits for human approval."
+    },
+    {
+      "id": "R3-05",
+      "status": "OPEN_NOT_VERIFIED",
+      "title": "历史配准、退化及优化失败证据",
+      "evidence": [
+        "tests/test_icp_repeated_structure.py",
+        "ros2_ws/src/sentry_slam/test/test_slam_geometry.py"
+      ],
+      "closed": false,
+      "remaining": "Repeated structures remain ambiguous under RMSE-only interpretation; no independent historical global-pose truth."
+    },
+    {
+      "id": "R3-06",
+      "status": "PASS_WITH_LIMITS",
+      "title": "地图评价口径、实验隔离与配置快照",
+      "evidence": [
+        "tools/run_provenance.py",
+        "manifests/ROS_PARAMETER_SNAPSHOT.json",
+        "project_memory/ACCEPTANCE_CRITERIA.json"
+      ],
+      "closed": true,
+      "remaining": "No new long experiment was run."
+    },
+    {
+      "id": "R3-07",
+      "status": "PASS_WITH_LIMITS",
+      "title": "图像、通信、依赖锁定与恢复",
+      "evidence": [
+        "manifests/V016_DEPENDENCY_LOCK.json",
+        "manifests/V016_SOURCE_PROVENANCE.json",
+        "scripts/check_dependency_layers.py",
+        "runs/v016_overnight/DDS_TEST.json"
+      ],
+      "closed": false,
+      "remaining": "ffmpeg is missing from PATH; clean-machine rebuild only static/CI verified this round."
+    },
+    {
+      "id": "R3-08",
+      "status": "PENDING_HUMAN_REVIEW",
+      "title": "人工评审、学生答辩与负责人签署",
+      "evidence": [
+        "docs/audit/HUMAN_REVIEW_REQUIRED.md",
+        "docs/audit/STUDENT_DEFENSE_QUESTIONS.md",
+        "runs/v016_overnight/HUMAN_REVIEW_GATE_RELEASE.json"
+      ],
+      "closed": false,
+      "remaining": "AI cannot close this item."
+    },
+    {
+      "id": "N22",
+      "status": "PASS_WITH_LIMITS",
+      "title": "NaN、时间断裂等异常停车证据",
+      "evidence": [
+        "tools/safety_state_machine.py",
+        "tests/test_safety_state_machine.py"
+      ],
+      "closed": true,
+      "remaining": "Offline tests only; controlled simulation not run."
+    },
+    {
+      "id": "N23",
+      "status": "PASS_WITH_LIMITS",
+      "title": "资产校验失败可靠阻断恢复",
+      "evidence": [
+        "scripts/check_asset_root.py",
+        "tests/test_asset_validation.py",
+        "scripts/fetch_remote_assets.sh"
+      ],
+      "closed": true,
+      "remaining": "Actual clean-machine recovery was not rerun."
+    },
+    {
+      "id": "N24",
+      "status": "PASS_WITH_LIMITS",
+      "title": "辅助资产版本锁定",
+      "evidence": [
+        "manifests/V016_SOURCE_PROVENANCE.json",
+        "scripts/fetch_remote_assets.sh"
+      ],
+      "closed": true,
+      "remaining": "Remote tags/commits were checked read-only; no asset re-download."
+    },
+    {
+      "id": "N25",
+      "status": "PASS_WITH_LIMITS",
+      "title": "ROS 安装与依赖目录层级",
+      "evidence": [
+        "scripts/check_dependency_layers.py",
+        "runs/v016_overnight/DEPENDENCY_LAYER_CHECK.json"
+      ],
+      "closed": true,
+      "remaining": "ffmpeg missing from PATH."
+    },
+    {
+      "id": "N26",
+      "status": "PASS_WITH_LIMITS",
+      "title": "依赖版本统一管理",
+      "evidence": [
+        "requirements.lock",
+        "manifests/V016_DEPENDENCY_LOCK.json",
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "closed": true,
+      "remaining": "No full fresh-system package installation was performed."
+    },
+    {
+      "id": "N27",
+      "status": "PASS_WITH_LIMITS",
+      "title": "强制人工评审门禁",
+      "evidence": [
+        "scripts/check_human_review_gate.py",
+        "tests/test_human_review_gate.py",
+        "runs/v016_overnight/HUMAN_REVIEW_GATE_RELEASE.json"
+      ],
+      "closed": true,
+      "remaining": "Release gate correctly remains BLOCKED; signatures are human-only."
+    },
+    {
+      "id": "N28",
+      "status": "PASS",
+      "title": "运行参数快照覆盖",
+      "evidence": [
+        "scripts/capture_runtime_parameters.sh",
+        "manifests/ROS_PARAMETER_SNAPSHOT.json"
+      ],
+      "closed": true,
+      "remaining": "55 source defaults + 56 configured + 57 runtime parameters; no mismatch."
+    }
+  ]
+}

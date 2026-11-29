@@ -21,11 +21,18 @@ if [[ "$INSTALL" == "1" ]]; then
     python3-numpy python3-scipy python3-opencv python3-yaml \
     python3-matplotlib python3-psutil python3-pytest \
     build-essential cmake git git-lfs gh rsync zstd ffmpeg
-  sudo rosdep init 2>/dev/null || true
+  if [[ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]]; then
+    sudo rosdep init
+  fi
   rosdep update
-  rosdep install --from-paths "$ROOT/ros2_ws/src" --ignore-src -y
+  rosdep install \
+    --from-paths "$ROOT/ros2_ws/src" \
+    --ignore-src \
+    --rosdistro jazzy \
+    -y
 fi
 cd "$ROOT/ros2_ws"
 colcon build --symlink-install
 cd "$ROOT"
-echo "V015.3 environment ready at $ROOT"
+echo "V016 development environment ready at $ROOT"
+"$ROOT/CHECK_ENVIRONMENT.sh"

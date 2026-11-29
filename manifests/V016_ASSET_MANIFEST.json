@@ -1,0 +1,97 @@
+{
+  "schema": "TAIHE-SENTRY-V016-ASSET-MANIFEST-001",
+  "generated_at": "2026-11-29T15:30:34.011801+00:00",
+  "manifest_policy": "Any missing, extra required mismatch or hash mismatch must block recovery.",
+  "files": [
+    {
+      "key": "robot_base_usd",
+      "path": "robot/Sentry_fixed_2/Sentry_fixed.usda",
+      "size_bytes": 1205,
+      "sha256": "5e4bb7220548628aaad486ba5c7732d40dd5d395c3f571da120e62f6109386e1",
+      "source_class": "private_reviewed_robot_assets",
+      "pinned_version": "ea9258e321f6162dd3c1d7a5d9f48877c4742ec5",
+      "required": "required"
+    },
+    {
+      "key": "robot_payload",
+      "path": "robot/Sentry_fixed_2/payloads/base.usda",
+      "size_bytes": 18833,
+      "sha256": "aa81395f56278d0df9bb6043a870b78c15252ba03fa46b2535689e8911fd8094",
+      "source_class": "private_reviewed_robot_assets",
+      "pinned_version": "ea9258e321f6162dd3c1d7a5d9f48877c4742ec5",
+      "required": "required"
+    },
+    {
+      "key": "upstream_v013",
+      "path": "upstream/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "size_bytes": 89761,
+      "sha256": "c897f42a65385c73e778a726f3fd239efc84e362564859881ffce18dbe321150",
+      "source_class": "legacy_project_release",
+      "pinned_version": "v015.3-handoff.2",
+      "required": "required"
+    },
+    {
+      "key": "upstream_v014",
+      "path": "upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+      "size_bytes": 25898,
+      "sha256": "31c37de358d2bb8acedaddca08a527b9ce602e226267054f51eabec1af9ee4dd",
+      "source_class": "legacy_project_release",
+      "pinned_version": "v015.3-handoff.2",
+      "required": "required"
+    },
+    {
+      "key": "upstream_v015",
+      "path": "upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+      "size_bytes": 861,
+      "sha256": "6e488f0c9bdaa94aa940d4fc2e26be02e147e727f8f53efb4d1d8b83a9879bdf",
+      "source_class": "legacy_project_release",
+      "pinned_version": "v015.3-handoff.2",
+      "required": "required"
+    },
+    {
+      "key": "official_field_model",
+      "path": "field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+      "size_bytes": 117871,
+      "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
+      "source_class": "official_field_release",
+      "pinned_version": "rm2027-assets-20261015",
+      "required": "required"
+    },
+    {
+      "key": "official_field_scene",
+      "path": "field/scenes/rmul2027_arena.usda",
+      "size_bytes": 9409,
+      "sha256": "3a86dd661b1101ef4a74f47b69543ad43aef4f276ac4c051e021bc44add80a94",
+      "source_class": "project_authored_overlay",
+      "pinned_version": "v015.3-handoff.2",
+      "required": "required"
+    },
+    {
+      "key": "official_field_scene_raw_resolution",
+      "path": "field/scenes/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+      "size_bytes": 117871,
+      "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
+      "source_class": "official_field_release",
+      "pinned_version": "rm2027-assets-20261015",
+      "required": "required"
+    },
+    {
+      "key": "opencalib_four_hole",
+      "path": "opencalib/assets/joint_four_hole/joint_four_hole.usdc",
+      "size_bytes": 324473,
+      "sha256": "2f389c3dd7309909f2801794d646260ba8acabe706ae9cc294fc5f6fcf6e737f",
+      "source_class": "opencalib_apache2_project_cached",
+      "pinned_version": "v015.3-handoff.2",
+      "required": "required"
+    },
+    {
+      "key": "opencalib_five_hole",
+      "path": "opencalib/assets/factory_five_hole/factory_five_hole.usdc",
+      "size_bytes": 362851,
+      "sha256": "c370bdf78294bdda10c874d912b652d908bd9b0925b7a2f516de5e7911f3db78",
+      "source_class": "opencalib_apache2_project_cached",
+      "pinned_version": "v015.3-handoff.2",
+      "required": "required"
+    }
+  ]
+}

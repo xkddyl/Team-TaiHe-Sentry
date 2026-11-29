@@ -1,0 +1,86 @@
+{
+  "schema": "TAIHE-SENTRY-V016-SOURCE-PROVENANCE-001",
+  "generated_at": "2026-11-29T15:40:00+00:00",
+  "project": {
+    "url": "https://github.com/xkddyl/Team-TaiHe-Sentry",
+    "starting_branch": "fix/v015.4-r2-validation",
+    "starting_commit": "642942376903ef2b5693aefc1ab1c3673605400e",
+    "handoff_tag": "v015.3-handoff.3",
+    "handoff_tag_object": "a77980536c458047c6f3dfb4ff50537d051e5ed9",
+    "handoff_commit": "3d26ace17a8330408d9cae699900222098b5e505",
+    "asset_release_tag": "v015.3-handoff.2",
+    "asset_release_commit": "2f04df53d9e2f66b982d1b5bf065fd02e7aaf9fe"
+  },
+  "robot_assets": {
+    "url": "https://github.com/xkddyl/sentry-simulation-assets",
+    "pinned_commit": "ea9258e321f6162dd3c1d7a5d9f48877c4742ec5",
+    "redistribution": "private reviewed project asset repository"
+  },
+  "official_field": {
+    "url": "https://github.com/hxyulin/rm-map-tools",
+    "tag": "rm2027-assets-20261015",
+    "pinned_commit": "03097d5301078d0c69e93ebc3e4e282be9e053b6",
+    "source_class": "official public RMUL2027 simulator release"
+  },
+  "references": [
+    {
+      "name": "BIT navi_minco_bit",
+      "url": "https://github.com/Walker152/navi_minco_bit",
+      "branch": "master",
+      "commit": "8288b7520ecb635bb27f16b0d49e3cf304f37a72",
+      "tags": [],
+      "license": "Apache-2.0",
+      "ros": "Humble",
+      "simulation": "Ignition Gazebo Fortress",
+      "submodules": {
+        "src/simulation": "be40e3dbf0c493db17e5d6f019697c2399546fa0"
+      },
+      "local_path": "/home/xkddyl/RoboMaster/open_source_research/sentry_four_repos_20261102_trtjs2qe/repos/A_BIT",
+      "use_policy": "architecture study only; no copied source"
+    },
+    {
+      "name": "SMBU PolarBear pb2025_sentry_nav",
+      "url": "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav",
+      "branch": "main",
+      "commit": "8b23e297279a1eebba2f7a72659f2cd9e25c8c22",
+      "latest_tag": "v1.3.2",
+      "license": "Apache-2.0",
+      "ros": "Humble",
+      "submodules": {
+        "livox_ros_driver2": "524e14a1ec714e427bde729a8f869bb7acd8507d",
+        "pb_nav2_plugins": "e6778ca44d9e88aa612a3c6c87d536a8cfa21705",
+        "pb_omni_pid_pursuit_controller": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+        "pb_teleop_twist_joy": "becf0f61b8453ef9b089cbad82e5cb2efe00c31e",
+        "point_lio": "e85e79558cf746f6699888a54285fe48b3b0ac71",
+        "pointcloud_to_laserscan": "5efaa8ba391bf4450a02cc5bb794b586c9f7d267",
+        "small_gicp_relocalization": "1df063ee6f67b592e1da47e2a21ded00321c0906"
+      },
+      "local_path": "/home/xkddyl/RoboMaster/open_source_research/v016_references/pb2025_sentry_nav",
+      "use_policy": "ROS package/CI/config conventions study only; no copied source"
+    },
+    {
+      "name": "WMJ ISAAC-RM",
+      "url": "https://github.com/Awaker1/ISAAC-RM",
+      "branch": "main",
+      "commit": "9c70d1cc1fdd6eb71db53ade13172d1b5790a778",
+      "tag": "v1.0.0",
+      "license": "GPL-3.0",
+      "ros": "NOT_DECLARED",
+      "isaac": "NOT_DECLARED_IN_GIT",
+      "repository_content": [
+        "README.md",
+        "LICENSE"
+      ],
+      "external_documentation": "https://h6yvr9p625.feishu.cn/wiki/WC7HwU9T9iMYhZkNCrDcQSkPnad",
+      "local_path": "/home/xkddyl/RoboMaster/open_source_research/v016_references/ISAAC-RM",
+      "use_policy": "read-only conceptual review; GPL repository contains no implementation source to copy"
+    }
+  ],
+  "compatibility_verified": {
+    "project_ros": "Jazzy",
+    "project_isaac": "6.0.1",
+    "reference_ros_versions_are_different": true,
+    "reference_source_was_not_built": true,
+    "reason": "This round only studies architecture and provenance; changing ROS distribution or importing algorithms is prohibited without mentor admission."
+  }
+}

@@ -1,11 +1,11 @@
 {
-  "schema": "TAIHE-SENTRY-V0154-R2-STATUS-001",
-  "generated_at": "2026-11-29T09:20:00+00:00",
-  "version": "V015.4-R2",
-  "branch": "fix/v015.4-r2-validation",
+  "schema": "TAIHE-SENTRY-V016-STATUS-001",
+  "generated_at": "2026-11-29T15:55:00+00:00",
+  "version": "V016-DEVELOPMENT-BASELINE",
+  "branch": "fix/v015.4-r3-remediation",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "overall_status": "V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED",
-  "classification": "INDEPENDENT_MESSAGE_LEVEL_VERIFIED_COORDINATE_AND_SIMULATION_BLOCKED",
+  "overall_status": "V016_PARTIAL_COMPLETION",
+  "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "disaster_recovery": "REMOTE_CLEAN_RECOVERY_PASS",
   "cross_device_recovery": "NOT_TESTED",
   "handoff_checkpoint": "v015.3-handoff.3",
@@ -122,6 +122,15 @@
     "historical_origin_reconstruction": "BLOCKED_HISTORICAL_ORIGIN_UNAVAILABLE",
     "r2_validation_matrix": "docs/audit/R2_VALIDATION_MATRIX.json",
     "coordinate_contract": "FAIL_BASE_TO_SLAM_FRAME_ROTATION_MISSING"
+  },
+  "v016_baseline": {
+    "architecture": "docs/v016/05_ARCHITECTURE_DESIGN.md",
+    "r3_closure": "runs/v016_overnight/R3_CLOSURE_MATRIX.json",
+    "report": "reports/V016_OVERNIGHT_DEVELOPMENT_REPORT.md",
+    "tests": 65,
+    "release_gate": "BLOCKED_HUMAN_REVIEW_PENDING",
+    "simulation": "NOT_TESTED",
+    "cross_device_recovery": "NOT_TESTED"
   },
   "final_runtime": {
     "state": "STOPPED",

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import Any
 
 
@@ -16,6 +17,7 @@ class SafetyLimits:
     maximum_planar_speed_m_s: float
     maximum_control_status_age_s: float = 0.5
     maximum_observation_silence_s: float = 0.5
+    maximum_sim_time_step_s: float = 0.5
     stopped_planar_speed_m_s: float = 0.05
     stopped_wheel_target_rad_s: float = 1.0e-3
     stop_hold_s: float = 0.4
@@ -102,6 +104,33 @@ class SafetyStateMachine:
     def observe(self, value: SafetyObservation) -> Decision:
         if self.state in {"INITIALIZING", "STOPPED"}:
             return Decision(self.state, "PUBLISH_ZERO", "NOT_RUNNING")
+        numeric_values = (
+            value.sim_time_s,
+            value.x_m,
+            value.y_m,
+            value.planar_speed_m_s,
+            value.command_age_s,
+            value.control_status_age_s,
+            *value.wheel_targets,
+        )
+        if not all(math.isfinite(float(item)) for item in numeric_values):
+            return self._transition(
+                "FAULT_STOP",
+                "PUBLISH_ZERO_AND_ABORT",
+                "NONFINITE_OBSERVATION",
+                None,
+            )
+        if (
+            self.last_sim_time_s is not None
+            and value.sim_time_s - self.last_sim_time_s
+            > self.limits.maximum_sim_time_step_s
+        ):
+            return self._transition(
+                "FAULT_STOP",
+                "PUBLISH_ZERO_AND_ABORT",
+                "SIM_TIME_DISCONTINUITY",
+                value.sim_time_s,
+            )
         if (
             self.last_sim_time_s is not None
             and value.sim_time_s <= self.last_sim_time_s
@@ -202,6 +231,16 @@ class SafetyStateMachine:
         )
 
     def watchdog(self, wall_now_s: float, last_observation_wall_s: float):
+        if not (
+            math.isfinite(float(wall_now_s))
+            and math.isfinite(float(last_observation_wall_s))
+        ):
+            return self._transition(
+                "FAULT_STOP",
+                "PUBLISH_ZERO_AND_ABORT",
+                "NONFINITE_WATCHDOG_TIME",
+                None,
+            )
         if self.state != "RUNNING":
             return Decision(self.state, "PUBLISH_ZERO", "WATCHDOG_NOT_RUNNING")
         silence_s = float(wall_now_s) - float(last_observation_wall_s)

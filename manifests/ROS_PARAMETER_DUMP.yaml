@@ -6,7 +6,7 @@
     constrain_planar: true
     enable_loop_closure: true
     enable_pose_graph: true
-    formal_map_directory: /tmp/tmp.l3BetMMuAP/formal
+    formal_map_directory: /tmp/tmp.VP40rHgRDD/formal
     icp_correction_trust: 0.05
     icp_iterations: 18
     icp_max_correspondence_m: 0.65
@@ -25,7 +25,7 @@
     loop_min_correspondences: 100
     loop_rmse_max_m: 0.08
     loop_search_radius_m: 1.2
-    map_directory: /tmp/tmp.l3BetMMuAP/map
+    map_directory: /tmp/tmp.VP40rHgRDD/map
     map_frame: map
     map_max_points: 250000
     map_voxel_size_m: 0.1

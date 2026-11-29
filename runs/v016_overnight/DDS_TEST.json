@@ -1,0 +1,9 @@
+{
+  "schema": "TAIHE-SENTRY-V016-DDS-SMOKE-001",
+  "generated_at": "2026-11-29T15:39:19.827587+00:00",
+  "status": "DDS_TEST_PASS",
+  "topic": "/v016/dds_smoke",
+  "payload_sha256_source_length": 24,
+  "received_count": 1,
+  "scope": "Local ROS 2 DDS transport only; not an Isaac sensor or physical test."
+}

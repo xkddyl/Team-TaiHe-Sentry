@@ -1,0 +1,44 @@
+{
+  "schema": "TAIHE-SENTRY-V016-PROGRESS-001",
+  "generated_at": "2026-11-29T15:39:29.207336+00:00",
+  "branch": "fix/v015.4-r3-remediation",
+  "starting_commit": "642942376903ef2b5693aefc1ab1c3673605400e",
+  "overall_status": "PARTIAL_COMPLETION",
+  "stages": [
+    {
+      "id": "A",
+      "name": "engineering baseline cleanup",
+      "status": "PASS_WITH_LIMITS",
+      "evidence": [
+        "docs/v016/01_ENGINEERING_BASELINE.md",
+        "runs/v016_overnight/PORTABLE_PATH_AUDIT.json"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "V016 architecture design",
+      "status": "COMPLETE_DEVELOPMENT_SELF_CHECK",
+      "evidence": [
+        "docs/v016/05_ARCHITECTURE_DESIGN.md"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "allowed infrastructure implementation",
+      "status": "PASS_WITH_LIMITS",
+      "evidence": [
+        "runs/v016_overnight/TEST_RESULT.json",
+        "runs/v016_overnight/ASSET_MANIFEST_CHECK.json"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "R3 human review",
+      "status": "PENDING_HUMAN_REVIEW",
+      "evidence": [
+        "runs/v016_overnight/HUMAN_REVIEW_GATE_RELEASE.json"
+      ]
+    }
+  ],
+  "next_action": "Human review of R3-01 coordinate contract; no long motion."
+}

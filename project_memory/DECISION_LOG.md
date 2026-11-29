@@ -110,3 +110,24 @@ abort without a subsequent normal trajectory message.
 Stop PASS requires four wheel target and actual values, current control status,
 Ground Truth speed, PhysX speed and bounded timestamp age. A stale or missing
 source is a failure, not an unknown-to-PASS conversion.
+
+## D020 - Reference projects are architectural evidence only
+
+BIT and PolarBear are Apache-2.0 architecture references. WMJ is GPL-3.0 and
+its public Git repository contains no implementation source. No third-party
+code or assets are copied without a separate license and compatibility review.
+
+## D021 - Dependency layers are explicit
+
+System apt packages, ROS packages, Python packages, workspace build products
+and Isaac Sim are separate layers with separate manifests and checks.
+
+## D022 - Asset mismatch blocks recovery
+
+Missing assets, unexpected sizes or SHA-256 mismatches return non-zero and stop
+the recovery/bootstrap path. A warning is not sufficient.
+
+## D023 - Human review is a release gate
+
+Unsigned review tables and `PENDING_HUMAN_REVIEW` markers block release mode.
+Development checkpoints may be recorded only with an explicit development flag.

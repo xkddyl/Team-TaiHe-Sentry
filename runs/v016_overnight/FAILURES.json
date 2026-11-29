@@ -1,0 +1,31 @@
+{
+  "schema": "TAIHE-SENTRY-V016-FAILURES-001",
+  "generated_at": "2026-11-29T15:39:29.207336+00:00",
+  "failures": [
+    {
+      "id": "R3-05",
+      "status": "OPEN_NOT_VERIFIED",
+      "reason": "Repeated structures can produce equal RMSE for different global poses."
+    },
+    {
+      "id": "R3-01",
+      "status": "BLOCKED",
+      "reason": "Physical base_link to SLAM planar frame is not human-approved."
+    },
+    {
+      "id": "ENV-FFMPEG",
+      "status": "BLOCKED",
+      "reason": "ffmpeg not found in PATH."
+    },
+    {
+      "id": "R3-08",
+      "status": "PENDING_HUMAN_REVIEW",
+      "reason": "No human signatures or defense."
+    },
+    {
+      "id": "CROSS-DEVICE",
+      "status": "NOT_TESTED",
+      "reason": "No second physical computer available."
+    }
+  ]
+}

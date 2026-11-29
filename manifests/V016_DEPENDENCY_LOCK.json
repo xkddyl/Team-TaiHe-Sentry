@@ -1,0 +1,74 @@
+{
+  "schema": "TAIHE-SENTRY-V016-DEPENDENCY-LOCK-001",
+  "generated_at": "2026-11-29T15:45:00+00:00",
+  "operating_system": {
+    "name": "Ubuntu",
+    "version": "24.04.5 LTS",
+    "python": "3.12.3"
+  },
+  "ros": {
+    "distribution": "jazzy",
+    "prefix": "/opt/ros/jazzy",
+    "rmw_implementation": "rmw_fastrtps_cpp",
+    "packages": [
+      "rclpy",
+      "sensor_msgs",
+      "sensor_msgs_py",
+      "nav_msgs",
+      "geometry_msgs",
+      "visualization_msgs",
+      "rosgraph_msgs",
+      "std_msgs",
+      "std_srvs",
+      "tf2_ros",
+      "tf2_msgs",
+      "launch",
+      "launch_ros"
+    ]
+  },
+  "python_system_packages": {
+    "numpy": {
+      "version": "1.26.4",
+      "dpkg_version": "1:1.26.4+ds-6ubuntu1"
+    },
+    "scipy": {
+      "version": "1.11.4",
+      "dpkg_version": "1.11.4-6build1"
+    },
+    "PyYAML": {
+      "version": "6.0.1",
+      "dpkg_version": "6.0.1-2build2"
+    },
+    "opencv": {
+      "version": "4.6.0",
+      "dpkg_version": "4.6.0+dfsg-13.1ubuntu1"
+    },
+    "matplotlib": {
+      "version": "3.6.3",
+      "dpkg_version": "3.6.3-1ubuntu5"
+    },
+    "psutil": {
+      "version": "5.9.8",
+      "dpkg_version": "5.9.8-2build2"
+    },
+    "pytest": {
+      "version": "7.4.4",
+      "dpkg_version": "7.4.4-1"
+    }
+  },
+  "build_tools": {
+    "cmake": "3.28.3",
+    "gcc": "13.3.0",
+    "colcon-core": "0.21.3"
+  },
+  "runtime": {
+    "isaac_sim": "6.0.1-rc.7+release.42383.32955d8d.gl",
+    "isaac_sim_root_env": "ISAAC_SIM_ROOT",
+    "nvidia_driver": "595.99.02",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU 8188 MiB"
+  },
+  "missing_optional_tools": {
+    "ffmpeg": "NOT_FOUND_IN_PATH; video/transcode acceptance is BLOCKED until installed."
+  },
+  "lock_policy": "ROS/system packages are pinned by package.xml plus this manifest; Python packages are pinned in requirements.lock. Isaac Sim and GPU driver remain operator-supplied compatible versions."
+}

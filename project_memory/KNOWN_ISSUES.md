@@ -2,29 +2,35 @@
 
 ## Open Technical Work
 
-1. R2-01: physical base-frame vertical axis and SLAM planar frame are not
+1. V016 R3-01: physical base axis to SLAM frame remains blocked.
+2. V016 R3-05: repeated structures can produce equal RMSE for different global
+   poses; no independent historical global-pose truth.
+3. V016: release readiness is intentionally blocked until human signatures.
+4. V016: ffmpeg is absent from PATH.
+5. V016: cross-device and clean-system dependency installation are NOT_TESTED.
+6. R2-01: physical base-frame vertical axis and SLAM planar frame are not
    composed explicitly; C01/C04 remain blocked.
-2. R2-02: no per-keyframe rosbag/TF/mechanical-state records exist for the
+7. R2-02: no per-keyframe rosbag/TF/mechanical-state records exist for the
    historical 152-keyframe map.
-3. R2-03: repeated-structure ICP and independent global pose correctness are
+8. R2-03: repeated-structure ICP and independent global pose correctness are
    still unproven.
-4. R2-04: controlled Isaac safety and real stop confirmation remain untested.
-5. R1-C01: all 152 historical formal keyframes lack a measurement-time sensor
+9. R2-04: controlled Isaac safety and real stop confirmation remain untested.
+10. R1-C01: all 152 historical formal keyframes lack a measurement-time sensor
    origin, so exact historical occupancy reconstruction is BLOCKED.
-6. R1-C11: live in-simulation stop confirmation and communication/process
+11. R1-C11: live in-simulation stop confirmation and communication/process
    fault injection remain NOT_TESTED pending human safety review.
-7. V4-04: full-field timestamp matching is below 95%.
-8. V4-06: frozen-region occupancy coverage is about 22.17%, below 90%.
-9. V4-09: current camera wall-clock new-frame rate is about 0.80 Hz and the
+12. V4-04: full-field timestamp matching is below 95%.
+13. V4-06: frozen-region occupancy coverage is about 22.17%, below 90%.
+14. V4-09: current camera wall-clock new-frame rate is about 0.80 Hz and the
    historical restart mean is about 1.09 Hz, below 5 Hz.
-10. V4-10: dynamic pixel RMS is blocked without independent moving truth.
-11. V4-07: a physically safe multi-region route is not established.
-12. Cross-device recovery remains not tested.
-13. Real hardware calibration data is unavailable.
-14. Native SLDASM/SLDPRT files are not present.
-15. The historical 3.07x observation-density experiment has no effective
+15. V4-10: dynamic pixel RMS is blocked without independent moving truth.
+16. V4-07: a physically safe multi-region route is not established.
+17. Cross-device recovery remains not tested.
+18. Real hardware calibration data is unavailable.
+19. Native SLDASM/SLDPRT files are not present.
+20. The historical 3.07x observation-density experiment has no effective
     configuration snapshot or source commit; its original receipt remains.
-16. SLAM/Fusion modularization is partial; `slam_node.py` still has a large
+21. SLAM/Fusion modularization is partial; `slam_node.py` still has a large
     integration responsibility.
 
 ## Resolved
@@ -47,6 +53,10 @@
 - Safety state machines that required another normal trajectory message.
 - Two-step map directory replacement that could leave the target missing.
 - Manifest invalid-schema and path traversal acceptance.
+- Asset-check returned success despite FAIL status.
+- Auxiliary asset repositories were not pinned.
+- Runtime snapshot omitted source-default and unexpected-runtime coverage.
+- Missing mandatory human-review release gate.
 
 ## Historical Evidence
 

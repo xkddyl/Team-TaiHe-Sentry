@@ -122,3 +122,24 @@ def test_stale_control_status_causes_fault_stop():
     )
     assert decision.action == "PUBLISH_ZERO_AND_ABORT"
     assert decision.reason == "CONTROL_STATUS_STALE"
+
+
+def test_nonfinite_observation_and_time_gap_stop_immediately():
+    nan_machine = SafetyStateMachine(LIMITS)
+    nan_machine.start()
+    nan_decision = nan_machine.observe(
+        SafetyObservation(
+            sim_time_s=float("nan"),
+            x_m=4.0,
+            y_m=-1.0,
+            planar_speed_m_s=0.2,
+            command_age_s=0.0,
+            wheel_targets=(1.0, 1.0, 1.0, 1.0),
+        )
+    )
+    assert nan_decision.reason == "NONFINITE_OBSERVATION"
+    gap_machine = SafetyStateMachine(LIMITS)
+    gap_machine.start()
+    assert gap_machine.observe(observation(1.0)).action == "CONTINUE"
+    gap_decision = gap_machine.observe(observation(1.6))
+    assert gap_decision.reason == "SIM_TIME_DISCONTINUITY"

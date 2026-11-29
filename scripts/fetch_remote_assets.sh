@@ -7,6 +7,9 @@ PROJECT_REPO="${SENTRY_GITHUB_REPO:-xkddyl/Team-TaiHe-Sentry}"
 RELEASE_TAG="${SENTRY_RELEASE_TAG:-v015.3-handoff.2}"
 FIELD_REPO="hxyulin/rm-map-tools"
 FIELD_TAG="rm2027-assets-20261015"
+FIELD_COMMIT="${SENTRY_FIELD_COMMIT:-03097d5301078d0c69e93ebc3e4e282be9e053b6}"
+ROBOT_ASSET_REPO="xkddyl/sentry-simulation-assets"
+ROBOT_ASSET_COMMIT="${SENTRY_ROBOT_ASSET_COMMIT:-ea9258e321f6162dd3c1d7a5d9f48877c4742ec5}"
 DOWNLOAD_DIR="${SENTRY_RELEASE_CACHE:-$ROOT/manifests/release_downloads}"
 
 mkdir -p "$ASSET_ROOT" "$DOWNLOAD_DIR"
@@ -79,11 +82,15 @@ ROBOT_SOURCE="$ASSET_ROOT/upstream_sources/sentry-simulation-assets"
 if [[ ! -d "$ROBOT_SOURCE/.git" ]]; then
   git lfs install --local
   retry env GIT_LFS_SKIP_SMUDGE=1 git clone \
-    https://github.com/xkddyl/sentry-simulation-assets.git \
+    "https://github.com/$ROBOT_ASSET_REPO.git" \
     "$ROBOT_SOURCE"
-else
-  retry git -C "$ROBOT_SOURCE" pull --ff-only
 fi
+if [[ -n "$(git -C "$ROBOT_SOURCE" status --porcelain)" ]]; then
+  echo "Refusing dirty robot asset source: $ROBOT_SOURCE" >&2
+  exit 6
+fi
+retry git -C "$ROBOT_SOURCE" fetch origin "$ROBOT_ASSET_COMMIT"
+git -C "$ROBOT_SOURCE" checkout --detach "$ROBOT_ASSET_COMMIT"
 retry git -C "$ROBOT_SOURCE" lfs pull
 git -C "$ROBOT_SOURCE" lfs fsck
 mkdir -p "$ASSET_ROOT/robot"
@@ -94,6 +101,14 @@ ln -sfn \
   "$ROBOT_SOURCE/docs/historical/mid360" \
   "$ASSET_ROOT/robot/mid360_specialist_20261106"
 
+ACTUAL_FIELD_COMMIT="$(
+  git ls-remote "https://github.com/$FIELD_REPO.git" \
+    "refs/tags/$FIELD_TAG" | awk '{print $1}'
+)"
+if [[ "$ACTUAL_FIELD_COMMIT" != "$FIELD_COMMIT" ]]; then
+  echo "Official field tag commit mismatch: $ACTUAL_FIELD_COMMIT" >&2
+  exit 7
+fi
 if [[ -f "$DOWNLOAD_DIR/rm2027-simulators.zip" ]] \
   && [[ -f "$DOWNLOAD_DIR/SHA256SUMS.txt" ]] \
   && grep 'rm2027-simulators.zip' "$DOWNLOAD_DIR/SHA256SUMS.txt" \
@@ -166,5 +181,6 @@ SENTRY_HARDWARE_DOCS_ROOT=${SENTRY_HARDWARE_DOCS_ROOT:-NOT_AVAILABLE}
 ENV
 chmod 600 "$ROOT/.env"
 
+"$ROOT/scripts/check_asset_root.py"
 echo "Remote assets restored to $ASSET_ROOT"
 echo "Run ./SETUP_ENVIRONMENT.sh to rebuild ROS 2."

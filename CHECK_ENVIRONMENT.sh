@@ -64,5 +64,8 @@ raise SystemExit(bool(missing))
 PY
 if [[ "$pre_bootstrap" == "0" ]]; then
   python3 "$ROOT/scripts/check_asset_root.py" || fail=1
+  python3 "$ROOT/scripts/check_dependency_layers.py" \
+    --output "$ROOT/runs/v016_overnight/DEPENDENCY_LAYER_CHECK.json" \
+    || fail=1
 fi
 exit "$fail"

@@ -9,9 +9,11 @@ echo "=== Highest-priority tasks"
 python3 - <<'PY'
 import json
 q=json.load(open('project_memory/TASK_QUEUE.json'))
-by_id={t['id']:t for t in q['tasks']}
+by_id={}
+for group in ('tasks','validation_tasks','remediation_tasks','v016_tasks'):
+    by_id.update({t['id']:t for t in q.get(group,[])})
 for task_id in q['priority_order'][:5]:
- t=by_id[task_id]
+ t=by_id.get(task_id,{'status':'UNKNOWN','title':'MISSING_TASK_DEFINITION'})
  print(task_id,t['status'],t['title'])
 PY
 echo "=== Next action"

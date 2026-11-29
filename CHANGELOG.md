@@ -1,5 +1,19 @@
 # Changelog
 
+## V016 Development Baseline - 2026-11-29
+
+- Restored R2 and created the isolated R3 remediation branch.
+- Audited BIT, PolarBear and WMJ reference repositories with pinned commits and
+  licenses; no third-party implementation was copied.
+- Added V016 architecture, module migration, interface and risk documents.
+- Added explicit NaN/time-gap safety faults.
+- Made asset validation fail closed and pinned auxiliary assets.
+- Unified dependency declarations and added layered environment checks.
+- Added mandatory human-review release gate.
+- Expanded runtime parameter snapshots to source defaults and unexpected keys.
+- Result remains `PARTIAL_COMPLETION`; coordinate review and historical ICP
+  ambiguity remain open.
+
 ## V015.4-R2 Independent Validation - 2026-11-29
 
 - Independently reviewed AUDIT-C01-C13 instead of inheriting R1 PASS text.

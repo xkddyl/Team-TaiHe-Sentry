@@ -1,5 +1,13 @@
 # V015.4 Blockers
 
+- V016 R3-01: physical `base_link -> SLAM planar frame` conversion remains
+  PENDING_HUMAN_REVIEW.
+- V016 R3-05: repeated-structure ICP ambiguity remains OPEN_NOT_VERIFIED.
+- V016: human review/release gate is BLOCKED by unsigned human-review rows.
+- V016: `ffmpeg` is missing from PATH; video codec/generation acceptance is
+  BLOCKED until the approved environment setup installs it.
+- V016: no second physical computer was available, so cross-device recovery and
+  a complete clean-machine package installation remain NOT_TESTED.
 - V015.4-R2: physical `base_link` is approximately local `-Y` up, but SLAM consumes
   base-frame points with a Z-up X-Y planar pose. `base_link -> SLAM` frame
   review is blocking C01/C04.

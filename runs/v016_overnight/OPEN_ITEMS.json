@@ -1,0 +1,49 @@
+{
+  "schema": "TAIHE-SENTRY-V016-OPEN-ITEMS-001",
+  "generated_at": "2026-11-29T15:39:23.905316+00:00",
+  "overall_status": "PARTIAL_COMPLETION",
+  "open_items": [
+    {
+      "id": "R3-01",
+      "status": "BLOCKED_PENDING_HUMAN_REVIEW",
+      "title": "坐标契约与机械轴",
+      "remaining": "Physical base_link to SLAM planar frame rotation is not approved."
+    },
+    {
+      "id": "R3-02",
+      "status": "PASS_WITH_LIMITS",
+      "title": "采集时间、epoch 与跨模块状态",
+      "remaining": "Actual acquisition-time synchronization is NOT_TESTED."
+    },
+    {
+      "id": "R3-03",
+      "status": "PASS_WITH_LIMITS",
+      "title": "停车证据、安全状态和故障处理",
+      "remaining": "Physical stop remains NOT_TESTED pending safety approval."
+    },
+    {
+      "id": "R3-04",
+      "status": "PASS_WITH_LIMITS",
+      "title": "地图保存、事务、完整性与资产保护",
+      "remaining": "Historical legacy map promotion waits for human approval."
+    },
+    {
+      "id": "R3-05",
+      "status": "OPEN_NOT_VERIFIED",
+      "title": "历史配准、退化及优化失败证据",
+      "remaining": "Repeated structures remain ambiguous under RMSE-only interpretation; no independent historical global-pose truth."
+    },
+    {
+      "id": "R3-07",
+      "status": "PASS_WITH_LIMITS",
+      "title": "图像、通信、依赖锁定与恢复",
+      "remaining": "ffmpeg is missing from PATH; clean-machine rebuild only static/CI verified this round."
+    },
+    {
+      "id": "R3-08",
+      "status": "PENDING_HUMAN_REVIEW",
+      "title": "人工评审、学生答辩与负责人签署",
+      "remaining": "AI cannot close this item."
+    }
+  ]
+}

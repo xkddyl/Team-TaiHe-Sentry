@@ -1,9 +1,10 @@
-# V015.4-R2 Engineering and Remote Recovery Rules
+# V016 Engineering and Remote Recovery Rules
 
-This project is on `fix/v015.4-r2-validation`, based on R1 commit `7c8c33a`
-and frozen `dev/v015.4@28111f4`. Preserve every earlier candidate tree, original robot
-CAD, RMUL2027 arena source, OpenCalib source, formal map and historical
-receipt. Never write through shared hard links into a frozen baseline.
+This project is on `fix/v015.4-r3-remediation`, based on R2 commit
+`6429423` and frozen `dev/v015.4@28111f4`. Preserve every earlier candidate
+tree, original robot CAD, RMUL2027 arena source, OpenCalib source, formal map
+and historical receipt. Never write through shared hard links into a frozen
+baseline.
 
 ## New agent entry sequence
 
@@ -16,6 +17,8 @@ receipt. Never write through shared hard links into a frozen baseline.
    For R2, also read `docs/audit/R2_INDEPENDENT_REVIEW.md`,
    `docs/audit/R2_VALIDATION_MATRIX.json`, and
    `reports/V015_4_R2_VALIDATION_REPORT.md`.
+   For V016, read every `docs/v016/` file and
+   `runs/v016_overnight/R3_CLOSURE_MATRIX.json`.
 2. Run `git status --short --branch`.
 3. Run `CHECK_ENVIRONMENT.sh` and `CHECK_PROJECT_STATE.sh`.
 4. Confirm local assets, release assets, and the task dependency graph.
@@ -62,6 +65,9 @@ receipt. Never write through shared hard links into a frozen baseline.
   and video container FPS.
 - Update project memory, task queue, and checkpoint at the end of every stage.
 - Follow `ENGINEERING_REPORT_POLICY.md`.
+- Run `CHECK_HUMAN_REVIEW_GATE.sh` before any release operation. Only
+  `--development` may be used for an intermediate checkpoint, and it never
+  makes the release gate pass.
 
 ## Remote and asset rules
 
@@ -75,7 +81,7 @@ receipt. Never write through shared hard links into a frozen baseline.
 
 ## Release classification
 
-V015.4-R2 is `VALIDATION_PARTIAL_COORDINATE_BLOCKED`. It is not a stable
-release. The physical `base_link` to SLAM planar-frame conversion remains
-blocked pending human review. Do not start V015.5 features or merge this branch
-to `main`.
+V016 is `PARTIAL_COMPLETION`. It is not a stable release or mentor-approved
+version. The physical `base_link` to SLAM planar-frame conversion remains
+blocked pending human review. Do not start V015.5, enable autonomy/RL, or merge
+this branch to `main`.

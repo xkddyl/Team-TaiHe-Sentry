@@ -1,0 +1,188 @@
+{
+  "schema": "TAIHE-SENTRY-V016-DEPENDENCY-LAYER-CHECK-001",
+  "generated_at": "2026-11-29T15:39:19.524419+00:00",
+  "status": "PASS_WITH_LIMITS",
+  "hard_failures": [],
+  "optional_missing": [
+    "optional.ffmpeg"
+  ],
+  "checks": {
+    "system": {
+      "git": {
+        "command": "git",
+        "found": true,
+        "path": "/usr/bin/git"
+      },
+      "gh": {
+        "command": "gh",
+        "found": true,
+        "path": "/usr/bin/gh"
+      },
+      "git-lfs": {
+        "command": "git-lfs",
+        "found": true,
+        "path": "/usr/bin/git-lfs"
+      },
+      "colcon": {
+        "command": "colcon",
+        "found": true,
+        "path": "/usr/bin/colcon"
+      },
+      "cmake": {
+        "command": "cmake",
+        "found": true,
+        "path": "/usr/bin/cmake"
+      },
+      "gcc": {
+        "command": "gcc",
+        "found": true,
+        "path": "/usr/bin/gcc"
+      },
+      "rsync": {
+        "command": "rsync",
+        "found": true,
+        "path": "/usr/bin/rsync"
+      },
+      "zstd": {
+        "command": "zstd",
+        "found": true,
+        "path": "/usr/bin/zstd"
+      },
+      "unzip": {
+        "command": "unzip",
+        "found": true,
+        "path": "/usr/bin/unzip"
+      },
+      "python": {
+        "expected": "3.12.3",
+        "actual": "3.12.3",
+        "matches": true
+      }
+    },
+    "python": {
+      "numpy": {
+        "expected": "1.26.4",
+        "actual": "1.26.4",
+        "matches": true
+      },
+      "scipy": {
+        "expected": "1.11.4",
+        "actual": "1.11.4",
+        "matches": true
+      },
+      "PyYAML": {
+        "expected": "6.0.1",
+        "actual": "6.0.1",
+        "matches": true
+      },
+      "opencv": {
+        "expected": "4.6.0",
+        "actual": "4.6.0",
+        "matches": true
+      },
+      "matplotlib": {
+        "expected": "3.6.3",
+        "actual": "3.6.3",
+        "matches": true
+      },
+      "psutil": {
+        "expected": "5.9.8",
+        "actual": "5.9.8",
+        "matches": true
+      },
+      "pytest": {
+        "expected": "7.4.4",
+        "actual": "7.4.4",
+        "matches": true
+      }
+    },
+    "ros": {
+      "rclpy": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "sensor_msgs": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "sensor_msgs_py": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "nav_msgs": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "geometry_msgs": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "visualization_msgs": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "rosgraph_msgs": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "std_msgs": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "std_srvs": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "tf2_ros": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "tf2_msgs": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "launch": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      },
+      "launch_ros": {
+        "found": true,
+        "prefix": "/opt/ros/jazzy",
+        "error": null
+      }
+    },
+    "workspace": {
+      "ros2_ws/src/sentry_slam/package.xml": {
+        "exists": true
+      },
+      "ros2_ws/src/sentry_fusion/package.xml": {
+        "exists": true
+      },
+      "isaac_sim": {
+        "root": "/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1",
+        "found": true,
+        "binary_found": true
+      }
+    },
+    "optional": {
+      "ffmpeg": {
+        "command": "ffmpeg",
+        "found": false,
+        "path": null
+      }
+    }
+  },
+  "lock": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/manifests/V016_DEPENDENCY_LOCK.json"
+}

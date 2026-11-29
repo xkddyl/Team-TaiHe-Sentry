@@ -78,7 +78,7 @@ destination.write_text(
 PY
 
 installed_config="$ROOT/ros2_ws/install/sentry_slam/share/sentry_slam/config/slam.yaml"
-python3 - "$ROOT/ros2_ws/src/sentry_slam/config/slam.yaml" \
+python3 - "$ROOT" "$ROOT/ros2_ws/src/sentry_slam/config/slam.yaml" \
   "$installed_config" "$tmpdir/runtime.yaml" \
   "$ROOT/manifests/ROS_PARAMETER_SNAPSHOT.json" <<'PY'
 import hashlib
@@ -89,7 +89,12 @@ from pathlib import Path
 
 import yaml
 
-configured_path, installed_path, runtime_path, output = map(Path, sys.argv[1:])
+root = Path(sys.argv[1])
+configured_path, installed_path, runtime_path, output = map(
+    Path, sys.argv[2:]
+)
+sys.path.insert(0, str(root / "scripts"))
+from audit_slam_parameters import source_defaults
 
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -98,15 +103,21 @@ configured = yaml.safe_load(configured_path.read_text(encoding="utf-8"))
 configured = configured["sentry_slam"]["ros__parameters"]
 runtime = yaml.safe_load(runtime_path.read_text(encoding="utf-8"))
 runtime = runtime.get("/sentry_slam", {}).get("ros__parameters", runtime.get("ros__parameters", {}))
+defaults = source_defaults()
 overrides = {
     "profile_enabled": False,
     "map_directory": "CAPTURE_OVERRIDE",
     "formal_map_directory": "CAPTURE_OVERRIDE",
 }
 rows = []
-for name, value in sorted(configured.items()):
+for name in sorted(set(defaults) | set(configured)):
     actual = runtime.get(name, "MISSING")
-    expected = overrides.get(name, value)
+    source_default = defaults.get(name, "MISSING")
+    configured_value = configured.get(name, "MISSING")
+    expected = overrides.get(
+        name,
+        configured_value if configured_value != "MISSING" else source_default,
+    )
     consistent = (
         actual != "MISSING"
         if expected == "CAPTURE_OVERRIDE"
@@ -114,19 +125,57 @@ for name, value in sorted(configured.items()):
     )
     rows.append({
         "parameter": name,
-        "config_value": value,
+        "source_default": source_default,
+        "config_value": configured_value,
+        "expected_runtime": expected,
         "runtime_value": actual,
+        "origin": (
+            "CAPTURE_OVERRIDE"
+            if name in overrides
+            else "YAML"
+            if name in configured
+            else "SOURCE_DEFAULT"
+        ),
         "consistent": consistent,
     })
+allowed_runtime_only = {
+    "start_type_description_service",
+    "qos_overrides",
+}
+missing_from_runtime = [
+    row["parameter"]
+    for row in rows
+    if row["runtime_value"] == "MISSING"
+]
+unexpected_runtime = sorted(
+    set(runtime) - set(defaults) - set(configured) - allowed_runtime_only
+)
+inconsistent = [
+    row["parameter"] for row in rows if not row["consistent"]
+]
 installed_sha = sha256(installed_path) if installed_path.is_file() else "MISSING"
 configured_sha = sha256(configured_path)
 payload = {
     "schema": "TAIHE-SENTRY-ROS-PARAMETER-SNAPSHOT-001",
     "generated_at": datetime.now(timezone.utc).isoformat(),
-    "status": "PASS" if all(row["consistent"] for row in rows) and installed_sha == configured_sha else "FAIL",
+    "status": (
+        "PASS"
+        if not inconsistent
+        and not missing_from_runtime
+        and not unexpected_runtime
+        and installed_sha == configured_sha
+        else "FAIL"
+    ),
     "configured_sha256": configured_sha,
     "installed_config_sha256": installed_sha,
     "runtime_dump": "manifests/ROS_PARAMETER_DUMP.yaml",
+    "source_default_count": len(defaults),
+    "configured_count": len(configured),
+    "runtime_parameter_count": len(runtime),
+    "allowed_runtime_only": sorted(allowed_runtime_only),
+    "missing_from_runtime": missing_from_runtime,
+    "unexpected_runtime": unexpected_runtime,
+    "inconsistent_parameters": inconsistent,
     "rows": rows,
 }
 output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

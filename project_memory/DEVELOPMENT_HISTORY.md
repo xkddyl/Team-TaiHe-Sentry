@@ -105,3 +105,18 @@ points through a Z-up X-Y planar pose without an explicit base->SLAM rotation.
 Historical acquisition evidence is also absent for all 152 formal keyframes.
 The resulting status is
 `V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED`, not a stable release.
+
+## V016 Development Baseline
+
+Restored the clean R2 remote checkpoint and created
+`fix/v015.4-r3-remediation`. No unsubmitted R3 work was found. Audited the
+BIT, PolarBear and WMJ reference repositories by exact commit/license and
+completed the original-vs-reference architecture map.
+
+Implemented R3/N22-N28 infrastructure: explicit nonfinite/time-gap safety
+faults, fail-closed asset manifests, pinned auxiliary assets, dependency layer
+checks and version locks, complete runtime parameter snapshots, a mandatory
+human-review release gate, and the V016 module/interface contract.
+
+The final classification is `PARTIAL_COMPLETION`. Coordinate review and
+historical registration ambiguity remain blocking.

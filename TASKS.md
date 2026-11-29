@@ -1,5 +1,18 @@
 # V015.4 Task Queue
 
+## V016 Development Baseline / R3 Remediation
+
+| ID | Priority | Status | Task | Evidence |
+|---|---|---|---|---|
+| R3-01 | P0 | BLOCKED_PENDING_HUMAN_REVIEW | 坐标契约与机械轴 | `runs/v016_overnight/R3_CLOSURE_MATRIX.json` |
+| R3-02 | P0 | PASS_WITH_LIMITS | 时间、epoch 与跨模块状态 | `ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py` |
+| R3-03 | P0 | PASS_WITH_LIMITS_OFFLINE_ONLY | 停车证据和安全故障处理 | `runs/v015_4_r2_validation/R2_ROS_FAULT_INJECTION.json` |
+| R3-04 | P0 | PASS_WITH_LIMITS | 地图事务与完整性 | `ros2_ws/src/sentry_slam/test/test_map_persistence.py` |
+| R3-05 | P0 | OPEN_NOT_VERIFIED | 配准退化与历史优化证据 | `tests/test_icp_repeated_structure.py` |
+| R3-06 | P1 | PASS_WITH_LIMITS | 评价口径与实验隔离 | `tools/run_provenance.py` |
+| R3-07 | P0 | PASS_WITH_LIMITS_FFMPEG_MISSING | 图像、依赖锁定和恢复 | `manifests/V016_DEPENDENCY_LOCK.json` |
+| R3-08 | P0 | PENDING_HUMAN_REVIEW | 人工评审和答辩 | `runs/v016_overnight/HUMAN_REVIEW_GATE_RELEASE.json` |
+
 ## V015.4-R2 Independent Validation
 
 | ID | Priority | Status | Task | Evidence |

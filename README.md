@@ -1,14 +1,14 @@
-# S-ROS-FUSION-01 V015.4-R2
+# S-ROS-FUSION-01 V016 Development Baseline
 
-Current validation branch: `fix/v015.4-r2-validation`, based on R1 commit
-`7c8c33a` and frozen `dev/v015.4@28111f4`.
+Current remediation/architecture branch: `fix/v015.4-r3-remediation`,
+based on R2 commit `6429423` and frozen `dev/v015.4@28111f4`.
 
-Current result: `V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED`.
+Current result: `PARTIAL_COMPLETION`, not mentor-accepted.
 
-R2 independently re-reviewed AUDIT-C01-C13, added actual ROS message tests,
-map fault injection, strict stop confirmation and deterministic baseline
-comparison. Physical `base_link` axis versus SLAM planar-frame conversion is
-still blocked, so C01/C04 are not closed. No new long-distance motion was run.
+R3 completed the reference-project study, V016 architecture baseline,
+asset/dependency locks, fail-closed recovery checks and human release gate.
+Physical `base_link` to SLAM frame conversion remains blocked. No new
+long-distance motion was run.
 
 Start here:
 
@@ -16,10 +16,14 @@ Start here:
 - `docs/audit/R2_VALIDATION_MATRIX.json`
 - `docs/audit/STUDENT_DEFENSE_QUESTIONS.md`
 - `docs/audit/HUMAN_REVIEW_REQUIRED.md`
-- `reports/V015_4_R2_VALIDATION_REPORT.md`
+- `docs/v016/01_ENGINEERING_BASELINE.md`
+- `docs/v016/05_ARCHITECTURE_DESIGN.md`
+- `reports/V016_OVERNIGHT_DEVELOPMENT_REPORT.md`
 - `project_memory/NEXT_ACTION.md`
 
-Do not merge this branch to `main` or describe it as a stable release.
+Do not merge this branch to `main`, create a stable release, or start
+long-distance motion without human review. `RELEASE_READINESS_GATE.sh` is
+expected to remain blocked until signatures exist.
 
 ## V015.3 base
 
