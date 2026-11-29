@@ -38,6 +38,7 @@ ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py: OK
 ros2_ws/src/sentry_slam/test/test_slam_geometry.py: OK
 runs/v016_r4/20261130T003726_CST/ARTIFACT_MANIFEST.json: OK
 runs/v016_r4/20261130T003726_CST/BUILD.log: OK
+runs/v016_r4/20261130T003726_CST/CI_FINAL_DOCS_PASS.json: OK
 runs/v016_r4/20261130T003726_CST/CI_RUN1_FAIL.json: OK
 runs/v016_r4/20261130T003726_CST/CI_RUN1_ROS_JOB.log: OK
 runs/v016_r4/20261130T003726_CST/CI_RUN2_FAIL.json: OK

@@ -4,15 +4,15 @@
   "branch": "fix/v016-r4-foundation-contract",
   "local_source_commit": "cb52b2b",
   "remote_source_commit": "cb52b2ba95a8ef38729314547c6b9c07a134e0dd",
-  "state": "SYNCED_SOURCE_CI_PASS_FINAL_EVIDENCE_PENDING",
+  "state": "SYNCED_CI_PASS",
   "cross_device_recovery": "NOT_TESTED",
-  "note": "Tested source/evidence commit is remotely reachable; the final documentation-only checkpoint is pending.",
+  "note": "Tested source/evidence and final R4 documentation commits are remotely reachable and CI-verified.",
   "remote_verified_checkpoint_commit": "cb52b2ba95a8ef38729314547c6b9c07a134e0dd",
   "remote_verify_result": "PASS",
   "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196",
   "ci_status": "PASS",
   "ci_scope": "LOCKED_PYTHON_ROS_BUILD_NODE_MESSAGES_AND_DDS",
-  "final_documentation_commit": null,
-  "final_documentation_ci_run_url": null,
-  "final_documentation_ci_status": "PENDING"
+  "final_documentation_commit": "b402dbacff50e56cbe1dc79198c296d12868ac4e",
+  "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287991906",
+  "final_documentation_ci_status": "PASS"
 }

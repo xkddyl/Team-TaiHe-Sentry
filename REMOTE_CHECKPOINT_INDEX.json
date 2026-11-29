@@ -16,8 +16,9 @@
   "ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196",
   "ci_status_at_checkpoint": "PASS",
   "ci_scope": "LOCKED_PYTHON_ROS_BUILD_NODE_MESSAGES_AND_DDS",
-  "final_documentation_ci_run_url": "PENDING_FINAL_DOCS_RUN",
-  "final_documentation_ci_status": "PENDING",
+  "final_documentation_commit": "b402dbacff50e56cbe1dc79198c296d12868ac4e",
+  "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287991906",
+  "final_documentation_ci_status": "PASS",
   "assets": {
     "source": "Git",
     "large_assets": "reuse v015.3-handoff.2 with SHA-256"

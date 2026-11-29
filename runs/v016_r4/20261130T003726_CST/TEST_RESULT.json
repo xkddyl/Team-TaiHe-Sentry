@@ -8,6 +8,11 @@
     "head_sha": "cb52b2ba95a8ef38729314547c6b9c07a134e0dd",
     "jobs": ["pure-logic", "ros-message-contract"]
   },
+  "final_documentation_ci": {
+    "status": "PASS",
+    "receipt": "runs/v016_r4/20261130T003726_CST/CI_FINAL_DOCS_PASS.json",
+    "head_sha": "b402dbacff50e56cbe1dc79198c296d12868ac4e"
+  },
   "status": "PASS",
   "local_pytest": {
     "tests": 87,
