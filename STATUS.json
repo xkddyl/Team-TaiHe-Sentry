@@ -127,7 +127,7 @@
     "architecture": "docs/v016/05_ARCHITECTURE_DESIGN.md",
     "r3_closure": "runs/v016_overnight/R3_CLOSURE_MATRIX.json",
     "report": "reports/V016_OVERNIGHT_DEVELOPMENT_REPORT.md",
-    "tests": 65,
+    "tests": 67,
     "release_gate": "BLOCKED_HUMAN_REVIEW_PENDING",
     "simulation": "NOT_TESTED",
     "cross_device_recovery": "NOT_TESTED"

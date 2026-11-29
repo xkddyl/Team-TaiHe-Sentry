@@ -22,7 +22,7 @@
   "core_audit_report": "docs/audit/V015_4_CODE_AUDIT.md",
   "remediation_report": "reports/V015_4_R1_REMEDIATION_REPORT.md",
   "unit_test_status": "LOCAL_PASS_WITH_ROS_MESSAGE_TESTS",
-  "unit_tests": 65,
+  "unit_tests": 67,
   "build_status": "PASS",
   "runtime_parameter_snapshot": "PASS_56_PARAMETERS",
   "isaac_simulation_status": "NOT_TESTED",

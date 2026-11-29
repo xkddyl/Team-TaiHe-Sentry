@@ -1,0 +1,24 @@
+{
+  "schema": "TAIHE-SENTRY-V016-GITHUB-CI-RUN1-FAIL-001",
+  "recorded_at": "2026-11-29T15:42:09.469469+00:00",
+  "run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46279783322",
+  "head_sha": "f5d16b4c3c6b6806cf7db4e6702c1f81caa5ad2b",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "pure-logic",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Pure logic tests"
+      ]
+    },
+    {
+      "name": "ros-message-contract",
+      "conclusion": "success",
+      "failed_steps": []
+    }
+  ],
+  "failure": "Pure logic job referenced tests/test_dependency_lock.py, but the test file was accidentally created outside the repository checkout.",
+  "remediation": "Moved the test into the repository and reran 67 tests locally."
+}

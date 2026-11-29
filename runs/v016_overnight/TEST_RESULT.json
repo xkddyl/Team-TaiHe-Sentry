@@ -1,10 +1,10 @@
 {
   "schema": "TAIHE-SENTRY-V016-TEST-RESULT-001",
-  "generated_at": "2026-11-29T15:39:07.441918+00:00",
+  "generated_at": "2026-11-29T15:42:22.396123+00:00",
   "status": "PASS",
-  "tests": 65,
+  "tests": 67,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "scope": "STATIC_CHECK + UNIT_TEST + ROS_MESSAGE_TEST + DDS smoke separately recorded; no Isaac simulation or hardware."
+  "scope": "STATIC_CHECK + UNIT_TEST + ROS_MESSAGE_TEST; DDS_TEST separate; no Isaac simulation or hardware."
 }

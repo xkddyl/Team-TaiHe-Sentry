@@ -53,6 +53,7 @@ runs/v016_overnight/ENVIRONMENT_SNAPSHOT.json: OK
 runs/v016_overnight/FAILURES.json: OK
 runs/v016_overnight/FINAL_RESOURCE_STATE.json: OK
 runs/v016_overnight/FORMAL_MAP_HASH_CHECK.txt: OK
+runs/v016_overnight/GITHUB_CI_RUN1_FAIL.json: OK
 runs/v016_overnight/HUMAN_REVIEW_GATE_DEVELOPMENT.json: OK
 runs/v016_overnight/HUMAN_REVIEW_GATE_RELEASE.json: OK
 runs/v016_overnight/LARGE_FILE_AUDIT.json: OK
@@ -74,6 +75,7 @@ scripts/check_dependency_layers.py: OK
 scripts/check_human_review_gate.py: OK
 scripts/fetch_remote_assets.sh: OK
 tests/test_asset_validation.py: OK
+tests/test_dependency_lock.py: OK
 tests/test_human_review_gate.py: OK
 tests/test_icp_repeated_structure.py: OK
 tests/test_safety_state_machine.py: OK

@@ -127,7 +127,7 @@
   },
   "v016_development": {
     "overall_status": "PARTIAL_COMPLETION",
-    "tests": 65,
+    "tests": 67,
     "test_scope": "STATIC_CHECK + UNIT_TEST + ROS_MESSAGE_TEST",
     "simulation_test": "NOT_TESTED",
     "hardware_test": "NOT_TESTED",

@@ -11,7 +11,7 @@
 
 - 资产 manifest 和通知失效阻断恢复。
 - robot/field/project reference 版本固定。
-- 依赖锁、ROS package 依赖和 65 项本地测试。
+- 依赖锁、ROS package 依赖和 67 项本地测试。
 - 运行参数 55 source defaults、56 YAML、57 runtime 全覆盖。
 - 地图保存/加载、损坏、原子交换和进程中断。
 - 停止安全状态机和离线 ROS 消息故障注入。

@@ -97,7 +97,7 @@ N22–N28 的逐项证据在
 
 ## 5. 实际测试
 
-本地测试：65 passed，0 failed/error/skipped。
+本地测试：67 passed，0 failed/error/skipped。
 
 覆盖：
 
