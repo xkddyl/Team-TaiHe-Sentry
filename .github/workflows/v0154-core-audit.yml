@@ -93,7 +93,8 @@ jobs:
         run: |
           apt-get update
           apt-get install -y \
-            python3-numpy python3-pytest python3-scipy python3-yaml
+            python3-numpy python3-opencv python3-pytest \
+            python3-scipy python3-yaml
       - name: Build workspace and run ROS integration tests
         shell: bash
         run: |
