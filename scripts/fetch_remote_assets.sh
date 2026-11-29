@@ -12,19 +12,12 @@ ROBOT_ASSET_REPO="xkddyl/sentry-simulation-assets"
 ROBOT_ASSET_COMMIT="${SENTRY_ROBOT_ASSET_COMMIT:-ea9258e321f6162dd3c1d7a5d9f48877c4742ec5}"
 DOWNLOAD_DIR="${SENTRY_RELEASE_CACHE:-$ROOT/manifests/release_downloads}"
 
-mkdir -p "$ASSET_ROOT" "$DOWNLOAD_DIR"
+mkdir -p "$(dirname "$ASSET_ROOT")" "$DOWNLOAD_DIR"
+STAGING_ROOT="$(mktemp -d "${ASSET_ROOT}.staging.XXXXXXXX")"
+ASSET_CHECK_RESULT="$(dirname "$ASSET_ROOT")/.$(basename "$ASSET_ROOT")-check-$$.json"
+PROMOTION_RESULT="$(dirname "$ASSET_ROOT")/.$(basename "$ASSET_ROOT")-promotion-$$.json"
 ASSET_LINK="$ROOT/assets/external"
 mkdir -p "$ROOT/assets"
-if [[ "$ASSET_ROOT" != "$ASSET_LINK" ]]; then
-  if [[ -L "$ASSET_LINK" ]]; then
-    ln -sfn "$ASSET_ROOT" "$ASSET_LINK"
-  elif [[ -e "$ASSET_LINK" ]]; then
-    echo "Refusing to replace non-symlink $ASSET_LINK" >&2
-    exit 3
-  else
-    ln -s "$ASSET_ROOT" "$ASSET_LINK"
-  fi
-fi
 
 retry() {
   local attempt
@@ -71,14 +64,14 @@ tar --zstd -xf \
 tar --zstd -xf \
   "$DOWNLOAD_DIR/SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst" \
   -C "$OPENCALIB_TMP" --strip-components=1
-rsync -a "$ROBOT_TMP/upstream/" "$ASSET_ROOT/upstream/"
+rsync -a "$ROBOT_TMP/upstream/" "$STAGING_ROOT/upstream/"
 cp -a "$ROBOT_TMP/RUNTIME_REFERENCE_AUDIT.json" \
-  "$ASSET_ROOT/upstream/RUNTIME_REFERENCE_AUDIT.json"
-rsync -a "$OPENCALIB_TMP/opencalib/" "$ASSET_ROOT/opencalib/"
+  "$STAGING_ROOT/upstream/RUNTIME_REFERENCE_AUDIT.json"
+rsync -a "$OPENCALIB_TMP/opencalib/" "$STAGING_ROOT/opencalib/"
 cp -a "$OPENCALIB_TMP/LICENSE-Apache-2.0" \
-  "$ASSET_ROOT/opencalib/LICENSE-Apache-2.0"
+  "$STAGING_ROOT/opencalib/LICENSE-Apache-2.0"
 
-ROBOT_SOURCE="$ASSET_ROOT/upstream_sources/sentry-simulation-assets"
+ROBOT_SOURCE="$STAGING_ROOT/upstream_sources/sentry-simulation-assets"
 if [[ ! -d "$ROBOT_SOURCE/.git" ]]; then
   git lfs install --local
   retry env GIT_LFS_SKIP_SMUDGE=1 git clone \
@@ -93,13 +86,13 @@ retry git -C "$ROBOT_SOURCE" fetch origin "$ROBOT_ASSET_COMMIT"
 git -C "$ROBOT_SOURCE" checkout --detach "$ROBOT_ASSET_COMMIT"
 retry git -C "$ROBOT_SOURCE" lfs pull
 git -C "$ROBOT_SOURCE" lfs fsck
-mkdir -p "$ASSET_ROOT/robot"
+mkdir -p "$STAGING_ROOT/robot"
 ln -sfn \
   "$ROBOT_SOURCE/models/original/Sentry/Sentry/urdf/Sentry_fixed_2" \
-  "$ASSET_ROOT/robot/Sentry_fixed_2"
+  "$STAGING_ROOT/robot/Sentry_fixed_2"
 ln -sfn \
   "$ROBOT_SOURCE/docs/historical/mid360" \
-  "$ASSET_ROOT/robot/mid360_specialist_20261106"
+  "$STAGING_ROOT/robot/mid360_specialist_20261106"
 
 ACTUAL_FIELD_COMMIT="$(
   git ls-remote "https://github.com/$FIELD_REPO.git" \
@@ -130,29 +123,47 @@ FIELD_TMP="${FIELD_TMP}_$$"
 mkdir -p "$FIELD_TMP"
 unzip -q "$DOWNLOAD_DIR/rm2027-simulators.zip" \
   'rmul2027-3v3/*' -d "$FIELD_TMP"
-mkdir -p "$ASSET_ROOT/field/raw/simulators" \
-  "$ASSET_ROOT/field/scenes"
-if [[ -e "$ASSET_ROOT/field/raw/simulators/rmul2027-3v3" ]]; then
-  echo "Using existing verified field asset: $ASSET_ROOT/field/raw/simulators/rmul2027-3v3"
-else
-  cp -a "$FIELD_TMP/rmul2027-3v3" \
-    "$ASSET_ROOT/field/raw/simulators/rmul2027-3v3"
-fi
+mkdir -p "$STAGING_ROOT/field/raw/simulators" \
+  "$STAGING_ROOT/field/scenes"
+cp -a "$FIELD_TMP/rmul2027-3v3" \
+  "$STAGING_ROOT/field/raw/simulators/rmul2027-3v3"
 cp -a "$ROOT/assets/field/rmul2027_arena.usda" \
-  "$ASSET_ROOT/field/scenes/rmul2027_arena.usda"
+  "$STAGING_ROOT/field/scenes/rmul2027_arena.usda"
 # The official arena layer resolves its model as scenes/raw/... relative to
 # its own layer. Provide that layout without duplicating the 200 MB asset.
-ln -sfn ../raw "$ASSET_ROOT/field/scenes/raw"
+ln -sfn ../raw "$STAGING_ROOT/field/scenes/raw"
 
 ACCEPTANCE_TMP="$DOWNLOAD_DIR/acceptance_extract_$$"
 mkdir -p "$ACCEPTANCE_TMP"
 tar --zstd -xf \
   "$DOWNLOAD_DIR/SENTRY_V015_3_ACCEPTANCE.tar.zst" \
   -C "$ACCEPTANCE_TMP" --strip-components=1
+
+"$ROOT/scripts/check_asset_root.py" \
+  --asset-root "$STAGING_ROOT" \
+  --output "$ASSET_CHECK_RESULT"
+
+python3 "$ROOT/scripts/promote_asset_staging.py" \
+  --staging "$STAGING_ROOT" \
+  --target "$ASSET_ROOT" \
+  --output "$PROMOTION_RESULT"
+
+if [[ "$ASSET_ROOT" != "$ASSET_LINK" ]]; then
+  if [[ -L "$ASSET_LINK" ]]; then
+    ln -sfn "$ASSET_ROOT" "$ASSET_LINK"
+  elif [[ -e "$ASSET_LINK" ]]; then
+    echo "Refusing to replace non-symlink $ASSET_LINK" >&2
+    exit 3
+  else
+    ln -s "$ASSET_ROOT" "$ASSET_LINK"
+  fi
+fi
+
 for directory in maps calibration reports videos runs/final; do
   if [[ -d "$ACCEPTANCE_TMP/$directory" ]]; then
     mkdir -p "$ROOT/$directory"
-    rsync -a "$ACCEPTANCE_TMP/$directory/" "$ROOT/$directory/"
+    rsync -a --ignore-existing \
+      "$ACCEPTANCE_TMP/$directory/" "$ROOT/$directory/"
   fi
 done
 
@@ -181,6 +192,7 @@ SENTRY_HARDWARE_DOCS_ROOT=${SENTRY_HARDWARE_DOCS_ROOT:-NOT_AVAILABLE}
 ENV
 chmod 600 "$ROOT/.env"
 
-"$ROOT/scripts/check_asset_root.py"
+"$ROOT/scripts/check_asset_root.py" \
+  --output "$ROOT/manifests/ASSET_ROOT_CHECK.json"
 echo "Remote assets restored to $ASSET_ROOT"
 echo "Run ./SETUP_ENVIRONMENT.sh to rebuild ROS 2."

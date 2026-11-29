@@ -1,0 +1,17 @@
+{
+  "schema": "TAIHE-SENTRY-V016-ASSET-MANIFEST-POLICY-001",
+  "manifest_sha256": "8165e35ddd1644136a29410546377db08949270d66ad489b5ff048f92e538ad0",
+  "required_keys": [
+    "robot_base_usd",
+    "robot_payload",
+    "upstream_v013",
+    "upstream_v014",
+    "upstream_v015",
+    "official_field_model",
+    "official_field_scene",
+    "official_field_scene_raw_resolution",
+    "opencalib_four_hole",
+    "opencalib_five_hole"
+  ],
+  "note": "Changes to either the required key set or asset manifest require a reviewed policy update."
+}
