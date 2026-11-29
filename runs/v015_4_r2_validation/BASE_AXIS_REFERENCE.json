@@ -1,0 +1,17 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-BASE-AXIS-REFERENCE-001",
+  "source_historical_receipt": "runs/v014_1_speed/RESULT.json",
+  "source_sha256": "3c2d8f96b89ff97d414033e80e0986633af1000ec82b4a7df426f3ccf70b90b2",
+  "orientation_xyzw_as_recorded": [
+    0.0009222328662872314,
+    0.709159255027771,
+    -0.7050467729568481,
+    -0.0012169883120805025
+  ],
+  "chassis_up_world": [
+    0.00040804736536413297,
+    -0.005816526710368142,
+    0.9999830006126978
+  ],
+  "note": "Compact committed reference copied from the historical speed receipt for CI-independent coordinate auditing."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-R2-GITHUB-CI-RUN1-FAIL-001",
+  "recorded_at": "2026-11-29T09:21:05.869516+00:00",
+  "run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46246841705",
+  "head_sha": "22d9fac4b6f4a2adfaa716fa86ef514a824a1a49",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "pure-logic",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Pure logic tests"
+      ]
+    },
+    {
+      "name": "ros-message-contract",
+      "conclusion": "failure",
+      "failed_steps": [
+        "ROS message-level smoke"
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "job": "pure-logic",
+      "reason": "coordinate audit depended on an ignored historical run receipt absent from clean clone"
+    },
+    {
+      "job": "ros-message-contract",
+      "reason": "ROS container did not source /opt/ros/jazzy/setup.bash before importing geometry_msgs"
+    }
+  ],
+  "remediation": "Committed a compact base-axis reference receipt and sourced ROS setup in CI."
+}

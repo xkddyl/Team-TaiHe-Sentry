@@ -1,7 +1,8 @@
 {
   "schema": "TAIHE-SENTRY-V0154-R2-COORDINATE-CONTRACT-001",
-  "generated_at": "2026-11-29T09:13:19.978715+00:00",
+  "generated_at": "2026-11-29T09:21:09.722258+00:00",
   "truth_sample_source": "runs/v014_1_speed/RESULT.json",
+  "truth_sample_source_sha256": "3c2d8f96b89ff97d414033e80e0986633af1000ec82b4a7df426f3ccf70b90b2",
   "truth_orientation_xyzw_as_recorded": [
     0.0009222328662872314,
     0.709159255027771,

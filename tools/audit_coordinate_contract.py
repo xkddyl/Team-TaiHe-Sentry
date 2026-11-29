@@ -23,10 +23,12 @@ def rotate_vector(quaternion_xyzw, vector):
 
 
 def audit():
-    speed = json.loads(
-        (ROOT / "runs/v014_1_speed/RESULT.json").read_text(encoding="utf-8")
+    reference = json.loads(
+        (
+            ROOT / "runs/v015_4_r2_validation/BASE_AXIS_REFERENCE.json"
+        ).read_text(encoding="utf-8")
     )
-    quaternion = speed["stages"][0]["samples"][0]["orientation_wxyz"]
+    quaternion = reference["orientation_xyzw_as_recorded"]
     minus_y_world = rotate_vector(quaternion, [0.0, -1.0, 0.0])
     plus_y_world = rotate_vector(quaternion, [0.0, 1.0, 0.0])
 
@@ -67,7 +69,8 @@ def audit():
     return {
         "schema": "TAIHE-SENTRY-V0154-R2-COORDINATE-CONTRACT-001",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "truth_sample_source": "runs/v014_1_speed/RESULT.json",
+        "truth_sample_source": reference["source_historical_receipt"],
+        "truth_sample_source_sha256": reference["source_sha256"],
         "truth_orientation_xyzw_as_recorded": quaternion,
         "base_minus_y_in_world": minus_y_world.tolist(),
         "base_plus_y_in_world": plus_y_world.tolist(),
