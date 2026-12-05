@@ -1,0 +1,420 @@
+..F..F..................................................EEEEEEEE........ [ 80%]
+..................                                                       [100%]
+==================================== ERRORS ====================================
+__ ERROR at setup of test_preprocess_ros_message_applies_explicit_ground_axis __
+
+    @pytest.fixture
+    def preprocess_node():
+>       rclpy.init()
+
+ros2_ws/src/sentry_slam/test/test_preprocess_ros_messages.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x72659f4c9d90>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None) -> None:
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+                raise RuntimeError('Context.init() must only be called once')
+    
+            self.__context = _rclpy.Context(
+                args if args is not None else sys.argv,
+                domain_id if domain_id is not None else _rclpy.RCL_DEFAULT_DOMAIN_ID)
+            if initialize_logging and not self._logging_initialized:
+                with g_logging_configure_lock:
+                    g_logging_ref_count += 1
+                    if g_logging_ref_count == 1:
+>                       _rclpy.rclpy_logging_configure(self.__context)
+E                       RuntimeError: Failed opening file /home/xkddyl/.ros/log/python3_22_1796491667699.log for writing: Read-only file system
+
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py:106: RuntimeError
+_____ ERROR at setup of test_odom_message_duplicate_and_backward_semantics _____
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_odom_message_duplicate_an0')
+
+    @pytest.fixture
+    def slam_node(tmp_path):
+>       rclpy.init()
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x72659f4c9d90>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None) -> None:
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py:97: RuntimeError
+____________ ERROR at setup of test_imu_backward_resets_yaw_history ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_imu_backward_resets_yaw_h0')
+
+    @pytest.fixture
+    def slam_node(tmp_path):
+>       rclpy.init()
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x72659f4c9d90>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None) -> None:
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py:97: RuntimeError
+__ ERROR at setup of test_imu_yaw_offset_uses_interpolated_odom_at_imu_stamp ___
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_imu_yaw_offset_uses_inter0')
+
+    @pytest.fixture
+    def slam_node(tmp_path):
+>       rclpy.init()
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x72659f4c9d90>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None) -> None:
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py:97: RuntimeError
+_ ERROR at setup of test_static_tf_message_resolves_measurement_time_lidar_origin _
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_static_tf_message_resolve0')
+
+    @pytest.fixture
+    def slam_node(tmp_path):
+>       rclpy.init()
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x72659f4c9d90>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None) -> None:
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py:97: RuntimeError
+_________ ERROR at setup of test_load_service_rejects_invalid_manifest _________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_load_service_rejects_inva0')
+
+    @pytest.fixture
+    def slam_node(tmp_path):
+>       rclpy.init()
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x72659f4c9d90>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None) -> None:
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py:97: RuntimeError
+________ ERROR at setup of test_save_service_refuses_formal_map_target _________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_save_service_refuses_form0')
+
+    @pytest.fixture
+    def slam_node(tmp_path):
+>       rclpy.init()
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x72659f4c9d90>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None) -> None:
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py:97: RuntimeError
+________ ERROR at setup of test_candidate_map_save_and_load_round_trip _________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_candidate_map_save_and_lo0')
+
+    @pytest.fixture
+    def slam_node(tmp_path):
+>       rclpy.init()
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py:88: in init
+    context.init(args, domain_id=domain_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <rclpy.context.Context object at 0x72659f4c9d90>, args = None
+
+    def init(self,
+             args: Optional[List[str]] = None,
+             *,
+             initialize_logging: bool = True,
+             domain_id: Optional[int] = None) -> None:
+        """
+        Initialize ROS communications for a given context.
+    
+        :param args: List of command line arguments.
+        """
+        # imported locally to avoid loading extensions on module import
+        from rclpy.impl.implementation_singleton import rclpy_implementation as _rclpy
+    
+        global g_logging_ref_count
+        with self._lock:
+            if domain_id is not None and domain_id < 0:
+                raise RuntimeError(
+                    'Domain id ({}) should not be lower than zero.'
+                    .format(domain_id))
+    
+            if self.__context is not None:
+>               raise RuntimeError('Context.init() must only be called once')
+E               RuntimeError: Context.init() must only be called once
+
+/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py:97: RuntimeError
+=================================== FAILURES ===================================
+_______________ test_failed_exchange_is_not_retried_as_rollback ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_failed_exchange_is_not_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72659f4caed0>
+
+    def test_failed_exchange_is_not_retried_as_rollback(tmp_path, monkeypatch):
+        import scripts.promote_asset_staging as module
+    
+        target = tmp_path / 'external'
+        staging = tmp_path / 'staging'
+        target.mkdir()
+        staging.mkdir()
+        (target / 'version').write_text('old')
+        (staging / 'version').write_text('new')
+        real_exchange = module.exchange_directories
+        calls = []
+    
+        def fail_once(left, right):
+            calls.append((left, right))
+            if len(calls) == 1:
+                raise OSError('transient exchange failure')
+            real_exchange(left, right)
+    
+        monkeypatch.setattr(module, 'exchange_directories', fail_once)
+        with pytest.raises(OSError, match='transient'):
+            promote(staging, target, exchange=fail_once)
+>       assert (target / 'version').read_text() == 'old'
+E       AssertionError: assert 'new' == 'old'
+E         - old
+E         + new
+
+tests/test_asset_promotion.py:60: AssertionError
+____________ test_restored_robot_links_survive_asset_root_promotion ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0')
+
+    def test_restored_robot_links_survive_asset_root_promotion(tmp_path):
+        import os
+        import subprocess
+        from scripts.promote_asset_staging import promote
+    
+        staging = tmp_path / 'external.staging'
+        source = staging / 'upstream_sources/sentry-simulation-assets'
+        model = source / 'models/original/Sentry/Sentry/urdf/Sentry_fixed_2'
+        docs = source / 'docs/historical/mid360'
+        model.mkdir(parents=True)
+        docs.mkdir(parents=True)
+        (model / 'model.usda').write_text('robot generation')
+        (docs / 'source.txt').write_text('reviewed source')
+        script = (ROOT / 'scripts/fetch_remote_assets.sh').read_text()
+        start = script.index('mkdir -p "$STAGING_ROOT/robot"')
+        end = script.index('ACTUAL_FIELD_COMMIT=', start)
+        subprocess.run(['bash', '-eu', '-c', script[start:end]], check=True,
+                       env={**os.environ, 'STAGING_ROOT': str(staging),
+                            'ROBOT_SOURCE': str(source)})
+        target = tmp_path / 'external'
+        promote(staging, target)
+        for relative, expected in [('robot/Sentry_fixed_2/model.usda', 'robot generation'),
+                                   ('robot/mid360_specialist_20261106/source.txt', 'reviewed source')]:
+            asset = target / relative
+>           assert asset.resolve().is_relative_to(target)
+E           AssertionError: assert False
+E            +  where False = <bound method PurePath.is_relative_to of PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0/external.staging/upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2/model.usda')>(PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0/external'))
+E            +    where <bound method PurePath.is_relative_to of PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0/external.staging/upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2/model.usda')> = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0/external.staging/upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2/model.usda').is_relative_to
+E            +      where PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0/external.staging/upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2/model.usda') = <bound method Path.resolve of PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0/external/robot/Sentry_fixed_2/model.usda')>()
+E            +        where <bound method Path.resolve of PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0/external/robot/Sentry_fixed_2/model.usda')> = PosixPath('/tmp/pytest-of-xkddyl/pytest-5/test_restored_robot_links_surv0/external/robot/Sentry_fixed_2/model.usda').resolve
+
+tests/test_asset_restore_staging.py:46: AssertionError
+- generated xml file: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/baseline_tests.xml -
+=========================== short test summary info ============================
+FAILED tests/test_asset_promotion.py::test_failed_exchange_is_not_retried_as_rollback
+FAILED tests/test_asset_restore_staging.py::test_restored_robot_links_survive_asset_root_promotion
+ERROR ros2_ws/src/sentry_slam/test/test_preprocess_ros_messages.py::test_preprocess_ros_message_applies_explicit_ground_axis
+ERROR ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_odom_message_duplicate_and_backward_semantics
+ERROR ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_imu_backward_resets_yaw_history
+ERROR ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_imu_yaw_offset_uses_interpolated_odom_at_imu_stamp
+ERROR ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_static_tf_message_resolves_measurement_time_lidar_origin
+ERROR ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_load_service_rejects_invalid_manifest
+ERROR ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_save_service_refuses_formal_map_target
+ERROR ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_candidate_map_save_and_load_round_trip
+2 failed, 80 passed, 8 errors in 4.75s

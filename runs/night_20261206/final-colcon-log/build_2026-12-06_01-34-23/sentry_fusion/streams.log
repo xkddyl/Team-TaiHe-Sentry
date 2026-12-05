@@ -1,0 +1,47 @@
+[0.846s] Invoking command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_fusion': AMENT_PREFIX_PATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam:${AMENT_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/final-build/sentry_fusion build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/install.log --install-scripts $base/lib/sentry_fusion --single-version-externally-managed install_data
+[1.047s] running egg_info
+[1.047s] creating ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info
+[1.065s] writing ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/PKG-INFO
+[1.065s] writing dependency_links to ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/dependency_links.txt
+[1.065s] writing entry points to ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/entry_points.txt
+[1.065s] writing requirements to ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/requires.txt
+[1.065s] writing top-level names to ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/top_level.txt
+[1.065s] writing manifest file '../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/SOURCES.txt'
+[1.094s] reading manifest file '../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/SOURCES.txt'
+[1.095s] writing manifest file '../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/SOURCES.txt'
+[1.095s] running build
+[1.095s] running build_py
+[1.095s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build
+[1.095s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib
+[1.095s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion
+[1.095s] copying sentry_fusion/__init__.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion
+[1.095s] copying sentry_fusion/sync_monitor.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion
+[1.096s] copying sentry_fusion/fusion_node.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion
+[1.096s] copying sentry_fusion/tf_timestamp_bridge.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion
+[1.096s] running install
+[1.101s] running install_lib
+[1.117s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion
+[1.117s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion/__init__.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion
+[1.117s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion/sync_monitor.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion
+[1.117s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion/fusion_node.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion
+[1.117s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion/tf_timestamp_bridge.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion
+[1.117s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__init__.py to __init__.cpython-312.pyc
+[1.117s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/sync_monitor.py to sync_monitor.cpython-312.pyc
+[1.118s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/fusion_node.py to fusion_node.cpython-312.pyc
+[1.130s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/tf_timestamp_bridge.py to tf_timestamp_bridge.cpython-312.pyc
+[1.132s] running install_data
+[1.132s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/ament_index
+[1.132s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/ament_index/resource_index
+[1.132s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/ament_index/resource_index/packages
+[1.132s] copying resource/sentry_fusion -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/ament_index/resource_index/packages
+[1.132s] copying package.xml -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion
+[1.132s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/launch
+[1.132s] copying launch/v013_fusion.launch.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/launch
+[1.132s] running install_egg_info
+[1.153s] Copying ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion-0.1.0-py3.12.egg-info
+[1.153s] running install_scripts
+[1.254s] Installing fusion_node script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/sentry_fusion
+[1.254s] Installing sync_monitor script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/sentry_fusion
+[1.254s] Installing tf_timestamp_bridge script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/sentry_fusion
+[1.254s] writing list of installed files to '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/install.log'
+[1.278s] Invoked command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_fusion' returned '0': AMENT_PREFIX_PATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam:${AMENT_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/final-build/sentry_fusion build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/install.log --install-scripts $base/lib/sentry_fusion --single-version-externally-managed install_data

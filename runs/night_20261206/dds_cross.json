@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\" ROS_DOMAIN_ID=173 RMW_IMPLEMENTATION=rmw_fastrtps_cpp && python3 tools/ros_cross_process_dds_test.py --run-dir runs/night_20261206/dds --timeout 5",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "e2597d7c3e300137267b28c2f182d85ebce732af",
+  "started_at": "2026-12-05T17:29:39.472947+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/install/setup.bash && export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\" && PYTHONDONTWRITEBYTECODE=1 timeout 60 python3 -m pytest -q -x -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "e2597d7c3e300137267b28c2f182d85ebce732af",
+  "started_at": "2026-12-05T17:28:41.004038+00:00",
+  "exit_code": 0
+}

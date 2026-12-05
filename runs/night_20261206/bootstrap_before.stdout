@@ -1,0 +1,36 @@
+PASS isaacsim: /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim
+PASS ROS 2 Jazzy
+PASS runtime configuration
+PASS Python dependencies
+Asset download not requested.
+Set SENTRY_ASSET_ROOT and run with --download-assets on a new computer.
+repository=https://github.com/xkddyl/Team-TaiHe-Sentry.git
+branch=fix/v016-night-reliability-20261206
+commit=e2597d7c3e300137267b28c2f182d85ebce732af
+## fix/v016-night-reliability-20261206
+ M ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py
+ M ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py
+ M ros2_ws/src/sentry_fusion/test/test_ros_image_messages.py
+ M ros2_ws/src/sentry_slam/test/test_map_persistence.py
+ M scripts/fetch_remote_assets.sh
+ M scripts/promote_asset_staging.py
+ M tests/test_asset_promotion.py
+ M tests/test_asset_restore_staging.py
+ M tests/test_motion_stop_guard.py
+ M tools/motion_stop_guard.py
+PASS project_memory/PROJECT_CONTEXT.md
+PASS project_memory/CURRENT_STATE.json
+PASS project_memory/DEVELOPMENT_HISTORY.md
+PASS project_memory/DECISION_LOG.md
+PASS project_memory/KNOWN_ISSUES.md
+PASS project_memory/TASK_QUEUE.json
+PASS project_memory/NEXT_ACTION.md
+PASS project_memory/CHECKPOINT.json
+PASS project_memory/ACCEPTANCE_CRITERIA.json
+PASS project_memory/RECOVERY_GUIDE.md
+MISSING maps/rmul2027_3v3_v015_3/keyframes/keyframes.json
+MISSING maps/rmul2027_3v3_v015_3/pose_graph.json
+project_state=V016_R4_PARTIAL_COMPLETION
+checkpoint_task=R4-01
+next_task=R3-01
+PASS Python runtime imports

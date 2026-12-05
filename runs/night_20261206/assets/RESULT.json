@@ -1,0 +1,56 @@
+{
+  "source_sha": "f46cdcede9f5f9e68a4f17d9bdf9b775fbb24b5a",
+  "python": "3.12.3",
+  "worktree_modified": true,
+  "files_sha256": {
+    "scripts/fetch_remote_assets.sh": "8828e5a91b8874f107e32b257a125b2ed631542a3192d04ea86b60509162c53f",
+    "scripts/promote_asset_staging.py": "09638f42c4792d670488216a5d86ca12126a25680bfa2eedae2bd450308f8f52",
+    "scripts/capture_environment_snapshot.py": "ec28dca8d3c72481446a418e3900bea334df10627d8819c2b7b8d20571aa58ff",
+    "CHECK_ENVIRONMENT.sh": "f4497309943f98f0d81a56988a0515e55c64b0ef67da3b81018243bfe40ff9c4",
+    "BOOTSTRAP.sh": "3530acaf2e693ad7c005457a54e4190650536d09de4274c4ff8f904ef65b73ef",
+    "tests/test_asset_restore_staging.py": "99eaa3676a9f14aec581f4f7bd463f2a6d5ad76e973cccc4b64f1f8d4081dccf",
+    "tests/test_asset_promotion.py": "443fec22bbeefa956e6d01ab7446783448e411bac1306f8ae34e402060bb687d",
+    "tests/test_dependency_lock.py": "6934ed9127847e51cd30421c8cf7f852a027ced40ab90f77add258ed0c199ddc"
+  },
+  "results": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_asset_restore_staging.py tests/test_asset_promotion.py",
+      "log": "pre_fix.txt",
+      "exit_code": 1,
+      "actual": "2 failed, 4 passed",
+      "expected": "reproduce root relocation and failed exchange bugs"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_asset_promotion.py",
+      "log": "identical_roots_pre_fix.txt",
+      "exit_code": 1,
+      "actual": "1 failed, 4 passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_dependency_lock.py",
+      "log": "discovery_pre_fix.txt",
+      "exit_code": 1,
+      "actual": "2 failed, 4 passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_asset_validation.py tests/test_asset_restore_staging.py tests/test_asset_promotion.py tests/test_dependency_lock.py",
+      "log": "post_fix_final.txt",
+      "exit_code": 0,
+      "actual": "19 passed",
+      "status": "UNIT_VERIFIED"
+    },
+    {
+      "command": "bash CHECK_ENVIRONMENT.sh --pre-bootstrap",
+      "log": "environment_post_fix.txt",
+      "exit_code": 0,
+      "status": "STATIC_VERIFIED"
+    },
+    {
+      "command": "python3 scripts/check_asset_root.py --output runs/night_20261206/assets/recovered_root_check.json",
+      "log": "recovered_root_check.stdout",
+      "exit_code": 0,
+      "actual": "10 manifest entries PASS; full stage NOT_TESTED"
+    }
+  ],
+  "remaining": "Transitive text references escape asset root in four locations. Cached releases fail checksum; pinned robot commit unavailable locally. No full stage or remote recovery acceptance."
+}

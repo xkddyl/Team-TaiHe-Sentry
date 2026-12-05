@@ -1,0 +1,41 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+____________ test_environment_check_accepts_standard_isaac_launcher ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-11/test_environment_check_accepts0')
+
+    def test_environment_check_accepts_standard_isaac_launcher(tmp_path):
+        import os
+        import subprocess
+    
+        launcher = tmp_path / 'isaac-sim.sh'
+        launcher.write_text('#!/bin/sh\nexit 99\n')
+        launcher.chmod(0o755)
+        env = dict(os.environ, ISAAC_SIM_ROOT=str(tmp_path))
+        env.pop('ISAAC_BIN', None)
+        result = subprocess.run(['bash', str(ROOT / 'CHECK_ENVIRONMENT.sh'), '--pre-bootstrap'],
+                                env=env, text=True, capture_output=True)
+>       assert f'PASS isaacsim: {launcher}' in result.stdout
+E       AssertionError: assert 'PASS isaacsim: /tmp/pytest-of-xkddyl/pytest-11/test_environment_check_accepts0/isaac-sim.sh' in 'MISSING isaacsim: /tmp/pytest-of-xkddyl/pytest-11/test_environment_check_accepts0/env/bin/isaacsim\nSet ISAAC_SIM_ROOT or ISAAC_BIN to a compatible installation.\nPASS ROS 2 Jazzy\nPASS runtime configuration\nPASS Python dependencies\n'
+E        +  where 'MISSING isaacsim: /tmp/pytest-of-xkddyl/pytest-11/test_environment_check_accepts0/env/bin/isaacsim\nSet ISAAC_SIM_ROOT or ISAAC_BIN to a compatible installation.\nPASS ROS 2 Jazzy\nPASS runtime configuration\nPASS Python dependencies\n' = CompletedProcess(args=['bash', '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/CHECK_ENVIRONMENT.sh', '--pre-bootstrap'],... to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.\n').stdout
+
+tests/test_dependency_lock.py:60: AssertionError
+______________ test_discovery_keeps_explicit_invalid_root_visible ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-11/test_discovery_keeps_explicit_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d03d148f770>
+
+    def test_discovery_keeps_explicit_invalid_root_visible(tmp_path, monkeypatch):
+        from scripts.capture_environment_snapshot import isaac_root
+    
+        monkeypatch.setenv('ISAAC_SIM_ROOT', str(tmp_path / 'missing'))
+>       assert isaac_root() == str(tmp_path / 'missing')
+E       AssertionError: assert '/home/xkddyl...1_lab_beta2p1' == '/tmp/pytest-...cit_0/missing'
+E         - /tmp/pytest-of-xkddyl/pytest-11/test_discovery_keeps_explicit_0/missing
+E         + /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1
+
+tests/test_dependency_lock.py:67: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dependency_lock.py::test_environment_check_accepts_standard_isaac_launcher
+FAILED tests/test_dependency_lock.py::test_discovery_keeps_explicit_invalid_root_visible
+2 failed, 4 passed in 0.57s

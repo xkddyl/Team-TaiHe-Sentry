@@ -1,0 +1,55 @@
+{
+  "source_sha": "f46cdcede9f5f9e68a4f17d9bdf9b775fbb24b5a",
+  "time": "2026-12-06T01:31:01.763448+08:00",
+  "scope": "Independent SE(2) SVD alignment of preserved derived keyframe truth CSV; no new collection, estimator run or sensor-time proof. Profiling arithmetic only.",
+  "inputs": [
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/runs/pose_graph_truth_eval/POSE_BEFORE_AFTER.csv",
+      "sha256": "8cf10547a062783dde40477269e2b51e50c0513771963314463e6d7c52ded0e7",
+      "size_bytes": 28849
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/pose_graph/RESULT.json",
+      "sha256": "cf98b7e2b7465eeca00ff0f919d8e7c20f287417ddcb5a902e243e0fa5ef4392",
+      "size_bytes": 2441
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/slam_realtime/live_profile_focused1.csv",
+      "sha256": "4949cb27c9dd02d13ef5e4b6bb636f4564c27f7ff2cb12179daf8896c176f11d",
+      "size_bytes": 45098
+    },
+    {
+      "path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/maps/rmul2027_3v3_v015_3/keyframes/keyframes.json",
+      "sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75",
+      "size_bytes": 91819
+    }
+  ],
+  "ate": {
+    "pre": {
+      "samples": 150,
+      "ate_rmse_m": 0.2570635057334789,
+      "target_0p1m_met": false
+    },
+    "post": {
+      "samples": 150,
+      "ate_rmse_m": 0.25681767430332214,
+      "target_0p1m_met": false
+    }
+  },
+  "matches_preserved_ate_within_1e_9": true,
+  "profile": {
+    "rows": 221,
+    "total_p95_ms": 18.06088900002578,
+    "matches_preserved_p95_within_1e_9": true
+  },
+  "historical_origins": {
+    "keyframes": 152,
+    "missing_sensor_origin_base": 152
+  },
+  "limits": [
+    "CSV truth associations are inherited, not independently re-established from sensor bags.",
+    "Frozen ATE remains FAIL; no new algorithm quality claim.",
+    "All historical keyframes lack measurement-time sensor origins; exact occupancy rebuild BLOCKED.",
+    "88.45% full-route timestamp matching and 22.17% regional coverage not recomputed here."
+  ]
+}

@@ -1,0 +1,17 @@
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_asset_promotion_rejects_identical_roots _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-7/test_asset_promotion_rejects_i0')
+
+    def test_asset_promotion_rejects_identical_roots(tmp_path):
+        target = tmp_path / 'external'
+        target.mkdir()
+        (target / 'version').write_text('old')
+>       with pytest.raises(ValueError, match='distinct'):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_asset_promotion.py:89: Failed
+=========================== short test summary info ============================
+FAILED tests/test_asset_promotion.py::test_asset_promotion_rejects_identical_roots
+1 failed, 4 passed in 0.02s

@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && python3 tools/run_r2_ros_fault_injection.py --output runs/night_20261206/offline_fault_result.json",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "e2597d7c3e300137267b28c2f182d85ebce732af",
+  "started_at": "2026-12-05T17:29:46.129287+00:00",
+  "exit_code": 0
+}

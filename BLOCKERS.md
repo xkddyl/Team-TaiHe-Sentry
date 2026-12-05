@@ -40,3 +40,7 @@
 - Real hardware calibration remains BLOCKED.
 - Native SolidWorks SLDASM/SLDPRT source files remain NOT_PRESENT.
 - This branch has not passed a fresh 600-second full-system motion soak.
+
+## 2026-12-06 当前补充（上文为历史记录）
+
+隔离树10项资产清单和17个正式地图文件通过校验，原根外链接已避免；但4处USD宿主绝对引用未闭合，5个缓存归档hash不符、第6缺失。现有Isaac PID/stage无法通过当前沙箱只读查询，socket EPERM；无需据此重装或启动第二实例。机械/物理/人工门禁保留。详细文件及哈希见 runs/night_20261206/assets/。

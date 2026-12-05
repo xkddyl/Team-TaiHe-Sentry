@@ -1,0 +1,7 @@
+{
+  "command": "export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\" SENTRY_PARAMETER_RUN_DIR=\"$PWD/runs/night_20261206/runtime-parameters-verified\"; bash scripts/capture_runtime_parameters.sh",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "bbbb579267742f5dc3c2a30bdd6b2dd23340aafb",
+  "started_at": "2026-12-05T17:39:31.629584+00:00",
+  "exit_code": 0
+}

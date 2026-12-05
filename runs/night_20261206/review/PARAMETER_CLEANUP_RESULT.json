@@ -1,0 +1,25 @@
+{
+  "status": "UNIT_VERIFIED",
+  "review_finding": "Malformed existing receipt or writer failure formerly triggered errexit before cleanup.",
+  "changes": [
+    "Preserve malformed receipt as .invalid and generate FAIL with nonzero capture code.",
+    "Catch writer process exit in shell, always invoke cleanup, preserve original nonzero exit."
+  ],
+  "before": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_parameter_capture.py",
+    "exit_code": 1,
+    "log": "parameter_cleanup_before.txt",
+    "result": "3 failed, 3 passed"
+  },
+  "after": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_parameter_capture.py",
+    "exit_code": 0,
+    "log": "parameter_cleanup_after.txt",
+    "result": "6 passed"
+  },
+  "files_sha256": {
+    "scripts/capture_runtime_parameters.sh": "e45df96f6518d688adb61dba05ee7ed378559ce57e7200973646c4e31e2c98ff",
+    "tests/test_parameter_capture.py": "7393ea87a751a0cc09f707c4018c282a19ce49799105f376eaf5ee96a39a4626"
+  },
+  "limits": "Fresh actual ROS capture after cleanup refinement delegated to main coordinator; prior separated capture remains valid evidence for stream isolation only."
+}

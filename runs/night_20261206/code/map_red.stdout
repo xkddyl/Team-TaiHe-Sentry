@@ -1,0 +1,193 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+____ test_map_manifest_rejects_non_string_schema_without_exception[schema0] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_map_manifest_rejects_non_0')
+schema = []
+
+    @pytest.mark.parametrize("schema", [[], {}, ["TAIHE-SENTRY-MAP-MANIFEST-002"]])
+    def test_map_manifest_rejects_non_string_schema_without_exception(tmp_path, schema):
+        (tmp_path / "map_manifest.json").write_text(json.dumps({
+            "schema": schema, "files": [{"path": "map.pcd"}],
+        }))
+>       assert verify_map_manifest(tmp_path)["status"] == "INVALID_MANIFEST"
+
+ros2_ws/src/sentry_slam/test/test_map_persistence.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+directory = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_map_manifest_rejects_non_0')
+
+    def verify_map_manifest(directory):
+        manifest_path = directory / "map_manifest.json"
+        if not manifest_path.is_file():
+            return {
+                "status": "LEGACY_WITHOUT_MANIFEST",
+                "missing": [],
+                "hash_mismatches": [],
+                "size_mismatches": [],
+                "unexpected": [],
+            }
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError) as exc:
+            return {
+                "status": "INVALID_MANIFEST",
+                "error": str(exc),
+                "missing": [],
+                "hash_mismatches": [],
+                "unexpected": [],
+                "size_mismatches": [],
+            }
+        supported_schemas = {
+            "TAIHE-SENTRY-MAP-MANIFEST-001",
+            "TAIHE-SENTRY-MAP-MANIFEST-002",
+        }
+        if (
+            not isinstance(manifest, dict)
+>           or manifest.get("schema") not in supported_schemas
+            or not isinstance(manifest.get("files"), list)
+            or not manifest.get("files")
+            or (
+                manifest.get("schema") == "TAIHE-SENTRY-MAP-MANIFEST-002"
+                and manifest.get("complete_file_set") is not True
+            )
+        ):
+E       TypeError: unhashable type: 'list'
+
+ros2_ws/src/sentry_slam/sentry_slam/slam_node.py:182: TypeError
+____ test_map_manifest_rejects_non_string_schema_without_exception[schema1] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_map_manifest_rejects_non_1')
+schema = {}
+
+    @pytest.mark.parametrize("schema", [[], {}, ["TAIHE-SENTRY-MAP-MANIFEST-002"]])
+    def test_map_manifest_rejects_non_string_schema_without_exception(tmp_path, schema):
+        (tmp_path / "map_manifest.json").write_text(json.dumps({
+            "schema": schema, "files": [{"path": "map.pcd"}],
+        }))
+>       assert verify_map_manifest(tmp_path)["status"] == "INVALID_MANIFEST"
+
+ros2_ws/src/sentry_slam/test/test_map_persistence.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+directory = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_map_manifest_rejects_non_1')
+
+    def verify_map_manifest(directory):
+        manifest_path = directory / "map_manifest.json"
+        if not manifest_path.is_file():
+            return {
+                "status": "LEGACY_WITHOUT_MANIFEST",
+                "missing": [],
+                "hash_mismatches": [],
+                "size_mismatches": [],
+                "unexpected": [],
+            }
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError) as exc:
+            return {
+                "status": "INVALID_MANIFEST",
+                "error": str(exc),
+                "missing": [],
+                "hash_mismatches": [],
+                "unexpected": [],
+                "size_mismatches": [],
+            }
+        supported_schemas = {
+            "TAIHE-SENTRY-MAP-MANIFEST-001",
+            "TAIHE-SENTRY-MAP-MANIFEST-002",
+        }
+        if (
+            not isinstance(manifest, dict)
+>           or manifest.get("schema") not in supported_schemas
+            or not isinstance(manifest.get("files"), list)
+            or not manifest.get("files")
+            or (
+                manifest.get("schema") == "TAIHE-SENTRY-MAP-MANIFEST-002"
+                and manifest.get("complete_file_set") is not True
+            )
+        ):
+E       TypeError: unhashable type: 'dict'
+
+ros2_ws/src/sentry_slam/sentry_slam/slam_node.py:182: TypeError
+____ test_map_manifest_rejects_non_string_schema_without_exception[schema2] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_map_manifest_rejects_non_2')
+schema = ['TAIHE-SENTRY-MAP-MANIFEST-002']
+
+    @pytest.mark.parametrize("schema", [[], {}, ["TAIHE-SENTRY-MAP-MANIFEST-002"]])
+    def test_map_manifest_rejects_non_string_schema_without_exception(tmp_path, schema):
+        (tmp_path / "map_manifest.json").write_text(json.dumps({
+            "schema": schema, "files": [{"path": "map.pcd"}],
+        }))
+>       assert verify_map_manifest(tmp_path)["status"] == "INVALID_MANIFEST"
+
+ros2_ws/src/sentry_slam/test/test_map_persistence.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+directory = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_map_manifest_rejects_non_2')
+
+    def verify_map_manifest(directory):
+        manifest_path = directory / "map_manifest.json"
+        if not manifest_path.is_file():
+            return {
+                "status": "LEGACY_WITHOUT_MANIFEST",
+                "missing": [],
+                "hash_mismatches": [],
+                "size_mismatches": [],
+                "unexpected": [],
+            }
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError, TypeError) as exc:
+            return {
+                "status": "INVALID_MANIFEST",
+                "error": str(exc),
+                "missing": [],
+                "hash_mismatches": [],
+                "unexpected": [],
+                "size_mismatches": [],
+            }
+        supported_schemas = {
+            "TAIHE-SENTRY-MAP-MANIFEST-001",
+            "TAIHE-SENTRY-MAP-MANIFEST-002",
+        }
+        if (
+            not isinstance(manifest, dict)
+>           or manifest.get("schema") not in supported_schemas
+            or not isinstance(manifest.get("files"), list)
+            or not manifest.get("files")
+            or (
+                manifest.get("schema") == "TAIHE-SENTRY-MAP-MANIFEST-002"
+                and manifest.get("complete_file_set") is not True
+            )
+        ):
+E       TypeError: unhashable type: 'list'
+
+ros2_ws/src/sentry_slam/sentry_slam/slam_node.py:182: TypeError
+______________ test_map_manifest_detects_unlisted_nested_manifest ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-8/test_map_manifest_detects_unli0')
+
+    def test_map_manifest_detects_unlisted_nested_manifest(tmp_path):
+        tracked = tmp_path / "global_map.pcd"
+        tracked.write_bytes(b"map")
+        (tmp_path / "map_manifest.json").write_text(json.dumps({
+            "schema": "TAIHE-SENTRY-MAP-MANIFEST-002", "complete_file_set": True,
+            "files": [{"path": tracked.name, "size_bytes": 3, "sha256": sha256(tracked)}],
+        }))
+        (tmp_path / "old_generation").mkdir()
+        (tmp_path / "old_generation" / "map_manifest.json").write_text("stale")
+        result = verify_map_manifest(tmp_path)
+>       assert result["status"] == "FAIL"
+E       AssertionError: assert 'PASS' == 'FAIL'
+E         - FAIL
+E         + PASS
+
+ros2_ws/src/sentry_slam/test/test_map_persistence.py:251: AssertionError
+=========================== short test summary info ============================
+FAILED ros2_ws/src/sentry_slam/test/test_map_persistence.py::test_map_manifest_rejects_non_string_schema_without_exception[schema0]
+FAILED ros2_ws/src/sentry_slam/test/test_map_persistence.py::test_map_manifest_rejects_non_string_schema_without_exception[schema1]
+FAILED ros2_ws/src/sentry_slam/test/test_map_persistence.py::test_map_manifest_rejects_non_string_schema_without_exception[schema2]
+FAILED ros2_ws/src/sentry_slam/test/test_map_persistence.py::test_map_manifest_detects_unlisted_nested_manifest
+4 failed, 10 deselected in 0.54s

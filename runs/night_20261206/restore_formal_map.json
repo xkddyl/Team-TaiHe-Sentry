@@ -1,0 +1,7 @@
+{
+  "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib, shutil, json\nsource=Path(\"/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3\")\nmanifest=Path(\"runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256\")\nrows=[]\nfor line in manifest.read_text().splitlines():\n expected,name=line.split(maxsplit=1)\n src=source/name\n actual=hashlib.sha256(src.read_bytes()).hexdigest()\n if actual!=expected: raise ValueError(f\"frozen source mismatch: {name}\")\n rows.append((name,expected))\nfor name,expected in rows:\n dst=Path(name)\n if dst.exists(): raise FileExistsError(dst)\n dst.parent.mkdir(parents=True,exist_ok=True)\n shutil.copy2(source/name,dst)\n assert hashlib.sha256(dst.read_bytes()).hexdigest()==expected\nprint(json.dumps({\"status\":\"PASS\",\"files\":len(rows),\"source\":str(source),\"manifest\":str(manifest),\"scope\":\"byte-identical local recovery, no map regeneration\"},indent=2))\nPY",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "e2597d7c3e300137267b28c2f182d85ebce732af",
+  "started_at": "2026-12-05T17:29:55.278512+00:00",
+  "exit_code": 0
+}

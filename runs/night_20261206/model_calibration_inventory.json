@@ -1,0 +1,153 @@
+{
+  "urdf": [
+    {
+      "file": "models/Sentry_V014_2_RobotModel.urdf",
+      "sha256": "97148c9633b5ab611d6aed3e18cac9f19222a4331c016c3fba0de9a94a2df348",
+      "links": [
+        "base_link",
+        "steer_fl_Link",
+        "steer_fr_Link",
+        "steer_rl_Link",
+        "steer_rr_Link",
+        "wheel_fl_Link",
+        "wheel_fr_Link",
+        "wheel_rl_Link",
+        "wheel_rr_Link",
+        "yaw1_Link",
+        "pitch_Link"
+      ],
+      "joint_count": 10,
+      "mesh_references": [
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/assets/display/yaw1_display_hull.obj"
+      ],
+      "mechanical_equivalence": "NOT_TESTED; visualization description is not physical calibration"
+    },
+    {
+      "file": "models/Sentry_V014_RobotModel.urdf",
+      "sha256": "c7cdbc3054eff4835cc6e606838b6550afc48895e899b9995bf0a67009e23680",
+      "links": [
+        "base_link",
+        "steer_fl_Link",
+        "steer_fr_Link",
+        "steer_rl_Link",
+        "steer_rr_Link",
+        "wheel_fl_Link",
+        "wheel_fr_Link",
+        "wheel_rl_Link",
+        "wheel_rr_Link",
+        "yaw1_Link",
+        "pitch_Link"
+      ],
+      "joint_count": 10,
+      "mesh_references": [],
+      "mechanical_equivalence": "NOT_TESTED; visualization description is not physical calibration"
+    },
+    {
+      "file": "models/Sentry_V015_2_RobotModel_high.urdf",
+      "sha256": "a156177ba983dcc340a6255b247ac50b602b81d1afae7fad0da678b3dab5129e",
+      "links": [
+        "base_link",
+        "steer_fl_Link",
+        "steer_fr_Link",
+        "steer_rl_Link",
+        "steer_rr_Link",
+        "wheel_fl_Link",
+        "wheel_fr_Link",
+        "wheel_rl_Link",
+        "wheel_rr_Link",
+        "yaw1_Link",
+        "pitch_Link"
+      ],
+      "joint_count": 10,
+      "mesh_references": [
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/base_link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/steer_fl_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/steer_fr_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/steer_rl_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/steer_rr_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/wheel_fl_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/wheel_fr_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/wheel_rl_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/wheel_rr_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/yaw1_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/high/pitch_Link.obj"
+      ],
+      "mechanical_equivalence": "NOT_TESTED; visualization description is not physical calibration"
+    },
+    {
+      "file": "models/Sentry_V015_2_RobotModel_light.urdf",
+      "sha256": "c934e1c97adefbab83aa0a59e9e39f81c62db46b0a194b105b06d8d6e0eb5d4d",
+      "links": [
+        "base_link",
+        "steer_fl_Link",
+        "steer_fr_Link",
+        "steer_rl_Link",
+        "steer_rr_Link",
+        "wheel_fl_Link",
+        "wheel_fr_Link",
+        "wheel_rl_Link",
+        "wheel_rr_Link",
+        "yaw1_Link",
+        "pitch_Link"
+      ],
+      "joint_count": 10,
+      "mesh_references": [
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/base_link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/steer_fl_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/steer_fr_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/steer_rl_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/steer_rr_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/wheel_fl_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/wheel_fr_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/wheel_rl_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/wheel_rr_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/yaw1_Link.obj",
+        "file:///home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-2/models/rviz_visual/light/pitch_Link.obj"
+      ],
+      "mechanical_equivalence": "NOT_TESTED; visualization description is not physical calibration"
+    }
+  ],
+  "calibration_files": [
+    {
+      "file": "config/camera_intrinsics_opencalib_sim.yaml",
+      "sha256": "152d62cd0b9d4c9fbc45ddbf2241ae6ead9b0711b60e3d4c8d1e5f3cbe87551e"
+    },
+    {
+      "file": "config/lidar_camera_calibration_metadata.json",
+      "sha256": "1f27ef3c4974c8bbd9f3403087e34c92dc6f804c103d78c136a3a5462c60e067"
+    },
+    {
+      "file": "config/lidar_camera_extrinsics_opencalib_sim.yaml",
+      "sha256": "b461870590d542e8577d00b642d621f0a96bcb379e973e2ddf439ce3f9e5161e"
+    },
+    {
+      "file": "config/lidar_camera_tf_chain_opencalib.yaml",
+      "sha256": "866a93bedf5c92c0ae8f5483c5fcf1769dabf1745bbc65491390de302eb006f7"
+    }
+  ],
+  "existing_metadata": {
+    "schema": "S-ROS-FUSION-01-V015-3-LIDAR-CAMERA-METADATA-001",
+    "calibration_version": "sim-v001",
+    "simulation_ground_truth": true,
+    "measured_hardware_calibration": false,
+    "camera_model": "HIKROBOT MV-CS016-10UM/UC family, exact color variant UNKNOWN",
+    "camera_sensor": "Sony IMX273 vendor specification",
+    "camera_lens": "UNKNOWN",
+    "lidar_model": "Livox Mid-360S",
+    "lidar_simulation_fidelity": "rotary RTX surrogate, non-repetitive vendor scan not reproduced",
+    "intrinsics_file": "config/camera_intrinsics_sim.yaml",
+    "extrinsics_file": "config/lidar_camera_extrinsics_sim.yaml",
+    "tf_chain_file": "config/lidar_camera_tf_chain.yaml",
+    "projection_image_topic": "/sentry/fusion/lidar_projection/image",
+    "projection_stats_topic": "/sentry/fusion/lidar_projection/stats",
+    "colored_cloud_topic": "/sentry/fusion/colored_points",
+    "occlusion_method": "LiDAR projection Z-buffer approximation",
+    "per_point_timestamp_available": false,
+    "deskew_status": "DESKEW_PENDING_POINT_TIMESTAMPS"
+  },
+  "limits": [
+    "Mechanical axis and installed extrinsics remain PENDING_HUMAN_REVIEW.",
+    "sim-v001 marks simulation_ground_truth true and measured_hardware_calibration false.",
+    "No new physical calibration or sensor timestamp proof was produced."
+  ]
+}

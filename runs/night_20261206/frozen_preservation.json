@@ -1,0 +1,7 @@
+{
+  "command": "sha256sum -c runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256 && git diff --exit-code e2597d7 -- runs/v016_r4 runs/v016_overnight runs/v015_4_r1_static_validation runs/v015_4_r2_validation docs/audit/HUMAN_REVIEW_REQUIRED.md config/human_review_authority.json",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+  "started_at": "2026-12-05T17:35:28.661875+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,533 @@
+{
+  "schema": "TAIHE-SENTRY-ROS-PARAMETER-SNAPSHOT-001",
+  "generated_at": "2026-12-05T17:37:08.029450+00:00",
+  "status": "PASS",
+  "configured_sha256": "a4e15af08beacf38a9fd994c3805cba598551b77fa72236af7aecc2fb947c41a",
+  "installed_config_sha256": "a4e15af08beacf38a9fd994c3805cba598551b77fa72236af7aecc2fb947c41a",
+  "runtime_dump": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/runtime-parameters-separated/ROS_PARAMETER_DUMP.yaml",
+  "parameter_run_dir": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/runtime-parameters-separated",
+  "capture_temporary_root": "/tmp/tmp.t1VU8oeWmO",
+  "map_directory": "/tmp/tmp.t1VU8oeWmO/map",
+  "formal_map_directory": "/tmp/tmp.t1VU8oeWmO/formal",
+  "path_isolation": "PASS",
+  "path_isolation_errors": [],
+  "source_default_count": 55,
+  "configured_count": 56,
+  "runtime_parameter_count": 57,
+  "allowed_runtime_only": [
+    "qos_overrides",
+    "start_type_description_service"
+  ],
+  "missing_from_runtime": [],
+  "unexpected_runtime": [],
+  "inconsistent_parameters": [],
+  "rows": [
+    {
+      "parameter": "allow_formal_map_overwrite",
+      "source_default": false,
+      "config_value": false,
+      "expected_runtime": false,
+      "runtime_value": false,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "allow_legacy_pickle_keyframes",
+      "source_default": false,
+      "config_value": false,
+      "expected_runtime": false,
+      "runtime_value": false,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "base_frame",
+      "source_default": "base_link",
+      "config_value": "base_link",
+      "expected_runtime": "base_link",
+      "runtime_value": "base_link",
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "constrain_planar",
+      "source_default": true,
+      "config_value": true,
+      "expected_runtime": true,
+      "runtime_value": true,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "enable_loop_closure",
+      "source_default": true,
+      "config_value": true,
+      "expected_runtime": true,
+      "runtime_value": true,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "enable_pose_graph",
+      "source_default": true,
+      "config_value": true,
+      "expected_runtime": true,
+      "runtime_value": true,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "formal_map_directory",
+      "source_default": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/maps/rmul2027_3v3_v015_3",
+      "config_value": "maps/rmul2027_3v3_v015_3",
+      "expected_runtime": "CAPTURE_OVERRIDE",
+      "runtime_value": "/tmp/tmp.t1VU8oeWmO/formal",
+      "origin": "CAPTURE_OVERRIDE",
+      "consistent": true
+    },
+    {
+      "parameter": "icp_correction_trust",
+      "source_default": 0.05,
+      "config_value": 0.05,
+      "expected_runtime": 0.05,
+      "runtime_value": 0.05,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "icp_iterations",
+      "source_default": 18,
+      "config_value": 18,
+      "expected_runtime": 18,
+      "runtime_value": 18,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "icp_max_correspondence_m",
+      "source_default": 0.65,
+      "config_value": 0.65,
+      "expected_runtime": 0.65,
+      "runtime_value": 0.65,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_inlier_ratio",
+      "source_default": 0.35,
+      "config_value": 0.35,
+      "expected_runtime": 0.35,
+      "runtime_value": 0.35,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_normal_observability_ratio",
+      "source_default": 0.001,
+      "config_value": 0.001,
+      "expected_runtime": 0.001,
+      "runtime_value": 0.001,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_planar_condition_ratio",
+      "source_default": 0.0001,
+      "config_value": 0.0001,
+      "expected_runtime": 0.0001,
+      "runtime_value": 0.0001,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "icp_min_points",
+      "source_default": 120,
+      "config_value": 120,
+      "expected_runtime": 120,
+      "runtime_value": 120,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "imu_yaw_weight",
+      "source_default": 1.0,
+      "config_value": 1.0,
+      "expected_runtime": 1.0,
+      "runtime_value": 1.0,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "keyframe_rotation_rad",
+      "source_default": 0.3,
+      "config_value": 0.3,
+      "expected_runtime": 0.3,
+      "runtime_value": 0.3,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "keyframe_translation_m",
+      "source_default": 0.2,
+      "config_value": 0.2,
+      "expected_runtime": 0.2,
+      "runtime_value": 0.2,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "lidar_frame",
+      "source_default": "mid360_link",
+      "config_value": "mid360_link",
+      "expected_runtime": "mid360_link",
+      "runtime_value": "mid360_link",
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "loop_correction_max_rotation_rad",
+      "source_default": 0.2,
+      "config_value": 0.2,
+      "expected_runtime": 0.2,
+      "runtime_value": 0.2,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "loop_correction_max_translation_m",
+      "source_default": 0.2,
+      "config_value": 0.2,
+      "expected_runtime": 0.2,
+      "runtime_value": 0.2,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "loop_keyframe_voxel_size_m",
+      "source_default": 0.1,
+      "config_value": 0.1,
+      "expected_runtime": 0.1,
+      "runtime_value": 0.1,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "loop_min_age_s",
+      "source_default": 8.0,
+      "config_value": 8.0,
+      "expected_runtime": 8.0,
+      "runtime_value": 8.0,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "loop_min_correspondences",
+      "source_default": 100,
+      "config_value": 100,
+      "expected_runtime": 100,
+      "runtime_value": 100,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "loop_rmse_max_m",
+      "source_default": 0.08,
+      "config_value": 0.08,
+      "expected_runtime": 0.08,
+      "runtime_value": 0.08,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "loop_search_radius_m",
+      "source_default": 1.2,
+      "config_value": 1.2,
+      "expected_runtime": 1.2,
+      "runtime_value": 1.2,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "map_directory",
+      "source_default": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/maps/rmul2027_3v3_v015_3",
+      "config_value": "maps/rmul2027_3v3_v015_3",
+      "expected_runtime": "CAPTURE_OVERRIDE",
+      "runtime_value": "/tmp/tmp.t1VU8oeWmO/map",
+      "origin": "CAPTURE_OVERRIDE",
+      "consistent": true
+    },
+    {
+      "parameter": "map_frame",
+      "source_default": "map",
+      "config_value": "map",
+      "expected_runtime": "map",
+      "runtime_value": "map",
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "map_max_points",
+      "source_default": 250000,
+      "config_value": 250000,
+      "expected_runtime": 250000,
+      "runtime_value": 250000,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "map_voxel_size_m",
+      "source_default": 0.1,
+      "config_value": 0.1,
+      "expected_runtime": 0.1,
+      "runtime_value": 0.1,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "max_accumulated_rotation_rad",
+      "source_default": 0.25,
+      "config_value": 0.25,
+      "expected_runtime": 0.25,
+      "runtime_value": 0.25,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "max_accumulated_translation_m",
+      "source_default": 0.25,
+      "config_value": 0.25,
+      "expected_runtime": 0.25,
+      "runtime_value": 0.25,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "max_imu_interpolation_gap_s",
+      "source_default": 0.12,
+      "config_value": 0.12,
+      "expected_runtime": 0.12,
+      "runtime_value": 0.12,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "max_odom_interpolation_gap_s",
+      "source_default": 0.15,
+      "config_value": 0.15,
+      "expected_runtime": 0.15,
+      "runtime_value": 0.15,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "minimum_overwrite_keyframes",
+      "source_default": 20,
+      "config_value": 20,
+      "expected_runtime": 20,
+      "runtime_value": 20,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_clamp_max",
+      "source_default": 4.0,
+      "config_value": 4.0,
+      "expected_runtime": 4.0,
+      "runtime_value": 4.0,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_clamp_min",
+      "source_default": -4.0,
+      "config_value": -4.0,
+      "expected_runtime": -4.0,
+      "runtime_value": -4.0,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_free_log_odds",
+      "source_default": -0.35,
+      "config_value": -0.35,
+      "expected_runtime": -0.35,
+      "runtime_value": -0.35,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_free_threshold",
+      "source_default": -0.85,
+      "config_value": -0.85,
+      "expected_runtime": -0.85,
+      "runtime_value": -0.85,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_height_m",
+      "source_default": 1.5,
+      "config_value": 1.5,
+      "expected_runtime": 1.5,
+      "runtime_value": 1.5,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_x_m",
+      "source_default": 8.0,
+      "config_value": 8.0,
+      "expected_runtime": 8.0,
+      "runtime_value": 8.0,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_max_y_m",
+      "source_default": 6.0,
+      "config_value": 6.0,
+      "expected_runtime": 6.0,
+      "runtime_value": 6.0,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_height_m",
+      "source_default": 0.12,
+      "config_value": 0.12,
+      "expected_runtime": 0.12,
+      "runtime_value": 0.12,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_x_m",
+      "source_default": -8.0,
+      "config_value": -8.0,
+      "expected_runtime": -8.0,
+      "runtime_value": -8.0,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_min_y_m",
+      "source_default": -6.0,
+      "config_value": -6.0,
+      "expected_runtime": -6.0,
+      "runtime_value": -6.0,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_occupied_log_odds",
+      "source_default": 0.75,
+      "config_value": 0.75,
+      "expected_runtime": 0.75,
+      "runtime_value": 0.75,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_occupied_threshold",
+      "source_default": 0.62,
+      "config_value": 0.62,
+      "expected_runtime": 0.62,
+      "runtime_value": 0.62,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_ray_stride",
+      "source_default": 1,
+      "config_value": 1,
+      "expected_runtime": 1,
+      "runtime_value": 1,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "occupancy_resolution_m",
+      "source_default": 0.1,
+      "config_value": 0.1,
+      "expected_runtime": 0.1,
+      "runtime_value": 0.1,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "odom_frame",
+      "source_default": "odom",
+      "config_value": "odom",
+      "expected_runtime": "odom",
+      "runtime_value": "odom",
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_max_iterations",
+      "source_default": 100,
+      "config_value": 100,
+      "expected_runtime": 100,
+      "runtime_value": 100,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_optimize_online",
+      "source_default": false,
+      "config_value": false,
+      "expected_runtime": false,
+      "runtime_value": false,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "pose_graph_robust_loss",
+      "source_default": "soft_l1",
+      "config_value": "soft_l1",
+      "expected_runtime": "soft_l1",
+      "runtime_value": "soft_l1",
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "profile_csv",
+      "source_default": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/slam_realtime/live_profile.csv",
+      "config_value": "runs/slam_realtime/live_profile.csv",
+      "expected_runtime": "runs/slam_realtime/live_profile.csv",
+      "runtime_value": "runs/slam_realtime/live_profile.csv",
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "profile_enabled",
+      "source_default": false,
+      "config_value": false,
+      "expected_runtime": false,
+      "runtime_value": false,
+      "origin": "CAPTURE_OVERRIDE",
+      "consistent": true
+    },
+    {
+      "parameter": "use_sim_time",
+      "source_default": "MISSING",
+      "config_value": true,
+      "expected_runtime": true,
+      "runtime_value": true,
+      "origin": "YAML",
+      "consistent": true
+    },
+    {
+      "parameter": "voxel_size_m",
+      "source_default": 0.12,
+      "config_value": 0.12,
+      "expected_runtime": 0.12,
+      "runtime_value": 0.12,
+      "origin": "YAML",
+      "consistent": true
+    }
+  ],
+  "capture_exit_code": 0,
+  "capture_phase": "PARAMETER_VALIDATION",
+  "diagnostic_directory": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/runtime-parameters-separated"
+}

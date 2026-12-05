@@ -1,0 +1,7 @@
+{
+  "command": "bash CHECK_ENVIRONMENT.sh --pre-bootstrap",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "d9bca47a32cf40dc7a0fd5cf6d2e3df6d4aaaf17",
+  "started_at": "2026-12-05T17:32:25.881541+00:00",
+  "exit_code": 0
+}

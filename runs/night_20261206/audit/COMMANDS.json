@@ -1,0 +1,33 @@
+{
+  "scope": "Read-only review, no ROS node or Isaac launch by this reviewer. Actual ROS node receipts below are coordinator evidence.",
+  "runs": [
+    {
+      "command": "source /opt/ros/jazzy/setup.bash && export PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\" && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_human_review_gate.py tests/test_launch_resource_paths.py tests/test_v016_config.py tests/test_run_provenance.py tests/test_motion_stop_guard.py tests/test_ros_message_evidence.py tests/test_safety_state_machine.py ros2_ws/src/sentry_fusion/test ros2_ws/src/sentry_slam/test/test_parameter_contract.py ros2_ws/src/sentry_slam/test/test_slam_geometry.py ros2_ws/src/sentry_slam/test/test_preprocess_helpers.py --junitxml=runs/night_20261206/audit/independent.xml",
+      "exit_code": 1,
+      "stdout": "independent.stdout",
+      "stderr": "independent.stderr",
+      "result": "65 passed,1 failed; package share lookup lacks install overlay"
+    },
+    {
+      "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/install/setup.bash && export PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\" && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_launch_resource_paths.py --junitxml=runs/night_20261206/audit/launch_overlay.xml",
+      "exit_code": 0,
+      "stdout": "launch_overlay.stdout",
+      "stderr": "launch_overlay.stderr",
+      "result": "2 passed"
+    },
+    {
+      "command": "source /opt/ros/jazzy/setup.bash && export PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\" && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_map_persistence.py --junitxml=runs/night_20261206/audit/map_final.xml",
+      "exit_code": 0,
+      "stdout": "map_final.stdout",
+      "stderr": "map_final.stderr",
+      "result": "14 passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 runs/night_20261206/audit/recompute_history.py",
+      "exit_code": 0,
+      "stdout": "history_recompute_verified.json",
+      "stderr": "history_recompute_verified.stderr",
+      "result": "Historical ATE and profiling arithmetic reproduced; fail gates unchanged"
+    }
+  ]
+}

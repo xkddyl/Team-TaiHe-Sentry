@@ -1,0 +1,259 @@
+{
+  "status": "PARTIAL_LOCAL_RECOVERY",
+  "files": [
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/Sentry_fixed.usda",
+      "target": "assets/external/robot/Sentry_fixed_2/Sentry_fixed.usda",
+      "sha256": "5e4bb7220548628aaad486ba5c7732d40dd5d395c3f571da120e62f6109386e1",
+      "size_bytes": 1205
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/payloads/base.usda",
+      "target": "assets/external/robot/Sentry_fixed_2/payloads/base.usda",
+      "sha256": "aa81395f56278d0df9bb6043a870b78c15252ba03fa46b2535689e8911fd8094",
+      "size_bytes": 18833
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "target": "assets/external/upstream/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "sha256": "c897f42a65385c73e778a726f3fd239efc84e362564859881ffce18dbe321150",
+      "size_bytes": 89761
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+      "target": "assets/external/upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+      "sha256": "31c37de358d2bb8acedaddca08a527b9ce602e226267054f51eabec1af9ee4dd",
+      "size_bytes": 25898
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+      "target": "assets/external/upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+      "sha256": "6e488f0c9bdaa94aa940d4fc2e26be02e147e727f8f53efb4d1d8b83a9879bdf",
+      "size_bytes": 861
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+      "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
+      "size_bytes": 117871
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/assets/field/rmul2027_arena.usda",
+      "target": "assets/external/field/scenes/rmul2027_arena.usda",
+      "sha256": "3a86dd661b1101ef4a74f47b69543ad43aef4f276ac4c051e021bc44add80a94",
+      "size_bytes": 9409
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+      "target": "assets/external/field/scenes/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+      "sha256": "ce416171ebc74b3331f369675aab0d6fd4650607cf4868767adc9e3599842368",
+      "size_bytes": 117871
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/joint_four_hole/joint_four_hole.usdc",
+      "target": "assets/external/opencalib/assets/joint_four_hole/joint_four_hole.usdc",
+      "sha256": "2f389c3dd7309909f2801794d646260ba8acabe706ae9cc294fc5f6fcf6e737f",
+      "size_bytes": 324473
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/factory_five_hole/factory_five_hole.usdc",
+      "target": "assets/external/opencalib/assets/factory_five_hole/factory_five_hole.usdc",
+      "sha256": "c370bdf78294bdda10c874d912b652d908bd9b0925b7a2f516de5e7911f3db78",
+      "size_bytes": 362851
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/payloads/materials.usda",
+      "target": "assets/external/robot/Sentry_fixed_2/payloads/materials.usda",
+      "sha256": "f2fd956aad81520755281331d6702f057fedb1da2d479d8747e0d22b089ccecd",
+      "size_bytes": 4612
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/payloads/instances.usda",
+      "target": "assets/external/robot/Sentry_fixed_2/payloads/instances.usda",
+      "sha256": "03d03632e240abbc1f427d1f430556d7431c0a1e7cc5659f1a5a56bbf053835a",
+      "size_bytes": 12920
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/payloads/robot.usda",
+      "target": "assets/external/robot/Sentry_fixed_2/payloads/robot.usda",
+      "sha256": "c4abfc448fe68451d088e6b6cd67443605c9187406c83cc4125612dc16fae4c1",
+      "size_bytes": 4994
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/payloads/geometries.usd",
+      "target": "assets/external/robot/Sentry_fixed_2/payloads/geometries.usd",
+      "sha256": "20c2335ba254f9f74db05c28b69843051b8a3faea6c94792c7d7fff105f834fa",
+      "size_bytes": 62192837
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/payloads/Physics/mujoco.usda",
+      "target": "assets/external/robot/Sentry_fixed_2/payloads/Physics/mujoco.usda",
+      "sha256": "20910830683fbba04348f9366fe84006db5b541c0b4c034d4f6a77c77af5023b",
+      "size_bytes": 8366
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/payloads/Physics/physics.usda",
+      "target": "assets/external/robot/Sentry_fixed_2/payloads/Physics/physics.usda",
+      "sha256": "762d27d53911ca919ecbaf7214e87700a52974a39f9f689bd39809e400ddd3d0",
+      "size_bytes": 18090
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/payloads/Physics/physx.usda",
+      "target": "assets/external/robot/Sentry_fixed_2/payloads/Physics/physx.usda",
+      "sha256": "4ef68914f5a93eea6a586b9e78820bfa2a45c0ee7509e6b9b0dff258b6253ed6",
+      "size_bytes": 2628
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/package.xml",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/package.xml",
+      "sha256": "0fac70b4ae73d8d2c62e457629fb6f4e143e1b10c3e5dfcacdcdef8fb9efc0c5",
+      "size_bytes": 440
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/manifest.json",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/manifest.json",
+      "sha256": "985cd14bda9fe1f69ee041ca77c5e5f48ee2afa5d54f3aded3331a49f8700202",
+      "size_bytes": 2623
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/CMakeLists.txt",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/CMakeLists.txt",
+      "sha256": "d079d078aeca0c67a501a8037e1b5490f5a9a6d59a710f88d57bf0f1558a2d56",
+      "size_bytes": 172
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.config",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.config",
+      "sha256": "8b856a4065070a68f127e91abf9ef91de66a6d008ef4783fe76faf80f50bcbad",
+      "size_bytes": 242
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.sdf",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.sdf",
+      "sha256": "5d4fcfe0c2c3f9cae0cc1400c9fcb560b3f5e92da98381d25e18838526456c17",
+      "size_bytes": 4244
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.urdf",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.urdf",
+      "sha256": "18bb4805f2595f5afdf09b16ad2af32ff7cd4d53c59e7ebf170cc77c838cac2b",
+      "size_bytes": 3602
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/semantics.json",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/semantics.json",
+      "sha256": "0631522e43e960ffac15356e600b435fd284d827041a23425193517857dca653",
+      "size_bytes": 17348
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_4.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_4.stl",
+      "sha256": "5df4bff93596b780876009b5747b0e57e40064715a74898bc7a3c74d953f000d",
+      "size_bytes": 4184
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_1.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_1.stl",
+      "sha256": "518c5f24887e5ec2a8db46690aff800de0dda6d18cc4593e5dbf9ddd0eecf298",
+      "size_bytes": 17684
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_3.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_3.stl",
+      "sha256": "371ca14c7e7d782ba4479a2f295289b0da2279fda692f5abb1bc6d511491158f",
+      "size_bytes": 7084
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_1.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_1.stl",
+      "sha256": "518c5f24887e5ec2a8db46690aff800de0dda6d18cc4593e5dbf9ddd0eecf298",
+      "size_bytes": 17684
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_3.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_3.stl",
+      "sha256": "371ca14c7e7d782ba4479a2f295289b0da2279fda692f5abb1bc6d511491158f",
+      "size_bytes": 7084
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_4.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_4.stl",
+      "sha256": "5df4bff93596b780876009b5747b0e57e40064715a74898bc7a3c74d953f000d",
+      "size_bytes": 4184
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_0.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_0.stl",
+      "sha256": "ece0c4e9ee8d2ea221ea142854b602b9a4390e8692e05afed773fdf5488674a9",
+      "size_bytes": 1234
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_5.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_5.stl",
+      "sha256": "34344e6f69147e77d4078092d026a812278b3119fbfbc03fdd5f628c736959f9",
+      "size_bytes": 14284
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_2.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_2.stl",
+      "sha256": "271f17c1377fedae54c3226a2040acc34cc1fdfd805e2d76e3742e4b5b5f76a2",
+      "size_bytes": 117234
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_7.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_7.stl",
+      "sha256": "153092a2810a50f15806bbf854457f8c4e2318d9f487b06cb4b147674800ab3c",
+      "size_bytes": 28284
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_5.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_5.stl",
+      "sha256": "34344e6f69147e77d4078092d026a812278b3119fbfbc03fdd5f628c736959f9",
+      "size_bytes": 14284
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_6.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_6.stl",
+      "sha256": "d43144d0ed21309761787155a230cf7e69aa19bc13f45028c2b1db0c067c9591",
+      "size_bytes": 1234
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_7.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/visual_7.stl",
+      "sha256": "153092a2810a50f15806bbf854457f8c4e2318d9f487b06cb4b147674800ab3c",
+      "size_bytes": 28284
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_2.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_2.stl",
+      "sha256": "271f17c1377fedae54c3226a2040acc34cc1fdfd805e2d76e3742e4b5b5f76a2",
+      "size_bytes": 117234
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_0.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_0.stl",
+      "sha256": "ece0c4e9ee8d2ea221ea142854b602b9a4390e8692e05afed773fdf5488674a9",
+      "size_bytes": 1234
+    },
+    {
+      "source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_6.stl",
+      "target": "assets/external/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/meshes/collision_6.stl",
+      "sha256": "d43144d0ed21309761787155a230cf7e69aa19bc13f45028c2b1db0c067c9591",
+      "size_bytes": 1234
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/joint_four_hole/textures/joint_four_hole.png",
+      "target": "assets/external/opencalib/assets/joint_four_hole/textures/joint_four_hole.png",
+      "sha256": "2f989aee0d47ac6b0aa7f133a2db777c0cc237bc1f5922d004dd18d9ca07b096",
+      "size_bytes": 59394
+    },
+    {
+      "source": "/home/xkddyl/RoboMaster/OpenCalib_Isaac/assets/factory_five_hole/textures/factory_five_hole.png",
+      "target": "assets/external/opencalib/assets/factory_five_hole/textures/factory_five_hole.png",
+      "sha256": "ba8d11a7a984e89772c1e36dc8060c72638fbd0a61c2a6f62c73c0a60647d738",
+      "size_bytes": 143310
+    }
+  ],
+  "scope": "Exact local copies. No remote commit authenticity or transitive scene completeness claimed.",
+  "total_bytes": 63927299
+}

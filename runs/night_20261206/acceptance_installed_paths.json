@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/final-install/setup.bash && python3 - <<'PY'\nimport pathlib,hashlib,json\nimport sentry_slam.slam_node as slam\nimport sentry_fusion.fusion_node as fusion\nroot=pathlib.Path.cwd()\nrows=[]\nfor name,module in [(\"sentry_slam\",slam),(\"sentry_fusion\",fusion)]:\n p=pathlib.Path(module.__file__).resolve(); src=root/\"ros2_ws/src\"/name/name/p.name\n assert p.is_relative_to(root/\"runs/night_20261206/final-install\")\n assert p.read_bytes()==src.read_bytes()\n rows.append({\"package\":name,\"path\":str(p),\"source\":str(src),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()})\nprint(json.dumps(rows,indent=2))\nPY",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+  "started_at": "2026-12-05T17:40:15.376826+00:00",
+  "exit_code": 0
+}

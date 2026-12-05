@@ -1,0 +1,145 @@
+{
+  "source_sha": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+  "files": [
+    {
+      "path": "BOOTSTRAP.sh",
+      "sha256": "3530acaf2e693ad7c005457a54e4190650536d09de4274c4ff8f904ef65b73ef",
+      "size_bytes": 1217
+    },
+    {
+      "path": "CHECK_ENVIRONMENT.sh",
+      "sha256": "f4497309943f98f0d81a56988a0515e55c64b0ef67da3b81018243bfe40ff9c4",
+      "size_bytes": 2021
+    },
+    {
+      "path": "CHECK_V015_3_STATUS.sh",
+      "sha256": "8fe3a2420cc7a8101b70f2877c260475ecd70331b130bf3ec80d3b580f3f6bc3",
+      "size_bytes": 5416
+    },
+    {
+      "path": "RELOCATE_PROJECT.sh",
+      "sha256": "0e7e2a3d2e7826bf7d49ea17a35d0013362bcfd2a14ecc08fc3c65e6b0b6b74b",
+      "size_bytes": 5936
+    },
+    {
+      "path": "ros2_ws/src/sentry_fusion/package.xml",
+      "sha256": "1cfe9df682200173c98ce7480f91e397e5af83a0d0e7593164fc822cb45b5112",
+      "size_bytes": 1165
+    },
+    {
+      "path": "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py",
+      "sha256": "1be704d9d8313d3f02a75613835d092d044d9784adb59e91dbb601dee799fc1a",
+      "size_bytes": 60923
+    },
+    {
+      "path": "ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py",
+      "sha256": "2f754673c47b3b4e9cc03c4337e0e5b8b8bf3df15299e8720538a230521c5080",
+      "size_bytes": 3454
+    },
+    {
+      "path": "ros2_ws/src/sentry_fusion/test/test_ros_image_messages.py",
+      "sha256": "775c5b2268e9eaa333c4d505a2baf13e754eba6c675583263431d9df657975e2",
+      "size_bytes": 2469
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/package.xml",
+      "sha256": "df1c0ad0593420eae9ae4ca3b916d4ad24924f0cc43cd0bd127cf6a5c52a84f8",
+      "size_bytes": 1109
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py",
+      "sha256": "67d9c6c2025ff824dd77780bb662da0692883c3ac338679934d56443485a7dd5",
+      "size_bytes": 13912
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+      "sha256": "7a16ba36c98437eb53d3b1ee1cc8d26f56e5e1ea8d40a2a6c9a9c4b267cb2a10",
+      "size_bytes": 101398
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/test/test_cloud_layout.py",
+      "sha256": "a07cb638a04d603775d38aa0bf1bc4e97673cb39ea3db971d1acd365185057d1",
+      "size_bytes": 4989
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/test/test_map_persistence.py",
+      "sha256": "ee83ae72239b46e304f68314b1c25a24305629722c520b43ff090007c4153c15",
+      "size_bytes": 8679
+    },
+    {
+      "path": "ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py",
+      "sha256": "51db1a6c499a728612a684c1caa4087174d316a24d3ca0b3c75893fb69ba4cd5",
+      "size_bytes": 9964
+    },
+    {
+      "path": "scripts/capture_environment_snapshot.py",
+      "sha256": "ec28dca8d3c72481446a418e3900bea334df10627d8819c2b7b8d20571aa58ff",
+      "size_bytes": 4208
+    },
+    {
+      "path": "scripts/capture_runtime_parameters.sh",
+      "sha256": "e45df96f6518d688adb61dba05ee7ed378559ce57e7200973646c4e31e2c98ff",
+      "size_bytes": 9136
+    },
+    {
+      "path": "scripts/fetch_remote_assets.sh",
+      "sha256": "8828e5a91b8874f107e32b257a125b2ed631542a3192d04ea86b60509162c53f",
+      "size_bytes": 7137
+    },
+    {
+      "path": "scripts/promote_asset_staging.py",
+      "sha256": "09638f42c4792d670488216a5d86ca12126a25680bfa2eedae2bd450308f8f52",
+      "size_bytes": 3099
+    },
+    {
+      "path": "tests/test_asset_promotion.py",
+      "sha256": "443fec22bbeefa956e6d01ab7446783448e411bac1306f8ae34e402060bb687d",
+      "size_bytes": 3219
+    },
+    {
+      "path": "tests/test_asset_restore_staging.py",
+      "sha256": "99eaa3676a9f14aec581f4f7bd463f2a6d5ad76e973cccc4b64f1f8d4081dccf",
+      "size_bytes": 1916
+    },
+    {
+      "path": "tests/test_dependency_lock.py",
+      "sha256": "6934ed9127847e51cd30421c8cf7f852a027ced40ab90f77add258ed0c199ddc",
+      "size_bytes": 3371
+    },
+    {
+      "path": "tests/test_motion_stop_guard.py",
+      "sha256": "541aff34e6972b3d85518f7cb23f9aa1078f51c87d3b323f733a02853a0a4e91",
+      "size_bytes": 5015
+    },
+    {
+      "path": "tests/test_parameter_capture.py",
+      "sha256": "7393ea87a751a0cc09f707c4018c282a19ce49799105f376eaf5ee96a39a4626",
+      "size_bytes": 3869
+    },
+    {
+      "path": "tests/test_relocation_scope.py",
+      "sha256": "371ac9260f47edf09f5b4f9e618b330c14f44f285c9d7e0cc3e374b1bcc63b7c",
+      "size_bytes": 5540
+    },
+    {
+      "path": "tests/test_run_provenance.py",
+      "sha256": "7acbff7df174560713e3c316600a5b3d6dc9279269f4591f54f47dcdfa4612b7",
+      "size_bytes": 2183
+    },
+    {
+      "path": "tests/test_runtime_status.py",
+      "sha256": "4319c0bb584d1b49a689e1f2b4e7bed440da4d1512f83f0e701e1b245d83408a",
+      "size_bytes": 3243
+    },
+    {
+      "path": "tools/motion_stop_guard.py",
+      "sha256": "21bf2524e60922e321388229564c62d8eae50c69d7fe0ad52715652d79aa80e9",
+      "size_bytes": 5920
+    },
+    {
+      "path": "tools/run_provenance.py",
+      "sha256": "b394c90967e4b71e3b2c86cb2aee55bfb9e75870004323385cda08f39b973798",
+      "size_bytes": 4284
+    }
+  ]
+}

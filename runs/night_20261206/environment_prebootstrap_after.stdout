@@ -1,0 +1,4 @@
+PASS isaacsim: /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim
+PASS ROS 2 Jazzy
+PASS runtime configuration
+PASS Python dependencies

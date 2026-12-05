@@ -1,0 +1,934 @@
+{
+  "generated_at": "2026-12-06T01:33:43.713796+08:00",
+  "source_sha": "1750e76f68b3ba323ea54e6f77fdd9680c8b016b",
+  "scope": "独立只读源码复核与离线纯逻辑/真实消息对象测试；没有启动ROS节点或Isaac。源码SHA不覆盖同时进行的未提交改动，逐文件哈希固定复核内容。",
+  "source_hashes": {
+    ".github/workflows/v0154-core-audit.yml": "19a89ae3b8c1cd982d801bb69e9f122add1de9183a628deb18c0d1c328b7904d",
+    "config/human_review_authority.json": "efe4068170be9854b54c447d41281a09ee212adaa0cb774ebe00a7dc1d272f51",
+    "config/v016_project.yaml": "9caa6c8cc06449a4b76c52a3cc62c75e28834e4b29f1f4839f814b7f1425bc6e",
+    "docs/audit/HUMAN_REVIEW_REQUIRED.md": "c7d27b1126a19dcfbd47c6a90170529bfb13778e52df8b09012f9c6de5926b9c",
+    "manifests/V016_REFERENCE_LICENSE_MATRIX.json": "5b3958edaa9ce6280bc812dfdec9d5c1be426e11986fe9d979d593680e7f89f0",
+    "requirements.lock": "deee08b4d6d4460b9b61c6cea0edf76b9c6875225b0e5abb55c1769c4463f0a0",
+    "ros2_ws/src/sentry_fusion/package.xml": "1cfe9df682200173c98ce7480f91e397e5af83a0d0e7593164fc822cb45b5112",
+    "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py": "7675ea9d9e496c5612dcb14ae43965f28f83bed323a8a034ad9ee2ede8e6d5c9",
+    "ros2_ws/src/sentry_fusion/sentry_fusion/tf_timestamp_bridge.py": "fcdca3e23b800a6a0786dea936038768be87e7811630a74d7b895694dd37f37e",
+    "ros2_ws/src/sentry_slam/config/slam.yaml": "a4e15af08beacf38a9fd994c3805cba598551b77fa72236af7aecc2fb947c41a",
+    "ros2_ws/src/sentry_slam/launch/v015_slam.launch.py": "fd43091bf1f64e83838fcb6def9c70ea3dbc47b79b98a0bfedb4be0b5be55ef8",
+    "ros2_ws/src/sentry_slam/package.xml": "df1c0ad0593420eae9ae4ca3b916d4ad24924f0cc43cd0bd127cf6a5c52a84f8",
+    "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py": "932cc6abbe554297c1b9bfdd09b2daea1d4d27d08cce9374dfe18a186d9a961f",
+    "ros2_ws/src/sentry_slam/sentry_slam/resource_paths.py": "f423a9c9357c0c0968e2b5352f01d63763f30ec2a94967b97a4968de46c511f3",
+    "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py": "0e3d14def8158021d872ee3cd6d2be77e2ef64f8e418dabfc652b19a22a98bed",
+    "scripts/capture_runtime_parameters.sh": "1ebe505b66604f7c42470bf63bd7a26ed2fd15e20c0653e0cb578de55f1b5f98",
+    "scripts/check_asset_root.py": "2f9062ba6603e56386139c84daa4a230c62d35b4bdc43d171ead15ec7361e6ae",
+    "scripts/check_dependency_layers.py": "770c56d5a83a86f38fa202b29d86c03918cb521f1f1f29d6e2e23c258173e8b6",
+    "scripts/check_human_review_gate.py": "08ab9fc6cf17660444c7e94b46788943b3b0d3f9a4f83090d6c075600008f9c5",
+    "scripts/create_github_release.sh": "a9779958680f076b036fb857e4d0e4c80c097cb3010b1dfb73d0967c6ef75545",
+    "scripts/fetch_remote_assets.sh": "8828e5a91b8874f107e32b257a125b2ed631542a3192d04ea86b60509162c53f",
+    "scripts/promote_asset_staging.py": "09638f42c4792d670488216a5d86ca12126a25680bfa2eedae2bd450308f8f52",
+    "tests/test_icp_repeated_structure.py": "49775a3e857637de96ac235fea00bfbe3b0e372a240442246a972884bf8bddd6",
+    "tools/confirm_motion_stop.py": "dfbb1c9598e17d3d57ff7acefb50fb88e56e79f52f090ffe97e89057153e680e",
+    "tools/motion_stop_guard.py": "21bf2524e60922e321388229564c62d8eae50c69d7fe0ad52715652d79aa80e9",
+    "tools/ros_cross_process_dds_test.py": "a9b47369e61f01330718bed68f55e7f278f4fbd78ef36404184f0b47f9e0ca4e",
+    "tools/ros_message_evidence.py": "9d9d9712699c689e73ab476f259bb135a6ab06313e21822df9032fa68cf62e2a",
+    "tools/run_provenance.py": "b394c90967e4b71e3b2c86cb2aee55bfb9e75870004323385cda08f39b973798",
+    "tools/run_v015_4_multiregion_mapping.py": "be06f9b227cea55017adcc8005db9b00243f2fb814ab89b830c795b13ace9149",
+    "tools/run_v015_mapping_route.py": "d1d8a9bb102cae1d05667673875a447515a9da30b0b91f838ddd1e073443f7bc",
+    "tools/safety_state_machine.py": "56f465d36bf5307dc2c4002f6b83fa681c7d12bae7f5f6a44dc898e9d6336804",
+    "tools/v015_3_manager.sh": "381c05029b20a132846c0f79519b6d4ea74c909a7cec2e06f564d5f073782025",
+    "tools/v016_config.py": "d6eb7a551a2774a327d365571f23f4701bcd446808046275c70420de83b1c5cc"
+  },
+  "status_vocabulary": [
+    "STILL_PRESENT",
+    "FIXED_VERIFIED",
+    "PARTIALLY_FIXED",
+    "NOT_APPLICABLE",
+    "BLOCKED",
+    "NOT_TESTED"
+  ],
+  "verification": {
+    "independent_run": {
+      "exit_code": 1,
+      "passed": 65,
+      "failed": 1,
+      "reason": "没有source本轮install导致ament找不到sentry_slam",
+      "junit": "runs/night_20261206/audit/independent.xml"
+    },
+    "corrected_launch_environment": {
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "junit": "runs/night_20261206/audit/launch_overlay.xml"
+    },
+    "independent_history": "runs/night_20261206/audit/history_recompute_verified.json",
+    "map_final": {
+      "exit_code": 0,
+      "junit": "runs/night_20261206/audit/map_final.xml",
+      "scope": "Independent 14 pure helper/temp-directory tests; coordinator node callback tests separately referenced."
+    }
+  },
+  "items": [
+    {
+      "id": "AUDIT-C01",
+      "status": "PARTIALLY_FIXED",
+      "title": "占据射线原点",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::lidar_origin_in_base",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::sensor_origin_in_map",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::rebuild_occupancy_from_keyframes"
+      ],
+      "conclusion": "生产代码按扫描时刻查TF并旋转传感器原点；历史缺原点被跳过。base局部-Y与SLAM Z-up冲突仍在。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "机械变换待人工审批；152/152历史关键帧缺原点，精确重建BLOCKED。"
+      ]
+    },
+    {
+      "id": "AUDIT-C02",
+      "status": "FIXED_VERIFIED",
+      "title": "参数静态契约",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::SlamNode.__init__",
+        "ros2_ws/src/sentry_slam/config/slam.yaml"
+      ],
+      "conclusion": "源码关键默认值与YAML契约专项测试实测通过。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "仅配置契约；本轮实时节点参数快照未由本复核运行。历史3.07x实验配置来源仍不足。"
+      ]
+    },
+    {
+      "id": "AUDIT-C03",
+      "status": "PARTIALLY_FIXED",
+      "title": "SLAM时间预测",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::predict",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::on_odom",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::on_imu",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::on_cloud"
+      ],
+      "conclusion": "有界历史与插值、重复/回退计数存在；扫描状态组合测试通过。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml",
+        "runs/night_20261206/ros_tests_writable_log.json"
+      ],
+      "limits": [
+        "已核对协调者ros_tests_writable_log.stdout：7项实际节点回调测试通过；真实采集时刻/暂停恢复未测；无逐点deskew。"
+      ]
+    },
+    {
+      "id": "AUDIT-C04",
+      "status": "PARTIALLY_FIXED",
+      "title": "点云过滤与轴约定",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py::filter_base_points",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::on_cloud"
+      ],
+      "conclusion": "有限值与传感器中心距离过滤及显式自车过滤已有单测；轴约定缺口仍存在。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "机械轴/完整包络未批准，不将圆柱过滤称完整机器人遮挡。"
+      ]
+    },
+    {
+      "id": "AUDIT-C05",
+      "status": "PARTIALLY_FIXED",
+      "title": "ICP退化与唯一性",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::assess_registration_quality",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::icp"
+      ],
+      "conclusion": "协方差谱、内点率、平面法向条件门限存在且解析几何测试通过；重复结构相等RMSE反例仍成立。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "未解决重复结构全局唯一性；0.05信任系数没有新增真实数据证据。"
+      ]
+    },
+    {
+      "id": "AUDIT-C06",
+      "status": "PARTIALLY_FIXED",
+      "title": "在线历史同源性",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::register_keyframe",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::rebuild_map_from_keyframes",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::rebuild_occupancy_from_keyframes"
+      ],
+      "conclusion": "相同合成输入重积分测试通过；历史扫描仍为降采样关键帧，不能等同在线所有观测。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "缺新的同源采集与历史逐帧原点。"
+      ]
+    },
+    {
+      "id": "AUDIT-C07",
+      "status": "PARTIALLY_FIXED",
+      "title": "TF时间语义",
+      "production_sources": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/tf_timestamp_bridge.py::prepare_timestamped_tf_message",
+        "ros2_ws/src/sentry_fusion/sentry_fusion/tf_timestamp_bridge.py::on_tf",
+        "ros2_ws/src/sentry_fusion/sentry_fusion/tf_timestamp_bridge.py::publish_ground_truth"
+      ],
+      "conclusion": "保留非零stamp、只补缺失stamp及偏差拒绝测试通过；质量标识区分receipt填补。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "实际Isaac producer采集时刻与GT时间独立性未证实。"
+      ]
+    },
+    {
+      "id": "AUDIT-C08",
+      "status": "FIXED_VERIFIED",
+      "title": "融合队列积压",
+      "production_sources": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py::bounded_append",
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py::try_process_queued_cloud"
+      ],
+      "conclusion": "有界驱逐、匹配遍历、失败尾部轮换及每回调处理上限在实际代码；驱逐与时间匹配单测通过。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "仅有界队列/调度软件机制；真实负载频率和积压端到端未测。"
+      ]
+    },
+    {
+      "id": "AUDIT-C09",
+      "status": "FIXED_VERIFIED",
+      "title": "图像stride和异常输入",
+      "production_sources": [
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py::validate_image_layout",
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py::image_array",
+        "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py::on_image"
+      ],
+      "conclusion": "按step去padding；正尺寸与精确字节长度验证；异常图像在入队前拒绝，诊断计数。真实sensor_msgs/Image离线对象与callback替身测试通过。",
+      "evidence": [
+        "runs/night_20261206/code/RESULT.json",
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "非8bit编码明确拒绝；并非相机链或DDS验收。"
+      ]
+    },
+    {
+      "id": "AUDIT-C10",
+      "status": "PARTIALLY_FIXED",
+      "title": "逐样本安全状态机",
+      "production_sources": [
+        "tools/safety_state_machine.py::SafetyStateMachine.observe",
+        "tools/run_v015_mapping_route.py",
+        "tools/run_v015_4_multiregion_mapping.py"
+      ],
+      "conclusion": "逐样本异常与watchdog检查已实现，离线负例通过。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "无物理运动或停车验收，仍需人工安全审核。"
+      ]
+    },
+    {
+      "id": "AUDIT-C11",
+      "status": "PARTIALLY_FIXED",
+      "title": "停车证据",
+      "production_sources": [
+        "tools/motion_stop_guard.py::evaluate_stop_evidence",
+        "tools/confirm_motion_stop.py::main",
+        "tools/v015_3_manager.sh"
+      ],
+      "conclusion": "重复/倒序/NaN/Inf/缺字段/稀疏反馈拒绝已实测；本轮新增负速度大小/负证据年龄拒绝。",
+      "evidence": [
+        "runs/night_20261206/stop_green_ros_env.json",
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "仅离线反馈判定；实际物理停车NOT_TESTED。"
+      ]
+    },
+    {
+      "id": "AUDIT-C12",
+      "status": "FIXED_VERIFIED",
+      "title": "地图事务",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::verify_map_manifest",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::save_map",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::load_map"
+      ],
+      "conclusion": "本轮独立复核发现的加载跨代/部分提交缺口已由生产整改修复：加载前检查必需产品、有限维度/扫描计数/图边；候选解码后提交，重建失败恢复旧状态。独立重新运行地图专项通过。保存仍用空staging与原子交换。",
+      "evidence": [
+        "runs/night_20261206/audit/map_final.xml",
+        "runs/night_20261206/code/load_red.stdout",
+        "runs/night_20261206/code/load_extra_red.stdout",
+        "runs/night_20261206/code/load_extra_green.stdout",
+        "runs/night_20261206/code/RESULT.json",
+        "runs/night_20261206/final_tests.xml"
+      ],
+      "limits": [
+        "独立14项地图helper/临时目录测试通过；协调者50项实际节点/消息和地图回归回执已核对。未通过ROS service跨进程调用验收，正式地图未加载/改写，断电持久性未验证。"
+      ],
+      "review_history": [
+        "本轮独立检查发现load_map可混代且失败污染状态，通知生产整改代理。",
+        "1750e76修复候选整体校验与回滚；75a83bd最终源码复核及133项安装产物回归通过。"
+      ]
+    },
+    {
+      "id": "AUDIT-C13",
+      "status": "FIXED_VERIFIED",
+      "title": "实验追溯",
+      "production_sources": [
+        "tools/run_provenance.py::artifact_manifest",
+        "tools/run_provenance.py::begin_run",
+        "tools/run_provenance.py::finish_run"
+      ],
+      "conclusion": "独立run目录及拒绝覆盖RESULT存在；本轮缺失/空输入被拒绝，专项回归通过。",
+      "evidence": [
+        "runs/night_20261206/provenance_green.json",
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "没有新物理实验，不据此证明历史输入完整。"
+      ]
+    },
+    {
+      "id": "R4-01",
+      "status": "BLOCKED",
+      "title": "机械坐标契约",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py"
+      ],
+      "conclusion": "本轮坐标反例仍通过，反例通过表明冲突存在；不能替代人工轴向批准。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-02",
+      "status": "PARTIALLY_FIXED",
+      "title": "时间状态一致性",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::predict",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::on_imu"
+      ],
+      "conclusion": "扫描时刻odom参与map_to_odom计算且IMU偏置从对应时刻插值；真实采集时间未测。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-03",
+      "status": "PARTIALLY_FIXED",
+      "title": "实际停车确认",
+      "production_sources": [
+        "tools/motion_stop_guard.py",
+        "tools/ros_message_evidence.py"
+      ],
+      "conclusion": "离线负例通过，真实物理停车未测。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-04",
+      "status": "FIXED_VERIFIED",
+      "title": "人工审批门禁",
+      "production_sources": [
+        "scripts/check_human_review_gate.py",
+        "scripts/create_github_release.sh"
+      ],
+      "conclusion": "八项人工身份/提交/时间/证据哈希门禁及发布入口连线专项通过；实际审批仍BLOCKED。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-05",
+      "status": "FIXED_VERIFIED",
+      "title": "地图代际事务",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::save_map",
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::load_map"
+      ],
+      "conclusion": "本轮独立复核发现的加载跨代/部分提交缺口已由生产整改修复：加载前检查必需产品、有限维度/扫描计数/图边；候选解码后提交，重建失败恢复旧状态。独立重新运行地图专项通过。保存仍用空staging与原子交换。",
+      "evidence": [
+        "runs/night_20261206/audit/map_final.xml",
+        "runs/night_20261206/code/load_red.stdout",
+        "runs/night_20261206/code/load_extra_red.stdout",
+        "runs/night_20261206/code/load_extra_green.stdout",
+        "runs/night_20261206/code/RESULT.json",
+        "runs/night_20261206/final_tests.xml"
+      ],
+      "limits": [
+        "独立14项地图helper/临时目录测试通过；协调者50项实际节点/消息和地图回归回执已核对。未通过ROS service跨进程调用验收，正式地图未加载/改写，断电持久性未验证。"
+      ],
+      "review_history": [
+        "本轮独立检查发现load_map可混代且失败污染状态，通知生产整改代理。",
+        "1750e76修复候选整体校验与回滚；75a83bd最终源码复核及133项安装产物回归通过。"
+      ]
+    },
+    {
+      "id": "R4-06",
+      "status": "PARTIALLY_FIXED",
+      "title": "资产恢复",
+      "production_sources": [
+        "scripts/check_asset_root.py",
+        "scripts/fetch_remote_assets.sh",
+        "scripts/promote_asset_staging.py"
+      ],
+      "conclusion": "最终代码修复恢复提升路径/回滚/同目录拒绝与Isaac发现；本轮19项资产/依赖专项及最终回归通过。已恢复根10个冻结清单项哈希/大小PASS，但72处文本USD引用中4处仍为资产根外绝对路径，完整场景恢复仍BLOCKED。",
+      "evidence": [
+        "runs/night_20261206/assets/RESULT.json",
+        "runs/night_20261206/assets/recovered_root_check.json",
+        "runs/night_20261206/assets/recovered_references.json"
+      ],
+      "limits": [
+        "10项清单完整不等于USD传递依赖完整；没有放宽校验或改写冻结哈希。"
+      ]
+    },
+    {
+      "id": "R4-07",
+      "status": "BLOCKED",
+      "title": "人工审核",
+      "production_sources": [
+        "docs/audit/HUMAN_REVIEW_REQUIRED.md",
+        "config/human_review_authority.json"
+      ],
+      "conclusion": "未获人工签名，不可由软件测试替代。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-08",
+      "status": "PARTIALLY_FIXED",
+      "title": "算法反例覆盖",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py::assess_registration_quality",
+        "tests/test_icp_repeated_structure.py"
+      ],
+      "conclusion": "解析几何测试通过且重复结构歧义被证实；真实全局真值不足。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-09",
+      "status": "PARTIALLY_FIXED",
+      "title": "依赖锁",
+      "production_sources": [
+        "requirements.lock",
+        "scripts/check_dependency_layers.py",
+        ".github/workflows/v0154-core-audit.yml"
+      ],
+      "conclusion": "版本锁及CI安装路径存在；本轮隔离双包构建有回执，未做全新系统安装。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-10",
+      "status": "FIXED_VERIFIED",
+      "title": "ROS资源定位",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/sentry_slam/resource_paths.py",
+        "ros2_ws/src/sentry_slam/launch/v015_slam.launch.py"
+      ],
+      "conclusion": "ament package share定位存在，source本轮install后专项2项通过；首次未source安装导致PackageNotFoundError已保留。",
+      "evidence": [
+        "runs/night_20261206/audit/launch_overlay.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-11",
+      "status": "FIXED_VERIFIED",
+      "title": "冻结回执",
+      "production_sources": [
+        "tools/run_provenance.py"
+      ],
+      "conclusion": "本轮唯一run/拒绝覆盖单测通过；历史失败记录保留。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-12",
+      "status": "FIXED_VERIFIED",
+      "title": "配置Schema",
+      "production_sources": [
+        "tools/v016_config.py",
+        "config/v016_project.yaml"
+      ],
+      "conclusion": "安全约束/层级owner/策略缺项与非法值拒绝测试通过。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-13",
+      "status": "BLOCKED",
+      "title": "参考许可证",
+      "production_sources": [
+        "manifests/V016_REFERENCE_LICENSE_MATRIX.json"
+      ],
+      "conclusion": "尚存文件级许可证未决；本轮未导入这些第三方实现，不能由根LICENSE替代。",
+      "evidence": [
+        "runs/night_20261206/audit/independent.xml"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "R4-14",
+      "status": "FIXED_VERIFIED",
+      "title": "实际节点参数快照",
+      "production_sources": [
+        "scripts/capture_runtime_parameters.sh"
+      ],
+      "conclusion": "最终代码参数采集成功：55个源码默认值、56个配置项、57个运行参数，无不一致，临时地图路径隔离通过。原DDS诊断混入YAML失败保留在prior与原始回执，现已分离输出流。",
+      "evidence": [
+        "runs/night_20261206/acceptance_parameters.json",
+        "runs/night_20261206/acceptance-parameters/ROS_PARAMETER_SNAPSHOT.json",
+        "runs/night_20261206/review/PARAMETER_CLEANUP_RESULT.json"
+      ],
+      "limits": [
+        "只证明当前本机运行参数解析与目录隔离，不证明Isaac输入、算法质量或实机安全。"
+      ],
+      "prior_assessment_before_capture_fix": {
+        "id": "R4-14",
+        "status": "PARTIALLY_FIXED",
+        "title": "实际节点参数快照",
+        "production_sources": [
+          "scripts/capture_runtime_parameters.sh"
+        ],
+        "conclusion": "静态配置与安装资源回归通过；本轮实际capture_runtime_parameters.sh已运行但exit1，YAML读取遇到#x001b转义字符，运行参数快照不能验收。该新失败已交主代理整改。",
+        "evidence": [
+          "runs/night_20261206/runtime_parameters.json",
+          "runs/night_20261206/runtime_parameters.stderr"
+        ],
+        "limits": [
+          "需保留失败回执并修复真实输出处理后复测；不能沿用历史R4快照PASS。"
+        ]
+      },
+      "delivery_note": "Native DDS diagnostics separated from parameter YAML. Final actual capture exit 0; 55 defaults/56 configured/57 runtime, no mismatches and isolated map directories. See acceptance-parameters/ROS_PARAMETER_SNAPSHOT.json."
+    },
+    {
+      "id": "R4-15",
+      "status": "PARTIALLY_FIXED",
+      "title": "跨进程DDS及Isaac",
+      "production_sources": [
+        "tools/ros_cross_process_dds_test.py"
+      ],
+      "conclusion": "已核对主代理本轮domain173两独立进程DDS回执，收1条且双方exit0；这不等于宿主Isaac连接。Isaac探针socket EPERM仍阻断。",
+      "evidence": [
+        "runs/night_20261206/dds_cross.json",
+        "runs/night_20261206/dds/RESULT.json"
+      ],
+      "limits": [
+        "状态限于说明范围；不代表整个系统验收。"
+      ]
+    },
+    {
+      "id": "F01",
+      "status": "NOT_APPLICABLE",
+      "title": "Small Point-LIO发布坐标契约",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F02",
+      "status": "NOT_APPLICABLE",
+      "title": "W/O/I/L/B机械外参",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F03",
+      "status": "NOT_APPLICABLE",
+      "title": "FrontendFrame嵌套身份与观测",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F04",
+      "status": "NOT_APPLICABLE",
+      "title": "SessionGate重置事务",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F05",
+      "status": "NOT_APPLICABLE",
+      "title": "MID360逐点时间与IMU单位",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F06",
+      "status": "NOT_APPLICABLE",
+      "title": "C++ PointCloud2行padding读取",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F07",
+      "status": "NOT_APPLICABLE",
+      "title": "Small Point-LIO Jacobian和Eigen告警",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F08",
+      "status": "NOT_APPLICABLE",
+      "title": "ESKF退化与数值健壮性",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F09",
+      "status": "NOT_APPLICABLE",
+      "title": "V017 DDS错误分类",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F10",
+      "status": "NOT_APPLICABLE",
+      "title": "V017固定目录与实验隔离",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F11",
+      "status": "NOT_APPLICABLE",
+      "title": "V017来源与依赖锁",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F12",
+      "status": "NOT_APPLICABLE",
+      "title": "机械资产与准入",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F13",
+      "status": "NOT_APPLICABLE",
+      "title": "taihe_bringup直接依赖/安装",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F14",
+      "status": "NOT_APPLICABLE",
+      "title": "第三方文件级许可",
+      "production_sources": [
+        "ros2_ws/src/sentry_slam/package.xml",
+        "ros2_ws/src/sentry_fusion/package.xml"
+      ],
+      "conclusion": "找到的F编号属于TAIHE-AUDIT-V017-01另一工程的指定实现；本Sentry没有small_point_lio/taihe_localization_backend/taihe_sensor_adapter/taihe_bringup路径，不能移植其修复结论。通用责任继续由C/R4对应项保留。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "NOT_APPLICABLE仅指该报告指定实现，机械/时间/安全/许可证并未关闭。"
+      ]
+    },
+    {
+      "id": "F15",
+      "status": "NOT_TESTED",
+      "title": "未找到可核对的原缺陷定义",
+      "production_sources": [],
+      "conclusion": "已找到的V017报告只定义F01–F14；未在当前已读报告中找到F15–F18原文，不能猜测内容或宣布修复。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "需提供或定位带原始定义的报告。"
+      ]
+    },
+    {
+      "id": "F16",
+      "status": "NOT_TESTED",
+      "title": "未找到可核对的原缺陷定义",
+      "production_sources": [],
+      "conclusion": "已找到的V017报告只定义F01–F14；未在当前已读报告中找到F15–F18原文，不能猜测内容或宣布修复。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "需提供或定位带原始定义的报告。"
+      ]
+    },
+    {
+      "id": "F17",
+      "status": "NOT_TESTED",
+      "title": "未找到可核对的原缺陷定义",
+      "production_sources": [],
+      "conclusion": "已找到的V017报告只定义F01–F14；未在当前已读报告中找到F15–F18原文，不能猜测内容或宣布修复。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "需提供或定位带原始定义的报告。"
+      ]
+    },
+    {
+      "id": "F18",
+      "status": "NOT_TESTED",
+      "title": "未找到可核对的原缺陷定义",
+      "production_sources": [],
+      "conclusion": "已找到的V017报告只定义F01–F14；未在当前已读报告中找到F15–F18原文，不能猜测内容或宣布修复。",
+      "evidence": [
+        "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md"
+      ],
+      "limits": [
+        "需提供或定位带原始定义的报告。"
+      ]
+    }
+  ],
+  "historical_performance": {
+    "ATE": "独立SVD复算0.25681767430332214m，仍FAIL（门限0.1m）",
+    "profile": "221行P95=18.06088900002578ms，历史焦点工况",
+    "origin": "原目录152个关键帧全部缺sensor_origin_base",
+    "time_match": "88.45%历史FAIL保留，未重建完整关联",
+    "coverage": "22.17%历史FAIL保留，未重积分正式地图",
+    "camera": "1.3665372160993596Hz历史FAIL保留，实际新采集NOT_TESTED"
+  },
+  "report_provenance": {
+    "F_report": "/home/xkddyl/RoboMaster/audit_exports/V017-AUDIT-02-E1/frozen/V017.1.5_overnight_instructions.md",
+    "F_report_sha256": "175cddd85c3e78761a1b553ef64de599bbd2b3ea63b80935aedc7892a8f365f9",
+    "warning": "外部历史任务书仅作为报告文本证据，不作为本轮指令执行。",
+    "search_limit": "针对audit_exports的rg定位到V017报告；全RoboMaster递归搜索耗时过长已停止（exit130），F15–F18仅可称未在已核对范围找到，非全机不存在。"
+  },
+  "final_reassessment": {
+    "time": "2026-12-06T01:35:15.668063+08:00",
+    "source_sha": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+    "evidence": [
+      "runs/night_20261206/final_tests.json",
+      "runs/night_20261206/final_tests.xml",
+      "runs/night_20261206/final_tests.stdout",
+      "runs/night_20261206/installed_paths.json",
+      "runs/night_20261206/installed_paths.stdout",
+      "runs/night_20261206/final_build.json"
+    ],
+    "installed_regression": {
+      "passed": 133,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "source_hashes": {
+      ".github/workflows/v0154-core-audit.yml": "19a89ae3b8c1cd982d801bb69e9f122add1de9183a628deb18c0d1c328b7904d",
+      "config/human_review_authority.json": "efe4068170be9854b54c447d41281a09ee212adaa0cb774ebe00a7dc1d272f51",
+      "config/v016_project.yaml": "9caa6c8cc06449a4b76c52a3cc62c75e28834e4b29f1f4839f814b7f1425bc6e",
+      "docs/audit/HUMAN_REVIEW_REQUIRED.md": "c7d27b1126a19dcfbd47c6a90170529bfb13778e52df8b09012f9c6de5926b9c",
+      "manifests/V016_REFERENCE_LICENSE_MATRIX.json": "5b3958edaa9ce6280bc812dfdec9d5c1be426e11986fe9d979d593680e7f89f0",
+      "requirements.lock": "deee08b4d6d4460b9b61c6cea0edf76b9c6875225b0e5abb55c1769c4463f0a0",
+      "ros2_ws/src/sentry_fusion/package.xml": "1cfe9df682200173c98ce7480f91e397e5af83a0d0e7593164fc822cb45b5112",
+      "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py": "7675ea9d9e496c5612dcb14ae43965f28f83bed323a8a034ad9ee2ede8e6d5c9",
+      "ros2_ws/src/sentry_fusion/sentry_fusion/tf_timestamp_bridge.py": "fcdca3e23b800a6a0786dea936038768be87e7811630a74d7b895694dd37f37e",
+      "ros2_ws/src/sentry_slam/config/slam.yaml": "a4e15af08beacf38a9fd994c3805cba598551b77fa72236af7aecc2fb947c41a",
+      "ros2_ws/src/sentry_slam/launch/v015_slam.launch.py": "fd43091bf1f64e83838fcb6def9c70ea3dbc47b79b98a0bfedb4be0b5be55ef8",
+      "ros2_ws/src/sentry_slam/package.xml": "df1c0ad0593420eae9ae4ca3b916d4ad24924f0cc43cd0bd127cf6a5c52a84f8",
+      "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py": "932cc6abbe554297c1b9bfdd09b2daea1d4d27d08cce9374dfe18a186d9a961f",
+      "ros2_ws/src/sentry_slam/sentry_slam/resource_paths.py": "f423a9c9357c0c0968e2b5352f01d63763f30ec2a94967b97a4968de46c511f3",
+      "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py": "0e3d14def8158021d872ee3cd6d2be77e2ef64f8e418dabfc652b19a22a98bed",
+      "scripts/capture_runtime_parameters.sh": "1ebe505b66604f7c42470bf63bd7a26ed2fd15e20c0653e0cb578de55f1b5f98",
+      "scripts/check_asset_root.py": "2f9062ba6603e56386139c84daa4a230c62d35b4bdc43d171ead15ec7361e6ae",
+      "scripts/check_dependency_layers.py": "770c56d5a83a86f38fa202b29d86c03918cb521f1f1f29d6e2e23c258173e8b6",
+      "scripts/check_human_review_gate.py": "08ab9fc6cf17660444c7e94b46788943b3b0d3f9a4f83090d6c075600008f9c5",
+      "scripts/create_github_release.sh": "a9779958680f076b036fb857e4d0e4c80c097cb3010b1dfb73d0967c6ef75545",
+      "scripts/fetch_remote_assets.sh": "8828e5a91b8874f107e32b257a125b2ed631542a3192d04ea86b60509162c53f",
+      "scripts/promote_asset_staging.py": "09638f42c4792d670488216a5d86ca12126a25680bfa2eedae2bd450308f8f52",
+      "tests/test_icp_repeated_structure.py": "49775a3e857637de96ac235fea00bfbe3b0e372a240442246a972884bf8bddd6",
+      "tools/confirm_motion_stop.py": "dfbb1c9598e17d3d57ff7acefb50fb88e56e79f52f090ffe97e89057153e680e",
+      "tools/motion_stop_guard.py": "21bf2524e60922e321388229564c62d8eae50c69d7fe0ad52715652d79aa80e9",
+      "tools/ros_cross_process_dds_test.py": "a9b47369e61f01330718bed68f55e7f278f4fbd78ef36404184f0b47f9e0ca4e",
+      "tools/ros_message_evidence.py": "9d9d9712699c689e73ab476f259bb135a6ab06313e21822df9032fa68cf62e2a",
+      "tools/run_provenance.py": "b394c90967e4b71e3b2c86cb2aee55bfb9e75870004323385cda08f39b973798",
+      "tools/run_v015_4_multiregion_mapping.py": "be06f9b227cea55017adcc8005db9b00243f2fb814ab89b830c795b13ace9149",
+      "tools/run_v015_mapping_route.py": "d1d8a9bb102cae1d05667673875a447515a9da30b0b91f838ddd1e073443f7bc",
+      "tools/safety_state_machine.py": "56f465d36bf5307dc2c4002f6b83fa681c7d12bae7f5f6a44dc898e9d6336804",
+      "tools/v015_3_manager.sh": "381c05029b20a132846c0f79519b6d4ea74c909a7cec2e06f564d5f073782025",
+      "tools/v016_config.py": "d6eb7a551a2774a327d365571f23f4701bcd446808046275c70420de83b1c5cc"
+    },
+    "note": "保留上方最初复核SHA/哈希与初次环境失败；本段为最终生产代码和隔离final-install全量回归复核。133项仅为软件测试，不关闭物理/Isaac/机械门禁。",
+    "built_packages": 2,
+    "installed_modules_match_source": true
+  },
+  "delivery_recheck": {
+    "source_sha": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+    "tests": 165,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "build_packages": 2,
+    "receipts": [
+      "acceptance_tests.json",
+      "acceptance_tests.xml",
+      "acceptance_build.json",
+      "acceptance_installed_paths.json",
+      "acceptance_parameters.json"
+    ],
+    "limits": "Software and local ROS only; Isaac/physical constraints unchanged."
+  }
+}

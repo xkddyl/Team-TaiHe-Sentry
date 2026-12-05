@@ -1,0 +1,17 @@
+{
+  "queried_at": "2026-12-05T17:32:58.041Z",
+  "source": "GitHub connector fetch branches",
+  "result": {
+    "content": "[{\"name\":\"dev/v015.4\",\"commit\":{\"sha\":\"28111f41dc6aa8cfade3832e3653c2dcae45a761\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/28111f41dc6aa8cfade3832e3653c2dcae45a761\"},\"protected\":false},{\"name\":\"fix/v015.4-core-audit\",\"commit\":{\"sha\":\"7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071\"},\"protected\":false},{\"name\":\"fix/v015.4-r2-validation\",\"commit\":{\"sha\":\"642942376903ef2b5693aefc1ab1c3673605400e\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/642942376903ef2b5693aefc1ab1c3673605400e\"},\"protected\":false},{\"name\":\"fix/v015.4-r3-remediation\",\"commit\":{\"sha\":\"30a79e4ceecbb36bd8a2b2d6d020ee883f32442a\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/30a79e4ceecbb36bd8a2b2d6d020ee883f32442a\"},\"protected\":false},{\"name\":\"fix/v016-r4-foundation-contract\",\"commit\":{\"sha\":\"e2597d7c3e300137267b28c2f182d85ebce732af\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/e2597d7c3e300137267b28c2f182d85ebce732af\"},\"protected\":false},{\"name\":\"main\",\"commit\":{\"sha\":\"57ac5ffc2d9a58df21af953f9519e49ecb1b79e8\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/57ac5ffc2d9a58df21af953f9519e49ecb1b79e8\"},\"protected\":false}]",
+    "title": "branches",
+    "modified_date": null,
+    "url": "https://github.com/xkddyl/Team-TaiHe-Sentry/branches",
+    "display_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/branches",
+    "display_title": "branches",
+    "structuredContent": {
+      "title": "branches",
+      "content": "[{\"name\":\"dev/v015.4\",\"commit\":{\"sha\":\"28111f41dc6aa8cfade3832e3653c2dcae45a761\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/28111f41dc6aa8cfade3832e3653c2dcae45a761\"},\"protected\":false},{\"name\":\"fix/v015.4-core-audit\",\"commit\":{\"sha\":\"7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071\"},\"protected\":false},{\"name\":\"fix/v015.4-r2-validation\",\"commit\":{\"sha\":\"642942376903ef2b5693aefc1ab1c3673605400e\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/642942376903ef2b5693aefc1ab1c3673605400e\"},\"protected\":false},{\"name\":\"fix/v015.4-r3-remediation\",\"commit\":{\"sha\":\"30a79e4ceecbb36bd8a2b2d6d020ee883f32442a\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/30a79e4ceecbb36bd8a2b2d6d020ee883f32442a\"},\"protected\":false},{\"name\":\"fix/v016-r4-foundation-contract\",\"commit\":{\"sha\":\"e2597d7c3e300137267b28c2f182d85ebce732af\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/e2597d7c3e300137267b28c2f182d85ebce732af\"},\"protected\":false},{\"name\":\"main\",\"commit\":{\"sha\":\"57ac5ffc2d9a58df21af953f9519e49ecb1b79e8\",\"url\":\"https://api.github.com/repos/xkddyl/Team-TaiHe-Sentry/commits/57ac5ffc2d9a58df21af953f9519e49ecb1b79e8\"},\"protected\":false}]",
+      "display_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/branches"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/install/setup.bash && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_runtime_status.py tests/test_motion_stop_guard.py tests/test_run_provenance.py tests/test_launch_resource_paths.py tests/test_dependency_lock.py",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "1750e76f68b3ba323ea54e6f77fdd9680c8b016b",
+  "started_at": "2026-12-05T17:34:08.758526+00:00",
+  "exit_code": 0
+}

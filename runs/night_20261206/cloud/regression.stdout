@@ -1,0 +1,8 @@
+........................................................................ [ 83%]
+..............                                                           [100%]
+=============================== warnings summary ===============================
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_preprocess_filters_dense_nonfinite_points_with_counts
+  Warning: invalid value encountered in matmul
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+86 passed, 1 warning in 1.58s

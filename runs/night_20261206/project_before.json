@@ -1,0 +1,7 @@
+{
+  "command": "bash CHECK_PROJECT_STATE.sh",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "e2597d7c3e300137267b28c2f182d85ebce732af",
+  "started_at": "2026-12-05T17:28:48.715146+00:00",
+  "exit_code": 1
+}

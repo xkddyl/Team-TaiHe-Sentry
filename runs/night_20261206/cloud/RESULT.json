@@ -1,0 +1,51 @@
+{
+  "baseline_sha": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+  "python": "3.12.3",
+  "ros_distro": "jazzy",
+  "scope": "offline production callbacks and real ROS PointCloud2; no Isaac, DDS cross-process or physical sensor verification",
+  "status": "UNIT_VERIFIED",
+  "passed": 86,
+  "failed": 0,
+  "skipped": 0,
+  "source_sha256": {
+    "ros2_ws/src/sentry_slam/sentry_slam/preprocess.py": "67d9c6c2025ff824dd77780bb662da0692883c3ac338679934d56443485a7dd5",
+    "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py": "7a16ba36c98437eb53d3b1ee1cc8d26f56e5e1ea8d40a2a6c9a9c4b267cb2a10",
+    "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py": "1be704d9d8313d3f02a75613835d092d044d9784adb59e91dbb601dee799fc1a",
+    "ros2_ws/src/sentry_slam/test/test_cloud_layout.py": "a07cb638a04d603775d38aa0bf1bc4e97673cb39ea3db971d1acd365185057d1"
+  },
+  "commands": {
+    "red": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_cloud_layout.py",
+    "green": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_cloud_layout.py",
+    "regression": "source /opt/ros/jazzy/setup.bash; export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\"; export PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\"; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test ros2_ws/src/sentry_fusion/test",
+    "regression_final": "source /opt/ros/jazzy/setup.bash; export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\"; export PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\"; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test ros2_ws/src/sentry_fusion/test"
+  },
+  "runs": {
+    "red": {
+      "exit_code": 1,
+      "stdout": "red.stdout",
+      "stderr": "red.stderr"
+    },
+    "green": {
+      "exit_code": 0,
+      "stdout": "green.stdout",
+      "stderr": "green.stderr"
+    },
+    "regression": {
+      "exit_code": 0,
+      "stdout": "regression.stdout",
+      "stderr": "regression.stderr"
+    },
+    "regression_final": {
+      "exit_code": 0,
+      "stdout": "regression_final.stdout",
+      "stderr": "regression_final.stderr"
+    }
+  },
+  "root_cause": "Installed Jazzy sensor_msgs_py.read_points flattens width*height ignoring row_step and byteswaps input in place; production callbacks had no invalid-layout handling. SLAM trusted is_dense NaN skip behavior before voxel operations.",
+  "fix": "One shared helper in existing preprocess.py validates XYZ schema/size/stride and uses official dtype_from_fields with explicit ndarray row strides and byte order. All three existing ingress callbacks reject malformed layout with diagnostics. SLAM filters and diagnoses nonfinite XYZ; preprocess counts raw/finite observations. Header and byte buffer preserved.",
+  "limits": [
+    "No per-point timestamps invented and no deskew claim",
+    "Synthetic point layouts exercise data contracts, not localization accuracy",
+    "regression first passed with one nonfinite matmul warning; transform now applies only to finite rows, final regression has no warnings"
+  ]
+}

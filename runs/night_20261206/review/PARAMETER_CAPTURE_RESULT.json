@@ -1,0 +1,31 @@
+{
+  "source_sha": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+  "worktree_modified": true,
+  "changed_files": {
+    "scripts/capture_runtime_parameters.sh": "e9baca6c9ef9315870cbe55d98c43c81d9e3c3baaf36d5aadf75479dc48f2d99",
+    "tests/test_parameter_capture.py": "68cbc3314c9979e9bf10eb8b90980011405631163994ad381dd25396a481dc3e"
+  },
+  "root_cause": "Jazzy ros2param dump has no --output-dir. Python YAML print and FastDDS OS-level stdout diagnostics were redirected together into YAML. ANSI diagnostics caused yaml ReaderError after services returned data.",
+  "before": {
+    "receipt": "runs/night_20261206/runtime_parameters.json",
+    "raw_dump": "runs/night_20261206/runtime-parameters/ROS_PARAMETER_DUMP.yaml",
+    "exit_code": 1
+  },
+  "after": {
+    "command": "ROS_LOG_DIR=$PWD/runs/night_20261206/review/ros-log SENTRY_PARAMETER_RUN_DIR=$PWD/runs/night_20261206/runtime-parameters-separated bash scripts/capture_runtime_parameters.sh",
+    "exit_code": 0,
+    "snapshot": "runs/night_20261206/runtime-parameters-separated/ROS_PARAMETER_SNAPSHOT.json",
+    "stdout": "parameter_capture_actual.stdout",
+    "stderr": "parameter_capture_actual.stderr",
+    "status": "PASS",
+    "runtime_parameter_count": 57,
+    "path_isolation": "PASS"
+  },
+  "unit": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_parameter_capture.py",
+    "exit_code": 0,
+    "result": "3 passed",
+    "log": "parameter_capture_unit.txt"
+  },
+  "scope": "ROS parameter service capture in isolated domain with temporary map paths; no Isaac, sensor streaming or physical motion claim. Native diagnostic errors retained verbatim, not removed to make YAML pass."
+}

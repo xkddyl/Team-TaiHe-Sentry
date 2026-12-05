@@ -1,0 +1,14 @@
+[
+  {
+    "package": "sentry_slam",
+    "path": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam/slam_node.py",
+    "source": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam/sentry_slam/slam_node.py",
+    "sha256": "7a16ba36c98437eb53d3b1ee1cc8d26f56e5e1ea8d40a2a6c9a9c4b267cb2a10"
+  },
+  {
+    "package": "sentry_fusion",
+    "path": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/fusion_node.py",
+    "source": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py",
+    "sha256": "1be704d9d8313d3f02a75613835d092d044d9784adb59e91dbb601dee799fc1a"
+  }
+]

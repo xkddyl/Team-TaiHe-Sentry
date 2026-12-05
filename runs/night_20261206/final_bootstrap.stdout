@@ -1,0 +1,30 @@
+PASS isaacsim: /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim
+PASS ROS 2 Jazzy
+PASS runtime configuration
+PASS Python dependencies
+Asset download not requested.
+Set SENTRY_ASSET_ROOT and run with --download-assets on a new computer.
+repository=https://github.com/xkddyl/Team-TaiHe-Sentry.git
+branch=fix/v016-night-reliability-20261206
+commit=75a83bdb955d60d021f6d8b297013da9c8af5331
+## fix/v016-night-reliability-20261206
+?? ros2_ws/install
+PASS project_memory/PROJECT_CONTEXT.md
+PASS project_memory/CURRENT_STATE.json
+PASS project_memory/DEVELOPMENT_HISTORY.md
+PASS project_memory/DECISION_LOG.md
+PASS project_memory/KNOWN_ISSUES.md
+PASS project_memory/TASK_QUEUE.json
+PASS project_memory/NEXT_ACTION.md
+PASS project_memory/CHECKPOINT.json
+PASS project_memory/ACCEPTANCE_CRITERIA.json
+PASS project_memory/RECOVERY_GUIDE.md
+PASS maps/rmul2027_3v3_v015_3/keyframes/keyframes.json
+PASS maps/rmul2027_3v3_v015_3/pose_graph.json
+project_state=V016_R4_PARTIAL_COMPLETION
+checkpoint_task=R4-01
+next_task=R3-01
+formal_map_keyframes=152
+formal_map_edges=215
+PASS Python runtime imports
+Bootstrap complete. Read project_memory/NEXT_ACTION.md before development.

@@ -1,0 +1,4 @@
+{
+  "note": "baseline_tests was an early concurrent worktree run, not a pristine e2597d7 test run; two asset regression tests were already added. Preserve 2 failures/80 passes/8 errors as intermediate evidence only. Original ROS setup errors were caused by read-only ~/.ros; rerun with ROS_LOG_DIR succeeded. final_tests is frozen committed installed-source verification.",
+  "robotstack_reference": "Specified /home/xkddyl/RoboMaster/Team-TaiHe-RobotStack absent. Bounded RoboMaster discovery found no such checkout; broader home search stopped after no result. Prior RobotStack clock receipts NOT_VERIFIED; none used for Sentry acceptance."
+}

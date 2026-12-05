@@ -1,0 +1,264 @@
+F.FF                                                                     [100%]
+=================================== FAILURES ===================================
+________ test_load_rejection_preserves_existing_generation[empty_scans] ________
+
+slam_node = <sentry_slam.slam_node.SlamNode object at 0x7b63436ef530>
+fault = 'empty_scans'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63438b5940>
+
+    @pytest.mark.parametrize('fault', [
+        'missing_keyframes', 'bad_shape', 'bad_scan', 'bad_json', 'count_mismatch',
+        'rebuild_failure', 'empty_scans', 'empty_keyframes', 'edge_out_of_range',
+    ])
+    def test_load_rejection_preserves_existing_generation(slam_node, fault, monkeypatch):
+        directory = Path(slam_node.get_parameter('map_directory').value)
+        _write_load_candidate(directory, fault)
+        slam_node.map_points = np.array([[9., 8., 7.]])
+        slam_node.keyframes = [{'old_generation': True}]
+        slam_node.keyframe_scans = [np.array([[9., 8., 7.]])]
+        attributes = ('map_points', 'map_tree', 'pose', 'keyframes', 'keyframe_scans',
+                      'pose_graph_edges', 'pose_graph_history', 'occupancy_log_odds',
+                      'occupancy_observed', 'occupancy_origin_legacy_keyframes')
+        old = {key: getattr(slam_node, key) for key in attributes}
+        if fault == 'rebuild_failure':
+            def fail_rebuild():
+                slam_node.occupancy_observed = np.ones((2, 2), dtype=bool)
+                raise ValueError('injected rebuild failure')
+            monkeypatch.setattr(slam_node, 'rebuild_map_from_keyframes', fail_rebuild)
+        response = slam_node.load_map(None, Trigger.Response())
+>       assert not response.success
+E       AssertionError: assert not True
+E        +  where True = std_srvs.srv.Trigger_Response(success=True, message='loaded 1 points, 1 keyframes, 0 pose-graph edges; rebuilt 0 known cells; legacy-origin keyframes 0').success
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:234: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[37;1m2026-12-06 01:32:25.354 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-06 01:32:25.354 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+---------------------------- Captured stderr setup -----------------------------
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+_____ test_load_rejection_preserves_existing_generation[edge_out_of_range] _____
+
+slam_node = <sentry_slam.slam_node.SlamNode object at 0x7b634321bda0>
+fault = 'edge_out_of_range'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b6340250ce0>
+
+    @pytest.mark.parametrize('fault', [
+        'missing_keyframes', 'bad_shape', 'bad_scan', 'bad_json', 'count_mismatch',
+        'rebuild_failure', 'empty_scans', 'empty_keyframes', 'edge_out_of_range',
+    ])
+    def test_load_rejection_preserves_existing_generation(slam_node, fault, monkeypatch):
+        directory = Path(slam_node.get_parameter('map_directory').value)
+        _write_load_candidate(directory, fault)
+        slam_node.map_points = np.array([[9., 8., 7.]])
+        slam_node.keyframes = [{'old_generation': True}]
+        slam_node.keyframe_scans = [np.array([[9., 8., 7.]])]
+        attributes = ('map_points', 'map_tree', 'pose', 'keyframes', 'keyframe_scans',
+                      'pose_graph_edges', 'pose_graph_history', 'occupancy_log_odds',
+                      'occupancy_observed', 'occupancy_origin_legacy_keyframes')
+        old = {key: getattr(slam_node, key) for key in attributes}
+        if fault == 'rebuild_failure':
+            def fail_rebuild():
+                slam_node.occupancy_observed = np.ones((2, 2), dtype=bool)
+                raise ValueError('injected rebuild failure')
+            monkeypatch.setattr(slam_node, 'rebuild_map_from_keyframes', fail_rebuild)
+        response = slam_node.load_map(None, Trigger.Response())
+>       assert not response.success
+E       AssertionError: assert not True
+E        +  where True = std_srvs.srv.Trigger_Response(success=True, message='loaded 1 points, 1 keyframes, 1 pose-graph edges; rebuilt 11 known cells; legacy-origin keyframes 0').success
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:234: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[37;1m2026-12-06 01:32:25.673 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-06 01:32:25.673 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+---------------------------- Captured stderr setup -----------------------------
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+______________ test_load_reports_publication_failure_after_commit ______________
+
+slam_node = <sentry_slam.slam_node.SlamNode object at 0x7b634318a8d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b6348908800>
+
+    def test_load_reports_publication_failure_after_commit(slam_node, monkeypatch):
+        directory = Path(slam_node.get_parameter('map_directory').value)
+        _write_load_candidate(directory)
+        slam_node.map_points = np.array([[9., 8., 7.]])
+        def fail_publish(*args, **kwargs):
+            raise RuntimeError('injected publisher failure')
+        monkeypatch.setattr(slam_node, 'publish_occupancy', fail_publish)
+>       response = slam_node.load_map(None, Trigger.Response())
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ros2_ws/src/sentry_slam/sentry_slam/slam_node.py:2478: in load_map
+    self.publish_occupancy(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (0.0,), kwargs = {'force': True}
+
+    def fail_publish(*args, **kwargs):
+>       raise RuntimeError('injected publisher failure')
+E       RuntimeError: injected publisher failure
+
+ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py:245: RuntimeError
+---------------------------- Captured stdout setup -----------------------------
+[37;1m2026-12-06 01:32:25.749 [31;1m[[37;1mTRANSPORT_UDP[31;1m Error] [37mError creating socket: Operation not permitted[34;1m -> Function [36minit[m
+[37;1m2026-12-06 01:32:25.749 [31;1m[[37;1mRTPS_PARTICIPANT[31;1m Error] [37mUser transport failed to register.[34;1m -> Function [36mRTPSParticipantImpl[m
+---------------------------- Captured stderr setup -----------------------------
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+getifaddrs: Operation not permitted
+=========================== short test summary info ============================
+FAILED ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_load_rejection_preserves_existing_generation[empty_scans]
+FAILED ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_load_rejection_preserves_existing_generation[edge_out_of_range]
+FAILED ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py::test_load_reports_publication_failure_after_commit
+3 failed, 1 passed, 13 deselected in 0.89s

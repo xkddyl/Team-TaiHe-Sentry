@@ -120,3 +120,7 @@ human-review release gate, and the V016 module/interface contract.
 
 The final classification is `PARTIAL_COMPLETION`. Coordinate review and
 historical registration ambiguity remain blocking.
+
+## 2026-12-05T17:41:29.987269+00:00 本地持续整改
+
+继承e2597d7，代码7816a81db835fb408aa8a05c7f6c76a7833b5292，双包构建与165项安装测试通过；修复资产提升、输入校验、地图事务、状态判定、证据追溯和迁移保护。Isaac连接/全资产组合仍BLOCKED。无远端推送。

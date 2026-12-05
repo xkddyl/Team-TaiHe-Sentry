@@ -1,0 +1,7 @@
+{
+  "command": "bash CHECK_HUMAN_REVIEW_GATE.sh --output runs/night_20261206/human_gate_result.json",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+  "started_at": "2026-12-05T17:35:18.591618+00:00",
+  "exit_code": 1
+}

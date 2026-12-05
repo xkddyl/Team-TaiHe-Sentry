@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && colcon --log-base runs/night_20261206/final-colcon-log build --base-paths ros2_ws/src --build-base runs/night_20261206/final-build --install-base runs/night_20261206/final-install --executor sequential",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+  "started_at": "2026-12-05T17:34:23.424398+00:00",
+  "exit_code": 0
+}

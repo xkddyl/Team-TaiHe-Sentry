@@ -1,0 +1,113 @@
+{
+  "original_path": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
+  "isolated_path": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "original": [
+    {
+      "command": [
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "stdout": "## fix/v016-r4-foundation-contract...origin/fix/v016-r4-foundation-contract\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "remote",
+        "-v"
+      ],
+      "stdout": "origin\thttps://github.com/xkddyl/Team-TaiHe-Sentry.git (fetch)\norigin\thttps://github.com/xkddyl/Team-TaiHe-Sentry.git (push)\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "worktree",
+        "list"
+      ],
+      "stdout": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3  e2597d7 [fix/v016-r4-foundation-contract]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "stdout": "e2597d7c3e300137267b28c2f182d85ebce732af\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "relations": [
+    {
+      "command": [
+        "merge-base",
+        "--is-ancestor",
+        "57ac5ff",
+        "HEAD"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "merge-base",
+        "--is-ancestor",
+        "28111f4",
+        "HEAD"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "merge-base",
+        "--is-ancestor",
+        "7c8c33a",
+        "HEAD"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "merge-base",
+        "--is-ancestor",
+        "6429423",
+        "HEAD"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "merge-base",
+        "--is-ancestor",
+        "30a79e4",
+        "HEAD"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "merge-base",
+        "--is-ancestor",
+        "e2597d7",
+        "HEAD"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "isolation": "git clone --no-hardlinks original sentry; separate object database and new branch; original untouched",
+  "git_network_attempt": "git ls-remote failed: local proxy 127.0.0.1:7897 unreachable; remote branches read using GitHub connector"
+}

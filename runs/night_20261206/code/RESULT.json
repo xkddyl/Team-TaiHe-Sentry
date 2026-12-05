@@ -1,0 +1,106 @@
+{
+  "baseline_sha": "e2597d7c3e300137267b28c2f182d85ebce732af",
+  "python": "3.12.3",
+  "ros_distro": "jazzy",
+  "scope": "Offline real ROS Image objects and real SLAM Node service callbacks, temporary-directory map validation and fault injection; no cross-process DDS/Isaac/physical verification",
+  "source_hashes": {
+    "ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py": "7675ea9d9e496c5612dcb14ae43965f28f83bed323a8a034ad9ee2ede8e6d5c9",
+    "ros2_ws/src/sentry_slam/sentry_slam/slam_node.py": "0e3d14def8158021d872ee3cd6d2be77e2ef64f8e418dabfc652b19a22a98bed"
+  },
+  "commands": {
+    "image_red": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_fusion/test/test_ros_image_messages.py",
+    "image_green": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_fusion/test",
+    "map_red": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_map_persistence.py -k 'non_string_schema or unlisted_nested_manifest'",
+    "map_green": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_map_persistence.py",
+    "regression": "source /opt/ros/jazzy/setup.bash; export PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\"; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_map_persistence.py ros2_ws/src/sentry_fusion/test",
+    "load_red": "source /opt/ros/jazzy/setup.bash; export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\"; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py -k load_rejection",
+    "load_green": "source /opt/ros/jazzy/setup.bash; export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\"; export PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\"; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py ros2_ws/src/sentry_slam/test/test_map_persistence.py ros2_ws/src/sentry_fusion/test",
+    "load_extra_red": "source /opt/ros/jazzy/setup.bash; export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\"; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py -k 'empty or edge_out or publication'",
+    "load_extra_green": "source /opt/ros/jazzy/setup.bash; export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\"; export PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\"; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py ros2_ws/src/sentry_slam/test/test_map_persistence.py ros2_ws/src/sentry_fusion/test"
+  },
+  "results": {
+    "image_red": {
+      "exit_code": 1,
+      "stdout": "image_red.stdout",
+      "stderr": "image_red.stderr"
+    },
+    "image_green": {
+      "exit_code": 0,
+      "stdout": "image_green.stdout",
+      "stderr": "image_green.stderr"
+    },
+    "map_red": {
+      "exit_code": 1,
+      "stdout": "map_red.stdout",
+      "stderr": "map_red.stderr"
+    },
+    "map_green": {
+      "exit_code": 1,
+      "stdout": "map_green.stdout",
+      "stderr": "map_green.stderr"
+    },
+    "regression": {
+      "exit_code": 0,
+      "stdout": "regression.stdout",
+      "stderr": "regression.stderr"
+    },
+    "load_red": {
+      "exit_code": 1,
+      "stdout": "load_red.stdout",
+      "stderr": "load_red.stderr"
+    },
+    "load_green": {
+      "exit_code": 0,
+      "stdout": "load_green.stdout",
+      "stderr": "load_green.stderr"
+    },
+    "load_extra_red": {
+      "exit_code": 1,
+      "stdout": "load_extra_red.stdout",
+      "stderr": "load_extra_red.stderr"
+    },
+    "load_extra_green": {
+      "exit_code": 0,
+      "stdout": "load_extra_green.stdout",
+      "stderr": "load_extra_green.stderr"
+    }
+  },
+  "limits": [
+    "map_green initial regression failed only because subprocess lacked source PYTHONPATH; preserved and corrected invocation",
+    "Current source imports, not rebuilt install; coordinator to run isolated build/install regression",
+    "Historical frame, calibration, matching, map coverage and ATE failures remain unchanged"
+  ],
+  "final_result": {
+    "status": "UNIT_VERIFIED",
+    "passed": 50,
+    "failed": 0,
+    "skipped": 0
+  },
+  "fixes": [
+    {
+      "id": "NIGHT-IMAGE",
+      "problem": "Malformed images accepted into queue; zero step guessed and trailing bytes discarded",
+      "change": "Validate dimensions, encoding, actual step and exact height*step payload at callback ingress; diagnose and drop invalid frames; retain padding",
+      "red_failed": 7
+    },
+    {
+      "id": "NIGHT-MAP-MANIFEST",
+      "problem": "Non-string schema throws TypeError; nested unlisted map_manifest.json silently excluded",
+      "change": "Require string schema and exclude only root manifest from file-set accounting",
+      "red_failed": 4
+    },
+    {
+      "id": "NIGHT-MAP-LOAD",
+      "problem": "Incomplete candidates accepted or parsing failures contaminate live map with partial generation",
+      "change": "Require complete loading inputs, decode and validate candidate before mutation; roll back references on rebuild failure",
+      "red_failed": 6
+    }
+  ],
+  "additional_findings": {
+    "zero_keyframes": "Already rejected by NPZ offset boundary validator; retained regression passes before changes",
+    "empty_scans": "Reject nonempty global map without any nonempty keyframe scan",
+    "graph": "Reject invalid edge endpoints/types/measurements/weights before state commit",
+    "publication": "Committed map remains active if occupancy publication raises; service returns false with explicit committed-state diagnosis; does not claim physical or DDS delivery",
+    "rollback_audit": "rebuild_map_from_keyframes -> rebuild_occupancy_from_keyframes -> occupancy_arrays/integrate_occupancy only replace map_points/map_tree/occupancy arrays/legacy counter; all in snapshot; arrays are freshly allocated before integration"
+  }
+}

@@ -1,0 +1,130 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_________ test_relocation_changes_only_active_configuration_and_scenes _________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-32/test_relocation_changes_only_a0')
+
+    def test_relocation_changes_only_active_configuration_and_scenes(tmp_path):
+        root = project(tmp_path)
+        active = [put(root, name) for name in (
+            'scenes/scene.usda', 'models/robot.urdf', 'config/runtime.rviz',
+            'ros2_ws/src/sentry_slam/config/slam.yaml')]
+        protected = [put(root, name) for name in (
+            'runs/old/RESULT.json', 'reports/HISTORY.md', 'README.md',
+            'manifests/V016_ASSET_MANIFEST.json', 'project_memory/CHECKPOINT.json',
+            'assets/external/robot/base.usda', 'maps/formal/map_manifest.json',
+            'baseline_v015_2/scenes/frozen.usda', 'ros2_ws/build/pkg/config.yaml',
+            'ros2_ws/install/pkg/config.yaml', 'build/output.yaml', 'install/output.yaml',
+            'config/calibration/dataset.json', 'config/SENSOR_HARDWARE_PARAMETERS.json',
+            'config/human_review_authority.json', 'scenes/archive/old.usda',
+            'models/rviz_visual/high/frozen.usda', 'tools/history.py')]
+        before = {path: path.read_bytes() for path in protected}
+        result = relocate(root)
+        assert result.returncode == 0, result.stderr
+        assert all(OLD not in p.read_text() for p in active)
+>       assert all(p.read_bytes() == data for p, data in before.items())
+E       assert False
+E        +  where False = all(<generator object test_relocation_changes_only_active_configuration_and_scenes.<locals>.<genexpr> at 0x76a67c770d40>)
+
+tests/test_relocation_scope.py:54: AssertionError
+__________ test_relocation_does_not_follow_file_or_directory_symlinks __________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-32/test_relocation_does_not_follo0')
+
+    def test_relocation_does_not_follow_file_or_directory_symlinks(tmp_path):
+        root = project(tmp_path)
+        outside = put(tmp_path, 'outside/source.usda')
+        scene = put(root, 'scenes/keep.usda')
+        (root / 'scenes/link.usda').symlink_to(outside)
+        (root / 'models').symlink_to(outside.parent, target_is_directory=True)
+        before = outside.read_bytes()
+        result = relocate(root)
+        assert result.returncode == 0, result.stderr
+>       assert outside.read_bytes() == before
+E       AssertionError: assert b'/tmp/pytest...ct/resource\n' == b'/home/xkddy...-3/resource\n'
+E         At index 1 diff: b't' != b'h'
+E         Use -v to get more diff
+
+tests/test_relocation_scope.py:66: AssertionError
+_ test_relocation_replaces_hardlinked_active_file_without_changing_frozen_copy _
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-32/test_relocation_replaces_hardl0')
+
+    def test_relocation_replaces_hardlinked_active_file_without_changing_frozen_copy(tmp_path):
+        root = project(tmp_path)
+        frozen = put(tmp_path, 'frozen/robot.urdf')
+        (root / 'models').mkdir()
+        active = root / 'models/robot.urdf'
+        os.link(frozen, active)
+        before = frozen.read_bytes()
+        result = relocate(root)
+        assert result.returncode == 0, result.stderr
+>       assert frozen.read_bytes() == before
+E       AssertionError: assert b'/tmp/pytest...ct/resource\n' == b'/home/xkddy...-3/resource\n'
+E         At index 1 diff: b't' != b'h'
+E         Use -v to get more diff
+
+tests/test_relocation_scope.py:80: AssertionError
+_ test_relocation_rejects_symlink_generated_destination_before_changes[config/paths.local.yaml] _
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-32/test_relocation_rejects_symlin0')
+relative = 'config/paths.local.yaml'
+
+    @pytest.mark.parametrize('relative', ['config/paths.local.yaml', '.env.local.example'])
+    def test_relocation_rejects_symlink_generated_destination_before_changes(tmp_path, relative):
+        root = project(tmp_path)
+        scene = put(root, 'scenes/scene.usda')
+        outside = put(tmp_path, 'outside.txt')
+        (root / relative).symlink_to(outside)
+        before = outside.read_bytes()
+        result = relocate(root)
+>       assert result.returncode != 0
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['bash', '/tmp/pytest-of-xkddyl/pytest-32/test_relocation_rejects_symlin0/project/RELOCATE_PROJE...pytest-of-xkddyl/pytest-32/test_relocation_rejects_symlin0/project/assets/external", "changed_files": 2}\n', stderr='').returncode
+
+tests/test_relocation_scope.py:93: AssertionError
+_ test_relocation_rejects_symlink_generated_destination_before_changes[.env.local.example] _
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-32/test_relocation_rejects_symlin1')
+relative = '.env.local.example'
+
+    @pytest.mark.parametrize('relative', ['config/paths.local.yaml', '.env.local.example'])
+    def test_relocation_rejects_symlink_generated_destination_before_changes(tmp_path, relative):
+        root = project(tmp_path)
+        scene = put(root, 'scenes/scene.usda')
+        outside = put(tmp_path, 'outside.txt')
+        (root / relative).symlink_to(outside)
+        before = outside.read_bytes()
+        result = relocate(root)
+>       assert result.returncode != 0
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['bash', '/tmp/pytest-of-xkddyl/pytest-32/test_relocation_rejects_symlin1/project/RELOCATE_PROJE...pytest-of-xkddyl/pytest-32/test_relocation_rejects_symlin1/project/assets/external", "changed_files": 1}\n', stderr='').returncode
+
+tests/test_relocation_scope.py:93: AssertionError
+____ test_relocation_does_not_rehash_external_scene_or_touch_config_symlink ____
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-32/test_relocation_does_not_rehas0')
+
+    def test_relocation_does_not_rehash_external_scene_or_touch_config_symlink(tmp_path):
+        root = project(tmp_path)
+        external = put(tmp_path, 'pinned/scene.usda')
+        payload = {'scene': str(external), 'scene_sha256': 'frozen-marker'}
+        config = put(root, 'config/S_ROS_FUSION_01_V014_2.json', json.dumps(payload))
+        result = relocate(root)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<stdin>", line 81, in <module>
+E         KeyError: 'mapping_scene'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['bash', '/tmp/pytest-of-xkddyl/pytest-32/test_relocation_does_not_rehas0/project/RELOCATE_PROJE...'', stderr='Traceback (most recent call last):\n  File "<stdin>", line 81, in <module>\nKeyError: \'mapping_scene\'\n').returncode
+
+tests/test_relocation_scope.py:104: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_relocation_scope.py::test_relocation_changes_only_active_configuration_and_scenes
+FAILED tests/test_relocation_scope.py::test_relocation_does_not_follow_file_or_directory_symlinks
+FAILED tests/test_relocation_scope.py::test_relocation_replaces_hardlinked_active_file_without_changing_frozen_copy
+FAILED tests/test_relocation_scope.py::test_relocation_rejects_symlink_generated_destination_before_changes[config/paths.local.yaml]
+FAILED tests/test_relocation_scope.py::test_relocation_rejects_symlink_generated_destination_before_changes[.env.local.example]
+FAILED tests/test_relocation_scope.py::test_relocation_does_not_rehash_external_scene_or_touch_config_symlink
+6 failed in 0.35s

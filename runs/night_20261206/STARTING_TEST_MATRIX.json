@@ -1,0 +1,153 @@
+{
+  "schema": "TAIHE-SENTRY-V0154-TEST-MATRIX-001",
+  "generated_at": "2026-11-28T16:27:24.012785+00:00",
+  "tasks": [
+    {
+      "id": "01",
+      "title": "GitHub 灾难恢复最终验收",
+      "status": "REMOTE_CLEAN_RECOVERY_PASS",
+      "summary": "同机异路径远程 clone、Release、LFS、场地、ROS 重建、Mapping、Fusion、正式地图与 STOPPED 全通过；跨设备 NOT_TESTED",
+      "report": "reports/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.md",
+      "evidence": "REMOTE_RECOVERY_RESULT.json"
+    },
+    {
+      "id": "02",
+      "title": "冻结 handoff.3",
+      "status": "PASS",
+      "summary": "v015.3-handoff.3 私有预发布，源码提交固定，大资产复用 handoff.2",
+      "report": "NEW_COMPUTER_CODEX_PROMPT.md",
+      "evidence": "HANDOFF3_RELEASE_STATUS.json"
+    },
+    {
+      "id": "03",
+      "title": "底盘超时停车机制",
+      "status": "PASS_WITH_LIMITS",
+      "summary": "三次独立真实 PhysX 测试通过；最终四轮目标为 0，通信中断/节点异常重启未复测",
+      "report": "reports/V015_4_TIMEOUT_STOP_AND_SWERVE.md",
+      "evidence": "runs/timeout_stop/REPEATABILITY.json"
+    },
+    {
+      "id": "04",
+      "title": "SLAM 积压与实时性",
+      "status": "FAIL",
+      "summary": "总处理 P95 18.061 ms，回调间隔 P95 0.245 s；在线图优化默认延迟到地图保存；轨迹时间匹配仍 88.45% FAIL",
+      "report": "reports/V015_4_SLAM_REALTIME_ROOT_CAUSE.md",
+      "evidence": "runs/slam_realtime/RESULT.json"
+    },
+    {
+      "id": "05",
+      "title": "MID-360 代理与观测",
+      "status": "PASS_WITH_LIMITS",
+      "summary": "实际 40 线 ROTARY 代理、10000 Hz firing rate；水平覆盖 82.29%，垂直覆盖 30.0%；安装未修改",
+      "report": "reports/V015_4_LIDAR_SCAN_OBSERVABILITY.md",
+      "evidence": "runs/lidar_observability/RESULT.json"
+    },
+    {
+      "id": "06",
+      "title": "概率占据地图",
+      "status": "FAIL",
+      "summary": "高度带三维交集与 stride=1 修复使聚焦观测密度提升 3.07x；历史全场覆盖率仍 22.17%",
+      "report": "reports/V015_4_OCCUPANCY_INTEGRATION_ROOT_CAUSE.md",
+      "evidence": "runs/occupancy_reconstruction/RESULT.json"
+    },
+    {
+      "id": "07",
+      "title": "30–60 m 多区域建图",
+      "status": "FAIL",
+      "summary": "候选三车道在 7.071 m 处越过冻结安全边界 y=0.503269 m，立即停止；正式地图未改变",
+      "report": "reports/V015_4_MULTI_REGION_MAPPING.md",
+      "evidence": "runs/multi_region_mapping/RESULT.json"
+    },
+    {
+      "id": "08",
+      "title": "位姿图效率与 ATE",
+      "status": "FAIL",
+      "summary": "历史图代价 0.076693→0.064747，ATE 0.257064→0.256818 m；0.10 m 门限仍 FAIL",
+      "report": "reports/V015_4_POSE_GRAPH_EFFICIENCY_AND_ATE.md",
+      "evidence": "runs/pose_graph/RESULT.json"
+    },
+    {
+      "id": "09",
+      "title": "相机 Writer 与吞吐",
+      "status": "FAIL",
+      "summary": "1440×1080 真实新帧 1.367 Hz，CameraInfo 4.766 Hz，5 Hz 门限未通过",
+      "report": "reports/V015_4_CAMERA_PIPELINE_PROFILE.md",
+      "evidence": "runs/camera_performance/v015_4_full_fusion.json"
+    },
+    {
+      "id": "10",
+      "title": "独立遮挡与动态投影",
+      "status": "FAIL",
+      "summary": "场景 1 PASS，场景 2 recall 0.509 FAIL；独立动态像素对应 BLOCKED",
+      "report": "reports/V015_4_INDEPENDENT_OCCLUSION_VALIDATION.md",
+      "evidence": "runs/occlusion_independent/"
+    },
+    {
+      "id": "11",
+      "title": "RViz 与严格 TF",
+      "status": "PASS_WITH_LIMITS",
+      "summary": "实际 RViz 动态截图、云台姿态变化、11 刚体 TF、strict TF 零 approximate fallback",
+      "report": "reports/V015_4_RVIZ_AND_TEMPORAL_REGRESSION.md",
+      "evidence": "runs/rviz_dynamic/RESULT.json"
+    },
+    {
+      "id": "12",
+      "title": "综合回归与交付",
+      "status": "FAIL",
+      "summary": "核心 FAIL/BLOCKED 保留；本轮没有重复 600 秒长测；最终计算资源已安全停止",
+      "report": "reports/V015_4_FULL_ENGINEERING_REPORT.md",
+      "evidence": "STATUS.json"
+    }
+  ],
+  "remediation": {
+    "unit_test_status": "UNIT_TEST_PASS",
+    "unit_tests": 40,
+    "build_status": "STATIC_FIX_VERIFIED",
+    "runtime_parameter_snapshot": "PASS",
+    "github_ci": "PASS_ON_PURE_LOGIC_ONLY",
+    "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46247076883",
+    "simulation_status": "NOT_TESTED",
+    "human_review": "PENDING_HUMAN_REVIEW",
+    "historical_origin": "BLOCKED_HISTORICAL_ORIGIN_UNAVAILABLE",
+    "copy_map_migration": "PASS",
+    "idempotent_no_active_stop": "STOPPED",
+    "evidence": "docs/audit/REMEDIATION_MATRIX.json"
+  },
+  "r2_validation": {
+    "overall_status": "V015_4_R2_VALIDATION_PARTIAL_COORDINATE_BLOCKED",
+    "tests": 59,
+    "test_status": "LOCAL_PASS",
+    "ros_message_smoke": "PASS",
+    "ros_fault_injection": "PASS_OFFLINE_ONLY",
+    "coordinate_contract": "FAIL_BLOCKED",
+    "historical_acquisition": "BLOCKED",
+    "isaac_simulation": "NOT_TESTED",
+    "human_review": "PENDING_HUMAN_REVIEW",
+    "matrix": "docs/audit/R2_VALIDATION_MATRIX.json"
+  },
+  "v016_development": {
+    "overall_status": "PARTIAL_COMPLETION",
+    "tests": 67,
+    "test_scope": "STATIC_CHECK + UNIT_TEST + ROS_MESSAGE_TEST",
+    "simulation_test": "NOT_TESTED",
+    "hardware_test": "NOT_TESTED",
+    "cross_device_recovery": "NOT_TESTED",
+    "release_gate": "BLOCKED_HUMAN_REVIEW_PENDING",
+    "matrix": "runs/v016_overnight/R3_CLOSURE_MATRIX.json"
+  },
+  "v016_r4_development": {
+    "overall_status": "PARTIAL_COMPLETION",
+    "tested_code_commit": "39289a2",
+    "tests": 87,
+    "test_result": "runs/v016_r4/20261130T003726_CST/TEST_RESULT.json",
+    "build": "PASS_sentry_slam_sentry_fusion",
+    "runtime_parameter": "PASS_55_56_57_PATH_ISOLATED",
+    "same_process_dds": "PASS",
+    "cross_process_dds": "PASS",
+    "isaac_communication": "NOT_TESTED",
+    "coordinate_contract": "BLOCKED_PENDING_HUMAN_REVIEW",
+    "local_asset_policy": "BLOCKED_ASSET_MANIFEST_INVALID",
+    "matrix": "runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json"
+  },
+  "frozen_gates_preserved": true
+}

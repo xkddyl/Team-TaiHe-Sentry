@@ -1,0 +1,36 @@
+repository=https://github.com/xkddyl/Team-TaiHe-Sentry.git
+branch=fix/v016-night-reliability-20261206
+commit=d9bca47a32cf40dc7a0fd5cf6d2e3df6d4aaaf17
+## fix/v016-night-reliability-20261206
+ M BOOTSTRAP.sh
+ M CHECK_ENVIRONMENT.sh
+ M ros2_ws/src/sentry_fusion/sentry_fusion/fusion_node.py
+ M ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py
+ M ros2_ws/src/sentry_fusion/test/test_ros_image_messages.py
+ M ros2_ws/src/sentry_slam/sentry_slam/slam_node.py
+ M ros2_ws/src/sentry_slam/test/test_map_persistence.py
+ M ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py
+ M scripts/capture_environment_snapshot.py
+ M scripts/fetch_remote_assets.sh
+ M scripts/promote_asset_staging.py
+ M tests/test_asset_promotion.py
+ M tests/test_asset_restore_staging.py
+ M tests/test_dependency_lock.py
+PASS project_memory/PROJECT_CONTEXT.md
+PASS project_memory/CURRENT_STATE.json
+PASS project_memory/DEVELOPMENT_HISTORY.md
+PASS project_memory/DECISION_LOG.md
+PASS project_memory/KNOWN_ISSUES.md
+PASS project_memory/TASK_QUEUE.json
+PASS project_memory/NEXT_ACTION.md
+PASS project_memory/CHECKPOINT.json
+PASS project_memory/ACCEPTANCE_CRITERIA.json
+PASS project_memory/RECOVERY_GUIDE.md
+PASS maps/rmul2027_3v3_v015_3/keyframes/keyframes.json
+PASS maps/rmul2027_3v3_v015_3/pose_graph.json
+project_state=V016_R4_PARTIAL_COMPLETION
+checkpoint_task=R4-01
+next_task=R3-01
+formal_map_keyframes=152
+formal_map_edges=215
+PASS Python runtime imports

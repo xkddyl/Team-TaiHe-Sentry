@@ -1,0 +1,49 @@
+{
+  "command": "sha256 of each file listed by original REMOTE_RELEASE_SHA256SUMS.txt",
+  "source_cache": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3/manifests/release_downloads",
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "SENTRY_V015_3_ROBOT_RUNTIME_ASSETS.tar.zst",
+      "exists": true,
+      "expected_sha256": "e7ccccbaf1150f1aa4c0a0ca97c98ede2414fa45a6d228131138c013b6d6c795",
+      "actual_sha256": "71e32165c7e91a29b4c85720356497ddd1cf7bd289d7e64adf95d59dcd24a2c2",
+      "matches": false
+    },
+    {
+      "name": "SENTRY_V015_3_OPENCALIB_COMPAT.tar.zst",
+      "exists": true,
+      "expected_sha256": "18597d697df9c7a7f28813cec78d3b98c6c8b092ef23705b5ac1b77ffea9de50",
+      "actual_sha256": "b8356d2ccf6a7df36f64dfd178ccab5f57a5417d20332c801d9d1debc3b2392d",
+      "matches": false
+    },
+    {
+      "name": "SENTRY_HISTORY_V013_V015_3.tar.zst",
+      "exists": true,
+      "expected_sha256": "cda38a45a1ff6c42f678deae8379ae1619311aa42a9ab0d8ee2158578e257423",
+      "actual_sha256": "0cd14483801d84666818c95913e678528600b393c1c7124ef700b13cb7caae06",
+      "matches": false
+    },
+    {
+      "name": "SENTRY_V015_3_PORTABLE.tar.zst",
+      "exists": true,
+      "expected_sha256": "e148ae5dbef8891a01b3c69fd309760b40a31f2d60a3161a7d92ea9220bb8e04",
+      "actual_sha256": "b3398c1195ab978e94ec25d67f5cb3889dce798d1978738387f9f934c9e49f37",
+      "matches": false
+    },
+    {
+      "name": "SENTRY_V015_3_ACCEPTANCE.tar.zst",
+      "exists": true,
+      "expected_sha256": "92f8a64bee747e64fe40f288c2b50524fec3cb875be8f2a121e2bfd6c40f3366",
+      "actual_sha256": "8a39b5eab35c34bbe29a9bff0bf918a607ed5ea4f00be6a839ce4cab869cd201",
+      "matches": false
+    },
+    {
+      "name": "SENTRY_V015_3_RUNTIME_LOGS_ARCHIVE.tar.zst",
+      "exists": false,
+      "expected_sha256": "1f1ec1b5000b1dc924162aafc3b93a7b985331da94e25b1d658a3d70f493cc7b",
+      "actual_sha256": null,
+      "matches": false
+    }
+  ]
+}

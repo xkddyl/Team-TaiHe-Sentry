@@ -1,0 +1,24 @@
+running egg_info
+writing ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/PKG-INFO
+writing dependency_links to ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/dependency_links.txt
+writing entry points to ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/entry_points.txt
+writing requirements to ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/requires.txt
+writing top-level names to ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/top_level.txt
+reading manifest file '../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/SOURCES.txt'
+writing manifest file '../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info/SOURCES.txt'
+running build
+running build_py
+copying sentry_fusion/fusion_node.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion
+running install
+running install_lib
+copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build/lib/sentry_fusion/fusion_node.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion
+byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/fusion_node.py to fusion_node.cpython-312.pyc
+running install_data
+running install_egg_info
+removing '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion-0.1.0-py3.12.egg-info' (and everything under it)
+Copying ../../../runs/night_20261206/final-build/sentry_fusion/sentry_fusion.egg-info to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion-0.1.0-py3.12.egg-info
+running install_scripts
+Installing fusion_node script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/sentry_fusion
+Installing sync_monitor script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/sentry_fusion
+Installing tf_timestamp_bridge script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/sentry_fusion
+writing list of installed files to '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/install.log'

@@ -1,12 +1,12 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-005",
-  "updated_at": "2026-11-29T16:55:00+00:00",
+  "updated_at": "2026-12-05T17:41:29.987269+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
-  "git_commit": "cb52b2b",
+  "git_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "branch": "fix/v016-r4-foundation-contract",
-  "task_id": "R4-01",
-  "task_status": "BLOCKED_PENDING_HUMAN_REVIEW",
+  "branch": "fix/v016-night-reliability-20261206",
+  "task_id": "NIGHT-ISAAC-READONLY",
+  "task_status": "BLOCKED",
   "completed_steps": [
     "R3/N22-N28 source and evidence audit",
     "three reference project provenance and architecture study",
@@ -18,16 +18,27 @@
     "complete runtime parameter snapshot coverage",
     "V016 project configuration contract"
   ],
-  "next_task": "R4-07",
-  "next_action": "Human mechanical, safety, student-defense and responsible-owner review; repair the local asset-root symlink policy in an authorized recovery tree.",
-  "unit_test_status": "PASS_87_TESTS",
+  "next_task": "NIGHT-ISAAC-READONLY",
+  "next_action": "Use authorized host PID/loopback access to inspect existing Isaac; retain authentication and scene.",
+  "unit_test_status": "PASS_165_INSTALLED_TESTS",
   "simulation_status": "NOT_TESTED",
-  "synced": true,
-  "unsynced": false,
-  "sync_note": "R3/V016 tested source/evidence and the final documentation checkpoint are on origin/fix/v015.4-r3-remediation.",
-  "github_ci": "PASS",
-  "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196",
-  "final_documentation_commit": "b402dbacff50e56cbe1dc79198c296d12868ac4e",
-  "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287991906",
-  "final_documentation_ci_status": "PASS"
+  "synced": false,
+  "unsynced": true,
+  "sync_note": "Local commits and bundle only; no remote publication authorized.",
+  "night_20261206": {
+    "source_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+    "result": "runs/night_20261206/RESULT.json",
+    "report": "reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+    "status": "PARTIAL_COMPLETION",
+    "evidence_scope": "software reliability and local offline verification; Isaac blocked"
+  },
+  "historical_remote_evidence": {
+    "github_ci": "PASS",
+    "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196",
+    "final_documentation_commit": "b402dbacff50e56cbe1dc79198c296d12868ac4e",
+    "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287991906",
+    "final_documentation_ci_status": "PASS"
+  },
+  "github_ci": "NOT_TESTED_THIS_ROUND_LOCAL_ONLY",
+  "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY"
 }

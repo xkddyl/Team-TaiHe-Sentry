@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\" PYTHONPATH=\"$PWD/ros2_ws/src/sentry_slam:$PWD/ros2_ws/src/sentry_fusion:$PYTHONPATH\" && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider ros2_ws/src/sentry_slam/test/test_map_persistence.py ros2_ws/src/sentry_slam/test/test_ros_slam_messages.py ros2_ws/src/sentry_fusion/test/test_fusion_helpers.py ros2_ws/src/sentry_fusion/test/test_ros_image_messages.py",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "1f8d30ba17380c14e870e10240a82c993ceb075e",
+  "started_at": "2026-12-05T17:33:18.706397+00:00",
+  "exit_code": 0
+}

@@ -149,5 +149,12 @@
     "local_asset_policy": "BLOCKED_ASSET_MANIFEST_INVALID",
     "matrix": "runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json"
   },
-  "frozen_gates_preserved": true
+  "frozen_gates_preserved": true,
+  "night_20261206": {
+    "source_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+    "result": "runs/night_20261206/RESULT.json",
+    "report": "reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+    "status": "PARTIAL_COMPLETION",
+    "evidence_scope": "software reliability and local offline verification; Isaac blocked"
+  }
 }

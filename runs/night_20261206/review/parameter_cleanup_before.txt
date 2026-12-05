@@ -1,0 +1,77 @@
+...FFF                                                                   [100%]
+=================================== FAILURES ===================================
+______________ test_corrupt_receipt_is_preserved_and_cleanup_runs ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_corrupt_receipt_is_preser0')
+
+    def test_corrupt_receipt_is_preserved_and_cleanup_runs(tmp_path):
+        source = SCRIPT.read_text()
+        fragment = source[source.index('phase="ENVIRONMENT_SETUP"'):source.index('set +u')]
+        receipt = tmp_path / 'receipt.json'
+        receipt.write_text('{truncated')
+        result = subprocess.run(['bash', '-e', '-c', fragment +
+            '\ncleanup() { touch "$RUN_DIR/cleanup.called"; }\nexit 0\n'],
+            env={**os.environ, 'RUN_DIR': str(tmp_path), 'SNAPSHOT_PATH': str(receipt)},
+            capture_output=True, text=True)
+        assert result.returncode != 0
+>       assert (tmp_path / 'cleanup.called').exists()
+E       AssertionError: assert False
+E        +  where False = <bound method Path.exists of PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_corrupt_receipt_is_preser0/cleanup.called')>()
+E        +    where <bound method Path.exists of PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_corrupt_receipt_is_preser0/cleanup.called')> = (PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_corrupt_receipt_is_preser0') / 'cleanup.called').exists
+
+tests/test_parameter_capture.py:60: AssertionError
+_____________ test_receipt_writer_failure_cannot_skip_cleanup[0-9] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_receipt_writer_failure_ca0')
+original_exit = 0, expected_exit = 9
+
+    @pytest.mark.parametrize('original_exit,expected_exit', [(0, 9), (7, 7)])
+    def test_receipt_writer_failure_cannot_skip_cleanup(tmp_path, original_exit, expected_exit):
+        source = SCRIPT.read_text()
+        fragment = source[source.index('phase="ENVIRONMENT_SETUP"'):source.index('set +u')]
+        bindir = tmp_path / 'bin'
+        bindir.mkdir()
+        python = bindir / 'python3'
+        python.write_text('#!/bin/sh\nexit 9\n')
+        python.chmod(0o755)
+        result = subprocess.run(['bash', '-e', '-c', fragment +
+            '\ncleanup() { touch "$RUN_DIR/cleanup.called"; }\n' + f'exit {original_exit}\n'],
+            env={**os.environ, 'PATH': str(bindir)+os.pathsep+os.environ['PATH'],
+                 'RUN_DIR': str(tmp_path), 'SNAPSHOT_PATH': str(tmp_path / 'receipt.json')},
+            capture_output=True, text=True)
+>       assert (tmp_path / 'cleanup.called').exists()
+E       AssertionError: assert False
+E        +  where False = <bound method Path.exists of PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_receipt_writer_failure_ca0/cleanup.called')>()
+E        +    where <bound method Path.exists of PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_receipt_writer_failure_ca0/cleanup.called')> = (PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_receipt_writer_failure_ca0') / 'cleanup.called').exists
+
+tests/test_parameter_capture.py:81: AssertionError
+_____________ test_receipt_writer_failure_cannot_skip_cleanup[7-7] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_receipt_writer_failure_ca1')
+original_exit = 7, expected_exit = 7
+
+    @pytest.mark.parametrize('original_exit,expected_exit', [(0, 9), (7, 7)])
+    def test_receipt_writer_failure_cannot_skip_cleanup(tmp_path, original_exit, expected_exit):
+        source = SCRIPT.read_text()
+        fragment = source[source.index('phase="ENVIRONMENT_SETUP"'):source.index('set +u')]
+        bindir = tmp_path / 'bin'
+        bindir.mkdir()
+        python = bindir / 'python3'
+        python.write_text('#!/bin/sh\nexit 9\n')
+        python.chmod(0o755)
+        result = subprocess.run(['bash', '-e', '-c', fragment +
+            '\ncleanup() { touch "$RUN_DIR/cleanup.called"; }\n' + f'exit {original_exit}\n'],
+            env={**os.environ, 'PATH': str(bindir)+os.pathsep+os.environ['PATH'],
+                 'RUN_DIR': str(tmp_path), 'SNAPSHOT_PATH': str(tmp_path / 'receipt.json')},
+            capture_output=True, text=True)
+>       assert (tmp_path / 'cleanup.called').exists()
+E       AssertionError: assert False
+E        +  where False = <bound method Path.exists of PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_receipt_writer_failure_ca1/cleanup.called')>()
+E        +    where <bound method Path.exists of PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_receipt_writer_failure_ca1/cleanup.called')> = (PosixPath('/tmp/pytest-of-xkddyl/pytest-36/test_receipt_writer_failure_ca1') / 'cleanup.called').exists
+
+tests/test_parameter_capture.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_parameter_capture.py::test_corrupt_receipt_is_preserved_and_cleanup_runs
+FAILED tests/test_parameter_capture.py::test_receipt_writer_failure_cannot_skip_cleanup[0-9]
+FAILED tests/test_parameter_capture.py::test_receipt_writer_failure_cannot_skip_cleanup[7-7]
+3 failed, 3 passed in 0.23s

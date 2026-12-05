@@ -1,0 +1,7 @@
+{
+  "command": "export MPLCONFIGDIR=\"$PWD/runs/night_20261206/mpl-cache\"; bash CHECK_ENVIRONMENT.sh",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+  "started_at": "2026-12-05T17:35:13.994072+00:00",
+  "exit_code": 0
+}

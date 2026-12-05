@@ -1,0 +1,153 @@
+[0.080s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', '--log-base', 'runs/night_20261206/acceptance-colcon-log', 'build', '--base-paths', 'ros2_ws/src', '--build-base', 'runs/night_20261206/final-build', '--install-base', 'runs/night_20261206/final-install', '--executor', 'sequential']
+[0.080s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base='runs/night_20261206/acceptance-colcon-log', log_level=None, verb_name='build', build_base='/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build', install_base='/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='sequential', parallel_workers=18, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['ros2_ws/src'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x7799aaaa2450>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7799aaaa1f10>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7799aaaa1f10>>, mixin_verb=('build',))
+[0.110s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.111s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.111s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.111s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.111s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.111s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src'
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['ignore', 'ignore_ament_install']
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'ignore'
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'ignore_ament_install'
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['colcon_pkg']
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'colcon_pkg'
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['colcon_meta']
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'colcon_meta'
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['ros']
+[0.111s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'ros'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['cmake', 'python']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'cmake'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'python'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extensions ['python_setup_py']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src) by extension 'python_setup_py'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extensions ['ignore', 'ignore_ament_install']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extension 'ignore'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extension 'ignore_ament_install'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extensions ['colcon_pkg']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extension 'colcon_pkg'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extensions ['colcon_meta']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extension 'colcon_meta'
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extensions ['ros']
+[0.131s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_fusion) by extension 'ros'
+[0.133s] DEBUG:colcon.colcon_core.package_identification:Package 'ros2_ws/src/sentry_fusion' with type 'ros.ament_python' and name 'sentry_fusion'
+[0.133s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extensions ['ignore', 'ignore_ament_install']
+[0.133s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extension 'ignore'
+[0.134s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extension 'ignore_ament_install'
+[0.134s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extensions ['colcon_pkg']
+[0.134s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extension 'colcon_pkg'
+[0.134s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extensions ['colcon_meta']
+[0.134s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extension 'colcon_meta'
+[0.134s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extensions ['ros']
+[0.134s] Level 1:colcon.colcon_core.package_identification:_identify(ros2_ws/src/sentry_slam) by extension 'ros'
+[0.135s] DEBUG:colcon.colcon_core.package_identification:Package 'ros2_ws/src/sentry_slam' with type 'ros.ament_python' and name 'sentry_slam'
+[0.135s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.150s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.150s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.152s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 383 installed packages in /opt/ros/jazzy
+[0.153s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'cmake_args' from command line to 'None'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'cmake_target' from command line to 'None'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'cmake_clean_cache' from command line to 'False'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'cmake_clean_first' from command line to 'False'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'cmake_force_configure' from command line to 'False'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'ament_cmake_args' from command line to 'None'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'catkin_cmake_args' from command line to 'None'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_slam' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.189s] DEBUG:colcon.colcon_core.verb:Building package 'sentry_slam' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam', 'merge_install': False, 'path': '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam', 'symlink_install': False, 'test_result_base': None}
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'cmake_args' from command line to 'None'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'cmake_target' from command line to 'None'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'cmake_clean_cache' from command line to 'False'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'cmake_clean_first' from command line to 'False'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'cmake_force_configure' from command line to 'False'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'ament_cmake_args' from command line to 'None'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'catkin_cmake_args' from command line to 'None'
+[0.189s] Level 5:colcon.colcon_core.verb:set package 'sentry_fusion' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.189s] DEBUG:colcon.colcon_core.verb:Building package 'sentry_fusion' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion', 'merge_install': False, 'path': '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_fusion', 'symlink_install': False, 'test_result_base': None}
+[0.189s] INFO:colcon.colcon_core.executor:Executing jobs using 'sequential' executor
+[0.190s] DEBUG:colcon.colcon_core.executor.sequential:run_until_complete 'sentry_slam'
+[0.190s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam' with build type 'ament_python'
+[0.191s] Level 1:colcon.colcon_core.shell:create_environment_hook('sentry_slam', 'ament_prefix_path')
+[0.192s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.192s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/hook/ament_prefix_path.ps1'
+[0.193s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/hook/ament_prefix_path.dsv'
+[0.193s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/hook/ament_prefix_path.sh'
+[0.193s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.193s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.358s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam'
+[0.358s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.358s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.803s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: editable_wheel, setopt, build, bdist_egg, install_data, upload_docs, init_catalog, alias, clean, build_py, rotate, bdist_wheel, bdist_dumb, easy_install, install, check, dist_info, bdist_rpm, install_egg_info, bdist, egg_info, install_scripts, symlink_data, install_lib, compile_catalog, build_clib, test, update_catalog, register, upload, sdist, develop, build_scripts, extract_messages, install_headers, saveopts, build_ext
+[0.805s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/final-build/sentry_slam build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/install.log --install-scripts $base/lib/sentry_slam --single-version-externally-managed install_data
+[1.221s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/final-build/sentry_slam build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/install.log --install-scripts $base/lib/sentry_slam --single-version-externally-managed install_data
+[1.222s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam' for CMake module files
+[1.223s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam' for CMake config files
+[1.223s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib'
+[1.223s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/bin'
+[1.223s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/pkgconfig/sentry_slam.pc'
+[1.223s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages'
+[1.224s] Level 1:colcon.colcon_core.shell:create_environment_hook('sentry_slam', 'pythonpath')
+[1.224s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/hook/pythonpath.ps1'
+[1.224s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/hook/pythonpath.dsv'
+[1.224s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/hook/pythonpath.sh'
+[1.225s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/bin'
+[1.225s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(sentry_slam)
+[1.225s] INFO:colcon.colcon_core.shell:Creating package script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/package.ps1'
+[1.226s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/package.dsv'
+[1.226s] INFO:colcon.colcon_core.shell:Creating package script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/package.sh'
+[1.227s] INFO:colcon.colcon_core.shell:Creating package script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/package.bash'
+[1.227s] INFO:colcon.colcon_core.shell:Creating package script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/sentry_slam/package.zsh'
+[1.228s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/share/colcon-core/packages/sentry_slam)
+[1.228s] DEBUG:colcon.colcon_core.executor.sequential:run_until_complete 'sentry_slam' finished with '0'
+[1.228s] DEBUG:colcon.colcon_core.executor.sequential:run_until_complete 'sentry_fusion'
+[1.228s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_fusion' with build type 'ament_python'
+[1.228s] Level 1:colcon.colcon_core.shell:create_environment_hook('sentry_fusion', 'ament_prefix_path')
+[1.228s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/hook/ament_prefix_path.ps1'
+[1.229s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/hook/ament_prefix_path.dsv'
+[1.229s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/hook/ament_prefix_path.sh'
+[1.230s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.230s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.400s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_fusion'
+[1.400s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.400s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.841s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: editable_wheel, setopt, build, bdist_egg, install_data, upload_docs, init_catalog, alias, clean, build_py, rotate, bdist_wheel, bdist_dumb, easy_install, install, check, dist_info, bdist_rpm, install_egg_info, bdist, egg_info, install_scripts, symlink_data, install_lib, compile_catalog, build_clib, test, update_catalog, register, upload, sdist, develop, build_scripts, extract_messages, install_headers, saveopts, build_ext
+[1.844s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_fusion': AMENT_PREFIX_PATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam:${AMENT_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/final-build/sentry_fusion build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/install.log --install-scripts $base/lib/sentry_fusion --single-version-externally-managed install_data
+[2.256s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion' for CMake module files
+[2.257s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_fusion' returned '0': AMENT_PREFIX_PATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam:${AMENT_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/final-build/sentry_fusion build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_fusion/install.log --install-scripts $base/lib/sentry_fusion --single-version-externally-managed install_data
+[2.257s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion' for CMake config files
+[2.257s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib'
+[2.257s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/bin'
+[2.257s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/pkgconfig/sentry_fusion.pc'
+[2.258s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages'
+[2.258s] Level 1:colcon.colcon_core.shell:create_environment_hook('sentry_fusion', 'pythonpath')
+[2.258s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/hook/pythonpath.ps1'
+[2.258s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/hook/pythonpath.dsv'
+[2.258s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/hook/pythonpath.sh'
+[2.259s] Level 1:colcon.colcon_core.environment:checking '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/bin'
+[2.259s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(sentry_fusion)
+[2.259s] INFO:colcon.colcon_core.shell:Creating package script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/package.ps1'
+[2.259s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/package.dsv'
+[2.260s] INFO:colcon.colcon_core.shell:Creating package script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/package.sh'
+[2.260s] INFO:colcon.colcon_core.shell:Creating package script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/package.bash'
+[2.260s] INFO:colcon.colcon_core.shell:Creating package script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/sentry_fusion/package.zsh'
+[2.261s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_fusion/share/colcon-core/packages/sentry_fusion)
+[2.261s] DEBUG:colcon.colcon_core.executor.sequential:run_until_complete 'sentry_fusion' finished with '0'
+[2.261s] DEBUG:colcon.colcon_core.executor.sequential:closing loop
+[2.261s] DEBUG:colcon.colcon_core.executor.sequential:loop closed
+[2.261s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[2.265s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[2.265s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[2.265s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[2.265s] DEBUG:colcon.colcon_notification.desktop_notification.notify2:Failed to initialize notify2: org.freedesktop.DBus.Error.AccessDenied: Failed to connect to socket /run/user/1000/bus: Operation not permitted
+[2.266s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[2.266s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/local_setup.ps1'
+[2.266s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/_local_setup_util_ps1.py'
+[2.267s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/setup.ps1'
+[2.267s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/local_setup.sh'
+[2.268s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/_local_setup_util_sh.py'
+[2.268s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/setup.sh'
+[2.269s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/local_setup.bash'
+[2.269s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/setup.bash'
+[2.270s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/local_setup.zsh'
+[2.270s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/setup.zsh'

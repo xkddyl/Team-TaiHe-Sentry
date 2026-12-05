@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/install/setup.bash && PYTHONDONTWRITEBYTECODE=1 timeout 120 python3 -m pytest -q -p no:cacheprovider --junitxml=runs/night_20261206/baseline_tests.xml",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "e2597d7c3e300137267b28c2f182d85ebce732af",
+  "started_at": "2026-12-05T17:27:42.585330+00:00",
+  "exit_code": 1
+}

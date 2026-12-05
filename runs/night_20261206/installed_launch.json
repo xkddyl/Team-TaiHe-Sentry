@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/final-install/setup.bash && export ROS_LOG_DIR=\"$PWD/runs/night_20261206/ros-log\" && ros2 launch sentry_slam v015_slam.launch.py --show-args && ros2 launch sentry_fusion v013_fusion.launch.py --show-args",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+  "started_at": "2026-12-05T17:35:28.712847+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,664 @@
+FFFFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+____ test_preprocess_preserves_padded_cloud_coordinates_and_input[False-8] _____
+
+big = False, padding = 8
+
+    @pytest.mark.parametrize('big,padding', [(False, 8), (True, 0), (True, 8)])
+    def test_preprocess_preserves_padded_cloud_coordinates_and_input(big, padding):
+        cloud = cloud_message(big, padding)
+        before = bytes(cloud.data)
+        node, output, _ = fake_node()
+        PreprocessNode.on_cloud(node, cloud)
+        assert len(output) == 1
+        points = np.frombuffer(bytes(output[0].data), dtype='<f4').reshape(-1, 3)
+>       np.testing.assert_allclose(points, [[1., 0., .5], [2., 0., .5]])
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<function assert_allclose.<locals>.compare at 0x715db3f1c2c0>, array([[0. , 0. , 2. ],
+       [1. , 0. , 0.5]], dtype=float32), array([[1. , 0. , 0.5],
+       [2. , 0. , 0.5]]))
+kwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=1e-07, atol=0', 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Not equal to tolerance rtol=1e-07, atol=0
+E           
+E           Mismatched elements: 3 / 6 (50%)
+E           Max absolute difference: 1.5
+E           Max relative difference: 3.
+E            x: array([[0. , 0. , 2. ],
+E                  [1. , 0. , 0.5]], dtype=float32)
+E            y: array([[1. , 0. , 0.5],
+E                  [2. , 0. , 0.5]])
+
+/usr/lib/python3.12/contextlib.py:81: AssertionError
+_____ test_preprocess_preserves_padded_cloud_coordinates_and_input[True-0] _____
+
+big = True, padding = 0
+
+    @pytest.mark.parametrize('big,padding', [(False, 8), (True, 0), (True, 8)])
+    def test_preprocess_preserves_padded_cloud_coordinates_and_input(big, padding):
+        cloud = cloud_message(big, padding)
+        before = bytes(cloud.data)
+        node, output, _ = fake_node()
+        PreprocessNode.on_cloud(node, cloud)
+        assert len(output) == 1
+        points = np.frombuffer(bytes(output[0].data), dtype='<f4').reshape(-1, 3)
+        np.testing.assert_allclose(points, [[1., 0., .5], [2., 0., .5]])
+>       assert bytes(cloud.data) == before
+E       AssertionError: assert b'\x00\x00\x8...\x00\x00\x00?' == b'?\x80\x00\x...?\x00\x00\x00'
+E         At index 0 diff: b'\x00' != b'?'
+E         Use -v to get more diff
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:57: AssertionError
+_____ test_preprocess_preserves_padded_cloud_coordinates_and_input[True-8] _____
+
+big = True, padding = 8
+
+    @pytest.mark.parametrize('big,padding', [(False, 8), (True, 0), (True, 8)])
+    def test_preprocess_preserves_padded_cloud_coordinates_and_input(big, padding):
+        cloud = cloud_message(big, padding)
+        before = bytes(cloud.data)
+        node, output, _ = fake_node()
+        PreprocessNode.on_cloud(node, cloud)
+        assert len(output) == 1
+        points = np.frombuffer(bytes(output[0].data), dtype='<f4').reshape(-1, 3)
+>       np.testing.assert_allclose(points, [[1., 0., .5], [2., 0., .5]])
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<function assert_allclose.<locals>.compare at 0x715db2532d40>, array([[0. , 0. , 2. ],
+       [1. , 0. , 0.5]], dtype=float32), array([[1. , 0. , 0.5],
+       [2. , 0. , 0.5]]))
+kwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=1e-07, atol=0', 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Not equal to tolerance rtol=1e-07, atol=0
+E           
+E           Mismatched elements: 3 / 6 (50%)
+E           Max absolute difference: 1.5
+E           Max relative difference: 3.
+E            x: array([[0. , 0. , 2. ],
+E                  [1. , 0. , 0.5]], dtype=float32)
+E            y: array([[1. , 0. , 0.5],
+E                  [2. , 0. , 0.5]])
+
+/usr/lib/python3.12/contextlib.py:81: AssertionError
+_____ test_cloud_callbacks_diagnose_malformed_layout[missing_z-on_cloud0] ______
+
+callback = <function PreprocessNode.on_cloud at 0x715db823ba60>
+fault = 'missing_z'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+>       callback(node, cloud)
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ros2_ws/src/sentry_slam/sentry_slam/preprocess.py:267: in on_cloud
+    points = point_cloud2.read_points_numpy(
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:153: in read_points_numpy
+    structured_numpy_array = read_points(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cloud = sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), frame_id=...p=12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)
+field_names = ('x', 'y', 'z'), skip_nans = True, uvs = None
+reshape_organized_cloud = False
+
+    def read_points(
+            cloud: PointCloud2,
+            field_names: Optional[List[str]] = None,
+            skip_nans: bool = False,
+            uvs: Optional[Iterable] = None,
+            reshape_organized_cloud: bool = False) -> np.ndarray:
+        """
+        Read points from a sensor_msgs.PointCloud2 message.
+    
+        :param cloud: The point cloud to read from sensor_msgs.PointCloud2.
+        :param field_names: The names of fields to read. If None, read all fields.
+                            (Type: Iterable, Default: None)
+        :param skip_nans: If True, then don't return any point with a NaN value.
+                          (Type: Bool, Default: False)
+        :param uvs: If specified, then only return the points at the given
+            coordinates. (Type: Iterable, Default: None)
+        :param reshape_organized_cloud: Returns the array as an 2D organized point cloud if set.
+        :return: Structured NumPy array containing all points.
+        """
+        assert isinstance(cloud, PointCloud2), \
+            'Cloud is not a sensor_msgs.msg.PointCloud2'
+    
+        # Cast bytes to numpy array
+        points = np.ndarray(
+            shape=(cloud.width * cloud.height, ),
+            dtype=dtype_from_fields(cloud.fields, point_step=cloud.point_step),
+            buffer=cloud.data)
+    
+        # Keep only the requested fields
+        if field_names is not None:
+>           assert all(field_name in points.dtype.names for field_name in field_names), \
+                'Requests field is not in the fields of the PointCloud!'
+E           AssertionError: Requests field is not in the fields of the PointCloud!
+
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:91: AssertionError
+_____ test_cloud_callbacks_diagnose_malformed_layout[missing_z-on_cloud1] ______
+
+callback = <function SlamNode.on_cloud at 0x715db2a55300>, fault = 'missing_z'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+>       callback(node, cloud)
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ros2_ws/src/sentry_slam/sentry_slam/slam_node.py:1770: in on_cloud
+    source = point_cloud2.read_points_numpy(
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:153: in read_points_numpy
+    structured_numpy_array = read_points(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cloud = sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), frame_id=...p=12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)
+field_names = ('x', 'y', 'z'), skip_nans = True, uvs = None
+reshape_organized_cloud = False
+
+    def read_points(
+            cloud: PointCloud2,
+            field_names: Optional[List[str]] = None,
+            skip_nans: bool = False,
+            uvs: Optional[Iterable] = None,
+            reshape_organized_cloud: bool = False) -> np.ndarray:
+        """
+        Read points from a sensor_msgs.PointCloud2 message.
+    
+        :param cloud: The point cloud to read from sensor_msgs.PointCloud2.
+        :param field_names: The names of fields to read. If None, read all fields.
+                            (Type: Iterable, Default: None)
+        :param skip_nans: If True, then don't return any point with a NaN value.
+                          (Type: Bool, Default: False)
+        :param uvs: If specified, then only return the points at the given
+            coordinates. (Type: Iterable, Default: None)
+        :param reshape_organized_cloud: Returns the array as an 2D organized point cloud if set.
+        :return: Structured NumPy array containing all points.
+        """
+        assert isinstance(cloud, PointCloud2), \
+            'Cloud is not a sensor_msgs.msg.PointCloud2'
+    
+        # Cast bytes to numpy array
+        points = np.ndarray(
+            shape=(cloud.width * cloud.height, ),
+            dtype=dtype_from_fields(cloud.fields, point_step=cloud.point_step),
+            buffer=cloud.data)
+    
+        # Keep only the requested fields
+        if field_names is not None:
+>           assert all(field_name in points.dtype.names for field_name in field_names), \
+                'Requests field is not in the fields of the PointCloud!'
+E           AssertionError: Requests field is not in the fields of the PointCloud!
+
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:91: AssertionError
+_____ test_cloud_callbacks_diagnose_malformed_layout[missing_z-on_cloud2] ______
+
+callback = <function SentryFusionNode.on_cloud at 0x715db25305e0>
+fault = 'missing_z'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+        callback(node, cloud)
+>       assert not output and not node.clouds
+E       assert (not [] and not deque([sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), fr...12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)]))
+E        +  where deque([sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), fr...12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)]) = namespace(get_parameter=<function fake_node.<locals>.<lambda> at 0x715db2532c00>, simulation_time_s=10.0, buffer=names...atest_odom_matrix=array([[1., 0., 0., 0.],\n       [0., 1., 0., 0.],\n       [0., 0., 1., 0.],\n       [0., 0., 0., 1.]])).clouds
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:75: AssertionError
+____ test_cloud_callbacks_diagnose_malformed_layout[short_buffer-on_cloud0] ____
+
+callback = <function PreprocessNode.on_cloud at 0x715db823ba60>
+fault = 'short_buffer'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+>       callback(node, cloud)
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ros2_ws/src/sentry_slam/sentry_slam/preprocess.py:267: in on_cloud
+    points = point_cloud2.read_points_numpy(
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:153: in read_points_numpy
+    structured_numpy_array = read_points(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cloud = sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), frame_id=..._step=12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0], is_dense=False)
+field_names = ('x', 'y', 'z'), skip_nans = True, uvs = None
+reshape_organized_cloud = False
+
+    def read_points(
+            cloud: PointCloud2,
+            field_names: Optional[List[str]] = None,
+            skip_nans: bool = False,
+            uvs: Optional[Iterable] = None,
+            reshape_organized_cloud: bool = False) -> np.ndarray:
+        """
+        Read points from a sensor_msgs.PointCloud2 message.
+    
+        :param cloud: The point cloud to read from sensor_msgs.PointCloud2.
+        :param field_names: The names of fields to read. If None, read all fields.
+                            (Type: Iterable, Default: None)
+        :param skip_nans: If True, then don't return any point with a NaN value.
+                          (Type: Bool, Default: False)
+        :param uvs: If specified, then only return the points at the given
+            coordinates. (Type: Iterable, Default: None)
+        :param reshape_organized_cloud: Returns the array as an 2D organized point cloud if set.
+        :return: Structured NumPy array containing all points.
+        """
+        assert isinstance(cloud, PointCloud2), \
+            'Cloud is not a sensor_msgs.msg.PointCloud2'
+    
+        # Cast bytes to numpy array
+>       points = np.ndarray(
+            shape=(cloud.width * cloud.height, ),
+            dtype=dtype_from_fields(cloud.fields, point_step=cloud.point_step),
+            buffer=cloud.data)
+E       TypeError: buffer is too small for requested array
+
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:84: TypeError
+____ test_cloud_callbacks_diagnose_malformed_layout[short_buffer-on_cloud1] ____
+
+callback = <function SlamNode.on_cloud at 0x715db2a55300>
+fault = 'short_buffer'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+>       callback(node, cloud)
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ros2_ws/src/sentry_slam/sentry_slam/slam_node.py:1770: in on_cloud
+    source = point_cloud2.read_points_numpy(
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:153: in read_points_numpy
+    structured_numpy_array = read_points(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cloud = sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), frame_id=..._step=12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0], is_dense=False)
+field_names = ('x', 'y', 'z'), skip_nans = True, uvs = None
+reshape_organized_cloud = False
+
+    def read_points(
+            cloud: PointCloud2,
+            field_names: Optional[List[str]] = None,
+            skip_nans: bool = False,
+            uvs: Optional[Iterable] = None,
+            reshape_organized_cloud: bool = False) -> np.ndarray:
+        """
+        Read points from a sensor_msgs.PointCloud2 message.
+    
+        :param cloud: The point cloud to read from sensor_msgs.PointCloud2.
+        :param field_names: The names of fields to read. If None, read all fields.
+                            (Type: Iterable, Default: None)
+        :param skip_nans: If True, then don't return any point with a NaN value.
+                          (Type: Bool, Default: False)
+        :param uvs: If specified, then only return the points at the given
+            coordinates. (Type: Iterable, Default: None)
+        :param reshape_organized_cloud: Returns the array as an 2D organized point cloud if set.
+        :return: Structured NumPy array containing all points.
+        """
+        assert isinstance(cloud, PointCloud2), \
+            'Cloud is not a sensor_msgs.msg.PointCloud2'
+    
+        # Cast bytes to numpy array
+>       points = np.ndarray(
+            shape=(cloud.width * cloud.height, ),
+            dtype=dtype_from_fields(cloud.fields, point_step=cloud.point_step),
+            buffer=cloud.data)
+E       TypeError: buffer is too small for requested array
+
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:84: TypeError
+____ test_cloud_callbacks_diagnose_malformed_layout[short_buffer-on_cloud2] ____
+
+callback = <function SentryFusionNode.on_cloud at 0x715db25305e0>
+fault = 'short_buffer'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+        callback(node, cloud)
+>       assert not output and not node.clouds
+E       assert (not [] and not deque([sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), fr...tep=12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0], is_dense=False)]))
+E        +  where deque([sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), fr...tep=12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0], is_dense=False)]) = namespace(get_parameter=<function fake_node.<locals>.<lambda> at 0x715db2533ce0>, simulation_time_s=10.0, buffer=names...atest_odom_matrix=array([[1., 0., 0., 0.],\n       [0., 1., 0., 0.],\n       [0., 0., 1., 0.],\n       [0., 0., 0., 1.]])).clouds
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:75: AssertionError
+____ test_cloud_callbacks_diagnose_malformed_layout[bad_row_step-on_cloud0] ____
+
+callback = <function PreprocessNode.on_cloud at 0x715db823ba60>
+fault = 'bad_row_step'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+        callback(node, cloud)
+>       assert not output and not node.clouds
+E       assert (not [sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), frame_id...=12, row_step=24, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)])
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:75: AssertionError
+____ test_cloud_callbacks_diagnose_malformed_layout[bad_row_step-on_cloud1] ____
+
+callback = <function SlamNode.on_cloud at 0x715db2a55300>
+fault = 'bad_row_step'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+        callback(node, cloud)
+        assert not output and not node.clouds
+>       assert statuses[-1].get('status', statuses[-1].get('state')) == 'INVALID_CLOUD_DROPPED'
+E       IndexError: list index out of range
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:76: IndexError
+____ test_cloud_callbacks_diagnose_malformed_layout[bad_row_step-on_cloud2] ____
+
+callback = <function SentryFusionNode.on_cloud at 0x715db25305e0>
+fault = 'bad_row_step'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+        callback(node, cloud)
+>       assert not output and not node.clouds
+E       assert (not [] and not deque([sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), fr...=12, row_step=4, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)]))
+E        +  where deque([sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), fr...=12, row_step=4, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)]) = namespace(get_parameter=<function fake_node.<locals>.<lambda> at 0x715db2533420>, simulation_time_s=10.0, buffer=names...atest_odom_matrix=array([[1., 0., 0., 0.],\n       [0., 1., 0., 0.],\n       [0., 0., 1., 0.],\n       [0., 0., 0., 1.]])).clouds
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:75: AssertionError
+______ test_cloud_callbacks_diagnose_malformed_layout[vector_x-on_cloud0] ______
+
+callback = <function PreprocessNode.on_cloud at 0x715db823ba60>
+fault = 'vector_x'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+>       callback(node, cloud)
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ros2_ws/src/sentry_slam/sentry_slam/preprocess.py:267: in on_cloud
+    points = point_cloud2.read_points_numpy(
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:153: in read_points_numpy
+    structured_numpy_array = read_points(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cloud = sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), frame_id=...p=12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)
+field_names = ('x', 'y', 'z'), skip_nans = True, uvs = None
+reshape_organized_cloud = False
+
+    def read_points(
+            cloud: PointCloud2,
+            field_names: Optional[List[str]] = None,
+            skip_nans: bool = False,
+            uvs: Optional[Iterable] = None,
+            reshape_organized_cloud: bool = False) -> np.ndarray:
+        """
+        Read points from a sensor_msgs.PointCloud2 message.
+    
+        :param cloud: The point cloud to read from sensor_msgs.PointCloud2.
+        :param field_names: The names of fields to read. If None, read all fields.
+                            (Type: Iterable, Default: None)
+        :param skip_nans: If True, then don't return any point with a NaN value.
+                          (Type: Bool, Default: False)
+        :param uvs: If specified, then only return the points at the given
+            coordinates. (Type: Iterable, Default: None)
+        :param reshape_organized_cloud: Returns the array as an 2D organized point cloud if set.
+        :return: Structured NumPy array containing all points.
+        """
+        assert isinstance(cloud, PointCloud2), \
+            'Cloud is not a sensor_msgs.msg.PointCloud2'
+    
+        # Cast bytes to numpy array
+        points = np.ndarray(
+            shape=(cloud.width * cloud.height, ),
+            dtype=dtype_from_fields(cloud.fields, point_step=cloud.point_step),
+            buffer=cloud.data)
+    
+        # Keep only the requested fields
+        if field_names is not None:
+>           assert all(field_name in points.dtype.names for field_name in field_names), \
+                'Requests field is not in the fields of the PointCloud!'
+E           AssertionError: Requests field is not in the fields of the PointCloud!
+
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:91: AssertionError
+______ test_cloud_callbacks_diagnose_malformed_layout[vector_x-on_cloud1] ______
+
+callback = <function SlamNode.on_cloud at 0x715db2a55300>, fault = 'vector_x'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+>       callback(node, cloud)
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+ros2_ws/src/sentry_slam/sentry_slam/slam_node.py:1770: in on_cloud
+    source = point_cloud2.read_points_numpy(
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:153: in read_points_numpy
+    structured_numpy_array = read_points(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cloud = sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), frame_id=...p=12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)
+field_names = ('x', 'y', 'z'), skip_nans = True, uvs = None
+reshape_organized_cloud = False
+
+    def read_points(
+            cloud: PointCloud2,
+            field_names: Optional[List[str]] = None,
+            skip_nans: bool = False,
+            uvs: Optional[Iterable] = None,
+            reshape_organized_cloud: bool = False) -> np.ndarray:
+        """
+        Read points from a sensor_msgs.PointCloud2 message.
+    
+        :param cloud: The point cloud to read from sensor_msgs.PointCloud2.
+        :param field_names: The names of fields to read. If None, read all fields.
+                            (Type: Iterable, Default: None)
+        :param skip_nans: If True, then don't return any point with a NaN value.
+                          (Type: Bool, Default: False)
+        :param uvs: If specified, then only return the points at the given
+            coordinates. (Type: Iterable, Default: None)
+        :param reshape_organized_cloud: Returns the array as an 2D organized point cloud if set.
+        :return: Structured NumPy array containing all points.
+        """
+        assert isinstance(cloud, PointCloud2), \
+            'Cloud is not a sensor_msgs.msg.PointCloud2'
+    
+        # Cast bytes to numpy array
+        points = np.ndarray(
+            shape=(cloud.width * cloud.height, ),
+            dtype=dtype_from_fields(cloud.fields, point_step=cloud.point_step),
+            buffer=cloud.data)
+    
+        # Keep only the requested fields
+        if field_names is not None:
+>           assert all(field_name in points.dtype.names for field_name in field_names), \
+                'Requests field is not in the fields of the PointCloud!'
+E           AssertionError: Requests field is not in the fields of the PointCloud!
+
+/opt/ros/jazzy/lib/python3.12/site-packages/sensor_msgs_py/point_cloud2.py:91: AssertionError
+______ test_cloud_callbacks_diagnose_malformed_layout[vector_x-on_cloud2] ______
+
+callback = <function SentryFusionNode.on_cloud at 0x715db25305e0>
+fault = 'vector_x'
+
+    @pytest.mark.parametrize('callback', [PreprocessNode.on_cloud, SlamNode.on_cloud, SentryFusionNode.on_cloud])
+    @pytest.mark.parametrize('fault', ['missing_z', 'short_buffer', 'bad_row_step', 'vector_x'])
+    def test_cloud_callbacks_diagnose_malformed_layout(callback, fault):
+        cloud = cloud_message()
+        if fault == 'missing_z':
+            cloud.fields = cloud.fields[:2]
+        elif fault == 'short_buffer':
+            cloud.data = cloud.data[:-1]
+        elif fault == 'bad_row_step':
+            cloud.row_step = 4
+        elif fault == 'vector_x':
+            cloud.fields[0].count = 2
+        node, output, statuses = fake_node()
+        callback(node, cloud)
+>       assert not output and not node.clouds
+E       assert (not [] and not deque([sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), fr...12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)]))
+E        +  where deque([sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=10, nanosec=0), fr...12, row_step=12, data=[0, 0, 128, 63, 0, 0, 0, 0, 0, 0, 0, 63, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 63], is_dense=False)]) = namespace(get_parameter=<function fake_node.<locals>.<lambda> at 0x715db2440180>, simulation_time_s=10.0, buffer=names...atest_odom_matrix=array([[1., 0., 0., 0.],\n       [0., 1., 0., 0.],\n       [0., 0., 1., 0.],\n       [0., 0., 0., 1.]])).clouds
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:75: AssertionError
+______________ test_slam_rejects_nonfinite_points_even_when_dense ______________
+
+    def test_slam_rejects_nonfinite_points_even_when_dense():
+        cloud = make_cloud('base_link', Time(sec=10), np.full((25, 3), np.nan))
+        cloud.is_dense = True
+        node, _, statuses = fake_node()
+        SlamNode.on_cloud(node, cloud)
+>       assert statuses[-1]['status'] == 'NONFINITE_CLOUD_POINTS_DROPPED'
+E       IndexError: list index out of range
+
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py:85: IndexError
+=============================== warnings summary ===============================
+ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_slam_rejects_nonfinite_points_even_when_dense
+  Warning: invalid value encountered in cast
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_preprocess_preserves_padded_cloud_coordinates_and_input[False-8]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_preprocess_preserves_padded_cloud_coordinates_and_input[True-0]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_preprocess_preserves_padded_cloud_coordinates_and_input[True-8]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[missing_z-on_cloud0]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[missing_z-on_cloud1]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[missing_z-on_cloud2]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[short_buffer-on_cloud0]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[short_buffer-on_cloud1]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[short_buffer-on_cloud2]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[bad_row_step-on_cloud0]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[bad_row_step-on_cloud1]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[bad_row_step-on_cloud2]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[vector_x-on_cloud0]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[vector_x-on_cloud1]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_cloud_callbacks_diagnose_malformed_layout[vector_x-on_cloud2]
+FAILED ros2_ws/src/sentry_slam/test/test_cloud_layout.py::test_slam_rejects_nonfinite_points_even_when_dense
+16 failed, 1 warning in 0.84s

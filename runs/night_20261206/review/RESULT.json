@@ -1,0 +1,49 @@
+{
+  "source_sha": "1750e76f68b3ba323ea54e6f77fdd9680c8b016b",
+  "worktree_modified": true,
+  "files_sha256": {
+    "tools/motion_stop_guard.py": "21bf2524e60922e321388229564c62d8eae50c69d7fe0ad52715652d79aa80e9",
+    "tools/run_provenance.py": "b394c90967e4b71e3b2c86cb2aee55bfb9e75870004323385cda08f39b973798",
+    "CHECK_V015_3_STATUS.sh": "8fe3a2420cc7a8101b70f2877c260475ecd70331b130bf3ec80d3b580f3f6bc3",
+    "tests/test_runtime_status.py": "4319c0bb584d1b49a689e1f2b4e7bed440da4d1512f83f0e701e1b245d83408a",
+    "ros2_ws/src/sentry_slam/package.xml": "df1c0ad0593420eae9ae4ca3b916d4ad24924f0cc43cd0bd127cf6a5c52a84f8",
+    "ros2_ws/src/sentry_fusion/package.xml": "1cfe9df682200173c98ce7480f91e397e5af83a0d0e7593164fc822cb45b5112"
+  },
+  "review": {
+    "stop": "Negative magnitudes and ages rejected before hold calculation; signed wheel angular velocities still checked by absolute value. Existing sparse/reversed/nonfinite tests pass. Physical stop NOT_TESTED.",
+    "provenance": "Missing requested inputs and empty artifact collections rejected before session creation. Existing immutable result tests pass. No new defect found in reviewed change.",
+    "status": "PARTIALLY_FIXED at d9bca47: launch-required bridge/preprocess/sync missing was falsely RUNNING. Fixed in worktree after 5 failure reproductions. Empty/unknown camera counts and absent fusion node correctly rejected.",
+    "dependencies": "Direct imports launch/launch_ros missing from both manifests; ament_index_python missing from slam. Added explicit exec_depend; both launch descriptions parsed and generated against installed package config."
+  },
+  "tests": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_runtime_status.py",
+      "log": "status_before.txt",
+      "exit_code": 1,
+      "result": "5 failed, 8 passed"
+    },
+    {
+      "command": "source /opt/ros/jazzy/setup.bash; source runs/night_20261206/install/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_runtime_status.py tests/test_motion_stop_guard.py tests/test_run_provenance.py tests/test_launch_resource_paths.py tests/test_dependency_lock.py",
+      "log": "regression.txt",
+      "exit_code": 0,
+      "result": "35 passed"
+    },
+    {
+      "command": "source ROS Jazzy and current install; export ROS_LOG_DIR=$PWD/runs/night_20261206/review/ros-log; import launch modules and generate_launch_description; XML direct dependency check",
+      "log": "launch_dependencies_verified.txt",
+      "exit_code": 0,
+      "result": "2 launch descriptions generated"
+    }
+  ],
+  "limits": [
+    "All runtime-status tests use isolated synthetic observations, no actual ROS discovery or Isaac connection.",
+    "Topic-name existence remains weaker than live message health; RUNNING is a structural observation, not sensor acceptance.",
+    "Dependency manifest rebuild is delegated to coordinator."
+  ],
+  "initial_launch_attempt": {
+    "python_exit_code": 1,
+    "shell_exit_code": 0,
+    "error": "OSError Errno 30 Read-only file system /home/xkddyl/.ros/log during launch Node construction",
+    "remedy": "Use writable ROS_LOG_DIR, then fresh execution succeeded"
+  }
+}

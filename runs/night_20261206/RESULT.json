@@ -1,0 +1,67 @@
+{
+  "schema": "TAIHE-SENTRY-NIGHT-20261206-RESULT-001",
+  "generated_at": "2026-12-05T17:41:29.987269+00:00",
+  "starting_commit": "e2597d7c3e300137267b28c2f182d85ebce732af",
+  "tested_code_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+  "branch": "fix/v016-night-reliability-20261206",
+  "overall_status": "PARTIAL_COMPLETION",
+  "build": {
+    "status": "BUILT",
+    "packages": [
+      "sentry_slam",
+      "sentry_fusion"
+    ],
+    "receipt": "acceptance_build.json"
+  },
+  "tests": {
+    "tests": 165,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 165,
+    "status": "UNIT_VERIFIED",
+    "receipt": "acceptance_tests.json",
+    "junit": "acceptance_tests.xml",
+    "scope": "installed modules, synthetic/unit and real ROS message/node tests"
+  },
+  "dds": {
+    "status": "ROS_CROSS_PROCESS_VERIFIED",
+    "receipt": "dds/RESULT.json",
+    "scope": "two local processes, synthetic topic, domain 173; not host Isaac"
+  },
+  "isaac": {
+    "status": "BLOCKED",
+    "sensor_status": "NOT_TESTED",
+    "pid": null,
+    "stage": null,
+    "timeline": null,
+    "receipt": "isaac/RESULT.json"
+  },
+  "assets": {
+    "manifest_status": "STATIC_VERIFIED",
+    "required_entries": 10,
+    "copied_files": 42,
+    "full_stage_status": "BLOCKED",
+    "receipt": "assets/recovered_references.json"
+  },
+  "maps": {
+    "frozen_files_verified": 17,
+    "status": "STATIC_VERIFIED",
+    "receipt": "frozen_preservation.json"
+  },
+  "human_review": "PENDING_HUMAN_REVIEW",
+  "report": "reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+  "limits": [
+    "No physical motion or stopping verification",
+    "No live Isaac session observation",
+    "No complete clean remote restore",
+    "Historical failed metrics retained",
+    "No cross-device validation",
+    "No external framework/code imported"
+  ],
+  "runtime_parameters": {
+    "status": "UNIT_VERIFIED",
+    "runtime_parameter_count": 57,
+    "receipt": "acceptance-parameters/ROS_PARAMETER_SNAPSHOT.json"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "files": 17,
+  "source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V015-3",
+  "manifest": "runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256",
+  "scope": "byte-identical local recovery, no map regeneration"
+}

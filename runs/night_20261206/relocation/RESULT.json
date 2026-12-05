@@ -1,0 +1,51 @@
+{
+  "source_sha_before_commit": "75a83bdb955d60d021f6d8b297013da9c8af5331",
+  "time": "2026-12-06T01:39:03.333466+08:00",
+  "scope": "Temporary fixture relocation only; no production relocation, Isaac, ROS node, frozen asset or map mutation.",
+  "problem": "Full project.rglob rewrote provenance and pinned assets; path.parts exclusion used slash-containing tokens that never match; file symlinks and hard links modified external/frozen bytes; unconditional rehash accepted external scene content.",
+  "fix": "Explicit shallow active-resource allowlist; skip symlink components; reject symlink generated destinations before edits; atomic entry replacement separates hard links; scene digest refresh only for local allowlisted scene resources.",
+  "files": {
+    "RELOCATE_PROJECT.sh": "0e7e2a3d2e7826bf7d49ea17a35d0013362bcfd2a14ecc08fc3c65e6b0b6b74b",
+    "tests/test_relocation_scope.py": "371ac9260f47edf09f5b4f9e618b330c14f44f285c9d7e0cc3e374b1bcc63b7c"
+  },
+  "runs": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_relocation_scope.py",
+      "phase": "red (first six tests)",
+      "exit_code": 1,
+      "stdout": "red.stdout",
+      "stderr": "red.stderr",
+      "actual": "6 failed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_relocation_scope.py",
+      "phase": "green (first six tests)",
+      "exit_code": 0,
+      "stdout": "green.stdout",
+      "stderr": "green.stderr",
+      "actual": "6 passed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_relocation_scope.py tests/test_asset_restore_staging.py tests/test_asset_promotion.py --junitxml=runs/night_20261206/relocation/regression.xml",
+      "phase": "regression",
+      "exit_code": 0,
+      "stdout": "regression.stdout",
+      "stderr": "regression.stderr",
+      "actual": "15 passed; 8 relocation + 7 related asset tests"
+    },
+    {
+      "command": "bash -n RELOCATE_PROJECT.sh",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check -- RELOCATE_PROJECT.sh",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Pinned USD absolute-reference defects are intentionally not rewritten; four transitive asset references remain BLOCKED.",
+    "No arbitrary script/source/doc relocation; added runtime resource categories require explicit review.",
+    "Atomic per-file replacement is not a multi-file relocation transaction or concurrent malicious-filesystem race protection."
+  ],
+  "commit": "bbbb579267742f5dc3c2a30bdd6b2dd23340aafb"
+}

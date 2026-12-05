@@ -3,39 +3,9 @@
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "generated_at": "2026-11-29T16:55:00+00:00",
   "priority_order": [
-    "R3-01",
-    "R3-02",
-    "R3-03",
-    "R3-04",
-    "R3-05",
-    "R3-07",
-    "R3-08",
-    "R2-COORDINATE-REVIEW",
-    "R2-CONTROLLED-ROS-SAFETY",
-    "R2-REPEATED-STRUCTURE-ICP",
-    "R1-HUMAN-REVIEW",
-    "R1-C01",
-    "R1-C03",
-    "R1-C05",
-    "R1-C10",
-    "R1-C11",
-    "R1-C12",
-    "R1-C07",
-    "R1-C06",
-    "R1-C08",
-    "R1-C04",
-    "R1-C09",
-    "R1-C13",
-    "R1-R13",
-    "R1-R14",
-    "V4-06",
-    "V4-07",
-    "V4-09",
-    "V4-04",
-    "V4-08",
-    "V4-10",
-    "V4-11",
-    "V4-12"
+    "NIGHT-ISAAC-READONLY",
+    "NIGHT-ASSET-COMPOSITION",
+    "NIGHT-HUMAN"
   ],
   "validation_tasks": [
     {
@@ -182,21 +152,111 @@
     }
   ],
   "r4_tasks": [
-    {"id": "R4-01", "priority": "P0", "status": "BLOCKED_PENDING_HUMAN_REVIEW", "title": "机械坐标契约", "evidence": "docs/audit/R4_COORDINATE_CONTRACT.md"},
-    {"id": "R4-02", "priority": "P0", "status": "PASS_WITH_LIMITS", "title": "时间及状态一致性", "evidence": "runs/v016_r4/20261130T003726_CST/R4-02_RESULT.json"},
-    {"id": "R4-03", "priority": "P0", "status": "PASS_WITH_LIMITS", "title": "实际停车确认", "evidence": "runs/v016_r4/20261130T003726_CST/R4-03_RESULT.json"},
-    {"id": "R4-04", "priority": "P0", "status": "PASS_WITH_LIMITS_RELEASE_BLOCKED", "title": "人工审批与运行授权", "evidence": "runs/v016_r4/20261130T003726_CST/R4-04_RESULT.json"},
-    {"id": "R4-05", "priority": "P0", "status": "PASS_WITH_LIMITS", "title": "地图保存与加载事务", "evidence": "runs/v016_r4/20261130T003726_CST/R4-05_RESULT.json"},
-    {"id": "R4-06", "priority": "P0", "status": "BLOCKED_ASSET_MANIFEST_INVALID", "title": "资产及恢复完整性", "evidence": "runs/v016_r4/20261130T003726_CST/R4-06_RESULT.json"},
-    {"id": "R4-07", "priority": "P0", "status": "PENDING_HUMAN_REVIEW", "title": "真实人工审核", "evidence": "runs/v016_r4/20261130T003726_CST/R4-07_RESULT.json"},
-    {"id": "R4-08", "priority": "P1", "status": "STATIC_ANALYSIS_COMPLETE", "title": "算法反例覆盖边界", "evidence": "docs/audit/R4_ALGORITHM_COUNTEREXAMPLE_COVERAGE.md"},
-    {"id": "R4-09", "priority": "P1", "status": "PASS_WITH_LIMITS", "title": "依赖锁实际作用", "evidence": "runs/v016_r4/20261130T003726_CST/R4-09_RESULT.json"},
-    {"id": "R4-10", "priority": "P1", "status": "PASS", "title": "ROS资源定位", "evidence": "runs/v016_r4/20261130T003726_CST/R4-10_RESULT.json"},
-    {"id": "R4-11", "priority": "P1", "status": "PASS", "title": "不可变实验回执", "evidence": "runs/v016_r4/20261130T003726_CST/R4-11_RESULT.json"},
-    {"id": "R4-12", "priority": "P1", "status": "PASS", "title": "配置Schema", "evidence": "runs/v016_r4/20261130T003726_CST/R4-12_RESULT.json"},
-    {"id": "R4-13", "priority": "P1", "status": "OPEN_NOT_VERIFIED", "title": "参考工程许可证", "evidence": "manifests/V016_REFERENCE_LICENSE_MATRIX.json"},
-    {"id": "R4-14", "priority": "P1", "status": "PASS", "title": "实际参数值与临时目录隔离", "evidence": "runs/v016_r4/20261130T003726_CST/R4-14_RESULT.json"},
-    {"id": "R4-15", "priority": "P1", "status": "PASS_WITH_LIMITS", "title": "DDS与Isaac通信分级", "evidence": "runs/v016_r4/20261130T003726_CST/R4-15_RESULT.json"}
+    {
+      "id": "R4-01",
+      "priority": "P0",
+      "status": "BLOCKED_PENDING_HUMAN_REVIEW",
+      "title": "机械坐标契约",
+      "evidence": "docs/audit/R4_COORDINATE_CONTRACT.md"
+    },
+    {
+      "id": "R4-02",
+      "priority": "P0",
+      "status": "PASS_WITH_LIMITS",
+      "title": "时间及状态一致性",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-02_RESULT.json"
+    },
+    {
+      "id": "R4-03",
+      "priority": "P0",
+      "status": "PASS_WITH_LIMITS",
+      "title": "实际停车确认",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-03_RESULT.json"
+    },
+    {
+      "id": "R4-04",
+      "priority": "P0",
+      "status": "PASS_WITH_LIMITS_RELEASE_BLOCKED",
+      "title": "人工审批与运行授权",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-04_RESULT.json"
+    },
+    {
+      "id": "R4-05",
+      "priority": "P0",
+      "status": "PASS_WITH_LIMITS",
+      "title": "地图保存与加载事务",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-05_RESULT.json"
+    },
+    {
+      "id": "R4-06",
+      "priority": "P0",
+      "status": "BLOCKED_ASSET_MANIFEST_INVALID",
+      "title": "资产及恢复完整性",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-06_RESULT.json"
+    },
+    {
+      "id": "R4-07",
+      "priority": "P0",
+      "status": "PENDING_HUMAN_REVIEW",
+      "title": "真实人工审核",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-07_RESULT.json"
+    },
+    {
+      "id": "R4-08",
+      "priority": "P1",
+      "status": "STATIC_ANALYSIS_COMPLETE",
+      "title": "算法反例覆盖边界",
+      "evidence": "docs/audit/R4_ALGORITHM_COUNTEREXAMPLE_COVERAGE.md"
+    },
+    {
+      "id": "R4-09",
+      "priority": "P1",
+      "status": "PASS_WITH_LIMITS",
+      "title": "依赖锁实际作用",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-09_RESULT.json"
+    },
+    {
+      "id": "R4-10",
+      "priority": "P1",
+      "status": "PASS",
+      "title": "ROS资源定位",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-10_RESULT.json"
+    },
+    {
+      "id": "R4-11",
+      "priority": "P1",
+      "status": "PASS",
+      "title": "不可变实验回执",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-11_RESULT.json"
+    },
+    {
+      "id": "R4-12",
+      "priority": "P1",
+      "status": "PASS",
+      "title": "配置Schema",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-12_RESULT.json"
+    },
+    {
+      "id": "R4-13",
+      "priority": "P1",
+      "status": "OPEN_NOT_VERIFIED",
+      "title": "参考工程许可证",
+      "evidence": "manifests/V016_REFERENCE_LICENSE_MATRIX.json"
+    },
+    {
+      "id": "R4-14",
+      "priority": "P1",
+      "status": "PASS",
+      "title": "实际参数值与临时目录隔离",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-14_RESULT.json"
+    },
+    {
+      "id": "R4-15",
+      "priority": "P1",
+      "status": "PASS_WITH_LIMITS",
+      "title": "DDS与Isaac通信分级",
+      "evidence": "runs/v016_r4/20261130T003726_CST/R4-15_RESULT.json"
+    }
   ],
   "remediation_tasks": [
     {
@@ -472,6 +532,35 @@
       "report": "reports/V015_4_FULL_ENGINEERING_REPORT.md",
       "evidence": "STATUS.json",
       "next_action": "Address failed gate"
+    }
+  ],
+  "night_20261206": {
+    "source_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+    "result": "runs/night_20261206/RESULT.json",
+    "report": "reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+    "status": "PARTIAL_COMPLETION",
+    "evidence_scope": "software reliability and local offline verification; Isaac blocked"
+  },
+  "night_tasks": [
+    {
+      "id": "NIGHT-SOFTWARE",
+      "status": "FIXED_VERIFIED",
+      "evidence": "runs/night_20261206/acceptance_tests.xml"
+    },
+    {
+      "id": "NIGHT-ISAAC-READONLY",
+      "status": "BLOCKED",
+      "reason": "Host PID namespace/socket access denied; do not restart GUI."
+    },
+    {
+      "id": "NIGHT-ASSET-COMPOSITION",
+      "status": "BLOCKED",
+      "reason": "Four pinned USD absolute references, invalid release caches, missing pinned asset commit."
+    },
+    {
+      "id": "NIGHT-HUMAN",
+      "status": "PENDING_HUMAN_REVIEW",
+      "reason": "Mechanical axes, real calibration, physical stop, safety and student defense."
     }
   ]
 }

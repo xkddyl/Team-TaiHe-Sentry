@@ -74,3 +74,7 @@ Canonical machine-readable queue:
 | V4-12 | P0 | FAIL | 综合回归与交付 | `STATUS.json` |
 
 No task is assigned to a person.
+
+## 2026-12-06 持续整改检查点
+
+本轮已完成软件整改和165项安装回归。新队列见 project_memory/TASK_QUEUE.json 的 night_tasks；当前阻塞是现有Isaac会话访问与资产完整组合，人工审核不变。报告：reports/NIGHT_20261206_ENGINEERING_REPORT.md。

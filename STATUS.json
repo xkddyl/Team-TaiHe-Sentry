@@ -1,12 +1,11 @@
 {
   "schema": "TAIHE-SENTRY-V016-STATUS-001",
-  "generated_at": "2026-11-29T16:55:00+00:00",
+  "generated_at": "2026-12-05T17:41:29.987269+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
-  "branch": "fix/v016-r4-foundation-contract",
+  "branch": "fix/v016-night-reliability-20261206",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "overall_status": "V016_R4_PARTIAL_COMPLETION",
+  "overall_status": "NIGHT_20261206_PARTIAL_COMPLETION",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
-  "disaster_recovery": "REMOTE_CLEAN_RECOVERY_PASS",
   "cross_device_recovery": "NOT_TESTED",
   "handoff_checkpoint": "v015.3-handoff.3",
   "r4_run_id": "20261130T003726_CST",
@@ -137,9 +136,24 @@
     "cross_device_recovery": "NOT_TESTED"
   },
   "final_runtime": {
-    "state": "STOPPED",
-    "isaac_running": false,
-    "rviz_running": false,
-    "camera_monitor_running": false
-  }
+    "state": "HOST_SESSION_NOT_OBSERVED",
+    "isaac_running": null,
+    "note": "No host processes stopped; historical final_runtime retained in STARTING snapshot"
+  },
+  "night_20261206": {
+    "source_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+    "result": "runs/night_20261206/RESULT.json",
+    "report": "reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+    "status": "PARTIAL_COMPLETION",
+    "evidence_scope": "software reliability and local offline verification; Isaac blocked"
+  },
+  "unit_test_status": "UNIT_VERIFIED_INSTALLED_PACKAGES",
+  "unit_tests": 165,
+  "build_status": "BUILT_TWO_PACKAGES",
+  "isaac_simulation_status": "BLOCKED_HOST_SOCKET_ACCESS",
+  "historical_remote_evidence": {
+    "disaster_recovery": "REMOTE_CLEAN_RECOVERY_PASS"
+  },
+  "github_ci": "NOT_TESTED_THIS_ROUND_LOCAL_ONLY",
+  "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY"
 }

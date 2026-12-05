@@ -1,0 +1,28 @@
+[0.614s] Invoking command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/final-build/sentry_slam build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/install.log --install-scripts $base/lib/sentry_slam --single-version-externally-managed install_data
+[0.804s] running egg_info
+[0.818s] writing ../../../runs/night_20261206/final-build/sentry_slam/sentry_slam.egg-info/PKG-INFO
+[0.818s] writing dependency_links to ../../../runs/night_20261206/final-build/sentry_slam/sentry_slam.egg-info/dependency_links.txt
+[0.818s] writing entry points to ../../../runs/night_20261206/final-build/sentry_slam/sentry_slam.egg-info/entry_points.txt
+[0.818s] writing requirements to ../../../runs/night_20261206/final-build/sentry_slam/sentry_slam.egg-info/requires.txt
+[0.818s] writing top-level names to ../../../runs/night_20261206/final-build/sentry_slam/sentry_slam.egg-info/top_level.txt
+[0.845s] reading manifest file '../../../runs/night_20261206/final-build/sentry_slam/sentry_slam.egg-info/SOURCES.txt'
+[0.846s] writing manifest file '../../../runs/night_20261206/final-build/sentry_slam/sentry_slam.egg-info/SOURCES.txt'
+[0.846s] running build
+[0.846s] running build_py
+[0.846s] copying sentry_slam/preprocess.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/build/lib/sentry_slam
+[0.846s] copying sentry_slam/slam_node.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/build/lib/sentry_slam
+[0.847s] running install
+[0.851s] running install_lib
+[0.865s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/build/lib/sentry_slam/preprocess.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam
+[0.865s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/build/lib/sentry_slam/slam_node.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam
+[0.866s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam/preprocess.py to preprocess.cpython-312.pyc
+[0.868s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam/slam_node.py to slam_node.cpython-312.pyc
+[0.883s] running install_data
+[0.884s] running install_egg_info
+[0.898s] removing '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam-0.1.0-py3.12.egg-info' (and everything under it)
+[0.898s] Copying ../../../runs/night_20261206/final-build/sentry_slam/sentry_slam.egg-info to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam-0.1.0-py3.12.egg-info
+[0.899s] running install_scripts
+[1.004s] Installing preprocess script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/sentry_slam
+[1.005s] Installing slam script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/sentry_slam
+[1.005s] writing list of installed files to '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/install.log'
+[1.030s] Invoked command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/final-build/sentry_slam build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/final-build/sentry_slam/install.log --install-scripts $base/lib/sentry_slam --single-version-externally-managed install_data

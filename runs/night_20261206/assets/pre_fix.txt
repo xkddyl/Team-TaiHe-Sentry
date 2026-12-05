@@ -1,0 +1,74 @@
+.F..F.                                                                   [100%]
+=================================== FAILURES ===================================
+____________ test_restored_robot_links_survive_asset_root_promotion ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0')
+
+    def test_restored_robot_links_survive_asset_root_promotion(tmp_path):
+        import os
+        import subprocess
+        from scripts.promote_asset_staging import promote
+    
+        staging = tmp_path / 'external.staging'
+        source = staging / 'upstream_sources/sentry-simulation-assets'
+        model = source / 'models/original/Sentry/Sentry/urdf/Sentry_fixed_2'
+        docs = source / 'docs/historical/mid360'
+        model.mkdir(parents=True)
+        docs.mkdir(parents=True)
+        (model / 'model.usda').write_text('robot generation')
+        (docs / 'source.txt').write_text('reviewed source')
+        script = (ROOT / 'scripts/fetch_remote_assets.sh').read_text()
+        start = script.index('mkdir -p "$STAGING_ROOT/robot"')
+        end = script.index('ACTUAL_FIELD_COMMIT=', start)
+        subprocess.run(['bash', '-eu', '-c', script[start:end]], check=True,
+                       env={**os.environ, 'STAGING_ROOT': str(staging),
+                            'ROBOT_SOURCE': str(source)})
+        target = tmp_path / 'external'
+        promote(staging, target)
+        for relative, expected in [('robot/Sentry_fixed_2/model.usda', 'robot generation'),
+                                   ('robot/mid360_specialist_20261106/source.txt', 'reviewed source')]:
+            asset = target / relative
+>           assert asset.resolve().is_relative_to(target)
+E           AssertionError: assert False
+E            +  where False = <bound method PurePath.is_relative_to of PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0/external.staging/upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2/model.usda')>(PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0/external'))
+E            +    where <bound method PurePath.is_relative_to of PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0/external.staging/upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2/model.usda')> = PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0/external.staging/upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2/model.usda').is_relative_to
+E            +      where PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0/external.staging/upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2/model.usda') = <bound method Path.resolve of PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0/external/robot/Sentry_fixed_2/model.usda')>()
+E            +        where <bound method Path.resolve of PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0/external/robot/Sentry_fixed_2/model.usda')> = PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_restored_robot_links_surv0/external/robot/Sentry_fixed_2/model.usda').resolve
+
+tests/test_asset_restore_staging.py:46: AssertionError
+_______________ test_failed_exchange_is_not_retried_as_rollback ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-4/test_failed_exchange_is_not_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75d5330e8ce0>
+
+    def test_failed_exchange_is_not_retried_as_rollback(tmp_path, monkeypatch):
+        import scripts.promote_asset_staging as module
+    
+        target = tmp_path / 'external'
+        staging = tmp_path / 'staging'
+        target.mkdir()
+        staging.mkdir()
+        (target / 'version').write_text('old')
+        (staging / 'version').write_text('new')
+        real_exchange = module.exchange_directories
+        calls = []
+    
+        def fail_once(left, right):
+            calls.append((left, right))
+            if len(calls) == 1:
+                raise OSError('transient exchange failure')
+            real_exchange(left, right)
+    
+        monkeypatch.setattr(module, 'exchange_directories', fail_once)
+        with pytest.raises(OSError, match='transient'):
+            promote(staging, target, exchange=fail_once)
+>       assert (target / 'version').read_text() == 'old'
+E       AssertionError: assert 'new' == 'old'
+E         - old
+E         + new
+
+tests/test_asset_promotion.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_asset_restore_staging.py::test_restored_robot_links_survive_asset_root_promotion
+FAILED tests/test_asset_promotion.py::test_failed_exchange_is_not_retried_as_rollback
+2 failed, 4 passed in 0.04s

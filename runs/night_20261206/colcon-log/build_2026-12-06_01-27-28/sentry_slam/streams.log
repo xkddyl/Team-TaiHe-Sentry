@@ -1,0 +1,48 @@
+[0.597s] Invoking command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/build/sentry_slam build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/install.log --install-scripts $base/lib/sentry_slam --single-version-externally-managed install_data
+[0.801s] running egg_info
+[0.801s] creating ../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info
+[0.814s] writing ../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info/PKG-INFO
+[0.814s] writing dependency_links to ../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info/dependency_links.txt
+[0.814s] writing entry points to ../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info/entry_points.txt
+[0.814s] writing requirements to ../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info/requires.txt
+[0.814s] writing top-level names to ../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info/top_level.txt
+[0.814s] writing manifest file '../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info/SOURCES.txt'
+[0.842s] reading manifest file '../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info/SOURCES.txt'
+[0.842s] writing manifest file '../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info/SOURCES.txt'
+[0.842s] running build
+[0.842s] running build_py
+[0.843s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build
+[0.843s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib
+[0.843s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam
+[0.843s] copying sentry_slam/preprocess.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam
+[0.843s] copying sentry_slam/__init__.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam
+[0.843s] copying sentry_slam/slam_node.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam
+[0.843s] copying sentry_slam/resource_paths.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam
+[0.843s] running install
+[0.848s] running install_lib
+[0.861s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam
+[0.861s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam/preprocess.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam
+[0.861s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam/__init__.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam
+[0.861s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam/slam_node.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam
+[0.861s] copying /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build/lib/sentry_slam/resource_paths.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam
+[0.862s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam/preprocess.py to preprocess.cpython-312.pyc
+[0.864s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__init__.py to __init__.cpython-312.pyc
+[0.864s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam/slam_node.py to slam_node.cpython-312.pyc
+[0.878s] byte-compiling /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam/resource_paths.py to resource_paths.cpython-312.pyc
+[0.879s] running install_data
+[0.879s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/ament_index
+[0.879s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/ament_index/resource_index
+[0.879s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/ament_index/resource_index/packages
+[0.879s] copying resource/sentry_slam -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/ament_index/resource_index/packages
+[0.879s] copying package.xml -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/sentry_slam
+[0.879s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/sentry_slam/launch
+[0.880s] copying launch/v015_slam.launch.py -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/sentry_slam/launch
+[0.880s] creating /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/sentry_slam/config
+[0.880s] copying config/slam.yaml -> /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/share/sentry_slam/config
+[0.880s] running install_egg_info
+[0.894s] Copying ../../../runs/night_20261206/build/sentry_slam/sentry_slam.egg-info to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam-0.1.0-py3.12.egg-info
+[0.894s] running install_scripts
+[0.987s] Installing preprocess script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/sentry_slam
+[0.987s] Installing slam script to /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/sentry_slam
+[0.987s] writing list of installed files to '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/install.log'
+[1.012s] Invoked command in '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/ros2_ws/src/sentry_slam' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../runs/night_20261206/build/sentry_slam build --build-base /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/build install --record /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/night_20261206/build/sentry_slam/install.log --install-scripts $base/lib/sentry_slam --single-version-externally-managed install_data
