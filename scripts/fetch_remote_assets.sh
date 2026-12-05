@@ -87,11 +87,12 @@ git -C "$ROBOT_SOURCE" checkout --detach "$ROBOT_ASSET_COMMIT"
 retry git -C "$ROBOT_SOURCE" lfs pull
 git -C "$ROBOT_SOURCE" lfs fsck
 mkdir -p "$STAGING_ROOT/robot"
+# Relative links remain inside the same asset generation after atomic promotion.
 ln -sfn \
-  "$ROBOT_SOURCE/models/original/Sentry/Sentry/urdf/Sentry_fixed_2" \
+  "../upstream_sources/sentry-simulation-assets/models/original/Sentry/Sentry/urdf/Sentry_fixed_2" \
   "$STAGING_ROOT/robot/Sentry_fixed_2"
 ln -sfn \
-  "$ROBOT_SOURCE/docs/historical/mid360" \
+  "../upstream_sources/sentry-simulation-assets/docs/historical/mid360" \
   "$STAGING_ROOT/robot/mid360_specialist_20261106"
 
 ACTUAL_FIELD_COMMIT="$(

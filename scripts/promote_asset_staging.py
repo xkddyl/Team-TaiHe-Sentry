@@ -45,16 +45,20 @@ def exchange_directories(left, right):
 def promote(staging, target, exchange=exchange_directories):
     staging = Path(staging).resolve()
     target = Path(target).resolve()
+    if staging == target:
+        raise ValueError("staging and target must be distinct asset roots")
     if not staging.is_dir():
         raise ValueError("staging asset root does not exist")
     if staging.parent != target.parent:
         raise ValueError("staging and target must share a parent filesystem")
     backup = None
+    exchanged = False
     try:
         if target.exists():
             if not target.is_dir():
                 raise ValueError("target asset root exists but is not a directory")
             exchange(staging, target)
+            exchanged = True
             backup = target.parent / (
                 f".{target.name}.previous-{time.time_ns()}"
             )
@@ -64,15 +68,10 @@ def promote(staging, target, exchange=exchange_directories):
             os.replace(staging, target)
             state = "PROMOTED_NEW"
     except Exception:
-        if (
-            staging.exists()
-            and target.exists()
-            and exchange is exchange_directories
-        ):
-            try:
-                exchange(staging, target)
-            except Exception:
-                pass
+        # A failed exchange leaves both directories in their original places.
+        # Roll back only a completed exchange whose backup rename then failed.
+        if exchanged:
+            exchange(staging, target)
         raise
     return {
         "schema": "TAIHE-SENTRY-V016-ASSET-PROMOTION-001",

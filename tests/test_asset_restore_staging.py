@@ -17,3 +17,31 @@ def test_asset_restore_validates_staging_before_formal_root_write():
     prefix = script[:check]
     assert '"$ASSET_ROOT/' not in prefix
     assert check < promote < relocate
+
+
+def test_restored_robot_links_survive_asset_root_promotion(tmp_path):
+    import os
+    import subprocess
+    from scripts.promote_asset_staging import promote
+
+    staging = tmp_path / 'external.staging'
+    source = staging / 'upstream_sources/sentry-simulation-assets'
+    model = source / 'models/original/Sentry/Sentry/urdf/Sentry_fixed_2'
+    docs = source / 'docs/historical/mid360'
+    model.mkdir(parents=True)
+    docs.mkdir(parents=True)
+    (model / 'model.usda').write_text('robot generation')
+    (docs / 'source.txt').write_text('reviewed source')
+    script = (ROOT / 'scripts/fetch_remote_assets.sh').read_text()
+    start = script.index('mkdir -p "$STAGING_ROOT/robot"')
+    end = script.index('ACTUAL_FIELD_COMMIT=', start)
+    subprocess.run(['bash', '-eu', '-c', script[start:end]], check=True,
+                   env={**os.environ, 'STAGING_ROOT': str(staging),
+                        'ROBOT_SOURCE': str(source)})
+    target = tmp_path / 'external'
+    promote(staging, target)
+    for relative, expected in [('robot/Sentry_fixed_2/model.usda', 'robot generation'),
+                               ('robot/mid360_specialist_20261106/source.txt', 'reviewed source')]:
+        asset = target / relative
+        assert asset.resolve().is_relative_to(target)
+        assert asset.read_text() == expected
