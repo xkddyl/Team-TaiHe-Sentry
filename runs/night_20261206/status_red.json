@@ -1,0 +1,7 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_runtime_status.py",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "f46cdcede9f5f9e68a4f17d9bdf9b775fbb24b5a",
+  "started_at": "2026-12-05T17:31:11.676743+00:00",
+  "exit_code": 1
+}

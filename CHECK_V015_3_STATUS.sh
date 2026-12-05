@@ -94,11 +94,18 @@ for topic in "${required[@]}"; do
     missing_topics+=("$topic")
   fi
 done
-for node in /v014_play_epoch_watcher /v014_motion_runtime; do
+missing_nodes=()
+mode_contract_ok=1
+required_nodes=(/v014_play_epoch_watcher /v014_motion_runtime /sentry_slam)
+if [[ "$mode" != "mapping" ]]; then
+  required_nodes+=(/sentry_fusion)
+fi
+for node in "${required_nodes[@]}"; do
   if grep -Fqx "$node" <<<"$nodes"; then
     checks+=("PASS $node")
   else
     checks+=("MISSING $node")
+    missing_nodes+=("$node")
   fi
 done
 if [[ "$mode" == "mapping" ]]; then
@@ -109,6 +116,10 @@ if [[ "$mode" == "mapping" ]]; then
   if [[ "${camera_publishers:-0}" =~ ^[0-9]+$ ]] \
     && (( camera_publishers > 0 )); then
     checks+=("FAIL camera unexpectedly enabled in mapping mode")
+    mode_contract_ok=0
+  elif [[ "$camera_publishers" != "0" ]]; then
+    checks+=("MISSING camera publisher count in mapping mode")
+    mode_contract_ok=0
   else
     checks+=(
       "PASS camera disabled in mapping mode (publisher count: ${camera_publishers:-0})"
@@ -118,7 +129,8 @@ fi
 
 if (( ${#owned_pids[@]} == 0 )) && [[ "$port_open" == "0" ]]; then
   overall="STOPPED"
-elif [[ "$port_open" == "1" && "$timeline" == "true" ]] && (( ${#missing_topics[@]} == 0 )); then
+elif [[ "$port_open" == "1" && "$timeline" == "true" ]] \
+  && (( ${#missing_topics[@]} == 0 && ${#missing_nodes[@]} == 0 && mode_contract_ok == 1 )); then
   overall="RUNNING"
 elif (( ${#owned_pids[@]} > 0 )) && (( present_topics > 0 )); then
   overall="DEGRADED"
