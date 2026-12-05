@@ -24,6 +24,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -o pythonpath= -p no:cacheprovide
 
 本轮已有安装可直接 `source runs/night_20261206/final-install/setup.bash`。
 本机 `ros2_ws/install` 是指向该安装目录的链接，仅供旧运维脚本定位；不是另一次构建。
+从bundle恢复且尚无传统安装入口时，先为旧运维脚本建立本地链接（已有入口不覆盖）：
+
+```bash
+if [ ! -e ros2_ws/install ] && [ ! -L ros2_ws/install ]; then
+  ln -s ../runs/recheck/install ros2_ws/install
+fi
+```
+
 参数采集必须用新目录，防止覆盖旧回执：
 
 ```bash
