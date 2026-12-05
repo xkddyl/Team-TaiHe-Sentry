@@ -69,7 +69,8 @@ def transform_from_message(message):
     return matrix
 
 
-def image_array(message):
+def validate_image_layout(message):
+    """Validate the ROS Image byte contract without copying its payload."""
     channels = {
         "rgb8": 3,
         "bgr8": 3,
@@ -79,20 +80,28 @@ def image_array(message):
     }.get(message.encoding)
     if channels is None:
         raise ValueError(f"unsupported camera encoding: {message.encoding}")
+    if int(message.width) <= 0 or int(message.height) <= 0:
+        raise ValueError("Image dimensions must be positive")
     row_payload = int(message.width) * channels
-    row_step = int(message.step or row_payload)
+    row_step = int(message.step)
     if row_step < row_payload:
         raise ValueError(
             f"Image.step {row_step} is smaller than packed row {row_payload}"
         )
     expected_size = int(message.height) * row_step
-    if len(message.data) < expected_size:
+    if len(message.data) != expected_size:
         raise ValueError(
             f"Image data has {len(message.data)} bytes; "
-            f"expected at least {expected_size}"
+            f"expected exactly {expected_size} (height * step)"
         )
+    return channels, row_step
+
+
+def image_array(message):
+    channels, row_step = validate_image_layout(message)
+    row_payload = int(message.width) * channels
     rows = np.frombuffer(bytes(message.data), dtype=np.uint8)
-    rows = rows[:expected_size].reshape(int(message.height), row_step)
+    rows = rows.reshape(int(message.height), row_step)
     packed = rows[:, :row_payload]
     if channels == 1:
         return packed.reshape(int(message.height), int(message.width))
@@ -681,6 +690,18 @@ class SentryFusionNode(Node):
             return transform, lag_s, "APPROXIMATE_FALLBACK"
 
     def on_image(self, message):
+        try:
+            validate_image_layout(message)
+        except ValueError as exc:
+            self.stats["invalid_images_rejected"] = (
+                self.stats.get("invalid_images_rejected", 0) + 1
+            )
+            self.publish_status({
+                "state": "INVALID_IMAGE_DROPPED",
+                "error": str(exc),
+                "image_stamp_s": stamp_seconds(message.header.stamp),
+            })
+            return
         if bounded_append(self.images, message):
             self.stats["image_queue_dropped"] += 1
         self.try_process_queued_cloud()

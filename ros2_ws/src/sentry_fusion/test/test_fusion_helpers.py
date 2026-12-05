@@ -84,7 +84,7 @@ def test_image_array_supports_mono8_and_rejects_short_data():
     try:
         image_array(short)
     except ValueError as exc:
-        assert "expected at least" in str(exc)
+        assert "expected exactly" in str(exc)
     else:
         raise AssertionError("short image data must be rejected")
 
