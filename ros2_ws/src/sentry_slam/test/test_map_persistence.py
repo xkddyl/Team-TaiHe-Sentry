@@ -228,3 +228,25 @@ def test_safe_keyframe_scan_loader_rejects_bad_offsets(tmp_path):
     )
     with pytest.raises(ValueError, match="do not cover"):
         load_contiguous_keyframe_scans(bad)
+
+
+@pytest.mark.parametrize("schema", [[], {}, ["TAIHE-SENTRY-MAP-MANIFEST-002"]])
+def test_map_manifest_rejects_non_string_schema_without_exception(tmp_path, schema):
+    (tmp_path / "map_manifest.json").write_text(json.dumps({
+        "schema": schema, "files": [{"path": "map.pcd"}],
+    }))
+    assert verify_map_manifest(tmp_path)["status"] == "INVALID_MANIFEST"
+
+
+def test_map_manifest_detects_unlisted_nested_manifest(tmp_path):
+    tracked = tmp_path / "global_map.pcd"
+    tracked.write_bytes(b"map")
+    (tmp_path / "map_manifest.json").write_text(json.dumps({
+        "schema": "TAIHE-SENTRY-MAP-MANIFEST-002", "complete_file_set": True,
+        "files": [{"path": tracked.name, "size_bytes": 3, "sha256": sha256(tracked)}],
+    }))
+    (tmp_path / "old_generation").mkdir()
+    (tmp_path / "old_generation" / "map_manifest.json").write_text("stale")
+    result = verify_map_manifest(tmp_path)
+    assert result["status"] == "FAIL"
+    assert result["unexpected"] == ["old_generation/map_manifest.json"]

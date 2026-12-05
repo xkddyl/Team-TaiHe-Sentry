@@ -163,3 +163,89 @@ def test_candidate_map_save_and_load_round_trip(slam_node, tmp_path):
     rejected = slam_node.load_map(None, Trigger.Response())
     assert not rejected.success
     assert "hash_mismatches" in rejected.message
+
+
+def _write_load_candidate(directory, fault=None):
+    import hashlib
+    import json
+
+    directory.mkdir(parents=True)
+    (directory / "keyframes").mkdir()
+    np.save(directory / "global_map.npy", np.array([[1., 2., 3.]]))
+    (directory / "keyframes/keyframes.json").write_text(json.dumps([{
+        "pose": np.eye(4).tolist(), "position": [0., 0., 0.],
+        "yaw_rad": 0., "stamp_s": 1., "sensor_origin_base": [0., 0., 0.],
+    }]))
+    np.savez(directory / "keyframes/keyframe_scans_v2.npz",
+             points=np.array([[1., 2., 3.]]), offsets=np.array([0, 1]))
+    (directory / "pose_graph.json").write_text('{"edges": [], "optimizations": []}')
+    if fault == "missing_keyframes":
+        (directory / "keyframes/keyframes.json").unlink()
+    elif fault == "bad_shape":
+        np.save(directory / "global_map.npy", np.array([1., 2., 3.]))
+    elif fault == "bad_scan":
+        np.savez(directory / "keyframes/keyframe_scans_v2.npz",
+                 points=np.array([[1., 2., 3.]]), offsets=np.array([0, 2]))
+    elif fault == "bad_json":
+        (directory / "pose_graph.json").write_text('{')
+    elif fault == "count_mismatch":
+        (directory / "keyframes/keyframes.json").write_text('[]')
+    elif fault == "empty_scans":
+        np.savez(directory / "keyframes/keyframe_scans_v2.npz",
+                 points=np.empty((0, 3)), offsets=np.array([0, 0]))
+    elif fault == "edge_out_of_range":
+        (directory / "pose_graph.json").write_text(json.dumps({
+            "edges": [{"source": 0, "target": 99, "measurement": None,
+                       "type": "odometry", "weight": 1.}], "optimizations": [],
+        }))
+    elif fault == "empty_keyframes":
+        (directory / "keyframes/keyframes.json").write_text('[]')
+        np.savez(directory / "keyframes/keyframe_scans_v2.npz",
+                 points=np.empty((0, 3)), offsets=np.array([0]))
+    files = [{"path": str(p.relative_to(directory)), "size_bytes": p.stat().st_size,
+              "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+             for p in directory.rglob('*') if p.is_file()]
+    (directory / "map_manifest.json").write_text(json.dumps({
+        "schema": "TAIHE-SENTRY-MAP-MANIFEST-002", "complete_file_set": True,
+        "files": files,
+    }))
+
+
+@pytest.mark.parametrize('fault', [
+    'missing_keyframes', 'bad_shape', 'bad_scan', 'bad_json', 'count_mismatch',
+    'rebuild_failure', 'empty_scans', 'empty_keyframes', 'edge_out_of_range',
+])
+def test_load_rejection_preserves_existing_generation(slam_node, fault, monkeypatch):
+    directory = Path(slam_node.get_parameter('map_directory').value)
+    _write_load_candidate(directory, fault)
+    slam_node.map_points = np.array([[9., 8., 7.]])
+    slam_node.keyframes = [{'old_generation': True}]
+    slam_node.keyframe_scans = [np.array([[9., 8., 7.]])]
+    attributes = ('map_points', 'map_tree', 'pose', 'keyframes', 'keyframe_scans',
+                  'pose_graph_edges', 'pose_graph_history', 'occupancy_log_odds',
+                  'occupancy_observed', 'occupancy_origin_legacy_keyframes')
+    old = {key: getattr(slam_node, key) for key in attributes}
+    if fault == 'rebuild_failure':
+        def fail_rebuild():
+            slam_node.occupancy_observed = np.ones((2, 2), dtype=bool)
+            raise ValueError('injected rebuild failure')
+        monkeypatch.setattr(slam_node, 'rebuild_map_from_keyframes', fail_rebuild)
+    response = slam_node.load_map(None, Trigger.Response())
+    assert not response.success
+    assert response.message
+    for key, value in old.items():
+        assert getattr(slam_node, key) is value, key
+
+
+def test_load_reports_publication_failure_after_commit(slam_node, monkeypatch):
+    directory = Path(slam_node.get_parameter('map_directory').value)
+    _write_load_candidate(directory)
+    slam_node.map_points = np.array([[9., 8., 7.]])
+    def fail_publish(*args, **kwargs):
+        raise RuntimeError('injected publisher failure')
+    monkeypatch.setattr(slam_node, 'publish_occupancy', fail_publish)
+    response = slam_node.load_map(None, Trigger.Response())
+    assert not response.success
+    assert 'map loaded' in response.message
+    assert 'publication failed' in response.message
+    np.testing.assert_allclose(slam_node.map_points, [[1., 2., 3.]])

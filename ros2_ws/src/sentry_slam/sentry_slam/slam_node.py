@@ -179,6 +179,7 @@ def verify_map_manifest(directory):
     }
     if (
         not isinstance(manifest, dict)
+        or not isinstance(manifest.get("schema"), str)
         or manifest.get("schema") not in supported_schemas
         or not isinstance(manifest.get("files"), list)
         or not manifest.get("files")
@@ -267,7 +268,7 @@ def verify_map_manifest(directory):
         str(path.relative_to(directory))
         for path in directory.rglob("*")
         if path.is_file()
-        and path.name != "map_manifest.json"
+        and path != manifest_path
         and str(path.relative_to(directory)) not in listed
     )
     return {
@@ -2394,72 +2395,115 @@ class SlamNode(Node):
                 f"unexpected={verified['unexpected']}"
             )
             return response
-        map_file = directory / "global_map.npy"
-        if not map_file.is_file():
-            response.success = False
-            response.message = "global_map.npy missing"
-            return response
-        self.map_points = np.load(
-            map_file, allow_pickle=False
-        ).astype(np.float64)
-        if self.map_points.ndim != 2 or self.map_points.shape[1] != 3:
-            response.success = False
-            response.message = "global_map.npy must have shape (N, 3)"
-            return response
-        self.map_tree = cKDTree(self.map_points)
-        keyframe_file = directory / "keyframes/keyframes.json"
-        if keyframe_file.is_file():
-            self.keyframes = json.loads(
-                keyframe_file.read_text(encoding="utf-8")
-            )
-        scans_file = (
-            directory / "keyframes/keyframe_scans_v2.npz"
-        )
-        if not scans_file.is_file():
-            scans_file = directory / "keyframes/keyframe_scans.npz"
-        if scans_file.is_file():
+        # Decode and validate a complete candidate before replacing live state.
+        try:
+            map_file = directory / "global_map.npy"
+            keyframe_file = directory / "keyframes/keyframes.json"
+            graph_file = directory / "pose_graph.json"
+            scans_file = directory / "keyframes/keyframe_scans_v2.npz"
+            if not scans_file.is_file():
+                scans_file = directory / "keyframes/keyframe_scans.npz"
+            required = (map_file, keyframe_file, graph_file, scans_file)
+            missing = [str(path.relative_to(directory)) for path in required
+                       if not path.is_file()]
+            if missing:
+                raise ValueError(f"required map files missing: {missing}")
+            map_points = np.load(map_file, allow_pickle=False).astype(np.float64)
+            if (map_points.ndim != 2 or map_points.shape[1] != 3
+                    or not np.isfinite(map_points).all()):
+                raise ValueError("global_map.npy must have finite shape (N, 3)")
+            map_tree = cKDTree(map_points)
+            keyframes = json.loads(keyframe_file.read_text(encoding="utf-8"))
             try:
-                self.keyframe_scans = load_contiguous_keyframe_scans(
-                    scans_file
-                )
+                keyframe_scans = load_contiguous_keyframe_scans(scans_file)
             except (OSError, ValueError) as exc:
-                if not bool(
-                    self.get_parameter(
-                        "allow_legacy_pickle_keyframes"
-                    ).value
-                ):
-                    response.success = False
-                    response.message = (
+                if (scans_file.name != "keyframe_scans.npz" or not bool(
+                    self.get_parameter("allow_legacy_pickle_keyframes").value
+                )):
+                    raise ValueError(
                         "unsafe or unsupported keyframe scan format: "
                         f"{exc}; run migrate_keyframe_scans_v2.py"
-                    )
-                    return response
+                    ) from exc
                 self.get_logger().warning(
-                    "Controlled legacy pickle load enabled for "
-                    f"{scans_file}"
+                    f"Controlled legacy pickle load enabled for {scans_file}"
                 )
                 with np.load(scans_file, allow_pickle=True) as payload:
-                    self.keyframe_scans = [
-                        np.asarray(scan, dtype=np.float64)
-                        for scan in payload["scans"]
-                    ]
-        graph_file = directory / "pose_graph.json"
-        if graph_file.is_file():
+                    keyframe_scans = [np.asarray(scan, dtype=np.float64)
+                                      for scan in payload["scans"]]
+            if not isinstance(keyframes, list) or len(keyframes) != len(keyframe_scans):
+                raise ValueError("keyframe metadata/scan counts must match")
+            if len(map_points) and not any(len(scan) for scan in keyframe_scans):
+                raise ValueError("nonempty map requires nonempty keyframe scans")
+            for row, scan in zip(keyframes, keyframe_scans, strict=True):
+                pose = np.asarray(row["pose"], dtype=np.float64)
+                if pose.shape != (4, 4) or not np.isfinite(pose).all():
+                    raise ValueError("keyframe pose must be finite shape (4, 4)")
+                if scan.ndim != 2 or scan.shape[1] != 3 or not np.isfinite(scan).all():
+                    raise ValueError("keyframe scan must be finite shape (N, 3)")
+                origin = row.get("sensor_origin_base")
+                if origin is not None:
+                    origin = np.asarray(origin, dtype=np.float64)
+                    if origin.shape != (3,) or not np.isfinite(origin).all():
+                        raise ValueError("sensor origin must be finite shape (3,)")
             graph = json.loads(graph_file.read_text(encoding="utf-8"))
-            self.pose_graph_edges = graph.get("edges", [])
-            self.pose_graph_history = graph.get("optimizations", [])
-        if self.keyframes and self.keyframe_scans:
-            # Loading metadata is not enough. Rebuild both products from the
-            # persisted optimized keyframes so a subsequent Stop/save cannot
-            # overwrite the map with occupancy from only the new live session.
-            self.pose = np.asarray(
-                self.keyframes[-1]["pose"], dtype=np.float64
-            )
+            if (not isinstance(graph, dict)
+                    or not isinstance(graph.get("edges"), list)
+                    or not isinstance(graph.get("optimizations"), list)):
+                raise ValueError("pose graph requires edges and optimizations lists")
+            for edge in graph["edges"]:
+                if not isinstance(edge, dict):
+                    raise ValueError("pose graph edge must be an object")
+                for endpoint in ("source", "target"):
+                    index = edge.get(endpoint)
+                    if type(index) is not int or not 0 <= index < len(keyframes):
+                        raise ValueError(f"pose graph {endpoint} index out of range")
+                if edge.get("type") not in ("odometry", "loop_closure"):
+                    raise ValueError("unsupported pose graph edge type")
+                measurement = edge["measurement"]
+                if measurement is not None:
+                    measurement = np.asarray(measurement, dtype=np.float64)
+                    if measurement.shape != (3,) or not np.isfinite(measurement).all():
+                        raise ValueError("pose graph measurement must be finite shape (3,)")
+                weight = float(edge.get("weight", 1.0))
+                if not math.isfinite(weight) or weight < 0:
+                    raise ValueError("pose graph weight must be finite and nonnegative")
+        except (OSError, ValueError, TypeError, KeyError, IndexError) as exc:
+            response.success = False
+            response.message = f"map candidate rejected: {exc}"
+            return response
+
+        # Rebuild uses fresh occupancy arrays. Restore the old object references
+        # if a derived product fails, so a failed load cannot mix generations.
+        attributes = (
+            "map_points", "map_tree", "keyframes", "keyframe_scans", "pose",
+            "pose_graph_edges", "pose_graph_history", "occupancy_log_odds",
+            "occupancy_observed", "occupancy_origin_legacy_keyframes",
+        )
+        previous = {name: getattr(self, name) for name in attributes}
+        try:
+            self.map_points, self.map_tree = map_points, map_tree
+            self.keyframes, self.keyframe_scans = keyframes, keyframe_scans
+            self.pose_graph_edges = graph["edges"]
+            self.pose_graph_history = graph["optimizations"]
+            self.pose = (np.asarray(keyframes[-1]["pose"], dtype=np.float64)
+                         if keyframes else np.eye(4))
             self.rebuild_map_from_keyframes()
+        except Exception as exc:
+            for name, value in previous.items():
+                setattr(self, name, value)
+            response.success = False
+            response.message = f"map rebuild failed; previous map retained: {exc}"
+            return response
+        try:
             self.publish_occupancy(
-                self.get_clock().now().nanoseconds * 1.0e-9,
-                force=True,
+                self.get_clock().now().nanoseconds * 1.0e-9, force=True,
             )
+        except Exception as exc:
+            # Publication is external to the committed in-memory generation;
+            # it may already have reached subscribers, so do not roll it back.
+            response.success = False
+            response.message = f"map loaded; occupancy publication failed: {exc}"
+            return response
         response.success = True
         response.message = (
             f"loaded {len(self.map_points)} points, "
