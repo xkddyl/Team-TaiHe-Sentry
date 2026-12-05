@@ -27,7 +27,7 @@ from rclpy.qos import (
 from rclpy.time import Time
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
-from sensor_msgs_py import point_cloud2
+from sentry_slam.preprocess import read_xyz_points, validate_cloud_layout
 from std_msgs.msg import String
 from tf2_msgs.msg import TFMessage
 from tf2_ros import Buffer, TransformException
@@ -713,6 +713,15 @@ class SentryFusionNode(Node):
 
     def on_cloud(self, cloud):
         self.stats["clouds_received"] += 1
+        try:
+            validate_cloud_layout(cloud)
+        except ValueError as exc:
+            self.stats["invalid_clouds_rejected"] = self.stats.get("invalid_clouds_rejected", 0) + 1
+            self.publish_status({
+                "state": "INVALID_CLOUD_DROPPED", "error": str(exc),
+                "stamp_s": stamp_seconds(cloud.header.stamp),
+            })
+            return
         if cloud.header.frame_id != "mid360_link":
             self.stats["invalid_frame_count"] += 1
         if bounded_append(self.clouds, cloud):
@@ -857,12 +866,7 @@ class SentryFusionNode(Node):
             @ world_from_lidar_matrix
         )
 
-        record = point_cloud2.read_points(
-            cloud, field_names=("x", "y", "z"), skip_nans=True
-        )
-        xyz_sensor = np.column_stack(
-            (record["x"], record["y"], record["z"])
-        ).astype(np.float64, copy=False)
+        xyz_sensor = read_xyz_points(cloud)
         finite = np.isfinite(xyz_sensor).all(axis=1)
         range_m = np.linalg.norm(xyz_sensor, axis=1)
         minimum_range = float(

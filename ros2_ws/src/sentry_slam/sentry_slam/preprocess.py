@@ -25,6 +25,42 @@ from tf2_ros import Buffer, TransformException
 from tf2_msgs.msg import TFMessage
 
 
+def validate_cloud_layout(cloud):
+    """Validate scalar XYZ and ROS row strides, retaining all observation bytes."""
+    if cloud.height < 1 or cloud.point_step < 1:
+        raise ValueError("PointCloud2 requires positive height and point_step")
+    if cloud.row_step < cloud.width * cloud.point_step:
+        raise ValueError("PointCloud2.row_step is smaller than its packed row")
+    if len(cloud.data) != cloud.height * cloud.row_step:
+        raise ValueError("PointCloud2 data length must equal height * row_step")
+    for name in ("x", "y", "z"):
+        fields = [field for field in cloud.fields if field.name == name]
+        if len(fields) != 1:
+            raise ValueError(f"PointCloud2 requires exactly one {name} field")
+        field = fields[0]
+        if field.count != 1 or field.datatype not in (PointField.FLOAT32, PointField.FLOAT64):
+            raise ValueError(f"PointCloud2 {name} must be scalar FLOAT32 or FLOAT64")
+    try:
+        dtype = point_cloud2.dtype_from_fields(cloud.fields, point_step=cloud.point_step)
+    except (AssertionError, KeyError, TypeError, ValueError) as exc:
+        raise ValueError(f"invalid PointCloud2 fields: {exc}") from exc
+    return dtype.newbyteorder(">" if cloud.is_bigendian else "<")
+
+
+def read_xyz_points(cloud):
+    """Read row-padded XYZ without the upstream in-place endian conversion."""
+    dtype = validate_cloud_layout(cloud)
+    if cloud.width == 0:
+        return np.empty((0, 3), dtype=np.float64)
+    records = np.ndarray(
+        shape=(cloud.height, cloud.width), dtype=dtype, buffer=cloud.data,
+        strides=(cloud.row_step, cloud.point_step),
+    )
+    return np.column_stack([records[name].reshape(-1) for name in ("x", "y", "z")]).astype(
+        np.float64, copy=False
+    )
+
+
 def stamp_seconds(stamp):
     return float(stamp.sec) + float(stamp.nanosec) * 1.0e-9
 
@@ -221,6 +257,14 @@ class PreprocessNode(Node):
     def on_cloud(self, cloud):
         started = time.monotonic()
         cloud_stamp = stamp_seconds(cloud.header.stamp)
+        try:
+            points = read_xyz_points(cloud)
+        except ValueError as exc:
+            self.status_publisher.publish(String(data=json.dumps({
+                "status": "INVALID_CLOUD_DROPPED", "error": str(exc),
+                "stamp_s": cloud_stamp,
+            })))
+            return
         if (
             self.simulation_time_s is not None
             and cloud_stamp
@@ -264,13 +308,12 @@ class PreprocessNode(Node):
                 )
             )
             return
-        points = point_cloud2.read_points_numpy(
-            cloud, field_names=("x", "y", "z"), skip_nans=True
-        ).astype(np.float64)
         rotation = quaternion_matrix(transform_msg.transform.rotation)
         translation = transform_msg.transform.translation
         offset = np.array([translation.x, translation.y, translation.z])
-        base_points = points @ rotation.T + offset
+        finite = np.isfinite(points).all(axis=1)
+        base_points = np.full_like(points, np.nan)
+        base_points[finite] = points[finite] @ rotation.T + offset
         base_points, filter_stats = filter_base_points(
             base_points,
             offset,

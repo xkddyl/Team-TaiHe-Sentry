@@ -38,7 +38,7 @@ from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation, Slerp
 from scipy.optimize import least_squares
 from sensor_msgs.msg import PointCloud2, PointField
-from sensor_msgs_py import point_cloud2
+from sentry_slam.preprocess import read_xyz_points
 from sensor_msgs.msg import Imu
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
@@ -1760,6 +1760,21 @@ class SlamNode(Node):
         )
         self._last_cloud_callback_wall = started
         stamp_value = stamp_seconds(cloud.header.stamp)
+        try:
+            source = read_xyz_points(cloud)
+        except ValueError as exc:
+            self.status_publisher.publish(String(data=json.dumps({
+                "status": "INVALID_CLOUD_DROPPED", "error": str(exc),
+                "stamp_s": stamp_value,
+            })))
+            return
+        finite = np.isfinite(source).all(axis=1)
+        if not finite.all():
+            self.status_publisher.publish(String(data=json.dumps({
+                "status": "NONFINITE_CLOUD_POINTS_DROPPED",
+                "invalid_points": int((~finite).sum()), "stamp_s": stamp_value,
+            })))
+            source = source[finite]
         if is_play_epoch_rollback(self.last_cloud_stamp, stamp_value):
             self.reset_tf_buffer_for_epoch()
             self.clear_slam_state()
@@ -1767,9 +1782,6 @@ class SlamNode(Node):
         self.last_cloud_stamp = stamp_value
         if self.latest_odom_matrix is None:
             return
-        source = point_cloud2.read_points_numpy(
-            cloud, field_names=("x", "y", "z"), skip_nans=True
-        ).astype(np.float64)
         source = voxel_downsample(
             source,
             float(self.get_parameter("voxel_size_m").value),
