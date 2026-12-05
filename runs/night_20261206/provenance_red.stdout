@@ -1,0 +1,52 @@
+..FFF                                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_run_rejects_absent_required_artifacts[missing] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-12/test_run_rejects_absent_requir0')
+kind = 'missing'
+
+    @pytest.mark.parametrize('kind', ['missing', 'empty_directory', 'empty_list'])
+    def test_run_rejects_absent_required_artifacts(tmp_path, kind):
+        artifact = tmp_path / 'required_input'
+        if kind == 'empty_directory':
+            artifact.mkdir()
+        paths = [] if kind == 'empty_list' else [artifact]
+>       with pytest.raises(ValueError, match='artifact'):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_run_provenance.py:65: Failed
+_________ test_run_rejects_absent_required_artifacts[empty_directory] __________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-12/test_run_rejects_absent_requir1')
+kind = 'empty_directory'
+
+    @pytest.mark.parametrize('kind', ['missing', 'empty_directory', 'empty_list'])
+    def test_run_rejects_absent_required_artifacts(tmp_path, kind):
+        artifact = tmp_path / 'required_input'
+        if kind == 'empty_directory':
+            artifact.mkdir()
+        paths = [] if kind == 'empty_list' else [artifact]
+>       with pytest.raises(ValueError, match='artifact'):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_run_provenance.py:65: Failed
+____________ test_run_rejects_absent_required_artifacts[empty_list] ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-12/test_run_rejects_absent_requir2')
+kind = 'empty_list'
+
+    @pytest.mark.parametrize('kind', ['missing', 'empty_directory', 'empty_list'])
+    def test_run_rejects_absent_required_artifacts(tmp_path, kind):
+        artifact = tmp_path / 'required_input'
+        if kind == 'empty_directory':
+            artifact.mkdir()
+        paths = [] if kind == 'empty_list' else [artifact]
+>       with pytest.raises(ValueError, match='artifact'):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_run_provenance.py:65: Failed
+=========================== short test summary info ============================
+FAILED tests/test_run_provenance.py::test_run_rejects_absent_required_artifacts[missing]
+FAILED tests/test_run_provenance.py::test_run_rejects_absent_required_artifacts[empty_directory]
+FAILED tests/test_run_provenance.py::test_run_rejects_absent_required_artifacts[empty_list]
+3 failed, 2 passed in 0.12s

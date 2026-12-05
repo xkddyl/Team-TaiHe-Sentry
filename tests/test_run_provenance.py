@@ -54,3 +54,14 @@ def test_run_manifest_contains_source_config_and_parameter_hashes(tmp_path):
     assert json.loads(
         (run / "PARAMETER_SNAPSHOT.json").read_text(encoding="utf-8")
     ) == {"resolution": 0.1}
+
+
+@pytest.mark.parametrize('kind', ['missing', 'empty_directory', 'empty_list'])
+def test_run_rejects_absent_required_artifacts(tmp_path, kind):
+    artifact = tmp_path / 'required_input'
+    if kind == 'empty_directory':
+        artifact.mkdir()
+    paths = [] if kind == 'empty_list' else [artifact]
+    with pytest.raises(ValueError, match='artifact'):
+        begin_run(tmp_path / 'experiment', 'offline', paths, {})
+    assert not list((tmp_path / 'experiment').rglob('RUN_MANIFEST.json'))

@@ -31,6 +31,8 @@ def artifact_manifest(paths):
         candidates = [path] if path.is_file() else sorted(
             item for item in path.rglob("*") if item.is_file()
         )
+        if not candidates:
+            raise ValueError(f"required artifact is missing or empty: {path}")
         for item in candidates:
             try:
                 relative = str(item.resolve().relative_to(ROOT))
@@ -43,6 +45,8 @@ def artifact_manifest(paths):
                     "sha256": sha256_file(item),
                 }
             )
+    if not rows:
+        raise ValueError("at least one source artifact is required")
     return rows
 
 
@@ -69,6 +73,7 @@ def git_state():
 
 
 def begin_run(base_directory, experiment, artifact_paths, parameters):
+    artifacts = artifact_manifest(artifact_paths)
     base_directory = Path(base_directory)
     now = datetime.now(timezone.utc)
     run_id = now.strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
@@ -84,7 +89,7 @@ def begin_run(base_directory, experiment, artifact_paths, parameters):
         "experiment": experiment,
         "started_at_utc": now.isoformat(),
         "git": git_state(),
-        "artifact_manifest": artifact_manifest(artifact_paths),
+        "artifact_manifest": artifacts,
     }
     write_json_atomic(run_directory / "RUN_MANIFEST.json", manifest)
     return run_directory
