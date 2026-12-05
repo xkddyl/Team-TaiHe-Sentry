@@ -96,9 +96,10 @@ for topic in "${required[@]}"; do
 done
 missing_nodes=()
 mode_contract_ok=1
-required_nodes=(/v014_play_epoch_watcher /v014_motion_runtime /sentry_slam)
+required_nodes=(/v014_play_epoch_watcher /v014_motion_runtime /sentry_slam
+  /sentry_slam_preprocess /sentry_tf_timestamp_bridge)
 if [[ "$mode" != "mapping" ]]; then
-  required_nodes+=(/sentry_fusion)
+  required_nodes+=(/sentry_fusion /sentry_sensor_sync_monitor)
 fi
 for node in "${required_nodes[@]}"; do
   if grep -Fqx "$node" <<<"$nodes"; then
