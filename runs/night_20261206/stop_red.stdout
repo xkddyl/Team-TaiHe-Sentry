@@ -1,0 +1,22 @@
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+________ test_stop_rejects_negative_speed_magnitudes_and_evidence_ages _________
+
+    def test_stop_rejects_negative_speed_magnitudes_and_evidence_ages():
+        targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+        for field in ("planar_speed_m_s", "physx_planar_speed_m_s",
+                      "control_status_age_s", "physx_age_s"):
+            rows = [sample(1.0, 0.0, targets), sample(1.5, 0.0, targets)]
+            for row in rows:
+                row[field] = -1.0
+            result = evaluate_stop_evidence(rows)
+>           assert result["status"] == "FAIL", field
+E           AssertionError: planar_speed_m_s
+E           assert 'PASS' == 'FAIL'
+E             - FAIL
+E             + PASS
+
+tests/test_motion_stop_guard.py:166: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_motion_stop_guard.py::test_stop_rejects_negative_speed_magnitudes_and_evidence_ages
+1 failed, 6 passed in 0.02s

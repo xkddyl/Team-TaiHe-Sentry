@@ -153,3 +153,15 @@ def test_stop_rejects_nonfinite_and_incomplete_evidence():
         evaluate_stop_evidence(missing_speed)["reason"]
         == "INCOMPLETE_STOP_EVIDENCE"
     )
+
+
+def test_stop_rejects_negative_speed_magnitudes_and_evidence_ages():
+    targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+    for field in ("planar_speed_m_s", "physx_planar_speed_m_s",
+                  "control_status_age_s", "physx_age_s"):
+        rows = [sample(1.0, 0.0, targets), sample(1.5, 0.0, targets)]
+        for row in rows:
+            row[field] = -1.0
+        result = evaluate_stop_evidence(rows)
+        assert result["status"] == "FAIL", field
+        assert result["reason"] == "NEGATIVE_STOP_EVIDENCE", field

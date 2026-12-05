@@ -102,6 +102,11 @@ def evaluate_stop_evidence(
             for value in (*numeric_values.values(), *wheel_values)
         ):
             return failure("NONFINITE_STOP_EVIDENCE")
+        # These fields are magnitudes and elapsed ages, never signed velocity.
+        # A future-dated source or invalid magnitude cannot prove stopping.
+        if any(numeric_values[field] < 0.0 for field in numeric_fields
+               if field != "sim_time_s"):
+            return failure("NEGATIVE_STOP_EVIDENCE")
         if previous_time is not None and current <= previous_time:
             return failure("NON_MONOTONIC_SIM_TIME")
         if previous_time is not None:
