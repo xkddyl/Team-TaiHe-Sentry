@@ -25,19 +25,9 @@ EOF
 done
 
 if [[ -z "${ISAAC_SIM_ROOT:-}" ]]; then
-  for candidate in \
-    "$HOME/isaacsim" \
-    "$HOME/IsaacSim" \
-    "$HOME/isaac-sim" \
-    "/opt/isaac-sim"
-  do
-    if [[ -x "$candidate/env/bin/isaacsim" ]] \
-      || [[ -x "$candidate/isaac-sim.sh" ]]; then
-      export ISAAC_SIM_ROOT="$candidate"
-      break
-    fi
-  done
+  export ISAAC_SIM_ROOT="$(python3 "$ROOT/scripts/capture_environment_snapshot.py" --isaac-root)"
 fi
+export ISAAC_BIN="${ISAAC_BIN:-$(python3 "$ROOT/scripts/capture_environment_snapshot.py" --isaac-bin)}"
 
 "$ROOT/CHECK_ENVIRONMENT.sh" --pre-bootstrap
 

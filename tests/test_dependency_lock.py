@@ -44,3 +44,46 @@ def test_dependency_manifest_records_all_layer_ownership():
     assert lock["dependency_policy"]["system_packages"].startswith(
         "Ubuntu apt packages"
     )
+
+
+def test_environment_check_accepts_standard_isaac_launcher(tmp_path):
+    import os
+    import subprocess
+
+    launcher = tmp_path / 'isaac-sim.sh'
+    launcher.write_text('#!/bin/sh\nexit 99\n')
+    launcher.chmod(0o755)
+    env = dict(os.environ, ISAAC_SIM_ROOT=str(tmp_path))
+    env.pop('ISAAC_BIN', None)
+    result = subprocess.run(['bash', str(ROOT / 'CHECK_ENVIRONMENT.sh'), '--pre-bootstrap'],
+                            env=env, text=True, capture_output=True)
+    assert f'PASS isaacsim: {launcher}' in result.stdout
+
+
+def test_discovery_keeps_explicit_invalid_root_visible(tmp_path, monkeypatch):
+    from scripts.capture_environment_snapshot import isaac_root
+
+    monkeypatch.setenv('ISAAC_SIM_ROOT', str(tmp_path / 'missing'))
+    assert isaac_root() == str(tmp_path / 'missing')
+
+
+def test_discovery_finds_existing_toolchain_without_launching(tmp_path, monkeypatch):
+    from scripts.capture_environment_snapshot import isaac_root, isaac_binary
+
+    monkeypatch.delenv('ISAAC_SIM_ROOT', raising=False)
+    monkeypatch.delenv('ISAAC_BIN', raising=False)
+    monkeypatch.setattr(Path, 'home', classmethod(lambda cls: tmp_path))
+    root = tmp_path / 'RoboMaster/toolchains/isaac601_lab_beta2p1'
+    binary = root / 'env/bin/isaacsim'
+    binary.parent.mkdir(parents=True)
+    binary.write_text('#!/bin/sh\nexit 99\n')
+    binary.chmod(0o755)
+    assert isaac_root() == str(root)
+    assert isaac_binary() == str(binary)
+
+
+def test_discovery_honors_explicit_binary(tmp_path, monkeypatch):
+    from scripts.capture_environment_snapshot import isaac_binary
+
+    monkeypatch.setenv('ISAAC_BIN', str(tmp_path / 'operator-selected'))
+    assert isaac_binary() == str(tmp_path / 'operator-selected')

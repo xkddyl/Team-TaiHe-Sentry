@@ -28,28 +28,45 @@ def run(command):
 
 def isaac_root():
     configured = os.environ.get("ISAAC_SIM_ROOT")
+    if configured:
+        return str(Path(configured).expanduser())
     candidates = [
-        configured,
         str(
             Path.home()
             / "RoboMaster/toolchains/isaac601_lab_beta2p1"
         ),
         str(Path.home() / "isaacsim"),
+        str(Path.home() / "IsaacSim"),
+        str(Path.home() / "isaac-sim"),
         "/opt/isaac-sim",
     ]
     for value in candidates:
         if not value:
             continue
         path = Path(value)
-        if (path / "env/bin/isaacsim").is_file() or (
-            path / "isaac-sim.sh"
-        ).is_file():
+        if any(candidate.is_file() and os.access(candidate, os.X_OK)
+               for candidate in (path / "env/bin/isaacsim", path / "isaac-sim.sh")):
             return str(path)
+    return None
+
+
+def isaac_binary():
+    configured = os.environ.get("ISAAC_BIN")
+    if configured:
+        return str(Path(configured).expanduser())
+    root = isaac_root()
+    if root:
+        for candidate in (Path(root) / "env/bin/isaacsim", Path(root) / "isaac-sim.sh"):
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
     return None
 
 
 def main():
     parser = argparse.ArgumentParser()
+    discovery = parser.add_mutually_exclusive_group()
+    discovery.add_argument("--isaac-root", action="store_true")
+    discovery.add_argument("--isaac-bin", action="store_true")
     parser.add_argument(
         "--output",
         type=Path,
@@ -61,6 +78,11 @@ def main():
         ),
     )
     args = parser.parse_args()
+    if args.isaac_root or args.isaac_bin:
+        value = isaac_root() if args.isaac_root else isaac_binary()
+        if value:
+            print(value)
+        return
     if args.output.exists():
         raise SystemExit(
             f"refusing to overwrite environment snapshot: {args.output}"

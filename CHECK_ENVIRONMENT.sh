@@ -20,21 +20,11 @@ for command in python3 ros2 colcon git gh git-lfs rsync zstd; do
   command -v "$command" >/dev/null || { echo "MISSING $command"; fail=1; }
 done
 if [[ -z "${ISAAC_SIM_ROOT:-}" ]]; then
-  for candidate in \
-    "$HOME/isaacsim" \
-    "$HOME/IsaacSim" \
-    "$HOME/isaac-sim" \
-    "/opt/isaac-sim"
-  do
-    if [[ -x "$candidate/env/bin/isaacsim" ]] \
-      || [[ -x "$candidate/isaac-sim.sh" ]]; then
-      ISAAC_SIM_ROOT="$candidate"
-      break
-    fi
-  done
+  export ISAAC_SIM_ROOT="$(python3 "$ROOT/scripts/capture_environment_snapshot.py" --isaac-root)"
 fi
+export ISAAC_BIN="${ISAAC_BIN:-$(python3 "$ROOT/scripts/capture_environment_snapshot.py" --isaac-bin)}"
 ISAAC_SIM_ROOT="${ISAAC_SIM_ROOT:-NOT_CONFIGURED}"
-ISAAC_BIN="${ISAAC_BIN:-$ISAAC_SIM_ROOT/env/bin/isaacsim}"
+ISAAC_BIN="${ISAAC_BIN:-NOT_CONFIGURED}"
 if [[ -x "$ISAAC_BIN" ]]; then
   echo "PASS isaacsim: $ISAAC_BIN"
 else
