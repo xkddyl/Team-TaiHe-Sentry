@@ -12,15 +12,9 @@ if [[ -e "$RUN_DIR" ]]; then
 fi
 mkdir -p "$(dirname "$RUN_DIR")"
 mkdir "$RUN_DIR"
-set +u
-source /opt/ros/jazzy/setup.bash
-source "$ROOT/ros2_ws/install/setup.bash"
-set -u
-export ROS_DOMAIN_ID=197
-export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
-
-tmpdir="$(mktemp -d)"
+phase="ENVIRONMENT_SETUP"
 node_pid=""
+tmpdir=""
 cleanup() {
   if [[ -n "$node_pid" ]] && kill -0 "$node_pid" 2>/dev/null; then
     kill -INT "$node_pid" 2>/dev/null || true
@@ -29,16 +23,77 @@ cleanup() {
       sleep 0.1
     done
   fi
-  rm -rf -- "$tmpdir"
+  if [[ -n "$tmpdir" ]]; then
+    rm -rf -- "$tmpdir"
+  fi
 }
-trap cleanup EXIT
+finish_capture() {
+  local exit_code=$?
+  trap - EXIT
+  local receipt_code=0
+  local cleanup_code=0
+  python3 - "$SNAPSHOT_PATH" "$exit_code" "$phase" "$RUN_DIR" <<'RECEIPT' || receipt_code=$?
+import json
+import sys
+from pathlib import Path
+from datetime import datetime, timezone
+path, code, phase, run_dir = sys.argv[1:]
+path = Path(path)
+invalid = False
+try:
+    payload = json.loads(path.read_text()) if path.is_file() else None
+    if payload is not None and not isinstance(payload, dict):
+        raise ValueError("capture receipt must be a JSON object")
+except (ValueError, UnicodeError) as exc:
+    invalid = True
+    backup = path.with_suffix(path.suffix + ".invalid")
+    if backup.exists():
+        raise FileExistsError(f"refusing to overwrite corrupt receipt: {backup}")
+    path.rename(backup)
+    payload = {"status": "FAIL", "reason": "INVALID_CAPTURE_RECEIPT",
+               "error": str(exc), "invalid_receipt": str(backup)}
+if payload is None:
+    payload = {
+        "schema": "TAIHE-SENTRY-ROS-PARAMETER-SNAPSHOT-001",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "status": "FAIL",
+        "reason": "CAPTURE_FAILED",
+    }
+if invalid and int(code) == 0:
+    code = "1"
+payload.update(capture_exit_code=int(code), capture_phase=phase,
+               diagnostic_directory=run_dir)
+if int(code) != 0:
+    payload["status"] = "FAIL"
+path.write_text(json.dumps(payload, indent=2) + "\n")
+raise SystemExit(1 if payload["status"] == "FAIL" else 0)
+RECEIPT
+  # Receipt generation itself can fail (disk/full, unreadable JSON, Python error).
+  # It must never prevent reaping the node owned by this capture.
+  cleanup || cleanup_code=$?
+  if [[ "$exit_code" == "0" ]]; then
+    exit_code="$receipt_code"
+    [[ "$exit_code" != "0" ]] || exit_code="$cleanup_code"
+  fi
+  exit "$exit_code"
+}
+trap finish_capture EXIT
+set +u
+source /opt/ros/jazzy/setup.bash
+source "$ROOT/ros2_ws/install/setup.bash"
+set -u
+export ROS_DOMAIN_ID=197
+export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+
+tmpdir="$(mktemp -d)"
+phase="NODE_DISCOVERY"
 
 ros2 run sentry_slam slam --ros-args \
   --params-file "$ROOT/ros2_ws/src/sentry_slam/config/slam.yaml" \
   -p profile_enabled:=false \
   -p map_directory:="$tmpdir/map" \
   -p formal_map_directory:="$tmpdir/formal" \
-  >"$tmpdir/node.log" 2>&1 &
+  >"$RUN_DIR/node.stdout" 2>"$RUN_DIR/node.stderr" &
 node_pid=$!
 
 node_seen=0
@@ -55,7 +110,7 @@ for _ in $(seq 1 80); do
 done
 
 if [[ "$node_seen" != "1" ]]; then
-  python3 - "$SNAPSHOT_PATH" "$tmpdir/node.log" <<'PY'
+  python3 - "$SNAPSHOT_PATH" "$RUN_DIR/node.stderr" <<'PY'
 import json
 import sys
 from datetime import datetime, timezone
@@ -72,21 +127,25 @@ PY
   exit 1
 fi
 
-ros2 param dump /sentry_slam --no-daemon --spin-time 2 \
-  >"$tmpdir/runtime.yaml"
-python3 - "$tmpdir/runtime.yaml" "$DUMP_PATH" <<'PY'
+phase="PARAMETER_DUMP"
+# Jazzy's dump verb prints YAML with Python print() and has no --output-dir.
+# Route that Python stream directly to the artifact; keep native DDS fd output
+# in diagnostics without filtering or repairing either stream.
+python3 - "$DUMP_PATH" >"$RUN_DIR/dump.stdout" 2>"$RUN_DIR/dump.stderr" <<'DUMP'
+import contextlib
 import sys
 from pathlib import Path
-source, destination = map(Path, sys.argv[1:])
-destination.write_text(
-    source.read_text(encoding="utf-8").rstrip() + "\n",
-    encoding="utf-8",
-)
-PY
+from ros2cli.cli import main
+with Path(sys.argv[1]).open("w", encoding="utf-8") as stream:
+    with contextlib.redirect_stdout(stream):
+        code = main(argv=["param", "dump", "/sentry_slam", "--no-daemon", "--spin-time", "2"])
+raise SystemExit(code)
+DUMP
+phase="PARAMETER_VALIDATION"
 
 installed_config="$ROOT/ros2_ws/install/sentry_slam/share/sentry_slam/config/slam.yaml"
 python3 - "$ROOT" "$ROOT/ros2_ws/src/sentry_slam/config/slam.yaml" \
-  "$installed_config" "$tmpdir/runtime.yaml" \
+  "$installed_config" "$DUMP_PATH" \
   "$SNAPSHOT_PATH" "$DUMP_PATH" "$RUN_DIR" "$tmpdir" <<'PY'
 import hashlib
 import json
