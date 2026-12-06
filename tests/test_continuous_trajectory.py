@@ -31,3 +31,11 @@ def test_time_scaling_and_invalid_input():
     assert b.jerk_cost==pytest.approx(a.jerk_cost/32)
     assert b.peak_speed()==pytest.approx(a.peak_speed()/2)
     with pytest.raises(ValueError):MinimumJerkTrajectory([[0,0],[1,0]],[0])
+
+
+def test_measured_velocity_integration_constant_twist():
+    from tools.chassis_feedback_analysis import integrate_body
+    t=np.array([0.,.02,.05,.1]);v=np.tile([1.,0.,0.],(len(t),1))
+    for method in ('right','left','trapezoid'):
+        np.testing.assert_allclose(integrate_body(t,v,method)[:,0],t,atol=1e-12)
+    with pytest.raises(ValueError):integrate_body([0,.1,.05],v[:3],'right')
