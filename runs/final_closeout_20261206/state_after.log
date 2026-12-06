@@ -1,0 +1,45 @@
+repository=https://github.com/xkddyl/Team-TaiHe-Sentry.git
+branch=fix/v016-night-reliability-20261206
+commit=1761f16b4abe92a372100911615e159e6038c8f4
+## fix/v016-night-reliability-20261206...origin/fix/v016-night-reliability-20261206 [ahead 2]
+ M CHECK_PROJECT_STATE.sh
+ M README.md
+R  BLOCKERS.md -> docs/history/root_handoff/BLOCKERS.md
+R  STATUS.json -> docs/history/root_handoff/STATUS.json
+R  TASKS.md -> docs/history/root_handoff/TASKS.md
+R  TEST_MATRIX.json -> docs/history/root_handoff/TEST_MATRIX.json
+ M manifests/FINAL_PATH_MIGRATION.json
+ M manifests/V016_INDEPENDENT_REMEDIATION.json
+ M project_memory/CHECKPOINT.json
+ M project_memory/CURRENT_STATE.json
+ M project_memory/NEXT_ACTION.md
+ M project_memory/TASK_QUEUE.json
+ M tools/build_handoff_context.py
+ M tools/check_v015_2_github_release.py
+ M tools/finalize_v015_2_acceptance.py
+ M tools/finalize_v015_acceptance.py
+ M tools/generate_remote_recovery_report.py
+ M tools/generate_v015_2_delivery.py
+ M tools/generate_v015_3_delivery.py
+ M tools/generate_v015_4_delivery.py
+ M tools/seal_v015_2_delivery.py
+ M tools/update_night_acceptance_index_v015_2.py
+ M tools/update_night_acceptance_v015_3.py
+PASS project_memory/PROJECT_CONTEXT.md
+PASS project_memory/CURRENT_STATE.json
+PASS project_memory/DEVELOPMENT_HISTORY.md
+PASS project_memory/DECISION_LOG.md
+PASS project_memory/KNOWN_ISSUES.md
+PASS project_memory/TASK_QUEUE.json
+PASS project_memory/NEXT_ACTION.md
+PASS project_memory/CHECKPOINT.json
+PASS project_memory/ACCEPTANCE_CRITERIA.json
+PASS project_memory/RECOVERY_GUIDE.md
+PASS maps/rmul2027_3v3_v015_3/keyframes/keyframes.json
+PASS maps/rmul2027_3v3_v015_3/pose_graph.json
+project_state=READY_FOR_REVIEW_WITH_LIMITS
+checkpoint_task=STAGE_PRESENTATION_AND_INDEPENDENT_REVIEW_WITH_LIMITS
+next_task=STAGE_PRESENTATION_AND_INDEPENDENT_REVIEW_WITH_LIMITS
+formal_map_keyframes=152
+formal_map_edges=215
+PASS Python runtime imports

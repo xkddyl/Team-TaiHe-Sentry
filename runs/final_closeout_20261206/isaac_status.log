@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/tools/gui_link.py", line 129, in <module>
+    main()
+  File "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/tools/gui_link.py", line 74, in main
+    result = remote(
+             ^^^^^^^
+  File "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/tools/gui_link.py", line 44, in remote
+    with socket.create_connection(("127.0.0.1", 8226), timeout=5) as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 852, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.12/socket.py", line 837, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused

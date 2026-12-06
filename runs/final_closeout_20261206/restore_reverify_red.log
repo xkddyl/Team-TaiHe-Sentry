@@ -1,0 +1,34 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_restore_validates_history_and_never_overwrites ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-99/test_restore_validates_history0')
+
+    def test_restore_validates_history_and_never_overwrites(tmp_path):
+        archive,sha=package(tmp_path);target=tmp_path/'restored'
+        assert restore(archive,target)['source_sha']==sha
+>       assert verify_package(target)['source_sha']==sha
+
+tests/test_checkpoint_restore.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+package = PosixPath('/tmp/pytest-of-xkddyl/pytest-99/test_restore_validates_history0/restored')
+
+    def verify_package(package):
+        sums = package / 'SHA256SUMS'
+        expected = {}
+        for line in sums.read_text().splitlines():
+            digest, name = line.split('  ', 1)
+            relative_name(name)
+            if name in expected or not re.fullmatch('[0-9a-f]{64}', digest):
+                raise ValueError('invalid or duplicate checksum entry')
+            expected[name] = digest
+        actual = {p.relative_to(package).as_posix() for p in package.rglob('*') if p.is_file() and p != sums}
+        if actual != set(expected):
+>           raise ValueError('archive inventory differs from checksum inventory')
+E           ValueError: archive inventory differs from checksum inventory
+
+tools/restore_checkpoint.py:41: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint_restore.py::test_restore_validates_history_and_never_overwrites
+1 failed, 2 passed in 3.53s

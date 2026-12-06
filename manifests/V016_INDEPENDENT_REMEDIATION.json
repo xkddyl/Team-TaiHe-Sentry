@@ -12,7 +12,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "BLOCKED",
@@ -34,7 +33,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "SUSPECTED / E1",
@@ -56,7 +54,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "SUSPECTED / E1",
@@ -78,7 +75,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "CONFIRMED / E3",
@@ -100,7 +96,6 @@
       ],
       "closed": false,
       "modification": "tools/offline_data_contracts.py; production consumer integration NOT_VERIFIED",
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_VERIFIED",
@@ -121,7 +116,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_VERIFIED",
@@ -141,7 +135,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -161,7 +154,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "历史限定通过",
@@ -181,7 +173,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "BLOCKED",
@@ -201,7 +192,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_VERIFIED",
@@ -221,7 +211,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_VERIFIED",
@@ -241,7 +230,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_VERIFIED",
@@ -261,7 +249,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -281,7 +268,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -301,7 +287,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_VERIFIED",
@@ -321,7 +306,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -341,7 +325,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_TESTED",
@@ -361,7 +344,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -381,7 +363,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -401,7 +382,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_VERIFIED",
@@ -421,7 +401,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "NOT_TESTED",
@@ -441,7 +420,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -461,7 +439,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "历史限定通过",
@@ -481,7 +458,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -501,7 +477,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -521,7 +496,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -541,7 +515,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "暂缓行政任务",
@@ -561,7 +534,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -581,7 +553,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "历史限定通过",
@@ -601,7 +572,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "历史限定通过",
@@ -621,7 +591,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -641,7 +610,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "历史限定通过",
@@ -661,7 +629,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -681,7 +648,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -701,7 +667,6 @@
       ],
       "closed": false,
       "modification": "Acceptance snapshot staged as one generation; no rsync merge into live maps. Existing exchange/rollback/link tests retained.",
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "CONFIRMED / E1",
@@ -715,7 +680,12 @@
       "unmet_conditions": [
         "Full alias/config/relocation transaction and crash recovery not verified"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml"
+      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml",
+      "additional_receipts": [
+        "runs/final_closeout_20261206/controlled_restore.log",
+        "runs/final_closeout_20261206/restore_final.xml"
+      ],
+      "checkpoint_scope": "New-directory checkpoint restoration checks archive inventory/hashes and bundle source before atomic no-replace promotion. Legacy live multi-directory restore remains outside closure."
     },
     {
       "id": "N36",
@@ -724,7 +694,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -744,7 +713,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -763,22 +731,21 @@
         "N38\n检查点\nCONFIRMED / E1\n主检查点滞后\nN39"
       ],
       "closed": false,
-      "modification": null,
-      "remaining": "No new remediation acceptance receipt",
+      "modification": "74 root files moved; 72 retained active/contract entry files; current state fields checked for nonempty agreement; historical source snapshots byte-preserved",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "CONFIRMED / E1",
       "original_evidence_levels": [
         "E1"
       ],
-      "remediation_status": "CURRENT_AND_HISTORICAL_STATE_SEPARATED",
+      "remediation_status": "HISTORY_MIGRATED_CURRENT_VERSION_EXPLICIT",
       "new_evidence_level": "E1",
-      "source_version": "4a66bdb",
+      "source_version": "a4b263082b5f1adc3248dbf6b38237279313cca2",
       "closure_conditions": "主检查点滞后",
       "unmet_conditions": [
-        "Final archive and remote identity verification pending"
+        "Independent reviewer acceptance outstanding"
       ],
-      "receipt": "manifests/AUDIT_PATH_MIGRATION.json"
+      "receipt": "manifests/FINAL_PATH_MIGRATION.json"
     },
     {
       "id": "N39",
@@ -790,7 +757,6 @@
       ],
       "closed": false,
       "modification": "Reject wall gaps, partial/nonfinite/backward wall records; require explicit final wall age before PASS; confirmation caller supplies monotonic final time.",
-      "remaining": "Audit (1) version identity unresolved; duplicate filtering and full collection path not independently exercised. Physical stop NOT_VERIFIED.",
       "after_receipt": "runs/audit_remediation_20261206/stop_regression.xml",
       "before_counterexample": "runs/audit_remediation_20261206/stop_red.log",
       "original_priority": "P0",
@@ -802,9 +768,10 @@
       "remediation_status": "PARTIALLY_FIXED",
       "new_evidence_level": "E2",
       "source_version": "9049491",
-      "closure_conditions": "独立纯函数仍接受中断",
+      "closure_conditions": "Offline collector rejects discontinuities, stale final feedback and missing data; physical stop requires separate approved evidence",
       "unmet_conditions": [
-        "独立纯函数仍接受中断"
+        "Duplicate filtering and complete collection path not independently verified",
+        "Physical stop NOT_VERIFIED"
       ]
     },
     {
@@ -813,8 +780,7 @@
         "N40\n发布版本绑定\nCONFIRMED / E1\n目标与证据未强制同一\nN41"
       ],
       "closed": false,
-      "modification": "Release target and existing tag must equal reviewed HEAD; asset/review/evidence binding helper remains standalone.",
-      "remaining": "No new remediation acceptance receipt",
+      "modification": "Actual shell entry pins SENTRY_REVIEWED_COMMIT to resolved HEAD; fake gate refusal proves gh not invoked. Checkpoint restore separately binds checksums and bundle source SHA.",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "CONFIRMED / E1",
@@ -823,12 +789,12 @@
       ],
       "remediation_status": "PARTIAL_TARGET_BINDING",
       "new_evidence_level": "E2",
-      "source_version": "c2fcc65",
+      "source_version": "1761f16b4abe92a372100911615e159e6038c8f4",
       "closure_conditions": "目标与证据未强制同一",
       "unmet_conditions": [
-        "Asset manifest and approval must bind the same source; complete release flow NOT_TESTED"
+        "Live Release artifact/test/approval chain NOT_TESTED; no release authorization implied"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/release_target.xml"
+      "receipt": "runs/final_closeout_20261206/release.xml"
     },
     {
       "id": "N41",
@@ -837,7 +803,6 @@
       ],
       "closed": false,
       "modification": "Acceptance snapshot staged as one generation; no rsync merge into live maps. Existing exchange/rollback/link tests retained.",
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -849,7 +814,12 @@
       "unmet_conditions": [
         "Full alias/config/relocation transaction and crash recovery not verified"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml"
+      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml",
+      "additional_receipts": [
+        "runs/final_closeout_20261206/controlled_restore.log",
+        "runs/final_closeout_20261206/restore_final.xml"
+      ],
+      "checkpoint_scope": "New-directory checkpoint restoration checks archive inventory/hashes and bundle source before atomic no-replace promotion. Legacy live multi-directory restore remains outside closure."
     },
     {
       "id": "N42",
@@ -858,7 +828,6 @@
       ],
       "closed": false,
       "modification": "Acceptance snapshot staged as one generation; no rsync merge into live maps. Existing exchange/rollback/link tests retained.",
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -870,7 +839,12 @@
       "unmet_conditions": [
         "Full alias/config/relocation transaction and crash recovery not verified"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml"
+      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml",
+      "additional_receipts": [
+        "runs/final_closeout_20261206/controlled_restore.log",
+        "runs/final_closeout_20261206/restore_final.xml"
+      ],
+      "checkpoint_scope": "New-directory checkpoint restoration checks archive inventory/hashes and bundle source before atomic no-replace promotion. Legacy live multi-directory restore remains outside closure."
     },
     {
       "id": "N43",
@@ -879,7 +853,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -899,7 +872,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "PARTIAL",
@@ -919,22 +891,27 @@
         "N45、N49、N51 全量测试与原始证据交付\n原始记录、运行标识、固定SHA及文件摘要；不累加重复测试。\nD / P1\nN47、N48、N50 研究结果收敛\n区分局部组件与系统功能；不宣称未经证实的性能改善，不为研究而扩架构。"
       ],
       "closed": false,
-      "modification": null,
-      "remaining": "No new remediation acceptance receipt",
+      "modification": "All 12 formerly skipped OpenUSD tests passed at 880b7a65 in existing Isaac Python; changed release entry and file migration tested separately",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N45 / P1 / E1CONFIRMED",
       "original_evidence_levels": [
         "E1"
       ],
-      "remediation_status": "NONMOTION_REGRESSION_VERIFIED",
+      "remediation_status": "HISTORICAL_SUITE_PLUS_TARGETED_DELTA_VERIFIED",
       "new_evidence_level": "E2",
-      "source_version": "4a66bdb",
+      "source_version": "1761f16b4abe92a372100911615e159e6038c8f4",
       "closure_conditions": "固定当前提交运行授权的离线回归，保留命令、XML、退出码与环境。",
       "unmet_conditions": [
-        "12 skipped tests not passed; no motion or full-system acceptance"
+        "247 historical passes retained at 4a66bdb; this is not a fresh full-suite run at final HEAD",
+        "No motion or full-system verification"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/final_overlay/junit.xml"
+      "receipt": "runs/final_closeout_20261206/usd_result.json",
+      "additional_receipts": [
+        "runs/final_closeout_20261206/migration.xml",
+        "runs/final_closeout_20261206/restore_final.xml",
+        "runs/final_closeout_20261206/release.xml"
+      ]
     },
     {
       "id": "N46",
@@ -943,22 +920,21 @@
         "N46、N38及依赖、许可、版本归档\n恢复入口明确，文件级来源和许可可追溯，旧数据不可覆盖。\n工作限于源码、证据和已授权离线验证；本报告不安排新增动态运动、实机运行或部署。没有必要为技术整改另建人工验收管理系统。\n\n十六、技术评分与最终验收意见"
       ],
       "closed": false,
-      "modification": null,
-      "remaining": "No new remediation acceptance receipt",
+      "modification": "74 root files moved; 72 retained active/contract entry files; current state fields checked for nonempty agreement; historical source snapshots byte-preserved",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N46 / P1 / E1CONFIRMED",
       "original_evidence_levels": [
         "E1"
       ],
-      "remediation_status": "CURRENT_AND_HISTORICAL_STATE_SEPARATED",
+      "remediation_status": "HISTORY_MIGRATED_CURRENT_VERSION_EXPLICIT",
       "new_evidence_level": "E1",
-      "source_version": "4a66bdb",
+      "source_version": "a4b263082b5f1adc3248dbf6b38237279313cca2",
       "closure_conditions": "分清历史与当前版本，恢复入口可确定唯一对象。",
       "unmet_conditions": [
-        "Final archive and remote identity verification pending"
+        "Independent reviewer acceptance outstanding"
       ],
-      "receipt": "manifests/AUDIT_PATH_MIGRATION.json"
+      "receipt": "manifests/FINAL_PATH_MIGRATION.json"
     },
     {
       "id": "N47",
@@ -968,7 +944,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N47 / P1 / E2+E3CONFIRMED（相对退化）",
@@ -992,7 +967,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N48 / P1 / E2历史失败",
@@ -1014,7 +988,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N49 / P1 / E2NOT_VERIFIED",
@@ -1037,7 +1010,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N50 / P1 / E1NOT_VERIFIED",
@@ -1058,22 +1030,22 @@
         "N51 / P1 / E1CONFIRMED（远程缺口）\n六组清单1136项未在远程树定位；可能保存于本地交付包。\n提供原试验版本的可访问归档和清单，逐字节核对。\n严重程度用于确定技术风险与整改优先级，不代表已发生实际运行事故。N47 是实验结果的相对退化，N49、N50 是未验证状态而非已确认算法缺陷。\n"
       ],
       "closed": false,
-      "modification": null,
-      "remaining": "No new remediation acceptance receipt",
+      "modification": "132 of 144 former deferred registrations now hash verified; remaining 12 unnecessary for current source/data replay checkpoint",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N51 / P1 / E1CONFIRMED（远程缺口）",
       "original_evidence_levels": [
         "E1"
       ],
-      "remediation_status": "PARTIAL_MANIFEST_VERIFICATION",
+      "remediation_status": "DEFERRED_SCOPE_CLASSIFIED",
       "new_evidence_level": "E2",
-      "source_version": "c2fcc65",
+      "source_version": "1761f16b4abe92a372100911615e159e6038c8f4",
       "closure_conditions": "提供原试验版本的可访问归档和清单，逐字节核对。",
       "unmet_conditions": [
-        "144 large/private registrations deferred; remote raw-data access not established; archive member indices alone are not integrity verification"
+        "12 large private historical layer backups not rehashed or redistributed",
+        "Complete historical GUI restoration and remote access to every raw archive not established"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/inventory/inventory.json"
+      "receipt": "runs/final_closeout_20261206/deferred_scope.json"
     },
     {
       "id": "N52",
@@ -1083,7 +1055,6 @@
       ],
       "closed": false,
       "modification": "tools/offline_data_contracts.py; production consumer integration NOT_VERIFIED",
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N52 / P1 / E1",
@@ -1108,7 +1079,6 @@
       ],
       "closed": false,
       "modification": null,
-      "remaining": "No new remediation acceptance receipt",
       "original_priority": "P1",
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
       "original_defect_status": "N53 / P1 / E2",
@@ -1321,7 +1291,9 @@
       ]
     }
   ],
-  "evidence_inventory_status": "runs/audit_remediation_20261206/resumed/inventory/inventory.json; scope-limited verification with explicit deferred records",
+  "evidence_inventory_status": "1730 registrations: previous 1584 matched + 132 newly matched; 2 historical originals located; 12 large historical private backups deferred. No current source/data replay dependency on deferred backups.",
   "schema": "V016_REMEDIATION_2",
-  "evidence_policy": "Original evidence and new evidence are independent; null means unspecified, never E0 by default."
+  "evidence_policy": "Original evidence and new evidence are independent; null means unspecified, never E0 by default.",
+  "latest_closeout_source": "a4b263082b5f1adc3248dbf6b38237279313cca2",
+  "phase": "STAGE_PRESENTATION_AND_INDEPENDENT_REVIEW_WITH_LIMITS"
 }

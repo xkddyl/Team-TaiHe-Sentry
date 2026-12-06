@@ -1,0 +1,86 @@
+{
+  "source_sha": "a4b263082b5f1adc3248dbf6b38237279313cca2",
+  "baseline": "880b7a65025e51ddbb789afa49be712428cf64da",
+  "historical_suite": "4a66bdb: 247 pass; unchanged modules not rerun",
+  "usd_tests": "12 passed, 0 failed, 0 skipped at 880b7a65 using existing Isaac Python",
+  "release_delta": "shell gate invoked in isolated fixture with obsolete environment SHA; target SHA supplied, refusing gate prevents gh call",
+  "commands": [
+    {
+      "command": "Isaac Python + sys.path.append(/usr/lib/python3/dist-packages), pytest exact 12 IDs",
+      "receipt": "usd_result.json"
+    },
+    {
+      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_release_target.py",
+      "receipt": "release.xml"
+    },
+    {
+      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_repository_migration.py tests/test_checkpoint_restore.py",
+      "receipt": "final_delta.xml"
+    },
+    {
+      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_relocation_scope.py",
+      "receipt": "relocation.xml"
+    }
+  ],
+  "nonadditive": "Targeted suites overlap; do not sum run totals",
+  "working_tree_note": "Source code fixed at source_sha; subsequent changes only report/state/evidence files",
+  "receipts": [
+    {
+      "file": "usd.xml",
+      "sha256": "684864443b5e62275fbcf2c0093cd553e6d1714239300eab0854055b7dd63a5d",
+      "tests": 12,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS_FOR_LISTED_SCOPE"
+    },
+    {
+      "file": "release.xml",
+      "sha256": "adde0aa66d7a5632d1b544485ba4397d7f022d87b4e290ac5b3691214a32bea2",
+      "tests": 2,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS_FOR_LISTED_SCOPE"
+    },
+    {
+      "file": "integrity.xml",
+      "sha256": "4a9093aed6d517d96f182ba4bb5c371995ed9c8ca30261308dd7307be9c5c031",
+      "tests": 5,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS_FOR_LISTED_SCOPE"
+    },
+    {
+      "file": "migration.xml",
+      "sha256": "43a197b5ae2da64e7053d6668491e80df600771a28b47c0d0b99dad6973fd381",
+      "tests": 12,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS_FOR_LISTED_SCOPE"
+    },
+    {
+      "file": "restore_final.xml",
+      "sha256": "6332cc7e4dc0c01d815db6dc7da324ca794ed83a3c45b29bdad3e9199551cdf3",
+      "tests": 3,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS_FOR_LISTED_SCOPE"
+    },
+    {
+      "file": "relocation.xml",
+      "sha256": "f5338262b8da859a8d35e30c84fee60d89605b163b9d7092088c60547f1b1518",
+      "tests": 8,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS_FOR_LISTED_SCOPE"
+    },
+    {
+      "file": "final_delta.xml",
+      "sha256": "f7c7d52813c673cd89b10b695b6458827057be3dbdd5661c9bdf35b441c69819",
+      "tests": 5,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS_FOR_LISTED_SCOPE"
+    }
+  ],
+  "source_delta_4a66bdb_to_880b7a65": "4a66bdb_to_880b7a65_source.diff"
+}

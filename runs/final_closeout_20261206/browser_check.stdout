@@ -1,0 +1,25 @@
+{
+  "title": "V016 实证与整改",
+  "images": [
+    {
+      "src": "../physx_path_20261206/physical_01/analysis/physical_tracking.png",
+      "width": 2400
+    },
+    {
+      "src": "../continuous_trajectory_20261206/comparison/feedback_comparison.png",
+      "width": 1920
+    },
+    {
+      "src": "../physx_path_20261206/physical_01/trial_0_stopped.png",
+      "width": 1280
+    },
+    {
+      "src": "../audit_remediation_20261206/resumed/feedback_recalculation/feedback_comparison.png",
+      "width": 1920
+    }
+  ],
+  "rows": 68,
+  "sample": "记录仿真时刻 0.217 s；位置 (-0.000, 0.000) m；参考误差 0.0002 m",
+  "replay_advanced": true,
+  "status": "PASS"
+}

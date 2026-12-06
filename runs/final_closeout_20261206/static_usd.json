@@ -1,0 +1,24 @@
+[
+  {
+    "model": "chassis",
+    "entry": "runs/physx_path_20261206/physical_01/course.usda",
+    "sha256": "ebbac0d8acdb95706e5faee21438f28769c57c43dd0ca38e10c881aeaea9bf86",
+    "layers": 1,
+    "assets": 0,
+    "unresolved": [],
+    "prim_count": 37,
+    "status": "OFFLINE_USD_OPEN",
+    "live_render": "NOT_TESTED_NO_GUI"
+  },
+  {
+    "model": "sentry",
+    "entry": "runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+    "sha256": "d1115dfd686a94092097f92c486e9d17e273493bde45226ac72772fc6bb1b988",
+    "layers": 13,
+    "assets": 0,
+    "unresolved": [],
+    "prim_count": 235,
+    "status": "OFFLINE_USD_OPEN",
+    "live_render": "NOT_TESTED_NO_GUI"
+  }
+]

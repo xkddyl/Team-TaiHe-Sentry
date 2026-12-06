@@ -1,31 +1,27 @@
 {
-  "phase": "INDEPENDENT_AUDIT_REMEDIATION",
+  "phase": "STAGE_PRESENTATION_AND_INDEPENDENT_REVIEW_WITH_LIMITS",
   "tasks": [
     {
       "id": "N39",
-      "status": "OPEN",
+      "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
       "scope": "Complete offline consumer-chain evidence semantics; no physical stop claim"
     },
     {
       "id": "N35/N40",
-      "status": "OPEN",
+      "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
       "scope": "Complete recovery and release multi-file/version transactions"
     },
     {
       "id": "N05/N52",
-      "status": "OPEN",
+      "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
       "scope": "Production consumers remain outside verified standalone validator scope"
     },
     {
       "id": "N51",
-      "status": "OPEN",
+      "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
       "scope": "144 private/large registrations deferred; no distribution authorization inferred"
-    },
-    {
-      "id": "E",
-      "status": "OPEN",
-      "scope": "Root executable and historical manifest path dependencies prevent bulk relocation"
     }
   ],
-  "matrix": "manifests/V016_INDEPENDENT_REMEDIATION.json"
+  "matrix": "manifests/V016_INDEPENDENT_REMEDIATION.json",
+  "note": "No new algorithm, BIT or repeated research work queued. Scope stops at stage presentation; remaining system contracts stay open."
 }
