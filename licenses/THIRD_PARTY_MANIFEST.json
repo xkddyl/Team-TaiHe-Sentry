@@ -1,0 +1,123 @@
+{
+  "scope": "four copied source files only",
+  "apache_text": {
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "files": [
+    {
+      "local_path": "runs/nav_contract_01/source/theta_star.cpp",
+      "upstream_repository": "https://github.com/ros-navigation/navigation2",
+      "requested_revision": "1.3.13",
+      "resolved_commit": "f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501",
+      "upstream_path": "nav2_theta_star_planner/src/theta_star.cpp",
+      "source_url": "https://raw.githubusercontent.com/ros-navigation/navigation2/f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501/nav2_theta_star_planner/src/theta_star.cpp",
+      "local_sha256": "0f752bdeadadbd5c1917cd17e847096fbadfe2ff6e750ddd32968188fa7aa698",
+      "upstream_sha256": "0f752bdeadadbd5c1917cd17e847096fbadfe2ff6e750ddd32968188fa7aa698",
+      "byte_identical": true,
+      "modification_status": "UNMODIFIED",
+      "license": "Apache-2.0",
+      "license_text": "licenses/Apache-2.0.txt",
+      "upstream_license": "licenses/upstream/nav2_LICENSE"
+    },
+    {
+      "local_path": "runs/nav_contract_01/source/simple_smoother.cpp",
+      "upstream_repository": "https://github.com/ros-navigation/navigation2",
+      "requested_revision": "1.3.13",
+      "resolved_commit": "f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501",
+      "upstream_path": "nav2_smoother/src/simple_smoother.cpp",
+      "source_url": "https://raw.githubusercontent.com/ros-navigation/navigation2/f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501/nav2_smoother/src/simple_smoother.cpp",
+      "local_sha256": "550085597636e7e4b54be2b072200485b05a3c6493af06feed310f9186395c97",
+      "upstream_sha256": "550085597636e7e4b54be2b072200485b05a3c6493af06feed310f9186395c97",
+      "byte_identical": true,
+      "modification_status": "UNMODIFIED",
+      "license": "Apache-2.0",
+      "license_text": "licenses/Apache-2.0.txt",
+      "upstream_license": "licenses/upstream/nav2_LICENSE"
+    },
+    {
+      "local_path": "runs/nav_contract_01/source/controller.cpp",
+      "upstream_repository": "https://github.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller",
+      "requested_revision": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+      "resolved_commit": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+      "upstream_path": "src/omni_pid_pursuit_controller.cpp",
+      "source_url": "https://raw.githubusercontent.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller/b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a/src/omni_pid_pursuit_controller.cpp",
+      "local_sha256": "40fffeb2c3a70a2f92024aad528126e96d414cb48006f85ed75a9dd9796856b0",
+      "upstream_sha256": "40fffeb2c3a70a2f92024aad528126e96d414cb48006f85ed75a9dd9796856b0",
+      "byte_identical": true,
+      "modification_status": "UNMODIFIED",
+      "license": "Apache-2.0",
+      "license_text": "licenses/Apache-2.0.txt",
+      "upstream_license": "licenses/upstream/pb_controller_LICENSE"
+    },
+    {
+      "local_path": "runs/nav_contract_01/source/pid.cpp",
+      "upstream_repository": "https://github.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller",
+      "requested_revision": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+      "resolved_commit": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+      "upstream_path": "src/pid.cpp",
+      "source_url": "https://raw.githubusercontent.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller/b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a/src/pid.cpp",
+      "local_sha256": "4b8861190935034fbf54309b5c5aafc5a656765d19d08e97eb379173982d71cb",
+      "upstream_sha256": "4b8861190935034fbf54309b5c5aafc5a656765d19d08e97eb379173982d71cb",
+      "byte_identical": true,
+      "modification_status": "UNMODIFIED",
+      "license": "Apache-2.0",
+      "license_text": "licenses/Apache-2.0.txt",
+      "upstream_license": "licenses/upstream/pb_controller_LICENSE"
+    }
+  ],
+  "notice_search": [
+    {
+      "repository": "ros-navigation/navigation2",
+      "requested_revision": "1.3.13",
+      "resolved_commit": "f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501",
+      "tree_url": "https://codeload.github.com/ros-navigation/navigation2/tar.gz/f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501",
+      "tree_file": "licenses/upstream/nav2_tree.json",
+      "tree_complete": true,
+      "notice_matches": [],
+      "rule": "case-insensitive basename NOTICE or NOTICE.* among blobs in complete repository tree; submodule content is separate",
+      "upstream_license_url": "https://raw.githubusercontent.com/ros-navigation/navigation2/f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501/LICENSE",
+      "upstream_license_sha256": "e71fcb65bd31cdbdcf50cf43ab87a0c600ea3ec407495c2e15d1e68bc9c3bfc1",
+      "package_declarations": [
+        {
+          "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501/nav2_theta_star_planner/package.xml",
+          "path": "licenses/upstream/nav2_theta_star_planner_package.xml",
+          "sha256": "311ed3027273044faf7979c81a868a88f660793916b2a0a5a45dc75f247ae137"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ros-navigation/navigation2/f4108e5b1c2bce804a1aa0c7be6673a8eb4a1501/nav2_smoother/package.xml",
+          "path": "licenses/upstream/nav2_smoother_package.xml",
+          "sha256": "d9efbfac272ba95488384190ca87aa8877838229ab4c6e0aa054ca159d07893a"
+        }
+      ]
+    },
+    {
+      "repository": "SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller",
+      "requested_revision": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+      "resolved_commit": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+      "tree_url": "https://codeload.github.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller/tar.gz/b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+      "tree_file": "licenses/upstream/pb_controller_tree.json",
+      "tree_complete": true,
+      "notice_matches": [],
+      "rule": "case-insensitive basename NOTICE or NOTICE.* among blobs in complete repository tree; submodule content is separate",
+      "upstream_license_url": "https://raw.githubusercontent.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller/b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a/LICENSE",
+      "upstream_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "package_declarations": []
+    }
+  ],
+  "approval": null,
+  "historical_gap": "Commits containing copied files before this supplement retain missing full license text when checked out independently. No historical rewrite performed.",
+  "historical_missing_license_commits": [
+    "36b01a0c33954a6d694e7eb8e8cb1baa0891daf9",
+    "09b952d22fee2b4cbb4e1759e43246f16ce35afe",
+    "c293d7a4bb6674bca571f2ea4e8586daca56efbd",
+    "7d4c064e2e3f4a04898121b520055e76c953978b"
+  ],
+  "verification": {
+    "byte_equal_files": 4,
+    "notice_files_found": 0,
+    "scope": "Four source files and the two stated upstream repository archives only",
+    "remaining_technical_material_blocker": false,
+    "maintainer_approval": null
+  }
+}
