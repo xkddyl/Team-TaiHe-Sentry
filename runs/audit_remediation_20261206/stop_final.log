@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/test_ros_message_evidence.py ______________
+ImportError while importing test module '/home/xkddyl/RoboMaster/Taihe-sentry/sentry/tests/test_ros_message_evidence.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_ros_message_evidence.py:3: in <module>
+    from geometry_msgs.msg import TwistStamped
+E   ModuleNotFoundError: No module named 'geometry_msgs'
+- generated xml file: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/audit_remediation_20261206/stop_final.xml -
+=========================== short test summary info ============================
+ERROR tests/test_ros_message_evidence.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.40s

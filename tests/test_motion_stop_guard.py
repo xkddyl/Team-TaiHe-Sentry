@@ -14,6 +14,7 @@ def sample(
 ):
     return {
         "sim_time_s": sim_s,
+        "wall_time_s": sim_s,
         "planar_speed_m_s": speed,
         "wheel_targets": targets,
         "wheel_actual_rad_s": (
@@ -32,7 +33,7 @@ def test_stop_requires_four_zero_targets_and_measured_hold():
         sample(1.1, 0.01, {"fl": 0, "fr": 0, "rl": 0, "rr": 0}),
         sample(1.6, 0.0, {"fl": 0, "fr": 0, "rl": 0, "rr": 0}),
     ]
-    result = evaluate_stop_evidence(samples)
+    result = evaluate_stop_evidence(samples, evaluation_wall_time_s=1.6)
     assert result["status"] == "PASS"
     assert result["confirmed_hold_s"] >= 0.4
 

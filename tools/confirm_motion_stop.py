@@ -90,6 +90,7 @@ def main():
         )
     result = evaluate_stop_evidence(
         samples,
+        evaluation_wall_time_s=time.monotonic(),
         maximum_speed_m_s=0.05,
         maximum_wheel_target_rad_s=1.0e-3,
         maximum_wheel_actual_rad_s=0.10,

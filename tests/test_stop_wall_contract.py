@@ -23,3 +23,9 @@ def test_partial_or_invalid_wall_records_rejected():
         assert evaluate_stop_evidence(samples)['status']=='FAIL'
     samples=rows();del samples[-1]['wall_time_s']
     assert evaluate_stop_evidence(samples)['status']=='FAIL'
+
+def test_missing_final_clock_or_wall_samples_cannot_confirm():
+    assert evaluate_stop_evidence(rows())['status']=='FAIL'
+    samples=rows()
+    for row in samples:del row['wall_time_s']
+    assert evaluate_stop_evidence(samples,evaluation_wall_time_s=10.5)['status']=='FAIL'

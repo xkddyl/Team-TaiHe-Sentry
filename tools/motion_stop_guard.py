@@ -170,6 +170,8 @@ def evaluate_stop_evidence(
             observed_gap_s=float(observed_gap_s),
         )
     hold_s = float(samples[-1]["sim_time_s"]) - tail_start
+    if hold_s >= minimum_hold_s and (not wall_times or evaluation_wall_time_s is None):
+        return failure("WALL_FRESHNESS_NOT_VERIFIED")
     return {
         "status": "PASS" if hold_s >= minimum_hold_s else "FAIL",
         "reason": (
