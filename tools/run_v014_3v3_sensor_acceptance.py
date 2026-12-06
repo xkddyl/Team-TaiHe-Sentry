@@ -3,7 +3,12 @@
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
+import os
+import subprocess
+import sys
 import math
 import time
 from datetime import datetime, timezone
@@ -125,6 +130,203 @@ def json_safe(value):
     if isinstance(value, float) and not math.isfinite(value):
         return None
     return value
+
+
+
+def observation_sample(message):
+    """Describe original messages; no clock substitution or payload mutation."""
+    from sentry_fusion.fusion_node import validate_image_layout
+    from sentry_slam.preprocess import read_xyz_points
+
+    def stamp_ns(stamp):
+        if not 0 <= stamp.nanosec < 1_000_000_000:
+            raise ValueError("invalid nanosecond field")
+        return int(stamp.sec) * 1_000_000_000 + int(stamp.nanosec)
+
+    def finite(values):
+        if not np.isfinite(np.asarray(values, dtype=float)).all():
+            raise ValueError("nonfinite sensor fields")
+
+    row = {"source_stamps_ns": [], "frame_ids": []}
+    if isinstance(message, Clock):
+        row["source_stamps_ns"] = [stamp_ns(message.clock)]
+        return row
+    if isinstance(message, TFMessage):
+        if not message.transforms:
+            raise ValueError("empty TF message")
+        row["transforms"] = []
+        for transform in message.transforms:
+            if not transform.header.frame_id or not transform.child_frame_id:
+                raise ValueError("TF parent/child frame missing")
+            rotation, translation = transform.transform.rotation, transform.transform.translation
+            finite([rotation.x, rotation.y, rotation.z, rotation.w,
+                    translation.x, translation.y, translation.z])
+            if np.linalg.norm([rotation.x, rotation.y, rotation.z, rotation.w]) < 1e-9:
+                raise ValueError("zero TF quaternion")
+            value = stamp_ns(transform.header.stamp)
+            row["source_stamps_ns"].append(value)
+            row["frame_ids"].append(transform.header.frame_id)
+            row["transforms"].append({"parent": transform.header.frame_id,
+                                      "child": transform.child_frame_id, "stamp_ns": value})
+        return row
+    if not message.header.frame_id:
+        raise ValueError("sensor frame_id missing")
+    row["source_stamps_ns"] = [stamp_ns(message.header.stamp)]
+    row["frame_ids"] = [message.header.frame_id]
+    if isinstance(message, Image):
+        validate_image_layout(message)
+        row.update(width=message.width, height=message.height,
+                   encoding=message.encoding, step=message.step, bytes=len(message.data))
+    elif isinstance(message, PointCloud2):
+        xyz = read_xyz_points(message)
+        count = int(np.isfinite(xyz).all(axis=1).sum())
+        row.update(points=len(xyz), finite_points=count, nonfinite_points=len(xyz)-count,
+                   point_step=message.point_step, row_step=message.row_step)
+        if not count:
+            raise ValueError("point cloud contains no finite XYZ")
+    elif isinstance(message, CameraInfo):
+        finite(list(message.k) + list(message.d) + list(message.r) + list(message.p))
+        if message.width <= 0 or message.height <= 0 or message.k[0] <= 0 or message.k[4] <= 0:
+            raise ValueError("CameraInfo dimensions or focal lengths invalid")
+        row.update(width=message.width, height=message.height,
+                   distortion_model=message.distortion_model, k=list(message.k), d=list(message.d))
+    elif isinstance(message, Imu):
+        finite([getattr(vector, axis) for vector in (message.angular_velocity, message.linear_acceleration)
+                for axis in ("x", "y", "z")])
+        finite(list(message.orientation_covariance) + list(message.angular_velocity_covariance)
+               + list(message.linear_acceleration_covariance))
+        if message.orientation_covariance[0] != -1:
+            rotation = message.orientation
+            finite([rotation.x, rotation.y, rotation.z, rotation.w])
+            if np.linalg.norm([rotation.x, rotation.y, rotation.z, rotation.w]) < 1e-9:
+                raise ValueError("IMU claims orientation with zero quaternion")
+        row["orientation_available"] = bool(message.orientation_covariance[0] != -1)
+    else:
+        raise ValueError(f"unsupported observation type: {type(message).__name__}")
+    return row
+
+
+def observation_summary(samples, graph, expected_type, duration, static=False):
+    """An empty graph, absent receipt, or malformed message never passes."""
+    valid = [row for row in samples if "error" not in row]
+    errors = [row["error"] for row in samples if "error" in row]
+    wall = [row["receipt_monotonic_s"] for row in samples]
+    # TF messages may combine stamps from several publishers: retain them in
+    # JSONL; do not invent a single source clock for their aggregate rate.
+    stamps = [row["source_stamps_ns"][0] for row in valid
+              if len(set(row["source_stamps_ns"])) == 1]
+    increasing = len(stamps) > 1 and all(b > a for a, b in zip(stamps, stamps[1:]))
+    status = "ROS_MESSAGES_OBSERVED"
+    if errors or (graph["types"] and expected_type not in graph["types"]):
+        status = "FAIL"
+    elif not graph["publishers"] or not valid or (not static and len(valid) < 2):
+        status = "NOT_TESTED"
+    return {"status": status, "count": len(samples), "valid_count": len(valid),
+            "invalid_count": len(errors), "errors": errors[:10],
+            "frame_ids": sorted({frame for row in valid for frame in row["frame_ids"]}),
+            "first_source_stamps_ns": valid[0]["source_stamps_ns"] if valid else None,
+            "last_source_stamps_ns": valid[-1]["source_stamps_ns"] if valid else None,
+            "receipt_rate_over_window_hz": len(samples)/duration if samples else None,
+            "receipt_interval_rate_hz": ((len(wall)-1)/(wall[-1]-wall[0])
+                                         if len(wall)>1 and wall[-1]>wall[0] else None),
+            "source_stamp_rate_hz": ((len(stamps)-1)*1e9/(stamps[-1]-stamps[0])
+                                      if increasing and len(stamps)==len(valid) else None),
+            "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim",
+            "duplicate_stamp_pairs": sum(b == a for a, b in zip(stamps, stamps[1:])),
+            "backward_stamp_pairs": sum(b < a for a, b in zip(stamps, stamps[1:])),
+            "graph": graph}
+
+
+def observe_only(domain, duration, output):
+    """Independent subscriber only: never creates motion/algorithm publishers."""
+    from rclpy.serialization import serialize_message
+
+    if not 0 <= domain <= 232 or not math.isfinite(duration) or not 0 < duration <= 300:
+        raise ValueError("domain must be 0..232 and duration must be finite in (0, 300]")
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    types = {"image": (Image, "sensor_msgs/msg/Image"),
+             "camera_info": (CameraInfo, "sensor_msgs/msg/CameraInfo"),
+             "lidar": (PointCloud2, "sensor_msgs/msg/PointCloud2"),
+             "imu": (Imu, "sensor_msgs/msg/Imu"), "clock": (Clock, "rosgraph_msgs/msg/Clock"),
+             "tf": (TFMessage, "tf2_msgs/msg/TFMessage"),
+             "tf_static": (TFMessage, "tf2_msgs/msg/TFMessage")}
+    topics = {key: CONFIG["ros2"][key + "_topic"] for key in types}
+    samples = {key: [] for key in topics}
+    first_messages = {}
+    rclpy.init(args=[], domain_id=domain)
+    node = rclpy.create_node("sentry_readonly_sensor_observer", enable_rosout=False,
+                             start_parameter_services=False)
+    stream = (output / "messages.jsonl").open("x", encoding="utf-8")
+
+    def callback(key, message):
+        row = {"topic": topics[key], "receipt_monotonic_s": time.monotonic()}
+        try:
+            row.update(observation_sample(message))
+        except (ValueError, TypeError, AttributeError) as exc:
+            row["error"] = str(exc)
+        if key not in first_messages:
+            data = serialize_message(message)
+            filename = key + ".first.cdr"
+            (output / filename).write_bytes(data)
+            first_messages[key] = {"file": filename, "bytes": len(data),
+                                   "sha256": hashlib.sha256(data).hexdigest()}
+        samples[key].append(row)
+        stream.write(json.dumps(row, allow_nan=False) + "\n")
+        stream.flush()
+
+    def endpoint(info):
+        qos = info.qos_profile
+        return {"node_name": info.node_name, "node_namespace": info.node_namespace,
+                "topic_type": info.topic_type, "gid": list(info.endpoint_gid),
+                "qos": {"reliability": qos.reliability.name, "durability": qos.durability.name,
+                        "history": qos.history.name, "depth": qos.depth,
+                        "deadline_ns": qos.deadline.nanoseconds,
+                        "lifespan_ns": qos.lifespan.nanoseconds}}
+
+    def graph():
+        discovered = dict(node.get_topic_names_and_types())
+        return {key: {"topic": topic, "types": discovered.get(topic, []),
+                      "publishers": [endpoint(info) for info in node.get_publishers_info_by_topic(topic)],
+                      "subscribers": [endpoint(info) for info in node.get_subscriptions_info_by_topic(topic)]}
+                for key, topic in topics.items()}
+
+    started = time.monotonic()
+    initial_graph = None
+    try:
+        for key, (message_type, _) in types.items():
+            qos = QoSProfile(depth=10, reliability=QoSReliabilityPolicy.BEST_EFFORT,
+                             durability=(QoSDurabilityPolicy.TRANSIENT_LOCAL if key == "tf_static"
+                                         else QoSDurabilityPolicy.VOLATILE))
+            node.create_subscription(message_type, topics[key],
+                                     lambda message, key=key: callback(key, message), qos)
+        initial_graph = graph()
+        while time.monotonic() - started < duration:
+            rclpy.spin_once(node, timeout_sec=min(.1, max(0., duration-(time.monotonic()-started))))
+        final_graph = graph()
+        elapsed = time.monotonic() - started
+        summaries = {key: observation_summary(samples[key], final_graph[key], types[key][1],
+                                              elapsed, static=key == "tf_static") for key in topics}
+        status = ("ROS_MESSAGES_OBSERVED" if all(row["status"] == "ROS_MESSAGES_OBSERVED"
+                                               for row in summaries.values()) else "INCOMPLETE_OBSERVATION")
+        result = {"status": status, "mode": "READ_ONLY_SUBSCRIBER", "pid": os.getpid(),
+                  "ros_domain_id": domain, "observation_wall_duration_s": elapsed,
+                  "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+                  "configuration": "config/S_ROS_FUSION_01_V014_2.json",
+                  "configuration_sha256": hashlib.sha256((ROOT / "config/S_ROS_FUSION_01_V014_2.json").read_bytes()).hexdigest(),
+                  "initial_graph": initial_graph, "topics": summaries, "first_messages": first_messages,
+                  "all_discovered_topics": dict(node.get_topic_names_and_types()),
+                  "limits": ["ROS graph endpoints identify node names and GIDs, not OS publisher PIDs or Isaac stage identity",
+                             "Missing messages may reflect absent publishers, QoS, paused timeline or bridge failure; no scene state is assumed",
+                             "No motion command, algorithm node, or simulator is started; source timestamps are unchanged",
+                             "Receipt frequencies are independent subscriber observations, not hardware acquisition-rate proof"]}
+        (output / "RESULT.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+        print(json.dumps(result))
+        return 0 if status == "ROS_MESSAGES_OBSERVED" else 1
+    finally:
+        stream.close()
+        node.destroy_node()
+        rclpy.shutdown()
 
 
 def main():
@@ -460,4 +662,12 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--observe-only" in sys.argv:
+        parser = argparse.ArgumentParser(description="Read-only original Sentry sensor observation")
+        parser.add_argument("--observe-only", action="store_true", required=True)
+        parser.add_argument("--domain", type=int, required=True)
+        parser.add_argument("--duration", type=float, default=20.0)
+        parser.add_argument("--output", type=Path, required=True)
+        args = parser.parse_args()
+        raise SystemExit(observe_only(args.domain, args.duration, args.output))
     main()
