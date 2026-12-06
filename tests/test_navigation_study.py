@@ -80,3 +80,14 @@ def test_deadline_and_state_transition_corruption_cannot_pass(tmp_path):
     criteria=dict(tracking_rms_m=.15,terminal_error_m=.1,command_residual_tolerance=1e-6)
     r['deadline_misses']=1
     assert not classify_trial(r,criteria)['checks']['deadline']
+
+
+def test_plots_use_actual_model_identity_not_previous_stress_label(tmp_path):
+    from tools.navigation_study import plot_results
+    folder=tmp_path/'open';folder.mkdir()
+    (folder/'CONFIG.json').write_text(json.dumps(dict(CONFIG,obstacles=[])))
+    np.savetxt(folder/'path.csv',[[0,0],[1,1]],delimiter=',')
+    for controller in ['feedforward_p','mpc']:
+        np.savetxt(folder/f'new_condition_{controller}_0.csv',np.zeros((2,18)),delimiter=',')
+    plot_results({'trials':[{'map':'open','model':'new_condition'}],'paired_differences':[]},[],tmp_path)
+    assert (tmp_path/'paths.png').is_file()

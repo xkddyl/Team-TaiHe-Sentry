@@ -237,10 +237,11 @@ def plot_results(result,polynomials,output):
         config=json.loads((output/name/'CONFIG.json').read_text());path=np.loadtxt(output/name/'path.csv',delimiter=',')
         for a,b,c,d in config['obstacles']:ax.add_patch(Rectangle((a,b),c-a,d-b,color='.5'))
         ax.plot(path[:,0],path[:,1],'k--',label='planned geometry')
+        model=[r['model'] for r in result['trials'] if r['map']==name][-1]
         for controller in ['feedforward_p','mpc']:
-            data=np.loadtxt(output/name/f'delayed_biased_{controller}_0.csv',delimiter=',')
+            data=np.loadtxt(output/name/f'{model}_{controller}_0.csv',delimiter=',')
             ax.plot(data[:,1],data[:,2],label=controller)
-        ax.set(title=name+' / delayed_biased seed 0',aspect='equal',xlim=(0,6),ylim=(0,4));ax.legend(fontsize=7)
+        ax.set(title=name+' / '+model+' seed 0',aspect='equal',xlim=(0,6),ylim=(0,4));ax.legend(fontsize=7)
     fig.tight_layout();fig.savefig(output/'paths.png',dpi=160);plt.close(fig)
     fig,ax=plt.subplots(figsize=(12,5));pairs=result['paired_differences']
     for i,r in enumerate(pairs):
