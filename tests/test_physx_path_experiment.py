@@ -28,3 +28,18 @@ def test_course_keeps_physical_obstacle_and_no_ros_graphs():
     assert stage.GetPrimAtPath('/Lab/GroundPlane').HasAPI(UsdPhysics.CollisionAPI)
     assert not stage.GetPrimAtPath('/Lab/PlannedPath').HasAPI(UsdPhysics.CollisionAPI)
     assert not any('Graph' in p.GetTypeName() for p in stage.Traverse())
+
+def test_stop_receipt_must_match_actual_samples():
+    from tools.physx_path_experiment import phase_covered
+    rows=[{'sim_s':1+i*.05,'phase_s':i*.05} for i in range(40)]
+    receipt={'samples':40,'start_sim_s':1.,'end_sim_s':3.}
+    assert phase_covered(rows,[receipt],2.,.1)
+    assert not phase_covered(rows,[dict(receipt,samples=39)],2.,.1)
+    assert not phase_covered(rows,[dict(receipt,start_sim_s=.5)],2.,.1)
+    assert not phase_covered(rows,[],2.,.1)
+
+def test_contact_classification_requires_ground_actor():
+    from tools.physx_path_experiment import contact_kind
+    assert contact_kind(['/Lab/wheel_fl','/Lab/GroundPlane'])=='ground'
+    assert contact_kind(['/Lab/wheel_fl','/Lab/Chassis'])=='other'
+    assert contact_kind(['/Lab/wheel_fl','/Lab/Obstacles/block_0'])=='obstacle'

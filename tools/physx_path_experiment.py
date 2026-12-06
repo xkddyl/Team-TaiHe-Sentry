@@ -99,8 +99,7 @@ async def run(output):
             for header in headers:
                 actors=[str(PhysicsSchemaTools.intToSdfPath(header.actor0)),str(PhysicsSchemaTools.intToSdfPath(header.actor1))]
                 if not any(a.startswith('/Lab/') for a in actors) or not header.num_contact_data:continue
-                obstacle=any(a.startswith('/Lab/Obstacles/') for a in actors)
-                counts.setdefault(active_trial,{'ground':0,'obstacle':0})['obstacle' if obstacle else 'ground']+=1
+                counts.setdefault(active_trial,{'ground':0,'obstacle':0,'other':0})[contact_kind(actors)]+=1
                 points=[]
                 for index in range(header.contact_data_offset,header.contact_data_offset+header.num_contact_data):
                     d=data[index];points.append({'position':list(d.position),'normal':list(d.normal),'impulse':list(d.impulse),'separation':d.separation})
@@ -110,7 +109,7 @@ async def run(output):
     geometry=fixture.fixture_geometry(fixture_config);kin=kin_module.SwerveKinematics(geometry)
     try:
         for trial in range(config['repetitions']):
-            active_trial=trial;active_phase='initial';counts[trial]={'ground':0,'obstacle':0}
+            active_trial=trial;active_phase='initial';counts[trial]={'ground':0,'obstacle':0,'other':0}
             ok,message=await ctx.open_stage_async(str(output/'course.usda'))
             if not ok:raise RuntimeError(message)
             timeline.set_looping(False);timeline.set_end_time(config['max_sim_s']+30);timeline.play();event('timeline_play')
@@ -179,10 +178,29 @@ async def run(output):
     return result
 
 
+def contact_kind(actors):
+    if any(a.startswith('/Lab/Obstacles/') for a in actors):return 'obstacle'
+    if '/Lab/GroundPlane' in actors:return 'ground'
+    return 'other'
+
+
+def phase_covered(rows, receipts, duration, gap):
+    if not rows or len(receipts)!=1:return False
+    receipt=receipts[0];times=np.array([r['sim_s'] for r in rows])
+    return bool(receipt['samples']==len(rows)
+                and receipt['end_sim_s']-receipt['start_sim_s']>=duration-1e-9
+                and 0<=rows[0]['phase_s']<=gap
+                and duration-gap<=rows[-1]['phase_s']<=duration+gap
+                and times[-1]<=receipt['end_sim_s']
+                and np.all(np.diff(times)>0)
+                and np.allclose(times-receipt['start_sim_s'],[r['phase_s'] for r in rows],atol=1e-7,rtol=0))
+
+
 def analyze(run_path):
     nav,_=source_module('unarmed_navigation_experiment.py');evidence,_=source_module('analyze_unarmed_swerve.py')
     config=json.loads((run_path/'PROTOCOL.json').read_text());execution=json.loads((run_path/'EXECUTION.json').read_text())
     rows=[json.loads(x) for x in (run_path/'samples.jsonl').read_text().splitlines()];criteria=config['criteria'];trials=[]
+    contact_rows=[json.loads(x) for x in (run_path/'contacts.jsonl').read_text().splitlines()]
     expected_duration=json.loads((run_path/'PLAN.json').read_text())['reference_duration_s']+config['goal_hold_s']
     for trial in range(config['repetitions']):
         sample=[r for r in rows if r['trial']==trial];track=[r for r in sample if r['phase']=='tracking'];stop=[r for r in sample if r['phase']=='stop']
@@ -190,17 +208,20 @@ def analyze(run_path):
             trials.append({'trial':trial,'status':'NOT_TESTED','reason':'missing physical tracking or stop samples'});continue
         pos=np.array([r['position'][:2] for r in track]);ref=np.array([r['reference_position'] for r in track]);odom=np.array([r['odometry'][:2] for r in track]);t=np.array([r['sim_s'] for r in track])
         errors=np.linalg.norm(pos-ref,axis=1);stop_result=evidence.stop_evidence(stop,criteria,config['stop_s'])
-        contact=execution.get('contact_counts',{}).get(str(trial),{})
-        collision_segments=sum(not nav.clear_segment(a,b,config) for a,b in zip(pos[:-1],pos[1:]))
+        contact={kind:sum(r['trial']==trial and contact_kind(r['actors'])==kind for r in contact_rows) for kind in ('ground','obstacle','other')}
+        all_pos=np.array([r['position'][:2] for r in sample]);all_times=np.array([r['sim_s'] for r in sample])
+        collision_segments=sum(not nav.clear_segment(a,b,config) for a,b in zip(all_pos[:-1],all_pos[1:]))
         metrics={'trial':trial,'samples':len(sample),'tracking_samples':len(track),'tracking_rms_m':float(np.sqrt(np.mean(errors**2))),'tracking_max_m':float(errors.max()),
-                 'terminal_error_m':float(np.linalg.norm(pos[-1]-config['goal'])),'odometry_position_rms_m':float(np.sqrt(np.mean(np.sum((odom-pos)**2,axis=1)))),
+                 'tracking_terminal_error_m':float(np.linalg.norm(pos[-1]-config['goal'])),'terminal_error_m':float(np.linalg.norm(np.array(stop[-1]['position'][:2])-config['goal'])),'max_all_phase_gap_s':float(np.max(np.diff(all_times))),'odometry_position_rms_m':float(np.sqrt(np.mean(np.sum((odom-pos)**2,axis=1)))),
                  'actual_path_length_m':float(np.linalg.norm(np.diff(pos,axis=0),axis=1).sum()),'physical_peak_speed_m_s':float(max(np.linalg.norm(r['world_linear'][:2]) for r in track)),
                  'max_tilt_deg':float(np.degrees(max(r['tilt_rad'] for r in sample))),'max_tracking_gap_s':float(np.max(np.diff(t))),'contacts':contact,'conservative_collision_segments':int(collision_segments),'stop':stop_result}
         receipts=[x for x in execution.get('trials',[]) if x.get('trial')==trial]
         phase_receipts=[p for x in receipts for p in x.get('phases',[]) if p.get('name')=='tracking']
-        coverage=(len(phase_receipts)==1 and phase_receipts[0]['samples']==len(track) and phase_receipts[0]['end_sim_s']-phase_receipts[0]['start_sim_s']>=expected_duration and track[0]['phase_s']<=criteria['max_sample_gap_s'] and track[-1]['phase_s']>=expected_duration-criteria['max_sample_gap_s'] and bool(np.allclose(t-phase_receipts[0]['start_sim_s'],[x['phase_s'] for x in track],atol=1e-7,rtol=0)))
-        checks={'coverage':coverage,'tracking':metrics['tracking_rms_m']<=criteria['tracking_rms_m'],'goal':metrics['terminal_error_m']<=criteria['terminal_error_m'],
-                'tilt':metrics['max_tilt_deg']<=criteria['max_tilt_deg'],'sampling':bool(np.all(np.diff(t)>0)) and metrics['max_tracking_gap_s']<=criteria['max_sample_gap_s']+1e-9,
+        coverage=phase_covered(track,phase_receipts,expected_duration,criteria['max_sample_gap_s'])
+        stop_receipts=[p for x in receipts for p in x.get('phases',[]) if p.get('name')=='stop']
+        stop_coverage=phase_covered(stop,stop_receipts,config['stop_s'],criteria['max_sample_gap_s'])
+        checks={'coverage':coverage,'stop_coverage':stop_coverage,'tracking':metrics['tracking_rms_m']<=criteria['tracking_rms_m'],'goal':metrics['terminal_error_m']<=criteria['terminal_error_m'],
+                'tilt':metrics['max_tilt_deg']<=criteria['max_tilt_deg'],'sampling':bool(np.all(np.diff(all_times)>0)) and metrics['max_all_phase_gap_s']<=criteria['max_sample_gap_s']+1e-9,
                 'physics_contact_monitor_active':contact.get('ground',0)>0,'no_obstacle_contact':contact.get('obstacle',-1)==0,'geometry_clear':collision_segments==0,'stop':stop_result['status']=='PASS'}
         metrics.update(checks=checks,status='PASS' if all(checks.values()) else 'FAIL');trials.append(metrics)
     checks={'execution':execution.get('execution')=='COMPLETED' and not execution.get('errors'),'contact_recording':not execution.get('contact_errors'),
@@ -208,7 +229,12 @@ def analyze(run_path):
     result={'status':'PASS_WITH_LIMITS' if all(checks.values()) and len(trials)==config['repetitions'] and all(t['status']=='PASS' for t in trials) else 'FAIL',
             'scope':'Actual PhysX unarmed obstacle-course tracking with wheel odometry feedback; not CPU plant or sensor/hardware navigation acceptance',
             'checks':checks,'trials':trials,'protocol_sha256':hashlib.sha256((run_path/'PROTOCOL.json').read_bytes()).hexdigest()}
-    out=run_path/'analysis';out.mkdir(exist_ok=False);(out/'RESULT.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    out=run_path/'analysis';out.mkdir(exist_ok=False);
+    import csv
+    with (out/'trajectory.csv').open('w') as f:
+        writer=csv.writer(f);writer.writerow(['trial','phase','sim_s','reference_x_m','reference_y_m','physx_x_m','physx_y_m','odom_x_m','odom_y_m','physical_vx_m_s','physical_vy_m_s','physical_yaw_rate_rad_s'])
+        for row in rows:writer.writerow([row['trial'],row['phase'],row['sim_s'],*row['reference_position'],*row['position'][:2],*row['odometry'][:2],*row['body_twist']])
+    (out/'RESULT.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
