@@ -8,7 +8,7 @@ TARGET="${1:-main}"
 cd "$ROOT"
 
 TARGET_SHA="$(python3 "$ROOT/tools/check_release_target.py" "$TARGET" "$TAG")"
-"$ROOT/RELEASE_READINESS_GATE.sh"
+SENTRY_REVIEWED_COMMIT="$TARGET_SHA" "$ROOT/RELEASE_READINESS_GATE.sh"
 
 if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
   echo "Release already exists: $TAG" >&2
