@@ -1,0 +1,19 @@
+[INFO] [1796548447.954812967] [pb_static_map]: 
+	pb_static_map lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796548447.954945087] [pb_static_map]: Creating
+[INFO] [1796548450.088663705] [pb_static_map]: Configuring
+[INFO] [1796548450.088769306] [map_io]: Loading yaml file: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/pb_baseline_01/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmul_2025.yaml
+[INFO] [1796548450.089058140] [map_io]: resolution: 0.05
+[INFO] [1796548450.089067587] [map_io]: origin[0]: -1.25
+[INFO] [1796548450.089070501] [map_io]: origin[1]: -7.55
+[INFO] [1796548450.089072265] [map_io]: origin[2]: 0
+[INFO] [1796548450.089074131] [map_io]: free_thresh: 0.25
+[INFO] [1796548450.089075779] [map_io]: occupied_thresh: 0.65
+[INFO] [1796548450.089078574] [map_io]: mode: trinary
+[INFO] [1796548450.089080879] [map_io]: negate: 0
+[INFO] [1796548450.159528190] [map_io]: Loading image_file: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/pb_baseline_01/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmul_2025.pgm
+[INFO] [1796548450.160137716] [map_io]: Read map /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/pb_baseline_01/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmul_2025.pgm: 242 X 162 map @ 0.05 m/cell
+[INFO] [1796548451.510751415] [pb_static_map]: Activating
+[INFO] [1796548451.511089540] [pb_static_map]: Creating bond (pb_static_map) to lifecycle manager.
