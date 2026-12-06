@@ -20,6 +20,12 @@ def render(output):
              '<style>body{max-width:1100px;margin:2em auto;font:16px sans-serif;line-height:1.6}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;overflow-wrap:anywhere}th:nth-child(3),th:nth-child(5){min-width:75px}td,th{border:1px solid #aaa;padding:.4em}.missing{color:#a00}</style>',
              '<h1>V016 实证与整改</h1><p>当前源码 '+sha+'</p><p>历史结果不代表当前系统验收。PB控制器 NOT_TESTED；无运动、无自动播放。</p>']
     resources = [
+        ('LIVE_STATIC · RMUL 最近一次现场截图', 'runs/skill_usage_20261207/viewport.png'),
+        ('静态工程评审及 Skill 使用记录', 'runs/skill_usage_20261207/RESULT.md'),
+        ('加速度推导和复现', 'reports/ACCELERATION_REVIEW.md'),
+        ('解析和数值加速度', 'runs/accel_review_01/math/sampling.png'),
+        ('HISTORICAL_REPLAY · 物理速度积分复算', 'runs/accel_review_01/integration.json'),
+        ('PHYSICS_EXPERIMENT · 本轮切场受阻，现场回执', 'runs/accel_review_01/live.json'),
         ('PhysX 轨迹与误差', 'runs/physx_path_20261206/physical_01/analysis/physical_tracking.png'),
         ('连续轨迹对照', 'runs/continuous_trajectory_20261206/comparison/feedback_comparison.png'),
         ('历史静止截图', 'runs/physx_path_20261206/physical_01/trial_0_stopped.png'),
@@ -42,7 +48,7 @@ def render(output):
     resource('哨兵整车静态场景（外部资产依赖）', 'scenes/Sentry_V015_3_RMUL2027_3V3.usda')
     matrix=json.loads((ROOT/'manifests/V016_INDEPENDENT_REMEDIATION.json').read_text())
     parts.append(replay_panel(ROOT / 'runs/physx_path_20261206/physical_01/samples.jsonl'))
-    parts.append('<p>Isaac 静态入口：<code>python3 -m tools.preview_static_model chassis</code> 或 <code>sentry</code>。默认只显示路径；<code>--open</code>要求已有已保存、停止的GUI，拒绝自动播放，不启动新实例。本轮实时预览NOT_TESTED。</p>')
+    parts.append('<p>Isaac 静态入口：<code>python3 -m tools.preview_static_model chassis</code> 或 <code>sentry</code>。默认只显示路径；<code>--open</code>要求已有已保存、停止的GUI，拒绝自动播放，不启动新实例。实时静态检查见上方现场回执。</p>')
     for key,title in [('defects','N01—N53 整改'),('acceptance','C01—C13 验收')]:
         parts.append('<h2>'+title+'</h2><table><tr><th>编号</th><th>原始结论</th><th>原证据</th><th>本轮状态</th><th>新增证据</th><th>未满足条件</th></tr>')
         for row in matrix[key]:
