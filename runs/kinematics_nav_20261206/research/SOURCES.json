@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-06",
+  "scope": "read-only generic navigation algorithm research; no build, transplant, control or GPU operation",
+  "repositories": [
+    {
+      "id": "pb_nav",
+      "remote": "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav.git",
+      "sha": "8b23e297279a1eebba2f7a72659f2cd9e25c8c22",
+      "local": "/home/xkddyl/RoboMaster/open_source_research/v016_references/pb2025_sentry_nav",
+      "tracked_clean": true,
+      "license": "Apache-2.0 root; dependencies separate",
+      "files": [
+        "pb2025_nav_bringup/config/simulation/nav2_params.yaml",
+        ".gitmodules",
+        "LICENSE"
+      ]
+    },
+    {
+      "id": "pb_controller",
+      "remote": "https://github.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller",
+      "sha": "b542c5794b91fba2bb3fe2cbdc72fcf854fedb1a",
+      "evidence": "gitlink + GitHub source retrieval",
+      "files": [
+        "src/omni_pid_pursuit_controller.cpp"
+      ],
+      "license": "LICENSE present; source header Apache-2.0"
+    },
+    {
+      "id": "pb_ws",
+      "remote": "https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_ws",
+      "sha": "5faf964b121642d1c8d22dcabf683a13158c2351",
+      "evidence": "GitHub commit and dependencies.repos",
+      "license": "NOT_VERIFIED",
+      "files": [
+        "dependencies.repos"
+      ]
+    },
+    {
+      "id": "tdt",
+      "remote": "https://github.com/T-DT-Algorithm-2026/tdt-nav-kit",
+      "sha": "b85e90df6dda5dba9345fde92122e0e5337b8b24",
+      "evidence": "GitHub commit and source retrieval",
+      "license": "MIT root LICENCE; dependencies separate",
+      "files": [
+        "src/YAstar/yastar.cpp",
+        "src/YAstar/kinodynamicAstar.cpp",
+        "src/MinimumSnapOsqp/minimumSnap.cpp",
+        "LICENCE"
+      ]
+    },
+    {
+      "id": "bit",
+      "remote": "https://github.com/Walker152/navi_minco_bit.git",
+      "sha": "8288b7520ecb635bb27f16b0d49e3cf304f37a72",
+      "local": "/home/xkddyl/RoboMaster/open_source_research/sentry_four_repos_20261102_trtjs2qe/repos/A_BIT",
+      "tracked_clean": true,
+      "license": "Apache-2.0 root; planner package TODO; minco.h LGPL-3.0-or-later and MIT notices; qpOASES LGPL-2.1; ros_interfaces GPL-3.0",
+      "files": [
+        "src/navigation/minco_planner/include/traj_opt/minco.h",
+        "src/navigation/minco_planner/include/traj_opt/minco_optimizer.hpp",
+        "src/navigation/minco_planner/src/minco_core/minco_planner.cpp",
+        "src/navigation/minco_planner/src/smac_search/smac_planner_2d_simple.cpp",
+        "src/navigation/minco_controller/src/mpc_solver.cpp",
+        "src/navigation/minco_controller/src/minco_mpc_controller.cpp",
+        "src/ros_interfaces/msg/minco_traj/MpcPositionCommand.msg"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "title": "Geometrically Constrained Trajectory Optimization for Multicopters",
+      "url": "https://arxiv.org/abs/2103.00190",
+      "doi": "10.1109/TRO.2022.3160022",
+      "role": "MINCO theory; not proof of ground-vehicle feasibility"
+    },
+    {
+      "title": "Theta*: Any-Angle Path Planning on Grids",
+      "url": "https://arxiv.org/abs/1401.3843",
+      "role": "JAIR 2010 theory; online arXiv copy 2014"
+    },
+    {
+      "title": "qpOASES: a parametric active-set algorithm for quadratic programming",
+      "url": "https://publications.syscop.de/Ferreau2014.pdf",
+      "doi": "10.1007/s12532-014-0071-1"
+    },
+    {
+      "title": "OSQP: an operator splitting solver for quadratic programs",
+      "url": "https://web.stanford.edu/~boyd/papers/osqp.html",
+      "doi": "10.1007/s12532-020-00179-2"
+    },
+    {
+      "title": "Minimum snap trajectory generation and control for quadrotors",
+      "url": "https://doi.org/10.1109/ICRA.2011.5980409",
+      "role": "bibliographic verification only; full publisher text not read"
+    }
+  ],
+  "limitations": [
+    "No upstream build/runtime/latency verification",
+    "No PB Nav2 ThetaStar implementation SHA independently resolved",
+    "No paper-to-code equivalence certification",
+    "Workspace dependency manifest includes mutable branch references",
+    "PB ws license not verified"
+  ]
+}

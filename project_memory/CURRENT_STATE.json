@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V016-STATUS-001",
-  "generated_at": "2026-12-06T06:44:09.286710+00:00",
+  "generated_at": "2026-12-06T07:25:39.574573+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "branch": "fix/v016-night-reliability-20261206",
   "starting_commit": "642942376903ef2b5693aefc1ab1c3673605400e",
@@ -9,7 +9,7 @@
   "prior_r1_remote_evidence_commit": "06d6b3c",
   "r1_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
   "r2_remote_tested_commit": "7dec314460cd485e9be3ae96e56bbe36f0ef060e",
-  "overall_status": "USD_SESSION_20261206_PARTIAL_COMPLETION",
+  "overall_status": "UNARMED_KINEMATICS_NAV_PASS_WITH_LIMITS",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "v016_baseline": "docs/v016/01_ENGINEERING_BASELINE.md",
   "v016_architecture": "docs/v016/05_ARCHITECTURE_DESIGN.md",
@@ -167,5 +167,19 @@
     "report": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md",
     "tested_code_commit": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
     "status": "PASS_WITH_LIMITS"
+  },
+  "kinematics_nav_20261206": {
+    "status": "PASS_WITH_LIMITS",
+    "tested_code_commit": "3681ef77d0a7137da3cf02263a85bb5b7e27342c",
+    "result": "runs/kinematics_nav_20261206/RESULT.json",
+    "report": "reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md",
+    "isaac_pid_observed": 69426,
+    "timeline": "STOPPED",
+    "original_11_layers_restored": true,
+    "frozen_maps_unchanged": 17,
+    "original_kinematics_unchanged": true,
+    "new_distinct_tests_passed": 40,
+    "perception_work": "PAUSED_BY_USER",
+    "release_gate": "PENDING_HUMAN_REVIEW"
   }
 }

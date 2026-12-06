@@ -1,5 +1,11 @@
 # V015.4 Blockers
 
+## 2026-12-06 当前验证边界
+
+平面夹具运动学通过；箱体地面接触内部原因未证明，原失败保留。导航仅合成地图/理想状态/离散plant，非真实感知或连续安全验收。真实机械、标定、物理停车与安全审核仍人工门禁。下方较早阻塞属于历史记录，当前状态以本轮RESULT及报告为准。
+
+报告：`reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md`。
+
 ## V016-R4
 
 - R4-01/R4-07: mechanical axis, student defense, responsible-owner signature

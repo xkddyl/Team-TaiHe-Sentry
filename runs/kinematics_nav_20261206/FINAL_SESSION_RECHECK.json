@@ -1,0 +1,98 @@
+{
+  "pid": 69426,
+  "stage": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+  "timeline_stopped": true,
+  "nonzero_velocity_targets": [],
+  "layers": [
+    {
+      "index": 0,
+      "identifier": "anon:0x7e43e404d050",
+      "dirty": true,
+      "actual_sha256": "a62e16c1a18c1d4e96e1cd864db098ccf269ff74b8e32ac88157299d4857b181",
+      "entry_sha256": "a62e16c1a18c1d4e96e1cd864db098ccf269ff74b8e32ac88157299d4857b181",
+      "matches_entry": true
+    },
+    {
+      "index": 1,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+      "dirty": true,
+      "actual_sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "entry_sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "matches_entry": true
+    },
+    {
+      "index": 2,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/0a23250171c131c139c618dd461c95654dddc8cf100a6f30937e40642d2722c4/Sentry_V015_RMUL2027_3V3.usda",
+      "dirty": false,
+      "actual_sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "entry_sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "matches_entry": true
+    },
+    {
+      "index": 3,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/78a3c22a99a0628c97a04e410a7cedb7e23955accda4883a7b5a4ad826533b39/Sentry_V014_2_RMUL2027_3V3.usda",
+      "dirty": false,
+      "actual_sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "entry_sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "matches_entry": true
+    },
+    {
+      "index": 4,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/c09b0f862042bc6d651d072c2b4ee7b0a11a4927902ca7b3020105845ce0a0c2/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+      "dirty": false,
+      "actual_sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "entry_sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "matches_entry": true
+    },
+    {
+      "index": 5,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/7c89c593a66656aff4113dcf1a1f1b7b6e999804f3f0f90f1cd12413bb15dba4/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "dirty": false,
+      "actual_sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "entry_sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "matches_entry": true
+    },
+    {
+      "index": 6,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/4495277a59204f5d5cc5962310a5e9d49233ee37b3084ee3d2ee7c9cb251cf83/Sentry_Fixed_NoContact_v2.usda",
+      "dirty": false,
+      "actual_sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "entry_sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "matches_entry": true
+    },
+    {
+      "index": 7,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/7c17df3f889f1ddb5395c92194d1f056689c685e863a0b2d1582452c5e12dd36/RootIsolation.usda",
+      "dirty": false,
+      "actual_sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "entry_sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "matches_entry": true
+    },
+    {
+      "index": 8,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1ded244c96c5856e64ff1dbaadd4d6c917e409d1152680b6fd36cfad38bc74cb/InertiaConvention.usda",
+      "dirty": false,
+      "actual_sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "entry_sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "matches_entry": true
+    },
+    {
+      "index": 9,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/a507116619ef29fb97bf66514ee4ff87fa2faeb2cc3365704944d20ffc49a4b0/MechanicalPreparation_v004.usda",
+      "dirty": false,
+      "actual_sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "entry_sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "matches_entry": true
+    },
+    {
+      "index": 10,
+      "identifier": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/4a10b5ea226d1d1b13d3518985ca85fdf270f1f51eab40c6c32035119d4c07e5/RobotBaseline_v004.usdc",
+      "dirty": false,
+      "actual_sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "entry_sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "matches_entry": true
+    }
+  ],
+  "all_layers_match_entry": true,
+  "cylinder_approximation": false
+}

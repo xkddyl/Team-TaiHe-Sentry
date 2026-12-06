@@ -1,0 +1,9 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/sentry-kinematics-mpl python3 -m pytest -q -p no:cacheprovider tests/test_unarmed_swerve_analysis.py tests/test_unarmed_navigation.py tests/test_unarmed_swerve_fixture.py --junitxml=runs/kinematics_nav_20261206/final_regression.xml",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "009a4268ce0c00472439d22c59199896da7efcb0",
+  "modified_source_hashes": {
+    "tools/unarmed_swerve_experiment.py": "7feb7718528ea0c9c9cbe972d90e7a54bbf93b52eb2c3b1eaaf0a9c1228ad8f0"
+  },
+  "exit_code": 0
+}

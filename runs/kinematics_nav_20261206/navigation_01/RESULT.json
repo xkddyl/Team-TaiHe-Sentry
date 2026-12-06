@@ -1,0 +1,121 @@
+{
+  "scope": "KNOWN_SYNTHETIC_STATIC_MAP_AND_IDEAL_PLANAR_STATE; not sensor navigation acceptance",
+  "planning": {
+    "wall_s": 2.8148350460032816,
+    "process_cpu_s": 2.805264589,
+    "python_peak_bytes": 499344,
+    "expanded": 1740,
+    "discovered": 1886,
+    "path_length_m": 10.520504856921088,
+    "reference_duration_s": 78.90378642690816
+  },
+  "runs": [
+    {
+      "controller": "feedforward_p",
+      "seed": 0,
+      "trace": "feedforward_p_seed0.csv",
+      "tracking_rms_m": 0.005254021169185368,
+      "tracking_max_m": 0.021951204276296165,
+      "terminal_error_m": 6.951058542353418e-05,
+      "collision_samples": 0,
+      "minimum_clearance_m": 0.15303939005778716,
+      "actual_path_length_m": 10.622765857300914,
+      "controller_mean_wall_s": 5.269548568367675e-06,
+      "controller_p95_wall_s": 6.937099533388391e-06,
+      "wall_s": 0.3594921300027636,
+      "process_cpu_s": 0.041897663999999946,
+      "pass": true
+    },
+    {
+      "controller": "feedforward_p",
+      "seed": 1,
+      "trace": "feedforward_p_seed1.csv",
+      "tracking_rms_m": 0.005277676882262193,
+      "tracking_max_m": 0.02192603959011085,
+      "terminal_error_m": 0.00032983468264590333,
+      "collision_samples": 0,
+      "minimum_clearance_m": 0.1531225338490269,
+      "actual_path_length_m": 10.619704666595217,
+      "controller_mean_wall_s": 5.261246547228676e-06,
+      "controller_p95_wall_s": 6.9530004111584274e-06,
+      "wall_s": 0.1343707539999741,
+      "process_cpu_s": 0.04078709199999997,
+      "pass": true
+    },
+    {
+      "controller": "feedforward_p",
+      "seed": 2,
+      "trace": "feedforward_p_seed2.csv",
+      "tracking_rms_m": 0.005333105340862705,
+      "tracking_max_m": 0.021944903347593154,
+      "terminal_error_m": 0.0004765474849584347,
+      "collision_samples": 0,
+      "minimum_clearance_m": 0.15338746250445867,
+      "actual_path_length_m": 10.623129870417529,
+      "controller_mean_wall_s": 5.451801657955139e-06,
+      "controller_p95_wall_s": 7.402899063890799e-06,
+      "wall_s": 0.06487697500415379,
+      "process_cpu_s": 0.04291911799999992,
+      "pass": true
+    },
+    {
+      "controller": "mpc",
+      "seed": 0,
+      "trace": "mpc_seed0.csv",
+      "tracking_rms_m": 0.0007778919869338521,
+      "tracking_max_m": 0.0045243636663093115,
+      "terminal_error_m": 0.0002706086584266121,
+      "collision_samples": 0,
+      "minimum_clearance_m": 0.15349072998162516,
+      "actual_path_length_m": 10.559779678930607,
+      "controller_mean_wall_s": 0.0007490941771896805,
+      "controller_p95_wall_s": 0.0009083982004085555,
+      "wall_s": 1.322072737995768,
+      "process_cpu_s": 1.2949516820000002,
+      "pass": true
+    },
+    {
+      "controller": "mpc",
+      "seed": 1,
+      "trace": "mpc_seed1.csv",
+      "tracking_rms_m": 0.0007793952756291773,
+      "tracking_max_m": 0.004334294168537371,
+      "terminal_error_m": 0.00028288397717315413,
+      "collision_samples": 0,
+      "minimum_clearance_m": 0.1531096492777485,
+      "actual_path_length_m": 10.55782122331892,
+      "controller_mean_wall_s": 0.0007202284950271081,
+      "controller_p95_wall_s": 0.0008790280029643327,
+      "wall_s": 1.2756019340013154,
+      "process_cpu_s": 1.2468871870000005,
+      "pass": true
+    },
+    {
+      "controller": "mpc",
+      "seed": 2,
+      "trace": "mpc_seed2.csv",
+      "tracking_rms_m": 0.000781133939565242,
+      "tracking_max_m": 0.004557184771205601,
+      "terminal_error_m": 0.00013761689801475662,
+      "collision_samples": 0,
+      "minimum_clearance_m": 0.15331211691281077,
+      "actual_path_length_m": 10.557101658400157,
+      "controller_mean_wall_s": 0.00075363459073907,
+      "controller_p95_wall_s": 0.0009763833018951112,
+      "wall_s": 1.3214294810022693,
+      "process_cpu_s": 1.3029926960000004,
+      "pass": true
+    }
+  ],
+  "limits": [
+    "Plant is an independent planar first-order velocity model, not PhysX or sensor-derived state.",
+    "MPC prediction uses an integrator; actuator lag and seeded velocity noise are in the plant only.",
+    "Trajectory is fixed-waypoint minimum-jerk interpolation, not MINCO or a collision-constrained polynomial optimizer.",
+    "No upstream implementation copied; no ROS, real hardware or Sentry actuator connection."
+  ],
+  "repeat_tracking_rms_std_m": {
+    "feedforward_p": 3.314314575342023e-05,
+    "mpc": 1.3246838636796857e-06
+  },
+  "status": "FAIL"
+}

@@ -1,0 +1,2256 @@
+{
+  "schema": "UNARMED-SWERVE-ANALYSIS-001",
+  "status": "PASS",
+  "scope": "SYNTHETIC_UNARMED_PHYSX_FIXTURE_ONLY_NOT_REAL_ROBOT_APPROVAL",
+  "criteria": {
+    "numerical_vector_error_m_s": 1e-09,
+    "steady_translation_rmse_m_s": 0.04,
+    "steady_yaw_rmse_rad_s": 0.05,
+    "max_tilt_deg": 5.0,
+    "stop_translation_m_s": 0.05,
+    "stop_yaw_rad_s": 0.05,
+    "stop_hold_s": 0.5,
+    "max_sample_gap_s": 0.1,
+    "repeat_mean_translation_std_m_s": 0.015,
+    "repeat_mean_yaw_std_rad_s": 0.02
+  },
+  "missing_phases": [],
+  "input_errors": [],
+  "execution_checks": {
+    "completed": true,
+    "no_execution_errors": true,
+    "zero_target_requested": true,
+    "fixture_timeline_stopped": true,
+    "original_stage_restored": true,
+    "original_layer_content_unchanged": true
+  },
+  "phases": [
+    {
+      "repeat": 0,
+      "phase": "settle",
+      "sample_count": 61,
+      "status": "PASS",
+      "max_tilt_deg": 7.778248095798993e-06,
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "stop_before_stationary",
+      "sample_count": 121,
+      "status": "PASS",
+      "max_tilt_deg": 1.303228910417746e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9999999999999998,
+        "terminal_samples": 121,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "stationary",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 1.5080649355333767e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0002056348960164665,
+          -1.1788387950593334e-06,
+          2.7318638687390263e-05
+        ],
+        "rmse_xyz": [
+          0.00020627274848153656,
+          1.6273313003325205e-05,
+          5.157760456041579e-05
+        ],
+        "translation_rmse_m_s": 0.00020691367156916297,
+        "yaw_rmse_rad_s": 5.1577604560415805e-05
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -8.526883025117331e-05,
+          -1.1781901721383191e-06,
+          -1.468747663556151e-05
+        ],
+        "rmse_xyz": [
+          9.026780802053252e-05,
+          1.6273345393038922e-05,
+          5.032256604602896e-05
+        ],
+        "translation_rmse_m_s": 9.172294661159147e-05,
+        "yaw_rmse_rad_s": 5.0322566046028955e-05
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          -9.486769009248163e-21,
+          -3.0157626499329136e-26,
+          2.0636281340476254e-20
+        ],
+        "rmse_xyz": [
+          5.058803375900954e-20,
+          1.8592406223292455e-25,
+          4.604567322860226e-20
+        ],
+        "translation_rmse_m_s": 5.05880337593512e-20,
+        "yaw_rmse_rad_s": 4.604567322860226e-20
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.4527361297513236e-19,
+      "mean_physx_twist": [
+        -0.0002056348960164665,
+        1.1788387950593334e-06,
+        -2.7318638687390263e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "stop_before_longitudinal",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 1.024528375501914e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9833333333333334,
+        "terminal_samples": 120,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "longitudinal",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 3.99544174214061e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0002448625724178188,
+          -6.37917702770919e-06,
+          1.3941972904400283e-05
+        ],
+        "rmse_xyz": [
+          0.00024677416745428574,
+          2.2629668570703593e-05,
+          5.151510330623488e-05
+        ],
+        "translation_rmse_m_s": 0.0002478095874303005,
+        "yaw_rmse_rad_s": 5.151510330623489e-05
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -5.3813576203383395e-05,
+          -1.1996987505189931e-05,
+          2.4264482402506074e-05
+        ],
+        "rmse_xyz": [
+          6.996658315547339e-05,
+          2.482304081029624e-05,
+          7.160336254611395e-05
+        ],
+        "translation_rmse_m_s": 7.423951854316811e-05,
+        "yaw_rmse_rad_s": 7.160336254611394e-05
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          5.088522196198634e-18,
+          -1.6234798155707424e-22,
+          -1.6630422209370034e-17
+        ],
+        "rmse_xyz": [
+          3.4369129063121525e-17,
+          1.1070993888518351e-21,
+          2.775201168349459e-17
+        ],
+        "translation_rmse_m_s": 3.4369129080952487e-17,
+        "yaw_rmse_rad_s": 2.775201168349459e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.2783174537765042e-16,
+      "mean_physx_twist": [
+        0.1997551374275822,
+        6.37917702770919e-06,
+        -1.3941972904400283e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "stop_before_lateral",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 2.21158688183767e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9499999999999993,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "lateral",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0006972769943946719,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          -1.694823131918222e-05,
+          0.00010938221516768298,
+          -1.8274672184285614e-05
+        ],
+        "rmse_xyz": [
+          8.300359024167241e-05,
+          0.00011451968191863651,
+          0.00022598054203021024
+        ],
+        "translation_rmse_m_s": 0.00014143674748718287,
+        "yaw_rmse_rad_s": 0.00022598054203021032
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -9.719056002578522e-06,
+          -2.8530538625069306e-06,
+          -1.922658457136638e-06
+        ],
+        "rmse_xyz": [
+          8.093632123105232e-05,
+          7.270174442432396e-05,
+          0.0001665352321885505
+        ],
+        "translation_rmse_m_s": 0.00010879444717795026,
+        "yaw_rmse_rad_s": 0.00016653523218855047
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          -7.764468683164419e-23,
+          3.7007434154171884e-18,
+          1.4866472015955265e-17
+        ],
+        "rmse_xyz": [
+          1.3481756295553296e-21,
+          3.224906463711944e-17,
+          3.144466214169976e-17
+        ],
+        "translation_rmse_m_s": 3.224906466529975e-17,
+        "yaw_rmse_rad_s": 3.144466214169976e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 9.68770547638084e-17,
+      "mean_physx_twist": [
+        1.694823131918222e-05,
+        0.19989061778483241,
+        1.8274672184285614e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "stop_before_diagonal",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 2.1598954627055457e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9500000000000028,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "diagonal",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0006192419726583646,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.00022825115751765786,
+          0.0001350398965903346,
+          -4.2161273942535145e-05
+        ],
+        "rmse_xyz": [
+          0.0002528673867254766,
+          0.00016494530087747785,
+          0.0002534382003456442
+        ],
+        "translation_rmse_m_s": 0.0003019087073122162,
+        "yaw_rmse_rad_s": 0.00025343820034564414
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -4.785512110601978e-05,
+          -6.635931661397518e-05,
+          -8.016203729979701e-05
+        ],
+        "rmse_xyz": [
+          0.00012171333729620567,
+          0.00013673419463244903,
+          0.00024973647894766253
+        ],
+        "translation_rmse_m_s": 0.00018305839630446995,
+        "yaw_rmse_rad_s": 0.0002497364789476625
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          6.707597440443654e-18,
+          6.707597440443654e-18,
+          2.1872490633954436e-18
+        ],
+        "rmse_xyz": [
+          2.6933874811951192e-17,
+          2.645287406806103e-17,
+          3.022427175293673e-17
+        ],
+        "translation_rmse_m_s": 3.7751664318895324e-17,
+        "yaw_rmse_rad_s": 3.022427175293673e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 9.443321275631262e-17,
+      "mean_physx_twist": [
+        0.13977174884248245,
+        0.13986496010340968,
+        4.2161273942535145e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "stop_before_rotation",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 8.644642623599507e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9500000000000028,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "rotation",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0011074158389845976,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          -1.6443922804695659e-06,
+          0.00022723767097763782,
+          0.009266641487677911
+        ],
+        "rmse_xyz": [
+          0.0007747766551403751,
+          0.0006836022944352563,
+          0.011445793932668024
+        ],
+        "translation_rmse_m_s": 0.0010332429347968727,
+        "yaw_rmse_rad_s": 0.011445793932668022
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          0.0006078671303942132,
+          -0.00011052752089979198,
+          -0.00022869862134856345
+        ],
+        "rmse_xyz": [
+          0.004656656516963508,
+          0.004392083934401664,
+          0.01829080613403787
+        ],
+        "translation_rmse_m_s": 0.0064011601451461845,
+        "yaw_rmse_rad_s": 0.01829080613403787
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          2.3852447794681098e-18,
+          -8.818177669548769e-19,
+          -2.5211314517529596e-17
+        ],
+        "rmse_xyz": [
+          5.9018851737022145e-18,
+          7.09082588272847e-18,
+          5.073781980926659e-17
+        ],
+        "translation_rmse_m_s": 9.225619778786572e-18,
+        "yaw_rmse_rad_s": 5.073781980926659e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 7.214114077432106e-17,
+      "mean_physx_twist": [
+        1.6443922804695659e-06,
+        -0.00022723767097763782,
+        0.2907333585123221
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "stop_before_combined",
+      "sample_count": 121,
+      "status": "PASS",
+      "max_tilt_deg": 0.0004218531786262403,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9833333333333307,
+        "terminal_samples": 120,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "combined",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0011224094253376492,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0008178573364716957,
+          0.0023109372004106133,
+          0.002180503060420365
+        ],
+        "rmse_xyz": [
+          0.001747503175092581,
+          0.0027992018347352972,
+          0.006245602115770043
+        ],
+        "translation_rmse_m_s": 0.003299893673824068,
+        "yaw_rmse_rad_s": 0.006245602115770045
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          8.163559847461748e-05,
+          0.0005685292035344776,
+          0.0002562653757784199
+        ],
+        "rmse_xyz": [
+          0.008010736814623713,
+          0.007657210730666945,
+          0.014485658155015211
+        ],
+        "translation_rmse_m_s": 0.01108173183608991,
+        "yaw_rmse_rad_s": 0.01448565815501521
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          1.2721305490496584e-18,
+          2.2551405187698493e-18,
+          -1.410908427127803e-17
+        ],
+        "rmse_xyz": [
+          2.153666938672875e-17,
+          1.6087163711389116e-17,
+          3.574260104940415e-17
+        ],
+        "translation_rmse_m_s": 2.6881684555665295e-17,
+        "yaw_rmse_rad_s": 3.574260104940415e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 8.244153548874836e-17,
+      "mean_physx_twist": [
+        0.1491821426635283,
+        0.07768906279958936,
+        0.19781949693957965
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "stop_before_forward_before_reverse",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 0.00017881004441686984,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9499999999999957,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "forward_before_reverse",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.00034732955843183534,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0002891356449354533,
+          -0.00010800282739825753,
+          -9.142121747416355e-05
+        ],
+        "rmse_xyz": [
+          0.0002915190339256605,
+          0.00013097942993558066,
+          0.00023954098322428072
+        ],
+        "translation_rmse_m_s": 0.0003195918619226718,
+        "yaw_rmse_rad_s": 0.0002395409832242808
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          0.00013837298815629873,
+          -7.486659121553521e-05,
+          -4.4128780766940726e-06
+        ],
+        "rmse_xyz": [
+          0.00017643838216321078,
+          9.752449473880851e-05,
+          0.00022457045021175386
+        ],
+        "translation_rmse_m_s": 0.00020159744486086898,
+        "yaw_rmse_rad_s": 0.0002245704502117539
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          4.8572257327350596e-18,
+          -9.882051051300171e-22,
+          -1.3587120952193257e-17
+        ],
+        "rmse_xyz": [
+          3.3518041921118955e-17,
+          8.685013956077834e-21,
+          2.6331149099231977e-17
+        ],
+        "translation_rmse_m_s": 3.3518043046325886e-17,
+        "yaw_rmse_rad_s": 2.6331149099231977e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.2020726094513059e-16,
+      "mean_physx_twist": [
+        0.19971086435506452,
+        0.00010800282739825753,
+        9.142121747416355e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "direction_reverse",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 5.412547843185154e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.00015483664711488516,
+          1.3573006667524113e-06,
+          6.556178665656868e-05
+        ],
+        "rmse_xyz": [
+          0.00015865672873413678,
+          0.00010883399650775298,
+          0.00022841557121080317
+        ],
+        "translation_rmse_m_s": 0.00019239749574375195,
+        "yaw_rmse_rad_s": 0.0002284155712108032
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -0.00015805563996568439,
+          -3.6986164191739636e-06,
+          1.8431485207889065e-05
+        ],
+        "rmse_xyz": [
+          0.00023182913072871964,
+          0.00010884508146483398,
+          0.00022597928804342322
+        ],
+        "translation_rmse_m_s": 0.0002561093469858531,
+        "yaw_rmse_rad_s": 0.0002259792880434232
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          -5.551115123125783e-18,
+          4.9410255256500854e-23,
+          1.4731964121402643e-17
+        ],
+        "rmse_xyz": [
+          3.4925000092272717e-17,
+          1.117848178684051e-21,
+          2.9812672205330805e-17
+        ],
+        "translation_rmse_m_s": 3.4925000110162264e-17,
+        "yaw_rmse_rad_s": 2.9812672205330805e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 9.27998767791359e-17,
+      "mean_physx_twist": [
+        -0.20015483664711495,
+        -1.3573006667524113e-06,
+        -6.556178665656868e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 0,
+      "phase": "final_stop",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 3.2900763166910526e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9499999999999957,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "stop_before_stationary",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 1.6533255566816085e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9833333333333272,
+        "terminal_samples": 120,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "stationary",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 2.08956630423927e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.00022791302227065667,
+          5.8828340801442574e-05,
+          5.330455229710651e-05
+        ],
+        "rmse_xyz": [
+          0.00022925358729418448,
+          0.00010977408069438471,
+          0.00021132600014009113
+        ],
+        "translation_rmse_m_s": 0.0002541801646068189,
+        "yaw_rmse_rad_s": 0.00021132600014009116
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -7.348571961686755e-05,
+          5.883148663786076e-05,
+          6.767349974755442e-05
+        ],
+        "rmse_xyz": [
+          0.00014862319277774748,
+          0.00010977581186959084,
+          0.00021566447411507878
+        ],
+        "translation_rmse_m_s": 0.00018476899713718017,
+        "yaw_rmse_rad_s": 0.0002156644741150787
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          -8.809142651444724e-21,
+          -4.092820739194668e-26,
+          8.993548782669878e-21
+        ],
+        "rmse_xyz": [
+          5.0375796541254055e-20,
+          1.402020874665586e-24,
+          7.323031908498867e-20
+        ],
+        "translation_rmse_m_s": 5.0375796560764044e-20,
+        "yaw_rmse_rad_s": 7.323031908498867e-20
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.8263926160965566e-19,
+      "mean_physx_twist": [
+        -0.00022791302227065667,
+        -5.8828340801442574e-05,
+        -5.330455229710651e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "stop_before_longitudinal",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 2.000455603180256e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9833333333333272,
+        "terminal_samples": 120,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "longitudinal",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 9.501468887722024e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.00029233998336419104,
+          -7.084836277804138e-05,
+          2.7552243568607083e-05
+        ],
+        "rmse_xyz": [
+          0.00029391033645922234,
+          0.00010620799726705283,
+          0.0002187837270175887
+        ],
+        "translation_rmse_m_s": 0.00031251147908685137,
+        "yaw_rmse_rad_s": 0.00021878372701758872
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          0.00013713677392075894,
+          -6.491244865957067e-05,
+          3.393727531693736e-05
+        ],
+        "rmse_xyz": [
+          0.00018095520124175842,
+          0.0001023739653130486,
+          0.00021882805211797415
+        ],
+        "translation_rmse_m_s": 0.00020790674262842593,
+        "yaw_rmse_rad_s": 0.00021882805211797412
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          3.0068540250264657e-18,
+          -1.4117215787571672e-22,
+          -1.2338706884503725e-17
+        ],
+        "rmse_xyz": [
+          3.174749340597858e-17,
+          1.4792794468556759e-21,
+          2.6342493921658867e-17
+        ],
+        "translation_rmse_m_s": 3.174749344044221e-17,
+        "yaw_rmse_rad_s": 2.6342493921658867e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.0018988483238557e-16,
+      "mean_physx_twist": [
+        0.1997076600166357,
+        7.084836277804138e-05,
+        -2.7552243568607083e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "stop_before_lateral",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 2.8700004636030034e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9499999999999957,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "lateral",
+      "sample_count": 241,
+      "status": "PASS",
+      "max_tilt_deg": 0.0006697988931015123,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          -8.080013652200109e-05,
+          0.00011178176818586391,
+          -7.007350497284885e-05
+        ],
+        "rmse_xyz": [
+          0.00022922005851784514,
+          0.00012008697074434977,
+          0.000597543708203577
+        ],
+        "translation_rmse_m_s": 0.0002587715513140475,
+        "yaw_rmse_rad_s": 0.0005975437082035771
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -1.681417536553455e-05,
+          -9.311284750250735e-06,
+          9.75687578328424e-05
+        ],
+        "rmse_xyz": [
+          0.0001904435513845615,
+          8.970963940144309e-05,
+          0.00045502047208346893
+        ],
+        "translation_rmse_m_s": 0.0002105150010462463,
+        "yaw_rmse_rad_s": 0.0004550204720834689
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          6.49391926228297e-22,
+          4.625929269271485e-18,
+          1.248989873628467e-17
+        ],
+        "rmse_xyz": [
+          1.379563335225753e-20,
+          3.204937810639273e-17,
+          2.9972345288742523e-17
+        ],
+        "translation_rmse_m_s": 3.2049381075553165e-17,
+        "yaw_rmse_rad_s": 2.9972345288742523e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.0334377771052054e-16,
+      "mean_physx_twist": [
+        8.080013652200109e-05,
+        0.1998882182318142,
+        7.007350497284885e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "stop_before_diagonal",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 3.368891711788268e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9500000000000028,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "diagonal",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.00047683315469148544,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0002013546060842838,
+          0.00014043390656671937,
+          0.00010175482339060219
+        ],
+        "rmse_xyz": [
+          0.00027644913296843586,
+          0.00022933228097217172,
+          0.0006299911502815521
+        ],
+        "translation_rmse_m_s": 0.0003591899472631425,
+        "yaw_rmse_rad_s": 0.0006299911502815523
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -5.999085753269166e-05,
+          -4.9917441196843894e-05,
+          7.819287968569904e-05
+        ],
+        "rmse_xyz": [
+          0.0002198041640361472,
+          0.00021371940756866373,
+          0.000535563803359194
+        ],
+        "translation_rmse_m_s": 0.0003065776503581599,
+        "yaw_rmse_rad_s": 0.0005355638033591941
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          5.319818659662209e-18,
+          9.020562075079397e-18,
+          8.326316224990038e-19
+        ],
+        "rmse_xyz": [
+          2.6694457840969112e-17,
+          2.645287406806103e-17,
+          3.289081264452002e-17
+        ],
+        "translation_rmse_m_s": 3.758122704069111e-17,
+        "yaw_rmse_rad_s": 3.289081264452002e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.0359712107153818e-16,
+      "mean_physx_twist": [
+        0.13979864539391568,
+        0.13985956609343334,
+        -0.00010175482339060219
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "stop_before_rotation",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 5.0038711245205565e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9500000000000028,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "rotation",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0008734997354420173,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          2.1294252147617693e-05,
+          0.00018128598133408547,
+          0.00908971379200619
+        ],
+        "rmse_xyz": [
+          0.0009145023705821674,
+          0.0007616408028116367,
+          0.011077088140826747
+        ],
+        "translation_rmse_m_s": 0.0011901307904209344,
+        "yaw_rmse_rad_s": 0.011077088140826745
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -0.0007678118854667235,
+          -0.00012733317031602692,
+          -0.0006787731972918658
+        ],
+        "rmse_xyz": [
+          0.004910396049508281,
+          0.0053103873802526754,
+          0.01743819727204783
+        ],
+        "translation_rmse_m_s": 0.007232717573040815,
+        "yaw_rmse_rad_s": 0.01743819727204783
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          1.908195823574488e-18,
+          -6.216092455583559e-19,
+          -1.2721305490496585e-17
+        ],
+        "rmse_xyz": [
+          6.017598799233033e-18,
+          6.615114236852681e-18,
+          4.893437337415759e-17
+        ],
+        "translation_rmse_m_s": 8.942663567144962e-18,
+        "yaw_rmse_rad_s": 4.893437337415759e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 5.580958880479462e-17,
+      "mean_physx_twist": [
+        -2.1294252147617693e-05,
+        -0.00018128598133408547,
+        0.2909102862079938
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "stop_before_combined",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 0.00015779575630532437,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9666666666666686,
+        "terminal_samples": 119,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "combined",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0008726197365174201,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0012505499838344274,
+          0.0023329744030819127,
+          0.0039434490104516455
+        ],
+        "rmse_xyz": [
+          0.0021813546518969313,
+          0.002766432067323249,
+          0.007946204011406034
+        ],
+        "translation_rmse_m_s": 0.0035229894266754144,
+        "yaw_rmse_rad_s": 0.007946204011406038
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -0.00012163753828142258,
+          0.0005816415278018752,
+          0.0007844299216674198
+        ],
+        "rmse_xyz": [
+          0.011113288141078164,
+          0.008523711147598449,
+          0.022238987928541346
+        ],
+        "translation_rmse_m_s": 0.014005671174003859,
+        "yaw_rmse_rad_s": 0.022238987928541346
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          4.5102810375396986e-18,
+          2.949029909160572e-18,
+          -1.410908427127803e-17
+        ],
+        "rmse_xyz": [
+          2.1685199901189522e-17,
+          1.5109697068138183e-17,
+          4.155619308198504e-17
+        ],
+        "translation_rmse_m_s": 2.6430112376708763e-17,
+        "yaw_rmse_rad_s": 4.155619308198504e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 8.252325904466732e-17,
+      "mean_physx_twist": [
+        0.14874945001616557,
+        0.07766702559691807,
+        0.19605655098954836
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "stop_before_forward_before_reverse",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 0.00015720799162400912,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9666666666666686,
+        "terminal_samples": 119,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "forward_before_reverse",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.000639046009693458,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0002356200446119119,
+          -0.00010944384735971946,
+          -9.538889738299379e-05
+        ],
+        "rmse_xyz": [
+          0.00023716114807068652,
+          0.00019738394501480724,
+          0.00036349948050333415
+        ],
+        "translation_rmse_m_s": 0.0003085544229205191,
+        "yaw_rmse_rad_s": 0.00036349948050333426
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -0.00011426276059272022,
+          -5.5298737092076805e-05,
+          1.541597311964036e-05
+        ],
+        "rmse_xyz": [
+          0.00016768917974022455,
+          0.00016608952955428715,
+          0.0002741695704753726
+        ],
+        "translation_rmse_m_s": 0.00023601989922359038,
+        "yaw_rmse_rad_s": 0.0002741695704753726
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          -1.3877787807814458e-18,
+          1.4964248734825972e-21,
+          -9.936647618706631e-18
+        ],
+        "rmse_xyz": [
+          3.303574279200384e-17,
+          1.219649012547925e-20,
+          2.6075051932370498e-17
+        ],
+        "translation_rmse_m_s": 3.3035745043419334e-17,
+        "yaw_rmse_rad_s": 2.6075051932370498e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 8.577026101929046e-17,
+      "mean_physx_twist": [
+        0.19976437995538812,
+        0.00010944384735971946,
+        9.538889738299379e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "direction_reverse",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 6.898152925249514e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0001518146862859349,
+          -4.7646287496505915e-05,
+          0.0001018861845485238
+        ],
+        "rmse_xyz": [
+          0.00015837493567563357,
+          0.00016643140931534744,
+          0.0002859336578975203
+        ],
+        "translation_rmse_m_s": 0.00022974340960505,
+        "yaw_rmse_rad_s": 0.00028593365789752047
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -0.0001632824397240581,
+          -5.434825598014416e-05,
+          1.9671562730405288e-05
+        ],
+        "rmse_xyz": [
+          0.00019893987649492772,
+          0.00016832320919189968,
+          0.00020502639866011384
+        ],
+        "translation_rmse_m_s": 0.0002605950444894859,
+        "yaw_rmse_rad_s": 0.00020502639866011384
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          -5.782411586589357e-18,
+          -1.1293772630057338e-22,
+          1.260935949860509e-17
+        ],
+        "rmse_xyz": [
+          3.4648179346126934e-17,
+          1.5846535419674775e-21,
+          2.908648249888667e-17
+        ],
+        "translation_rmse_m_s": 3.4648179382364437e-17,
+        "yaw_rmse_rad_s": 2.908648249888667e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.1474518998810072e-16,
+      "mean_physx_twist": [
+        -0.20015181468628584,
+        4.7646287496505915e-05,
+        -0.0001018861845485238
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 1,
+      "phase": "final_stop",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 4.655219889809109e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9500000000000028,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "stop_before_stationary",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 4.1326525085665395e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9833333333333343,
+        "terminal_samples": 120,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "stationary",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 4.6856541382924886e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.00021462426657361654,
+          -0.0008655496797314577,
+          -0.00023423563889461244
+        ],
+        "rmse_xyz": [
+          0.00021594086269064732,
+          0.0008833807489886348,
+          0.000297610745266639
+        ],
+        "translation_rmse_m_s": 0.0009093910071379099,
+        "yaw_rmse_rad_s": 0.0002976107452666391
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          0.0004413744831429629,
+          -0.000865548537124336,
+          -0.00031499954631502886
+        ],
+        "rmse_xyz": [
+          0.0004513702213085495,
+          0.000883379692679759,
+          0.0003693591348880076
+        ],
+        "translation_rmse_m_s": 0.0009920155029651072,
+        "yaw_rmse_rad_s": 0.00036935913488800754
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          4.263399167846645e-21,
+          -4.756288522179909e-25,
+          -3.623359897077614e-20
+        ],
+        "rmse_xyz": [
+          4.2973880794642047e-20,
+          2.0368710237320162e-24,
+          7.219906581546264e-20
+        ],
+        "translation_rmse_m_s": 4.2973880842913736e-20,
+        "yaw_rmse_rad_s": 7.219906581546264e-20
+      },
+      "numerical_wheel_vector_max_error_m_s": 1.940430054140401e-19,
+      "mean_physx_twist": [
+        -0.00021462426657361654,
+        0.0008655496797314577,
+        0.00023423563889461244
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "stop_before_longitudinal",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 4.926059381030111e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9833333333333343,
+        "terminal_samples": 120,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "longitudinal",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 3.908754410569666e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0002468308282574635,
+          -7.742976704063626e-06,
+          -8.732416294445026e-05
+        ],
+        "rmse_xyz": [
+          0.00024990850397625116,
+          0.00018038497366872555,
+          0.00036020075038917216
+        ],
+        "translation_rmse_m_s": 0.00030820934295558715,
+        "yaw_rmse_rad_s": 0.00036020075038917227
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -7.237165389499302e-05,
+          -5.022709230292272e-06,
+          -2.584711702763757e-05
+        ],
+        "rmse_xyz": [
+          0.0001510941215892412,
+          0.00018031465677998174,
+          0.00027422846845025933
+        ],
+        "translation_rmse_m_s": 0.0002352505239707385,
+        "yaw_rmse_rad_s": 0.00027422846845025933
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          8.326672684688674e-18,
+          -1.5528937366328838e-22,
+          -1.4540624617428444e-17
+        ],
+        "rmse_xyz": [
+          3.204937810639273e-17,
+          1.3122177993619563e-21,
+          2.6664944562784313e-17
+        ],
+        "translation_rmse_m_s": 3.204937813325621e-17,
+        "yaw_rmse_rad_s": 2.6664944562784313e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 9.870670770822995e-17,
+      "mean_physx_twist": [
+        0.19975316917174252,
+        7.742976704063626e-06,
+        8.732416294445026e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "stop_before_lateral",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 4.138821307726836e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9500000000000028,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "lateral",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0005512079299067372,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          4.673979377079797e-05,
+          0.00010926566782486236,
+          6.08951982587295e-05
+        ],
+        "rmse_xyz": [
+          0.00012265608673346008,
+          0.00011895690369283358,
+          0.0003059622135174219
+        ],
+        "translation_rmse_m_s": 0.00017086620657389266,
+        "yaw_rmse_rad_s": 0.00030596221351742207
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          8.277267463500827e-06,
+          -3.969510736990811e-05,
+          -4.052093718195846e-05
+        ],
+        "rmse_xyz": [
+          0.00010501390809900457,
+          0.00011173415141676831,
+          0.00020318447013987562
+        ],
+        "translation_rmse_m_s": 0.00015333767145438035,
+        "yaw_rmse_rad_s": 0.00020318447013987562
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          1.2705494208814505e-22,
+          1.61907524424502e-18,
+          1.225902667162071e-17
+        ],
+        "rmse_xyz": [
+          7.258500728241971e-21,
+          2.832791573980247e-17,
+          3.238881612402224e-17
+        ],
+        "translation_rmse_m_s": 2.832791666973025e-17,
+        "yaw_rmse_rad_s": 3.238881612402224e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 8.028014301122054e-17,
+      "mean_physx_twist": [
+        -4.673979377079797e-05,
+        0.19989073433217508,
+        -6.08951982587295e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "stop_before_diagonal",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 2.4862263861133457e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9500000000000028,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "diagonal",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0006337916652196201,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0002072549749512105,
+          0.0001360144664243885,
+          8.08043538199854e-05
+        ],
+        "rmse_xyz": [
+          0.00022849075466378524,
+          0.0001705688855212999,
+          0.00030298272553283334
+        ],
+        "translation_rmse_m_s": 0.00028513465183103304,
+        "yaw_rmse_rad_s": 0.0003029827255328334
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -8.19976994718354e-05,
+          -7.049494275350431e-05,
+          4.3085932791709256e-05
+        ],
+        "rmse_xyz": [
+          0.0001318062635009334,
+          0.00014331241852231027,
+          0.00025168909211857523
+        ],
+        "translation_rmse_m_s": 0.00019470834702393046,
+        "yaw_rmse_rad_s": 0.0002516890921185753
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          7.864079757761525e-18,
+          9.714451465470119e-18,
+          6.993174598610442e-19
+        ],
+        "rmse_xyz": [
+          2.508260582887067e-17,
+          2.752330730112776e-17,
+          3.1004060396940966e-17
+        ],
+        "translation_rmse_m_s": 3.7238012298709096e-17,
+        "yaw_rmse_rad_s": 3.1004060396940966e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 9.473930590956869e-17,
+      "mean_physx_twist": [
+        0.13979274502504876,
+        0.13986398553357562,
+        -8.08043538199854e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "stop_before_rotation",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 5.389604637215679e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9500000000000028,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "rotation",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0006373035687853892,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          6.096728307786621e-05,
+          1.4204848725251457e-05,
+          0.0047198702891667645
+        ],
+        "rmse_xyz": [
+          0.0007473857943001493,
+          0.0005829967738728382,
+          0.00784808377732569
+        ],
+        "translation_rmse_m_s": 0.0009478769771799517,
+        "yaw_rmse_rad_s": 0.00784808377732569
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          0.00044583853298082256,
+          0.0008761974764726363,
+          0.0011144290579860208
+        ],
+        "rmse_xyz": [
+          0.004049626566645656,
+          0.00453393254307791,
+          0.017742129349149115
+        ],
+        "translation_rmse_m_s": 0.006079146291582661,
+        "yaw_rmse_rad_s": 0.01774212934914911
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          1.1275702593849246e-18,
+          -2.139492287038062e-18,
+          -2.6599093298311043e-17
+        ],
+        "rmse_xyz": [
+          5.233002617690537e-18,
+          7.249954349205815e-18,
+          5.979807630751149e-17
+        ],
+        "translation_rmse_m_s": 8.941261346271247e-18,
+        "yaw_rmse_rad_s": 5.979807630751149e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 7.168921855200641e-17,
+      "mean_physx_twist": [
+        -6.096728307786621e-05,
+        -1.4204848725251457e-05,
+        0.29528012971083323
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "stop_before_combined",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 5.989816941213149e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9666666666666686,
+        "terminal_samples": 119,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "combined",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0007830351844961046,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0010250610339991035,
+          0.0017991810200488655,
+          0.0007757691045602274
+        ],
+        "rmse_xyz": [
+          0.0024039667238260716,
+          0.0025112596127431067,
+          0.008628850443646597
+        ],
+        "translation_rmse_m_s": 0.0034764178189420378,
+        "yaw_rmse_rad_s": 0.008628850443646597
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          0.000913069025421983,
+          0.000312994209410474,
+          -0.0001556236794270749
+        ],
+        "rmse_xyz": [
+          0.013264592246714085,
+          0.006984256687046924,
+          0.02613940597289794
+        ],
+        "translation_rmse_m_s": 0.014990972248061401,
+        "yaw_rmse_rad_s": 0.026139405972897944
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          2.4286128663675298e-18,
+          -2.312964634635743e-19,
+          -7.632783294297952e-18
+        ],
+        "rmse_xyz": [
+          2.5178402253269868e-17,
+          1.490920569362075e-17,
+          3.867564595634769e-17
+        ],
+        "translation_rmse_m_s": 2.9261516612133394e-17,
+        "yaw_rmse_rad_s": 3.867564595634769e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 8.238311188599651e-17,
+      "mean_physx_twist": [
+        0.14897493896600086,
+        0.0782008189799511,
+        0.19922423089543978
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "stop_before_forward_before_reverse",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 9.751724699578271e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9666666666666686,
+        "terminal_samples": 119,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "forward_before_reverse",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 0.0004952888023125365,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.00024805983605070763,
+          -7.015926599497555e-05,
+          -9.110514802260402e-05
+        ],
+        "rmse_xyz": [
+          0.00024924700590000154,
+          0.00011097150912443168,
+          0.00024554939839885315
+        ],
+        "translation_rmse_m_s": 0.0002728346491695458,
+        "yaw_rmse_rad_s": 0.0002455493983988532
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -6.488339860397629e-05,
+          -3.1671471615566724e-05,
+          -4.434478325835547e-06
+        ],
+        "rmse_xyz": [
+          8.855996283137763e-05,
+          7.42747690395919e-05,
+          0.0001795400064337173
+        ],
+        "translation_rmse_m_s": 0.00011558377192573231,
+        "yaw_rmse_rad_s": 0.0001795400064337173
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          9.251858538542971e-19,
+          -1.207021949837378e-21,
+          -1.0847255020863796e-17
+        ],
+        "rmse_xyz": [
+          2.9764538874609305e-17,
+          9.318164499807381e-21,
+          2.5451973319860685e-17
+        ],
+        "translation_rmse_m_s": 2.976454033319376e-17,
+        "yaw_rmse_rad_s": 2.5451973319860685e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 9.457511275502375e-17,
+      "mean_physx_twist": [
+        0.19975194016394926,
+        7.015926599497555e-05,
+        9.110514802260402e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "direction_reverse",
+      "sample_count": 240,
+      "status": "PASS",
+      "max_tilt_deg": 5.729832627056611e-05,
+      "steady_sample_count": 120,
+      "command_vs_physx": {
+        "bias_xyz": [
+          0.0001473783471883867,
+          -1.3722372958350123e-06,
+          2.918658169240492e-05
+        ],
+        "rmse_xyz": [
+          0.00015121016461925815,
+          7.112599734915313e-05,
+          0.00019340087547319826
+        ],
+        "translation_rmse_m_s": 0.00016710302625355078,
+        "yaw_rmse_rad_s": 0.0001934008754731983
+      },
+      "forward_vs_physx": {
+        "bias_xyz": [
+          -0.00014524196287634916,
+          -1.1471674515650954e-05,
+          1.0954507809977023e-05
+        ],
+        "rmse_xyz": [
+          0.00015622041188606312,
+          7.205148067859105e-05,
+          0.00014185172627921417
+        ],
+        "translation_rmse_m_s": 0.00017203555724857754,
+        "yaw_rmse_rad_s": 0.0001418517262792142
+      },
+      "independent_vs_forward": {
+        "bias_xyz": [
+          -4.625929269271485e-18,
+          4.235164736271502e-23,
+          1.018715562762362e-17
+        ],
+        "rmse_xyz": [
+          3.082410484070926e-17,
+          1.614555302005678e-21,
+          2.6566248305428692e-17
+        ],
+        "translation_rmse_m_s": 3.0824104882994174e-17,
+        "yaw_rmse_rad_s": 2.6566248305428692e-17
+      },
+      "numerical_wheel_vector_max_error_m_s": 9.70478231603991e-17,
+      "mean_physx_twist": [
+        -0.20014737834718838,
+        1.3722372958350123e-06,
+        -2.918658169240492e-05
+      ],
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "steady_coverage": true,
+        "command_vs_physx_translation": true,
+        "command_vs_physx_yaw": true,
+        "forward_vs_physx_translation": true,
+        "forward_vs_physx_yaw": true,
+        "numerical_closure_only": true
+      }
+    },
+    {
+      "repeat": 2,
+      "phase": "final_stop",
+      "sample_count": 120,
+      "status": "PASS",
+      "max_tilt_deg": 5.7786034300805366e-05,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9499999999999886,
+        "terminal_samples": 118,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "execution_receipt": true,
+        "phase_coverage": true,
+        "tilt": true,
+        "measured_stop": true
+      }
+    }
+  ],
+  "repeatability": {
+    "combined": {
+      "repeats_observed": 3,
+      "repeats_required": 3,
+      "status": "PASS",
+      "mean_of_repeat_means": [
+        0.14896884388189824,
+        0.07785230245881951,
+        0.1977000929415226
+      ],
+      "sample_std_of_repeat_means": [
+        0.0002164107074710161,
+        0.0003020252203072502,
+        0.0015872120156460137
+      ],
+      "translation_std_m_s": 0.00037155460972749176,
+      "yaw_std_rad_s": 0.0015872120156460137
+    },
+    "diagonal": {
+      "repeats_observed": 3,
+      "repeats_required": 3,
+      "status": "PASS",
+      "mean_of_repeat_means": [
+        0.13978771308714896,
+        0.1398628372434729,
+        -4.6799301089350816e-05
+      ],
+      "sample_std_of_repeat_means": [
+        1.413670467332139e-05,
+        2.87450230931774e-06,
+        7.775100305661782e-05
+      ],
+      "translation_std_m_s": 1.4425989829019701e-05,
+      "yaw_std_rad_s": 7.775100305661782e-05
+    },
+    "direction_reverse": {
+      "repeats_observed": 3,
+      "repeats_required": 3,
+      "status": "PASS",
+      "mean_of_repeat_means": [
+        -0.20015134322686304,
+        1.5887074708529506e-05,
+        -6.554485096583246e-05
+      ],
+      "sample_std_of_repeat_means": [
+        3.7514350506408195e-06,
+        2.753812433802046e-05,
+        3.634980438699179e-05
+      ],
+      "translation_std_m_s": 2.7792473027700347e-05,
+      "yaw_std_rad_s": 3.634980438699179e-05
+    },
+    "forward_before_reverse": {
+      "repeats_observed": 3,
+      "repeats_required": 3,
+      "status": "PASS",
+      "mean_of_repeat_means": [
+        0.19974239482480063,
+        9.586864691765085e-05,
+        9.263842095992045e-05
+      ],
+      "sample_std_of_repeat_means": [
+        2.800562432968682e-05,
+        2.2276632043528224e-05,
+        2.3872191750997656e-06
+      ],
+      "translation_std_m_s": 3.5784959540263484e-05,
+      "yaw_std_rad_s": 2.3872191750997656e-06
+    },
+    "lateral": {
+      "repeats_observed": 3,
+      "repeats_required": 3,
+      "status": "PASS",
+      "mean_of_repeat_means": [
+        1.7002858023461777e-05,
+        0.19988985678294058,
+        9.150992966134988e-06
+      ],
+      "sample_std_of_repeat_means": [
+        6.376998269429456e-05,
+        1.420222928286935e-06,
+        6.595931661560098e-05
+      ],
+      "translation_std_m_s": 6.37857956444588e-05,
+      "yaw_std_rad_s": 6.595931661560098e-05
+    },
+    "longitudinal": {
+      "repeats_observed": 3,
+      "repeats_required": 3,
+      "status": "PASS",
+      "mean_of_repeat_means": [
+        0.19973865553865347,
+        2.8323505503271396e-05,
+        1.5276648823814297e-05
+      ],
+      "sample_std_of_repeat_means": [
+        2.686094370322958e-05,
+        3.683391917878105e-05,
+        6.276498295316163e-05
+      ],
+      "translation_std_m_s": 4.558780427589206e-05,
+      "yaw_std_rad_s": 6.276498295316163e-05
+    },
+    "rotation": {
+      "repeats_observed": 3,
+      "repeats_required": 3,
+      "status": "PASS",
+      "mean_of_repeat_means": [
+        -2.6872380981671445e-05,
+        -0.00014090950034565826,
+        0.29230792481038304
+      ],
+      "sample_std_of_repeat_means": [
+        3.1676365223323596e-05,
+        0.00011210905851875142,
+        0.0025755246708329053
+      ],
+      "translation_std_m_s": 0.00011649821078335158,
+      "yaw_std_rad_s": 0.0025755246708329053
+    },
+    "stationary": {
+      "repeats_observed": 3,
+      "repeats_required": 3,
+      "status": "PASS",
+      "mean_of_repeat_means": [
+        -0.0002160573949535799,
+        0.0002693000592416915,
+        5.1204149303371884e-05
+      ],
+      "sample_std_of_repeat_means": [
+        1.120799357889277e-05,
+        0.0005172382650688407,
+        0.00015904154036925134
+      ],
+      "translation_std_m_s": 0.0005173596833649573,
+      "yaw_std_rad_s": 0.00015904154036925134
+    }
+  },
+  "metric_convention": "error = first named signal minus second; translation RMSE is RMS Euclidean XY error; yaw is rad/s; repeat std uses ddof=1",
+  "limits": [
+    "Mathematical forward/oracle closure is separate from physical tracking accuracy",
+    "No hardware calibration, actuator deployment, physical robot stopping or Sentry autonomy acceptance",
+    "Targets are not measured stop evidence; stop verdict uses terminal PhysX feedback and temporal continuity"
+  ],
+  "protocol_matches_frozen_config": true,
+  "inputs_sha256": {
+    "PROTOCOL.json": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+    "EXECUTION.json": "d0e8ebf3c305d7c26183379a5a45edf1ba0ce44eecf68bcede67743c662e6ac5",
+    "samples.jsonl": "5b0b8e2f427b3ba91135361881cbc20a2eb9b5db2426df789441543ac0470703"
+  },
+  "analyzer_sha256": "006ed684e218485984e46ec4d26a284f37d1a3137b18c9ddcaed6f5427d0828d"
+}

@@ -1,0 +1,13 @@
+{
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "repository": "https://github.com/xkddyl/Team-TaiHe-Sentry.git",
+  "source_commit": "3681ef77d0a7137da3cf02263a85bb5b7e27342c",
+  "source_files": {
+    "tools/swerve_kinematics.py": "f83f5629f1725510f2d04af23bd2c88c655c1c1eb285bab7bfa6eab1f1cb0add",
+    "tools/unarmed_swerve_experiment.py": "7feb7718528ea0c9c9cbe972d90e7a54bbf93b52eb2c3b1eaaf0a9c1228ad8f0",
+    "tools/unarmed_navigation_experiment.py": "a3e5794d1984c6df7a2b3a01557336653183ca87b6aebbdb4c2f95a9470026d7",
+    "tools/analyze_unarmed_swerve.py": "006ed684e218485984e46ec4d26a284f37d1a3137b18c9ddcaed6f5427d0828d"
+  },
+  "checked_at": "2026-12-06T07:25:39.574573+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "UNARMED-KINEMATICS-NAV-001",
+  "generated_at": "2026-12-06T07:25:39.574573+00:00",
+  "starting_commit": "80f2692200e3c824567d5ee378ca0fc1e90ae875",
+  "tested_code_commit": "3681ef77d0a7137da3cf02263a85bb5b7e27342c",
+  "branch": "fix/v016-night-reliability-20261206",
+  "status": "PASS_WITH_LIMITS",
+  "physical_scope": "synthetic symmetric unarmed four-swerve fixture; PhysX feedback; no real hardware acceptance",
+  "kinematics_receipt": "baseline_02/analysis/RESULT.json",
+  "physics_execution": "baseline_02/EXECUTION.json",
+  "physical_baseline_failure_preserved": "baseline_01/analysis/RESULT.json",
+  "cleanup_receipt": "cleanup_smoke_02/EXECUTION.json",
+  "navigation_scope": "known synthetic static map, ideal state, independent planar first-order plant; not PhysX or sensor navigation",
+  "navigation_receipt": "navigation_03/RESULT.json",
+  "navigation_failure_preserved": "navigation_01/RESULT.json",
+  "source_research": "research/SOURCES.json",
+  "final_session": "FINAL_SESSION_RECHECK.json",
+  "isaac_pid_at_final_observation": 69426,
+  "session_timeline_stopped": true,
+  "all_11_layers_match_task_entry": true,
+  "new_tests": {
+    "distinct_passed": 40,
+    "failed": 0,
+    "remaining_not_executed": 0,
+    "system_passed": 38,
+    "system_usd_skipped": 2,
+    "isaac_python_passed": 11,
+    "overlap": 9
+  },
+  "inherited_tests": {
+    "ros": 172,
+    "usd": 9,
+    "built_ros_packages": 2,
+    "receipt": "runs/usd_session_20261206/final_all_tests.json",
+    "rerun": false,
+    "reason": "no ROS/USD production source or dependencies changed"
+  },
+  "frozen_maps": {
+    "count": 17,
+    "status": "PASS",
+    "receipt": "frozen_maps.stdout"
+  },
+  "production_kinematics_changed": false,
+  "pending_human": [
+    "real mechanical axes",
+    "installed calibration",
+    "physical stop",
+    "real hardware safety approval",
+    "student independent defense"
+  ],
+  "limits": [
+    "box-ground contact engine-internal cause unproven",
+    "sequential repeats only, ideal low-speed planar fixture",
+    "navigation sampled physical trajectory; no continuous-time safety guarantee",
+    "upstream algorithms researched, not ported or benchmarked here"
+  ],
+  "report": "reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md"
+}

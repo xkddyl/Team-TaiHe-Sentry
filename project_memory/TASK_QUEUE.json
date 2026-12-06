@@ -1,11 +1,11 @@
 {
   "schema": "TAIHE-SENTRY-V0154-TASK-QUEUE-001",
   "version": "V016-R4-FOUNDATION-CONTRACT",
-  "generated_at": "2026-11-29T16:55:00+00:00",
+  "generated_at": "2026-12-06T07:25:39.574573+00:00",
   "priority_order": [
-    "NIGHT-ISAAC-READONLY",
-    "NIGHT-ASSET-COMPOSITION",
-    "NIGHT-HUMAN"
+    "GENERIC-NAV-MODEL-MISMATCH-RESEARCH",
+    "UNARMED-FIXTURE-ENVELOPE",
+    "HUMAN-MECHANICAL-REVIEW"
   ],
   "validation_tasks": [
     {
@@ -598,6 +598,33 @@
       "id": "HUMAN-REVIEW",
       "status": "PENDING_HUMAN_REVIEW",
       "reason": "Axes, real calibration, physical stop, safety and student defense."
+    }
+  ],
+  "kinematics_nav_tasks": [
+    {
+      "id": "UNARMED-KINEMATICS-BASELINE",
+      "status": "PASS_WITH_LIMITS",
+      "evidence": "runs/kinematics_nav_20261206/baseline_02/analysis/RESULT.json"
+    },
+    {
+      "id": "GENERIC-NAV-BASELINE",
+      "status": "PASS_WITH_LIMITS",
+      "evidence": "runs/kinematics_nav_20261206/navigation_03/RESULT.json"
+    },
+    {
+      "id": "GENERIC-NAV-MODEL-MISMATCH-RESEARCH",
+      "status": "NOT_TESTED",
+      "scope": "same independent generic laboratory; predeclare disturbance/model mismatch/no-solution criteria; no Sentry actuator integration"
+    },
+    {
+      "id": "UNARMED-FIXTURE-ENVELOPE",
+      "status": "NOT_TESTED",
+      "scope": "predeclared load/friction/speed envelope; preserve current frozen criteria"
+    },
+    {
+      "id": "PERCEPTION-PERFORMANCE",
+      "status": "PAUSED_BY_USER",
+      "scope": "fusion/camera/LiDAR/calibration/historical SLAM performance assigned elsewhere; preserve history"
     }
   ]
 }

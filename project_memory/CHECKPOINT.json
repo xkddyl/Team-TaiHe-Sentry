@@ -1,11 +1,11 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-005",
-  "updated_at": "2026-12-06T06:44:09.286710+00:00",
+  "updated_at": "2026-12-06T07:25:39.574573+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
-  "git_commit": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
+  "git_commit": "3681ef77d0a7137da3cf02263a85bb5b7e27342c",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
   "branch": "fix/v016-night-reliability-20261206",
-  "task_id": "USD-SESSION-STATIC-SENSORS",
+  "task_id": "UNARMED-KINEMATICS-NAV",
   "task_status": "PASS_WITH_LIMITS",
   "completed_steps": [
     "R3/N22-N28 source and evidence audit",
@@ -18,10 +18,10 @@
     "complete runtime parameter snapshot coverage",
     "V016 project configuration contract"
   ],
-  "next_task": "SENSOR-PERFORMANCE-AND-PHYSX-DIAGNOSTICS",
-  "next_action": "Inspect low camera receipt rate and PhysX material warnings without changing calibration or frozen assets; read current session identity first.",
-  "unit_test_status": "PASS_172_ROS_PLUS_9_USD",
-  "simulation_status": "ISAAC_SENSOR_VERIFIED_STATIC_MESSAGE_SCOPE",
+  "next_task": "GENERIC-NAV-MODEL-MISMATCH-RESEARCH",
+  "next_action": "Read new report and final receipt; preserve verified kinematics. Predeclare generic model-mismatch/constraint experiments before adding cases. Perception work paused by user.",
+  "unit_test_status": "NEW_40_DISTINCT_PASS_INHERIT_181",
+  "simulation_status": "SYNTHETIC_PHYSX_SWERVE_PASS_WITH_LIMITS",
   "synced": false,
   "unsynced": true,
   "sync_note": "Local commits and bundle only; no remote publication authorized.",
@@ -41,5 +41,9 @@
   },
   "github_ci": "NOT_TESTED_THIS_ROUND_LOCAL_ONLY",
   "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY",
-  "usd_session_20261206": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md"
+  "usd_session_20261206": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md",
+  "kinematics_nav_20261206": {
+    "result": "runs/kinematics_nav_20261206/RESULT.json",
+    "delivery": "../DELIVERY_KINEMATICS_NAV_20261206.json"
+  }
 }

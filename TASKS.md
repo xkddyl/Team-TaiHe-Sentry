@@ -1,5 +1,11 @@
 # V015.4 Task Queue
 
+## 2026-12-06 当前任务方向
+
+无武装四舵轮PhysX基线与通用导航基线已PASS_WITH_LIMITS；下一步按project_memory/TASK_QUEUE.json开展预冻结的通用失配/约束研究。感知/相机/雷达/标定/历史SLAM性能暂停，原运动学保留。
+
+报告：`reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md`。
+
 ## V016-R4 Foundation Contract
 
 Canonical machine-readable queue:
