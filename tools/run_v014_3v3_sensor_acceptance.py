@@ -237,12 +237,14 @@ def observation_summary(samples, graph, expected_type, duration, static=False):
             "graph": graph}
 
 
-def observe_only(domain, duration, output):
+def observe_only(domain, duration, output, tf_topic=None):
     """Independent subscriber only: never creates motion/algorithm publishers."""
     from rclpy.serialization import serialize_message
 
     if not 0 <= domain <= 232 or not math.isfinite(duration) or not 0 < duration <= 300:
         raise ValueError("domain must be 0..232 and duration must be finite in (0, 300]")
+    if tf_topic is not None and (not tf_topic.startswith("/") or any(c.isspace() for c in tf_topic)):
+        raise ValueError("tf_topic must be an absolute ROS topic name")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     types = {"image": (Image, "sensor_msgs/msg/Image"),
@@ -252,6 +254,10 @@ def observe_only(domain, duration, output):
              "tf": (TFMessage, "tf2_msgs/msg/TFMessage"),
              "tf_static": (TFMessage, "tf2_msgs/msg/TFMessage")}
     topics = {key: CONFIG["ros2"][key + "_topic"] for key in types}
+    overrides = {}
+    if tf_topic is not None:
+        topics["tf"] = tf_topic
+        overrides["tf_topic"] = tf_topic
     samples = {key: [] for key in topics}
     first_messages = {}
     rclpy.init(args=[], domain_id=domain)
@@ -291,6 +297,25 @@ def observe_only(domain, duration, output):
                       "subscribers": [endpoint(info) for info in node.get_subscriptions_info_by_topic(topic)]}
                 for key, topic in topics.items()}
 
+    graph_snapshots = []
+    observed_graph = {key: {"topic": topic, "types": [], "publishers": [], "subscribers": []}
+                      for key, topic in topics.items()}
+
+    def capture_graph():
+        current = graph()
+        graph_snapshots.append({"receipt_monotonic_s": time.monotonic(), "graph": current})
+        for key, topic_graph in current.items():
+            accumulated = observed_graph[key]
+            accumulated["types"] = sorted(set(accumulated["types"]) | set(topic_graph["types"]))
+            for role in ("publishers", "subscribers"):
+                def identity(item):
+                    gid = item["gid"]
+                    return tuple(gid) if any(gid) else json.dumps(item, sort_keys=True)
+                endpoints = {identity(item): item for item in accumulated[role]}
+                endpoints.update({identity(item): item for item in topic_graph[role]})
+                accumulated[role] = list(endpoints.values())
+        return current
+
     started = time.monotonic()
     initial_graph = None
     try:
@@ -300,12 +325,16 @@ def observe_only(domain, duration, output):
                                          else QoSDurabilityPolicy.VOLATILE))
             node.create_subscription(message_type, topics[key],
                                      lambda message, key=key: callback(key, message), qos)
-        initial_graph = graph()
+        initial_graph = capture_graph()
+        next_graph_capture = time.monotonic() + 1.0
         while time.monotonic() - started < duration:
             rclpy.spin_once(node, timeout_sec=min(.1, max(0., duration-(time.monotonic()-started))))
-        final_graph = graph()
+            if time.monotonic() >= next_graph_capture:
+                capture_graph()
+                next_graph_capture = time.monotonic() + 1.0
+        final_graph = capture_graph()
         elapsed = time.monotonic() - started
-        summaries = {key: observation_summary(samples[key], final_graph[key], types[key][1],
+        summaries = {key: observation_summary(samples[key], observed_graph[key], types[key][1],
                                               elapsed, static=key == "tf_static") for key in topics}
         status = ("ROS_MESSAGES_OBSERVED" if all(row["status"] == "ROS_MESSAGES_OBSERVED"
                                                for row in summaries.values()) else "INCOMPLETE_OBSERVATION")
@@ -314,9 +343,14 @@ def observe_only(domain, duration, output):
                   "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                   "configuration": "config/S_ROS_FUSION_01_V014_2.json",
                   "configuration_sha256": hashlib.sha256((ROOT / "config/S_ROS_FUSION_01_V014_2.json").read_bytes()).hexdigest(),
-                  "initial_graph": initial_graph, "topics": summaries, "first_messages": first_messages,
+                  "topic_overrides": overrides,
+                  "initial_graph": initial_graph, "final_graph": final_graph,
+                  "observed_graph": observed_graph, "graph_snapshots": graph_snapshots,
+                  "graph_sample_interval_s": 1.0,
+                  "topics": summaries, "first_messages": first_messages,
                   "all_discovered_topics": dict(node.get_topic_names_and_types()),
-                  "limits": ["ROS graph endpoints identify node names and GIDs, not OS publisher PIDs or Isaac stage identity",
+                  "limits": ["Graph endpoints are accumulated over the observation window by GID; snapshots preserve changes, but publishers shorter than the graph sampling interval can be missed",
+                             "ROS graph endpoints identify node names and GIDs, not OS publisher PIDs or Isaac stage identity",
                              "Missing messages may reflect absent publishers, QoS, paused timeline or bridge failure; no scene state is assumed",
                              "No motion command, algorithm node, or simulator is started; source timestamps are unchanged",
                              "Receipt frequencies are independent subscriber observations, not hardware acquisition-rate proof"]}
@@ -668,6 +702,7 @@ if __name__ == "__main__":
         parser.add_argument("--domain", type=int, required=True)
         parser.add_argument("--duration", type=float, default=20.0)
         parser.add_argument("--output", type=Path, required=True)
+        parser.add_argument("--tf-topic", help="Observe an actual dynamic TF source topic instead of the configured default")
         args = parser.parse_args()
-        raise SystemExit(observe_only(args.domain, args.duration, args.output))
+        raise SystemExit(observe_only(args.domain, args.duration, args.output, args.tf_topic))
     main()

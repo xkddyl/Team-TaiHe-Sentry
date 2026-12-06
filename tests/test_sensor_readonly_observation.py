@@ -82,7 +82,59 @@ def test_observe_only_never_creates_control_publishers_and_fails_empty_graph(tmp
     assert result['status'] == 'INCOMPLETE_OBSERVATION'
     assert result['first_messages'] == {}
     assert len(subscriptions) == 7
+    assert '/tf' in subscriptions
+    assert result['topic_overrides'] == {}
     assert not any('cmd' in topic for topic in subscriptions)
     assert calls[0]['domain_id'] == 57
     with pytest.raises(FileExistsError):
         observer.observe_only(57, .001, out)
+
+
+def test_observation_retains_midrun_publishers_after_they_disappear(tmp_path, monkeypatch):
+    from rosgraph_msgs.msg import Clock
+
+    ticks, subscriptions = [0.], {}
+    def alive():
+        return 0. < ticks[0] < 2.8
+    info = SimpleNamespace(
+        node_name='isaac_clock', node_namespace='/', topic_type='rosgraph_msgs/msg/Clock',
+        endpoint_gid=[1]*16, qos_profile=observer.QoSProfile(depth=1),
+    )
+    subscriber = SimpleNamespace(**{**vars(info), 'node_name': 'observer', 'endpoint_gid': [2]*16})
+    node = SimpleNamespace(
+        create_subscription=lambda typ, topic, callback, qos: subscriptions.update({topic: callback}),
+        get_topic_names_and_types=lambda: [('/clock', ['rosgraph_msgs/msg/Clock'])] if alive() else [],
+        get_publishers_info_by_topic=lambda topic: [info] if topic == '/clock' and alive() else [],
+        get_subscriptions_info_by_topic=lambda topic: [subscriber] if topic == '/clock' and alive() else [],
+        destroy_node=lambda: None,
+    )
+    def spin(*args, **kwargs):
+        ticks[0] += .4
+        if alive():
+            message = Clock()
+            message.clock.sec = int(ticks[0])
+            message.clock.nanosec = int((ticks[0] % 1) * 1e9)
+            subscriptions['/clock'](message)
+    monkeypatch.setattr(observer.time, 'monotonic', lambda: ticks[0])
+    monkeypatch.setattr(observer.rclpy, 'init', lambda **kwargs: None)
+    monkeypatch.setattr(observer.rclpy, 'create_node', lambda *args, **kwargs: node)
+    monkeypatch.setattr(observer.rclpy, 'spin_once', spin)
+    monkeypatch.setattr(observer.rclpy, 'shutdown', lambda: None)
+    out = tmp_path / 'midrun'
+    assert observer.observe_only(0, 3., out, tf_topic='/tf_isaac_raw') == 1  # Other required streams are absent.
+    result = json.loads((out / 'RESULT.json').read_text())
+    clock = result['topics']['clock']
+    assert clock['count'] > 2
+    assert clock['status'] == 'ROS_MESSAGES_OBSERVED'
+    assert not result['initial_graph']['clock']['publishers']
+    assert not result['final_graph']['clock']['publishers']
+    assert len(clock['graph']['publishers']) == 1
+    assert clock['graph']['publishers'][0]['gid'] == [1]*16
+    assert clock['graph']['publishers'][0]['qos']['depth'] == 1
+    assert len(result['graph_snapshots']) >= 4
+
+    assert len(clock['graph']['subscribers']) == 1
+    assert clock['graph']['subscribers'][0]['gid'] == [2]*16
+    assert '/tf_isaac_raw' in subscriptions and '/tf' not in subscriptions
+    assert result['topic_overrides'] == {'tf_topic': '/tf_isaac_raw'}
+    assert result['topics']['tf']['graph']['topic'] == '/tf_isaac_raw'
