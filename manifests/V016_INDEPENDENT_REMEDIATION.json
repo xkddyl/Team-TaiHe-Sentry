@@ -513,9 +513,11 @@
       "status": "PARTIALLY_FIXED",
       "evidence_grade": "E2",
       "closed": false,
-      "modification": "wall discontinuity rejected; optional final-age check added",
-      "remaining": "Caller final-age integration and missing-wall legacy API remain open",
-      "test_source": "9e6807f"
+      "modification": "Reject wall gaps, partial/nonfinite/backward wall records; require explicit final wall age before PASS; confirmation caller supplies monotonic final time.",
+      "remaining": "Audit (1) version identity unresolved; duplicate filtering and full collection path not independently exercised. Physical stop NOT_VERIFIED.",
+      "test_source": "9049491",
+      "after_receipt": "runs/audit_remediation_20261206/stop_regression.xml",
+      "before_counterexample": "runs/audit_remediation_20261206/stop_red.log"
     },
     {
       "id": "N40",
@@ -771,5 +773,6 @@
       "audit_text": "C13\n运行、地图及资产追溯\nPARTIAL；清单证据缺口与检查点滞后",
       "closed": false
     }
-  ]
+  ],
+  "evidence_inventory_status": "INCOMPLETE: initial hash scan cancelled while rereading large private original-layer backups; no completeness count claimed"
 }
