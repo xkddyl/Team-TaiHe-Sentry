@@ -1,0 +1,13 @@
+{
+  "source_sha": "9cd40d7bc68d0bb9113b9517f5e49f49c5849c9f",
+  "scope": "source history and packaged evidence; external assets/environment not restored",
+  "status": "VERIFIED_CHECKPOINT"
+}
+{
+  "archive": "/home/xkddyl/RoboMaster/Taihe-sentry/deliveries/V016_ACCELERATION_DYNAMICS_REVIEW_9cd40d7b.tar.gz",
+  "size_bytes": 19910489,
+  "sha256": "b62948fbdedf9fe854ca6edc6136ecd993d5503ed1ed1e6f3200964b3274c974",
+  "source_sha": "9cd40d7bc68d0bb9113b9517f5e49f49c5849c9f",
+  "restored": "/tmp/sentry-delivery-verification-jirpzyeg/restored",
+  "restoration": "VERIFIED by production restore_checkpoint"
+}

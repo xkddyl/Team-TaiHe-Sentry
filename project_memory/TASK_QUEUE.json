@@ -201,15 +201,16 @@
     {
       "id": "R01",
       "scope": "delivery and recovery",
-      "status": "RUNNING",
+      "status": "VERIFIED",
       "dependencies": [],
       "evidence": [
-        "deliveries/LATEST"
+        "deliveries/LATEST_RECEIPT.json",
+        "runs/dynamics_04/package_verify.log"
       ],
       "blocker": null,
-      "completion_condition": "actual bounded verification with preserved raw receipt"
+      "completion_condition": "production restore_checkpoint validates archive inventory, hashes and Git source commit"
     }
   ],
-  "next_task": "R01",
+  "next_task": "Independent technical review of retained limits; no queued engineering task",
   "code_checkpoint": "1be0807157ff5a3280c6ececc2a3c2768fdf536f"
 }
