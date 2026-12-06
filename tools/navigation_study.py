@@ -255,10 +255,11 @@ def plot_results(result,polynomials,output):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--protocol',type=Path,default=ROOT/'config/navigation_study.json')
     group=parser.add_mutually_exclusive_group(required=True);group.add_argument('--output',type=Path);group.add_argument('--verify-traces',type=Path)
     args=parser.parse_args()
     if args.verify_traces:
         r=verify_traces(args.verify_traces);print(json.dumps(r,indent=2));raise SystemExit(0 if r['status']=='PASS' else 1)
-    r=study(json.loads((ROOT/'config/navigation_study.json').read_text()),args.output)
+    r=study(json.loads(args.protocol.read_text()),args.output)
     print(json.dumps({'execution':r['execution'],'acceptance_counts':r['acceptance_counts']}))
     raise SystemExit(0 if r['execution']=='COMPLETED' and r['probe_checks_passed'] else 1)

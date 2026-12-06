@@ -1,0 +1,113 @@
+{
+  "schema": "NAV-STUDY-ABLATION-001",
+  "scope": "Generic CPU-only planar study; no ROS, PhysX motion or Sentry actuator connection. Not upstream reproduction.",
+  "base_config": "config/unarmed_navigation_experiment.json",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "controllers": [
+    "feedforward_p",
+    "mpc"
+  ],
+  "models": [
+    {
+      "name": "nominal",
+      "tau_s": 0.15,
+      "observation_delay_s": 0.0,
+      "velocity_bias": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "tau_only",
+      "tau_s": 0.6,
+      "observation_delay_s": 0.0,
+      "velocity_bias": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "delay_only",
+      "tau_s": 0.15,
+      "observation_delay_s": 0.4,
+      "velocity_bias": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "bias_only",
+      "tau_s": 0.15,
+      "observation_delay_s": 0.0,
+      "velocity_bias": [
+        0.0,
+        0.06
+      ]
+    },
+    {
+      "name": "combined",
+      "tau_s": 0.6,
+      "observation_delay_s": 0.4,
+      "velocity_bias": [
+        0.0,
+        0.06
+      ]
+    }
+  ],
+  "maps": [
+    {
+      "name": "open",
+      "bounds": [
+        0,
+        0,
+        6,
+        4
+      ],
+      "obstacles": [],
+      "start": [
+        0.8,
+        0.8
+      ],
+      "goal": [
+        5.2,
+        3.2
+      ],
+      "expected_plan": "FOUND"
+    }
+  ],
+  "planning_repeats": 5,
+  "criteria": {
+    "planning_wall_s": 0.5,
+    "tracking_rms_m": 0.15,
+    "terminal_error_m": 0.1,
+    "collision_segments": 0,
+    "command_residual_tolerance": 1e-06,
+    "control_deadline_s": 0.05
+  },
+  "criteria_basis": "Inherited numerical tracking/terminal/planning bounds; added exact swept segment collision checks for the declared piecewise-linear discrete plant, and command residual tolerance fixed before execution. Failures are outcomes, never retune criteria.",
+  "evaluation_contract": {
+    "planner": "known static rectangles, circular footprint, .15m planning margin",
+    "reference": "same fixed-waypoint minimum-jerk reference within each map; no smoothing comparison confound",
+    "observation": "plant position delayed by exactly round(delay/dt) samples; no measurement noise; delay and bias synthetic not sensors",
+    "plant": "first-order velocity update, then piecewise-linear position over dt; bias+same precomputed seeded disturbance tape per paired controller",
+    "truth": "complete model position states at every step including terminal; never substitute reference or observed state",
+    "paired_statistics": "five paired seed-level differences, report every seed and range; no population significance or universal ranking",
+    "solver_probes": "infeasible first-step bounds vs acceleration intersection, actual iteration limit=1, nonfinite input rejection; kept separate from tracking benchmark"
+  },
+  "reference_study": {
+    "distance_m": 1.0,
+    "duration_s": 2.0,
+    "orders": [
+      3,
+      4
+    ],
+    "definition": "Single straight segment with zero endpoint derivatives through order s-1; unique degree 2s-1 minimum squared derivative solution. Not MINCO or global multi-waypoint optimization."
+  },
+  "purpose": "Prospective open-map ablation after combined stress failure: isolate each changed factor, reuse fixed seeds and controller parameters; no causal generalization beyond this model."
+}
