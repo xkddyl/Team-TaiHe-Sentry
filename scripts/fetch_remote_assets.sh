@@ -140,6 +140,9 @@ tar --zstd -xf \
   "$DOWNLOAD_DIR/SENTRY_V015_3_ACCEPTANCE.tar.zst" \
   -C "$ACCEPTANCE_TMP" --strip-components=1
 
+# Preserve the acceptance archive as one generation before atomic promotion.
+cp -a "$ACCEPTANCE_TMP" "$STAGING_ROOT/historical_acceptance"
+
 "$ROOT/scripts/check_asset_root.py" \
   --asset-root "$STAGING_ROOT" \
   --output "$ASSET_CHECK_RESULT"
@@ -160,13 +163,9 @@ if [[ "$ASSET_ROOT" != "$ASSET_LINK" ]]; then
   fi
 fi
 
-for directory in maps calibration reports videos runs/final; do
-  if [[ -d "$ACCEPTANCE_TMP/$directory" ]]; then
-    mkdir -p "$ROOT/$directory"
-    rsync -a --ignore-existing \
-      "$ACCEPTANCE_TMP/$directory/" "$ROOT/$directory/"
-  fi
-done
+# Historical acceptance files stay inside their own versioned snapshot.
+# Never merge them into live maps/calibration with --ignore-existing: that can
+# combine unrelated generations while appearing to restore successfully.
 
 "$ROOT/RELOCATE_PROJECT.sh" "$ROOT" "$ASSET_ROOT"
 
@@ -195,5 +194,5 @@ chmod 600 "$ROOT/.env"
 
 "$ROOT/scripts/check_asset_root.py" \
   --output "$ROOT/manifests/ASSET_ROOT_CHECK.json"
-echo "Remote assets restored to $ASSET_ROOT"
+echo "Remote assets restored to $ASSET_ROOT; acceptance snapshot: $ASSET_ROOT/historical_acceptance (not merged into live maps)"
 echo "Run ./SETUP_ENVIRONMENT.sh to rebuild ROS 2."

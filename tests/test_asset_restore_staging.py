@@ -45,3 +45,24 @@ def test_restored_robot_links_survive_asset_root_promotion(tmp_path):
         asset = target / relative
         assert asset.resolve().is_relative_to(target)
         assert asset.read_text() == expected
+
+
+def test_acceptance_snapshot_is_staged_without_mixing_live_generations(tmp_path):
+    import os
+    import subprocess
+    staging = tmp_path / 'staging'
+    staging.mkdir()
+    acceptance = tmp_path / 'acceptance'
+    (acceptance / 'maps').mkdir(parents=True)
+    (acceptance / 'maps/new').write_text('new generation')
+    live = tmp_path / 'live'
+    (live / 'maps').mkdir(parents=True)
+    (live / 'maps/old').write_text('old generation')
+    script = (ROOT / 'scripts/fetch_remote_assets.sh').read_text()
+    assert '--ignore-existing \\' not in script
+    command = 'cp -a "$ACCEPTANCE_TMP" "$STAGING_ROOT/historical_acceptance"'
+    assert script.index(command) < script.index('scripts/promote_asset_staging.py')
+    subprocess.run(['bash', '-eu', '-c', command], check=True,
+                   env={**os.environ, 'ACCEPTANCE_TMP': str(acceptance), 'STAGING_ROOT': str(staging)})
+    assert sorted(p.name for p in (live / 'maps').iterdir()) == ['old']
+    assert (staging / 'historical_acceptance/maps/new').read_text() == 'new generation'
