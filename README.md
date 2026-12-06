@@ -1,87 +1,23 @@
-当前阶段已冻结，等待人工技术评审。验收矩阵见 manifests/PB_FINAL_ACCEPTANCE_MATRIX.json，答辩及正式清单见 docs/PB_STUDENT_REVIEW.md，恢复入口见 docs/PB_REVIEW_OPERATION_INDEX.md。
+# Team-TaiHe-Sentry V016
 
-# Team-TaiHe-Sentry 当前PB研究检查点
+当前阶段：独立技术审计整改，**PARTIAL_COMPLETION**。PB自定义控制器仍为NOT_TESTED，PB整体待验收；不启动BIT，不解除运行和发布门禁。
 
-当前分支 fix/v016-night-reliability-20261206。PB整体待验收，Nav2独立组件已取得Action接口回执。
+## 当前入口
 
-当前操作入口见 [PB检查点指南](docs/PB_CHECKPOINT_GUIDE.md)，阶段结论见 [本轮报告](reports/PB_CHECKPOINT_20261206.md)。下文保留历史R4基线说明。
+- 当前版本：`git rev-parse HEAD`；分支 `fix/v016-night-reliability-20261206`。
+- 整改矩阵：[N01—N53与C01—C13](manifests/V016_INDEPENDENT_REMEDIATION.json)。原审计证据与本轮证据独立保存。
+- 当前任务：[NEXT_ACTION](project_memory/NEXT_ACTION.md)，[TASK_QUEUE](project_memory/TASK_QUEUE.json)。
+- 成果页面：`bash scripts/SHOW_CURRENT_RESULTS.sh`，生成 `runs/current_results/index.html`。不启动Isaac或运动控制。
+- 环境检查：`bash CHECK_ENVIRONMENT.sh`、`bash CHECK_PROJECT_STATE.sh`。
+- 恢复：[RECOVERY_GUIDE](project_memory/RECOVERY_GUIDE.md)。外部CAD、场地、Isaac及ROS环境不包含在源码bundle中。
+- 离线测试：`source /opt/ros/jazzy/setup.bash` 后执行 `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider`；以本轮回执为准。
+- 历史成果：[PB历史索引](manifests/PB_HISTORY_INDEX.json)，[整理前README及状态](docs/history/pre_independent_audit_resume/README.md)。
+- 许可证：[第三方声明](THIRD_PARTY_NOTICES.md)。旧版本独立分发仍需履行许可证义务。
 
-# S-ROS-FUSION-01 V016 Development Baseline
+## 目录职责与保留限制
 
-Current remediation/architecture branch: `fix/v016-r4-foundation-contract`,
-based on frozen R3 commit `30a79e4` and ultimately `dev/v015.4@28111f4`.
+`ros2_ws/` 正式包；`tools/` Python工具；`scripts/` shell入口；`config/`配置；`runs/`原始证据；`reports/`报告；`manifests/`版本及资产清单；`project_memory/`当前状态；`docs/history/`原状态快照。
 
-Current result: `V016_R4_PARTIAL_COMPLETION`, not mentor-accepted.
+根目录旧入口及旧清单仍有运行和哈希契约引用，未批量删除或改名。旧overlay、未知目录、冻结地图和失败记录保留。历史状态文件不构成当前验收证明。
 
-R4 completed production fixes for scan-time state composition, measured-stop
-evidence, evidence-bound human approval, map generations, staged assets,
-installed ROS resources, configuration safety and communication-test labels.
-Physical `base_link` to SLAM frame conversion, physical stopping, real
-hardware and human approval remain blocked or not tested.
-
-Start here:
-
-- `docs/audit/R2_INDEPENDENT_REVIEW.md`
-- `docs/audit/R2_VALIDATION_MATRIX.json`
-- `docs/audit/STUDENT_DEFENSE_QUESTIONS.md`
-- `docs/audit/HUMAN_REVIEW_REQUIRED.md`
-- `docs/v016/01_ENGINEERING_BASELINE.md`
-- `docs/v016/05_ARCHITECTURE_DESIGN.md`
-- `reports/V016_OVERNIGHT_DEVELOPMENT_REPORT.md`
-- `reports/V016_R4_REMEDIATION_REPORT.md`
-- `reports/V016_R4_MENTOR_REVIEW.md`
-- `runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json`
-- `project_memory/NEXT_ACTION.md`
-
-Do not merge this branch to `main`, create a stable release, or start
-long-distance motion without human review. `RELEASE_READINESS_GATE.sh` is
-expected to remain blocked until signatures exist.
-
-## V015.3 base
-
-Headless-first V015.3 derivative of the frozen V015.2 tree. This candidate
-contains corrected keyframe-history occupancy rebuilds, ground-truth-isolated
-pose-graph evaluation, corrected physical-occlusion association, LiDAR scan
-A/B evidence, real PhysX field motion and portable migration tooling.
-
-Current result: `V015_3_PARTIAL_ACCEPTANCE_REQUIRES_ATTENTION`.
-
-Remote handoff and disaster recovery:
-
-```bash
-git clone https://github.com/xkddyl/Team-TaiHe-Sentry.git
-cd Team-TaiHe-Sentry
-export ISAAC_SIM_ROOT=/path/to/compatible/isaac-sim
-./BOOTSTRAP.sh --download-assets
-./CHECK_ENVIRONMENT.sh
-./CHECK_PROJECT_STATE.sh
-```
-
-Checkpoint `v015.3-handoff.3` freezes the validated disaster-recovery source.
-Large immutable assets remain referenced from `v015.3-handoff.2` by size and
-SHA-256. Both are private development handoffs, pre-releases and
-partial-acceptance archives. They are not stable releases.
-
-Mapping:
-
-```bash
-./START_V015_3_HEADLESS_MAPPING.sh
-```
-
-Fusion:
-
-```bash
-./START_V015_3_HEADLESS_FUSION.sh
-```
-
-Safe stop:
-
-```bash
-./STOP_V015_3_ALL.sh
-./CHECK_V015_3_STATUS.sh
-```
-
-Review `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`,
-`reports/V015_3_FULL_ENGINEERING_REPORT.md`,
-`reports/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.md`, and the persistent state
-under `project_memory/`.
+通用四舵轮底盘历史实验限定通过；连续轨迹物理误差恶化记录保留。真实雷达、相机、标定与感知由另一位队友负责。当前不进行运动实验。

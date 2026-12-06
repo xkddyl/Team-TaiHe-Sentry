@@ -1,0 +1,13 @@
+{
+  "moved_originals": {
+    "README.md": "docs/history/pre_independent_audit_resume/README.md",
+    "project_memory/CURRENT_STATE.json": "docs/history/pre_independent_audit_resume/project_memory__CURRENT_STATE.json",
+    "project_memory/CHECKPOINT.json": "docs/history/pre_independent_audit_resume/project_memory__CHECKPOINT.json",
+    "project_memory/TASK_QUEUE.json": "docs/history/pre_independent_audit_resume/project_memory__TASK_QUEUE.json",
+    "project_memory/NEXT_ACTION.md": "docs/history/pre_independent_audit_resume/project_memory__NEXT_ACTION.md"
+  },
+  "compatibility": "Current entry names retained with explicit history links; scripts and raw evidence paths unchanged",
+  "deleted_files": [],
+  "root_tracked_files_before": 146,
+  "root_reduction": "Deferred: historical hash and executable path contracts; no bulk cleanup"
+}

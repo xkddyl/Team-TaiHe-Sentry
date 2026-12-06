@@ -1,0 +1,95 @@
+{
+  "schema": "TAIHE-SENTRY-CHECKPOINT-005",
+  "updated_at": "2026-12-06T07:54:00.425979+00:00",
+  "version": "V016-R4-FOUNDATION-CONTRACT",
+  "git_commit": "a5e44dfa6cdeffa16665e6ba817ba745bcf32933",
+  "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
+  "branch": "fix/v016-night-reliability-20261206",
+  "task_id": "NAVIGATION-RESEARCH",
+  "task_status": "PASS_WITH_LIMITS",
+  "completed_steps": [
+    "R3/N22-N28 source and evidence audit",
+    "three reference project provenance and architecture study",
+    "V016 architecture and interface baseline",
+    "asset manifest fail-closed validation",
+    "auxiliary asset commit and tag locks",
+    "dependency layer and version lock",
+    "human review release gate",
+    "complete runtime parameter snapshot coverage",
+    "V016 project configuration contract"
+  ],
+  "next_task": "GENERIC-DELAY-COMPENSATION-CONTROLLED-STUDY",
+  "next_action": "Predeclare generic delay compensation comparison against retained failures; no Sentry actuator integration.",
+  "unit_test_status": "22_NAV_TESTS_PASS",
+  "simulation_status": "CPU_SYNTHETIC_STUDY_WITH_RETAINED_FAILURES",
+  "synced": false,
+  "unsynced": true,
+  "sync_note": "Local commits and bundle only; no remote publication authorized.",
+  "night_20261206": {
+    "source_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+    "result": "runs/night_20261206/RESULT.json",
+    "report": "reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+    "status": "PARTIAL_COMPLETION",
+    "evidence_scope": "software reliability and local offline verification; Isaac blocked"
+  },
+  "historical_remote_evidence": {
+    "github_ci": "PASS",
+    "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196",
+    "final_documentation_commit": "b402dbacff50e56cbe1dc79198c296d12868ac4e",
+    "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287991906",
+    "final_documentation_ci_status": "PASS"
+  },
+  "github_ci": "NOT_TESTED_THIS_ROUND_LOCAL_ONLY",
+  "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY",
+  "usd_session_20261206": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md",
+  "kinematics_nav_20261206": {
+    "result": "runs/kinematics_nav_20261206/RESULT.json",
+    "delivery": "../DELIVERY_KINEMATICS_NAV_20261206.json"
+  },
+  "navigation_study_20261206": {
+    "result": "runs/navigation_study_20261206/RESULT.json",
+    "delivery": "../DELIVERY_NAVIGATION_STUDY_20261206.json"
+  },
+  "physx_path_20261206": {
+    "status": "PASS_WITH_LIMITS",
+    "runtime_source": "f87a02a7f0c8c6e8b149dc7179a5805a4532adf7",
+    "analysis_source": "29704d2",
+    "report": "reports/PHYSX_PATH_20261206_REPORT.md",
+    "result": "runs/physx_path_20261206/physical_01/analysis/RESULT.json",
+    "delivery": "../DELIVERY_PHYSX_PATH_20261206.json",
+    "physical_trials": 2,
+    "physical_samples": 5958,
+    "scope": "Synthetic isolated unarmed PhysX obstacle course; not RMUL or hardware acceptance"
+  },
+  "chassis_continuous_20261206": {
+    "status": "PASS_WITH_LIMITS_WITH_TRACKING_DEGRADATION",
+    "runtime_source": "5be2f9946ddf46d949bb128b50d15bfbe53760f8",
+    "analysis_source": "b631176",
+    "report": "reports/CHASSIS_CONTINUOUS_20261206_REPORT.md",
+    "theory": "reports/CONTINUOUS_TRAJECTORY_THEORY_20261206.md",
+    "run": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z",
+    "delivery": "../DELIVERY_CHASSIS_CONTINUOUS_20261206.json",
+    "trials": 2,
+    "samples": 5958,
+    "next": "synchronized physical-substep velocity/pose/contact measurement diagnosis; do not retune kinematics without evidence"
+  },
+  "pb_checkpoint": {
+    "kinematics": "PASS_WITH_LIMITS",
+    "continuous_trajectory": "COMPLETED_WITH_TRACKING_DEGRADATION",
+    "PB_maps": "VERIFIED",
+    "Nav2_components": "DIRECT_AND_ACTION_VERIFIED_SCOPED",
+    "PB_controller": "NOT_TESTED_RUNTIME",
+    "PB_overall": "PENDING_REVIEW",
+    "BIT": "NOT_STARTED",
+    "perception": "OTHER_TEAM_MEMBER",
+    "report": "reports/PB_CHECKPOINT_20261206.md"
+  },
+  "pb_freeze": {
+    "engineering_baseline": "c293d7a4bb6674bca571f2ea4e8586daca56efbd",
+    "status": "FROZEN_PENDING_HUMAN_TECHNICAL_REVIEW",
+    "matrix": "manifests/PB_FINAL_ACCEPTANCE_MATRIX.json",
+    "student_review": "docs/PB_STUDENT_REVIEW.md",
+    "operation_index": "docs/PB_REVIEW_OPERATION_INDEX.md",
+    "approval": null
+  }
+}

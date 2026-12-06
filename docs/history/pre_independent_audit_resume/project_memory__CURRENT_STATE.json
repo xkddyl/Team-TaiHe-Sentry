@@ -1,0 +1,245 @@
+{
+  "schema": "TAIHE-SENTRY-V016-STATUS-001",
+  "generated_at": "2026-12-06T07:54:00.425979+00:00",
+  "version": "V016-R4-FOUNDATION-CONTRACT",
+  "branch": "fix/v016-night-reliability-20261206",
+  "starting_commit": "642942376903ef2b5693aefc1ab1c3673605400e",
+  "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
+  "remediation_source_commit": "871cd0c",
+  "prior_r1_remote_evidence_commit": "06d6b3c",
+  "r1_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
+  "r2_remote_tested_commit": "7dec314460cd485e9be3ae96e56bbe36f0ef060e",
+  "overall_status": "PB_PENDING_REVIEW",
+  "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
+  "v016_baseline": "docs/v016/01_ENGINEERING_BASELINE.md",
+  "v016_architecture": "docs/v016/05_ARCHITECTURE_DESIGN.md",
+  "v016_report": "reports/V016_OVERNIGHT_DEVELOPMENT_REPORT.md",
+  "r3_closure_matrix": "runs/v016_overnight/R3_CLOSURE_MATRIX.json",
+  "r2_validation_matrix": "docs/audit/R2_VALIDATION_MATRIX.json",
+  "r2_review": "docs/audit/R2_INDEPENDENT_REVIEW.md",
+  "r2_report": "reports/V015_4_R2_VALIDATION_REPORT.md",
+  "remediation_matrix": "docs/audit/REMEDIATION_MATRIX.json",
+  "core_audit_report": "docs/audit/V015_4_CODE_AUDIT.md",
+  "remediation_report": "reports/V015_4_R1_REMEDIATION_REPORT.md",
+  "unit_test_status": "UNIT_VERIFIED_172_ROS_PLUS_9_USD",
+  "unit_tests": 181,
+  "build_status": "BUILT_TWO_PACKAGES",
+  "runtime_parameter_snapshot": "PASS_56_PARAMETERS",
+  "isaac_simulation_status": "ISAAC_SENSOR_VERIFIED_STATIC_MESSAGE_SCOPE",
+  "coordinate_contract": "BLOCKED_PENDING_MECHANICAL_REVIEW",
+  "historical_acquisition_evidence": "BLOCKED",
+  "human_review": "PENDING_HUMAN_REVIEW",
+  "release_gate": "BLOCKED_HUMAN_REVIEW_PENDING",
+  "r4_starting_commit": "30a79e4ceecbb36bd8a2b2d6d020ee883f32442a",
+  "r4_tested_code_commit": "39289a2",
+  "r4_remote_tested_commit": "cb52b2ba95a8ef38729314547c6b9c07a134e0dd",
+  "r4_final_documentation_commit": "b402dbacff50e56cbe1dc79198c296d12868ac4e",
+  "r4_run_id": "20261130T003726_CST",
+  "r4_report": "reports/V016_R4_REMEDIATION_REPORT.md",
+  "r4_traceability": "runs/v016_r4/20261130T003726_CST/R4_TRACEABILITY_MATRIX.json",
+  "cross_device_recovery": "NOT_TESTED",
+  "handoff_checkpoint": "v015.3-handoff.3",
+  "tasks": [
+    {
+      "id": "01",
+      "title": "GitHub 灾难恢复最终验收",
+      "status": "REMOTE_CLEAN_RECOVERY_PASS",
+      "summary": "同机异路径远程 clone、Release、LFS、场地、ROS 重建、Mapping、Fusion、正式地图与 STOPPED 全通过；跨设备 NOT_TESTED",
+      "report": "reports/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.md",
+      "evidence": "REMOTE_RECOVERY_RESULT.json"
+    },
+    {
+      "id": "02",
+      "title": "冻结 handoff.3",
+      "status": "PASS",
+      "summary": "v015.3-handoff.3 私有预发布，源码提交固定，大资产复用 handoff.2",
+      "report": "NEW_COMPUTER_CODEX_PROMPT.md",
+      "evidence": "HANDOFF3_RELEASE_STATUS.json"
+    },
+    {
+      "id": "03",
+      "title": "底盘超时停车机制",
+      "status": "PASS_WITH_LIMITS",
+      "summary": "三次独立真实 PhysX 测试通过；最终四轮目标为 0，通信中断/节点异常重启未复测",
+      "report": "reports/V015_4_TIMEOUT_STOP_AND_SWERVE.md",
+      "evidence": "runs/timeout_stop/REPEATABILITY.json"
+    },
+    {
+      "id": "04",
+      "title": "SLAM 积压与实时性",
+      "status": "FAIL",
+      "summary": "总处理 P95 18.061 ms，回调间隔 P95 0.245 s；在线图优化默认延迟到地图保存；轨迹时间匹配仍 88.45% FAIL",
+      "report": "reports/V015_4_SLAM_REALTIME_ROOT_CAUSE.md",
+      "evidence": "runs/slam_realtime/RESULT.json"
+    },
+    {
+      "id": "05",
+      "title": "MID-360 代理与观测",
+      "status": "PASS_WITH_LIMITS",
+      "summary": "实际 40 线 ROTARY 代理、10000 Hz firing rate；水平覆盖 82.29%，垂直覆盖 30.0%；安装未修改",
+      "report": "reports/V015_4_LIDAR_SCAN_OBSERVABILITY.md",
+      "evidence": "runs/lidar_observability/RESULT.json"
+    },
+    {
+      "id": "06",
+      "title": "概率占据地图",
+      "status": "FAIL",
+      "summary": "高度带三维交集与 stride=1 修复使聚焦观测密度提升 3.07x；历史全场覆盖率仍 22.17%",
+      "report": "reports/V015_4_OCCUPANCY_INTEGRATION_ROOT_CAUSE.md",
+      "evidence": "runs/occupancy_reconstruction/RESULT.json"
+    },
+    {
+      "id": "07",
+      "title": "30–60 m 多区域建图",
+      "status": "FAIL",
+      "summary": "候选三车道在 7.071 m 处越过冻结安全边界 y=0.503269 m，立即停止；正式地图未改变",
+      "report": "reports/V015_4_MULTI_REGION_MAPPING.md",
+      "evidence": "runs/multi_region_mapping/RESULT.json"
+    },
+    {
+      "id": "08",
+      "title": "位姿图效率与 ATE",
+      "status": "FAIL",
+      "summary": "历史图代价 0.076693→0.064747，ATE 0.257064→0.256818 m；0.10 m 门限仍 FAIL",
+      "report": "reports/V015_4_POSE_GRAPH_EFFICIENCY_AND_ATE.md",
+      "evidence": "runs/pose_graph/RESULT.json"
+    },
+    {
+      "id": "09",
+      "title": "相机 Writer 与吞吐",
+      "status": "FAIL",
+      "summary": "1440×1080 真实新帧 1.367 Hz，CameraInfo 4.766 Hz，5 Hz 门限未通过",
+      "report": "reports/V015_4_CAMERA_PIPELINE_PROFILE.md",
+      "evidence": "runs/camera_performance/v015_4_full_fusion.json"
+    },
+    {
+      "id": "10",
+      "title": "独立遮挡与动态投影",
+      "status": "FAIL",
+      "summary": "场景 1 PASS，场景 2 recall 0.509 FAIL；独立动态像素对应 BLOCKED",
+      "report": "reports/V015_4_INDEPENDENT_OCCLUSION_VALIDATION.md",
+      "evidence": "runs/occlusion_independent/"
+    },
+    {
+      "id": "11",
+      "title": "RViz 与严格 TF",
+      "status": "PASS_WITH_LIMITS",
+      "summary": "实际 RViz 动态截图、云台姿态变化、11 刚体 TF、strict TF 零 approximate fallback",
+      "report": "reports/V015_4_RVIZ_AND_TEMPORAL_REGRESSION.md",
+      "evidence": "runs/rviz_dynamic/RESULT.json"
+    },
+    {
+      "id": "12",
+      "title": "综合回归与交付",
+      "status": "FAIL",
+      "summary": "核心 FAIL/BLOCKED 保留；本轮没有重复 600 秒长测；最终计算资源已安全停止",
+      "report": "reports/V015_4_FULL_ENGINEERING_REPORT.md",
+      "evidence": "STATUS.json"
+    }
+  ],
+  "final_runtime": {
+    "state": "SIMULATION_TIMELINE_STOPPED",
+    "isaac_running": true,
+    "pid": 61938,
+    "scene": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+    "domain": 57,
+    "physical_stop": "NOT_TESTED"
+  },
+  "night_20261206": {
+    "source_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+    "result": "runs/night_20261206/RESULT.json",
+    "report": "reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+    "status": "PARTIAL_COMPLETION",
+    "evidence_scope": "software reliability and local offline verification; Isaac blocked"
+  },
+  "historical_remote_evidence": {
+    "github_ci": "PASS_PURE_LOGIC_AND_ROS_INTEGRATION",
+    "github_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287709196",
+    "github_ci_tested_commit": "cb52b2b",
+    "final_documentation_ci_run_url": "https://github.com/xkddyl/Team-TaiHe-Sentry/actions/runs/46287991906",
+    "final_documentation_ci_status": "PASS",
+    "disaster_recovery": "REMOTE_CLEAN_RECOVERY_PASS"
+  },
+  "github_ci": "NOT_TESTED_THIS_ROUND_LOCAL_ONLY",
+  "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY",
+  "usd_session_20261206": {
+    "result": "runs/usd_session_20261206/RESULT.json",
+    "report": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md",
+    "tested_code_commit": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
+    "status": "PASS_WITH_LIMITS"
+  },
+  "kinematics_nav_20261206": {
+    "status": "PASS_WITH_LIMITS",
+    "tested_code_commit": "3681ef77d0a7137da3cf02263a85bb5b7e27342c",
+    "result": "runs/kinematics_nav_20261206/RESULT.json",
+    "report": "reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md",
+    "isaac_pid_observed": 69426,
+    "timeline": "STOPPED",
+    "original_11_layers_restored": true,
+    "frozen_maps_unchanged": 17,
+    "original_kinematics_unchanged": true,
+    "new_distinct_tests_passed": 40,
+    "perception_work": "PAUSED_BY_USER",
+    "release_gate": "PENDING_HUMAN_REVIEW"
+  },
+  "navigation_study_20261206": {
+    "study_execution": "PASS_WITH_LIMITS",
+    "controller_acceptance": "FAILURES_RETAINED",
+    "matrix_pass_fail": [
+      75,
+      15
+    ],
+    "ablation_pass_fail": [
+      40,
+      10
+    ],
+    "code_commit": "a5e44dfa6cdeffa16665e6ba817ba745bcf32933",
+    "result": "runs/navigation_study_20261206/RESULT.json",
+    "report": "reports/NAVIGATION_STUDY_20261206_REPORT.md",
+    "isaac": "READ_ONLY_STOPPED_UNCHANGED",
+    "frozen_kinematics": "UNCHANGED",
+    "perception": "PAUSED_BY_USER"
+  },
+  "physx_path_20261206": {
+    "status": "PASS_WITH_LIMITS",
+    "runtime_source": "f87a02a7f0c8c6e8b149dc7179a5805a4532adf7",
+    "analysis_source": "29704d2",
+    "report": "reports/PHYSX_PATH_20261206_REPORT.md",
+    "result": "runs/physx_path_20261206/physical_01/analysis/RESULT.json",
+    "delivery": "../DELIVERY_PHYSX_PATH_20261206.json",
+    "physical_trials": 2,
+    "physical_samples": 5958,
+    "scope": "Synthetic isolated unarmed PhysX obstacle course; not RMUL or hardware acceptance"
+  },
+  "chassis_continuous_20261206": {
+    "status": "PASS_WITH_LIMITS_WITH_TRACKING_DEGRADATION",
+    "runtime_source": "5be2f9946ddf46d949bb128b50d15bfbe53760f8",
+    "analysis_source": "b631176",
+    "report": "reports/CHASSIS_CONTINUOUS_20261206_REPORT.md",
+    "theory": "reports/CONTINUOUS_TRAJECTORY_THEORY_20261206.md",
+    "run": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z",
+    "delivery": "../DELIVERY_CHASSIS_CONTINUOUS_20261206.json",
+    "trials": 2,
+    "samples": 5958,
+    "next": "synchronized physical-substep velocity/pose/contact measurement diagnosis; do not retune kinematics without evidence"
+  },
+  "pb_checkpoint": {
+    "kinematics": "PASS_WITH_LIMITS",
+    "continuous_trajectory": "COMPLETED_WITH_TRACKING_DEGRADATION",
+    "PB_maps": "VERIFIED",
+    "Nav2_components": "DIRECT_AND_ACTION_VERIFIED_SCOPED",
+    "PB_controller": "NOT_TESTED_RUNTIME",
+    "PB_overall": "PENDING_REVIEW",
+    "BIT": "NOT_STARTED",
+    "perception": "OTHER_TEAM_MEMBER",
+    "report": "reports/PB_CHECKPOINT_20261206.md"
+  },
+  "pb_freeze": {
+    "engineering_baseline": "c293d7a4bb6674bca571f2ea4e8586daca56efbd",
+    "status": "FROZEN_PENDING_HUMAN_TECHNICAL_REVIEW",
+    "matrix": "manifests/PB_FINAL_ACCEPTANCE_MATRIX.json",
+    "student_review": "docs/PB_STUDENT_REVIEW.md",
+    "operation_index": "docs/PB_REVIEW_OPERATION_INDEX.md",
+    "approval": null
+  }
+}
