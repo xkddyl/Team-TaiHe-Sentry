@@ -1,0 +1,296 @@
+[
+  {
+    "kind": "fall",
+    "dt": 0.016666666666666666,
+    "repeat": 0,
+    "mass": 1.0,
+    "position_max_error_m": 0.08174941062927221,
+    "worst_time_s": 1.0,
+    "velocity_error_m_s": 4.34875488330988e-06,
+    "within_limits": true
+  },
+  {
+    "kind": "fall",
+    "dt": 0.016666666666666666,
+    "repeat": 1,
+    "mass": 1.0,
+    "position_max_error_m": 0.08174941062927221,
+    "worst_time_s": 1.0,
+    "velocity_error_m_s": 4.34875488330988e-06,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "fall",
+    "dt": 0.008333333333333333,
+    "repeat": 0,
+    "mass": 1.0,
+    "position_max_error_m": 0.04087278366088842,
+    "worst_time_s": 1.0,
+    "velocity_error_m_s": 7.20977783252863e-06,
+    "within_limits": true
+  },
+  {
+    "kind": "fall",
+    "dt": 0.008333333333333333,
+    "repeat": 1,
+    "mass": 1.0,
+    "position_max_error_m": 0.04087278366088842,
+    "worst_time_s": 1.0,
+    "velocity_error_m_s": 7.20977783252863e-06,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "translation",
+    "dt": 0.016666666666666666,
+    "repeat": 0,
+    "mass": 1.0,
+    "velocity_error_m_s": 5.960464477539062e-07,
+    "position_error_m": 0.016666650772094727,
+    "within_limits": true
+  },
+  {
+    "kind": "translation",
+    "dt": 0.016666666666666666,
+    "repeat": 1,
+    "mass": 1.0,
+    "velocity_error_m_s": 5.960464477539062e-07,
+    "position_error_m": 0.016666650772094727,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "translation",
+    "dt": 0.008333333333333333,
+    "repeat": 0,
+    "mass": 1.0,
+    "velocity_error_m_s": 1.1920928955078125e-06,
+    "position_error_m": 0.008333086967468262,
+    "within_limits": true
+  },
+  {
+    "kind": "translation",
+    "dt": 0.008333333333333333,
+    "repeat": 1,
+    "mass": 1.0,
+    "velocity_error_m_s": 1.1920928955078125e-06,
+    "position_error_m": 0.008333086967468262,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "translation",
+    "dt": 0.016666666666666666,
+    "repeat": 0,
+    "mass": 2.0,
+    "velocity_error_m_s": 2.980232238769531e-07,
+    "position_error_m": 0.008333325386047363,
+    "within_limits": true
+  },
+  {
+    "kind": "translation",
+    "dt": 0.016666666666666666,
+    "repeat": 1,
+    "mass": 2.0,
+    "velocity_error_m_s": 2.980232238769531e-07,
+    "position_error_m": 0.008333325386047363,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "translation",
+    "dt": 0.008333333333333333,
+    "repeat": 0,
+    "mass": 2.0,
+    "velocity_error_m_s": 5.960464477539062e-07,
+    "position_error_m": 0.004166543483734131,
+    "within_limits": true
+  },
+  {
+    "kind": "translation",
+    "dt": 0.008333333333333333,
+    "repeat": 1,
+    "mass": 2.0,
+    "velocity_error_m_s": 5.960464477539062e-07,
+    "position_error_m": 0.004166543483734131,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "rotation",
+    "dt": 0.016666666666666666,
+    "repeat": 0,
+    "mass": 1.0,
+    "angular_velocity_error_rad_s": 0.049127335230961945,
+    "within_limits": false
+  },
+  {
+    "kind": "rotation",
+    "dt": 0.016666666666666666,
+    "repeat": 1,
+    "mass": 1.0,
+    "angular_velocity_error_rad_s": 0.049127335230961945,
+    "within_limits": false,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "rotation",
+    "dt": 0.008333333333333333,
+    "repeat": 0,
+    "mass": 1.0,
+    "angular_velocity_error_rad_s": 0.024563667615480973,
+    "within_limits": true
+  },
+  {
+    "kind": "rotation",
+    "dt": 0.008333333333333333,
+    "repeat": 1,
+    "mass": 1.0,
+    "angular_velocity_error_rad_s": 0.024563667615480973,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "friction_static",
+    "dt": 0.016666666666666666,
+    "repeat": 0,
+    "mass": 1.0,
+    "acceleration_m_s2": -3.602663091815271e-09,
+    "coulomb_reference_m_s2": 0,
+    "displacement_m": 1.693698209237482e-06,
+    "kinetic_energy_final_J": 1.9178842060806085e-07,
+    "within_limits": true
+  },
+  {
+    "kind": "friction_static",
+    "dt": 0.016666666666666666,
+    "repeat": 1,
+    "mass": 1.0,
+    "acceleration_m_s2": -3.602663091815271e-09,
+    "coulomb_reference_m_s2": 0,
+    "displacement_m": 1.693698209237482e-06,
+    "kinetic_energy_final_J": 1.9178842060806085e-07,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "friction_static",
+    "dt": 0.008333333333333333,
+    "repeat": 0,
+    "mass": 1.0,
+    "acceleration_m_s2": -8.312194844008475e-08,
+    "coulomb_reference_m_s2": 0,
+    "displacement_m": 4.479267374790652e-07,
+    "kinetic_energy_final_J": 4.97498057871607e-08,
+    "within_limits": true
+  },
+  {
+    "kind": "friction_static",
+    "dt": 0.008333333333333333,
+    "repeat": 1,
+    "mass": 1.0,
+    "acceleration_m_s2": -8.312194844008475e-08,
+    "coulomb_reference_m_s2": 0,
+    "displacement_m": 4.479267374790652e-07,
+    "kinetic_energy_final_J": 4.97498057871607e-08,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "friction_dynamic",
+    "dt": 0.016666666666666666,
+    "repeat": 0,
+    "mass": 1.0,
+    "acceleration_m_s2": 4.076011372177967,
+    "coulomb_reference_m_s2": 4.076,
+    "displacement_m": 2.0720126628875732,
+    "kinetic_energy_final_J": 8.3069102504221,
+    "within_limits": true
+  },
+  {
+    "kind": "friction_dynamic",
+    "dt": 0.016666666666666666,
+    "repeat": 1,
+    "mass": 1.0,
+    "acceleration_m_s2": 4.076011372177967,
+    "coulomb_reference_m_s2": 4.076,
+    "displacement_m": 2.0720126628875732,
+    "kinetic_energy_final_J": 8.3069102504221,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "friction_dynamic",
+    "dt": 0.008333333333333333,
+    "repeat": 0,
+    "mass": 1.0,
+    "acceleration_m_s2": 4.075967083832176,
+    "coulomb_reference_m_s2": 4.076,
+    "displacement_m": 2.0549933910369873,
+    "kinetic_energy_final_J": 8.306815014547059,
+    "within_limits": true
+  },
+  {
+    "kind": "friction_dynamic",
+    "dt": 0.008333333333333333,
+    "repeat": 1,
+    "mass": 1.0,
+    "acceleration_m_s2": 4.075967083832176,
+    "coulomb_reference_m_s2": 4.076,
+    "displacement_m": 2.0549933910369873,
+    "kinetic_energy_final_J": 8.306815014547059,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "contact",
+    "dt": 0.016666666666666666,
+    "repeat": 0,
+    "mass": 1.0,
+    "final_height_m": 0.09999999403953552,
+    "final_speed_m_s": 0.00024555885304451756,
+    "minimum_height_m": 0.08307487517595291,
+    "energy_initial_J": 4.905,
+    "energy_final_J": 0.9809999716774187,
+    "within_limits": true
+  },
+  {
+    "kind": "contact",
+    "dt": 0.016666666666666666,
+    "repeat": 1,
+    "mass": 1.0,
+    "final_height_m": 0.09999999403953552,
+    "final_speed_m_s": 0.00024555885304451756,
+    "minimum_height_m": 0.08307487517595291,
+    "energy_initial_J": 4.905,
+    "energy_final_J": 0.9809999716774187,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  },
+  {
+    "kind": "contact",
+    "dt": 0.008333333333333333,
+    "repeat": 0,
+    "mass": 1.0,
+    "final_height_m": 0.10000000149011612,
+    "final_speed_m_s": 0.00012276747964006112,
+    "minimum_height_m": 0.09465619921684265,
+    "energy_initial_J": 4.905,
+    "energy_final_J": 0.9810000221539662,
+    "within_limits": true
+  },
+  {
+    "kind": "contact",
+    "dt": 0.008333333333333333,
+    "repeat": 1,
+    "mass": 1.0,
+    "final_height_m": 0.10000000149011612,
+    "final_speed_m_s": 0.00012276747964006112,
+    "minimum_height_m": 0.09465619921684265,
+    "energy_initial_J": 4.905,
+    "energy_final_J": 0.9810000221539662,
+    "within_limits": true,
+    "repeat_max_absolute_state_difference": 0.0
+  }
+]

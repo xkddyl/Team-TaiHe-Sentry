@@ -1,6 +1,6 @@
 # Team-TaiHe-Sentry V016
 
-当前阶段：工程收尾完成后的成果展示与独立技术评审准备，**READY_FOR_REVIEW_WITH_LIMITS**。PB自定义控制器仍为NOT_TESTED，PB整体待验收；不启动BIT，不解除运行和发布门禁。
+当前阶段：独立加速度与基础动力学研究及技术评审准备，**READY_FOR_REVIEW_WITH_LIMITS**。PB自定义控制器仍为NOT_TESTED，PB整体待验收；不启动BIT，不解除运行和发布门禁。
 
 ## 当前入口
 

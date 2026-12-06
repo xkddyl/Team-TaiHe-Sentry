@@ -1,0 +1,78 @@
+[
+  {
+    "path": "runs/physx_path_20261206/physical_01/samples.jsonl",
+    "sha256": "844bb4c5e5d996bfefc2c814c29cb5128ffcbb8a8af5fe3497fcf70cd8394995",
+    "trial": 0,
+    "count": 2979,
+    "dt_min": 0.01666666666666572,
+    "dt_max": 0.06666666666666687,
+    "gaps_over_25ms": 1,
+    "endpoint_integration_residual_m": {
+      "left": 0.017200164853555213,
+      "right": 0.017207494963555576,
+      "trapezoid": 0.01720382960014044
+    },
+    "missing_for_causal_claim": [
+      "paired COM and tracked-origin velocities",
+      "per-physics-substep sample phase",
+      "relative tangential contact velocity"
+    ]
+  },
+  {
+    "path": "runs/physx_path_20261206/physical_01/samples.jsonl",
+    "sha256": "844bb4c5e5d996bfefc2c814c29cb5128ffcbb8a8af5fe3497fcf70cd8394995",
+    "trial": 1,
+    "count": 2979,
+    "dt_min": 0.01666666666666572,
+    "dt_max": 0.06666666666666687,
+    "gaps_over_25ms": 1,
+    "endpoint_integration_residual_m": {
+      "left": 0.017200164853555213,
+      "right": 0.017207494963555576,
+      "trapezoid": 0.01720382960014044
+    },
+    "missing_for_causal_claim": [
+      "paired COM and tracked-origin velocities",
+      "per-physics-substep sample phase",
+      "relative tangential contact velocity"
+    ]
+  },
+  {
+    "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/samples.jsonl",
+    "sha256": "7dd4c08f480df7bc33f4fe5b128c2eef4147094ba016e6a8ae7d0c91ebfe7c99",
+    "trial": 0,
+    "count": 2979,
+    "dt_min": 0.01666666666666572,
+    "dt_max": 0.06666666666666687,
+    "gaps_over_25ms": 1,
+    "endpoint_integration_residual_m": {
+      "left": 0.02393968762382923,
+      "right": 0.023946958026732013,
+      "trapezoid": 0.02394332282526879
+    },
+    "missing_for_causal_claim": [
+      "paired COM and tracked-origin velocities",
+      "per-physics-substep sample phase",
+      "relative tangential contact velocity"
+    ]
+  },
+  {
+    "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/samples.jsonl",
+    "sha256": "7dd4c08f480df7bc33f4fe5b128c2eef4147094ba016e6a8ae7d0c91ebfe7c99",
+    "trial": 1,
+    "count": 2979,
+    "dt_min": 0.01666666666666572,
+    "dt_max": 0.06666666666666687,
+    "gaps_over_25ms": 1,
+    "endpoint_integration_residual_m": {
+      "left": 0.02393968762382923,
+      "right": 0.023946958026732013,
+      "trapezoid": 0.02394332282526879
+    },
+    "missing_for_causal_claim": [
+      "paired COM and tracked-origin velocities",
+      "per-physics-substep sample phase",
+      "relative tangential contact velocity"
+    ]
+  }
+]

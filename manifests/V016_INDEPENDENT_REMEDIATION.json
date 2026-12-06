@@ -107,7 +107,13 @@
       "unmet_conditions": [
         "未复验生产源"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
+      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml",
+      "concentrated_review_addendum": {
+        "scope": "temporary filesystem restoration and independent evaluators only",
+        "evidence": "runs/dynamics_04/regression.xml",
+        "system_closure": false,
+        "limits": "production consumers and hardware unchanged; original status retained"
+      }
     },
     {
       "id": "N06",
@@ -685,7 +691,13 @@
         "runs/final_closeout_20261206/controlled_restore.log",
         "runs/final_closeout_20261206/restore_final.xml"
       ],
-      "checkpoint_scope": "New-directory checkpoint restoration checks archive inventory/hashes and bundle source before atomic no-replace promotion. Legacy live multi-directory restore remains outside closure."
+      "checkpoint_scope": "New-directory checkpoint restoration checks archive inventory/hashes and bundle source before atomic no-replace promotion. Legacy live multi-directory restore remains outside closure.",
+      "concentrated_review_addendum": {
+        "scope": "temporary filesystem restoration and independent evaluators only",
+        "evidence": "runs/dynamics_04/regression.xml",
+        "system_closure": false,
+        "limits": "production consumers and hardware unchanged; original status retained"
+      }
     },
     {
       "id": "N36",
@@ -794,7 +806,13 @@
       "unmet_conditions": [
         "Live Release artifact/test/approval chain NOT_TESTED; no release authorization implied"
       ],
-      "receipt": "runs/final_closeout_20261206/release.xml"
+      "receipt": "runs/final_closeout_20261206/release.xml",
+      "concentrated_review_addendum": {
+        "scope": "temporary filesystem restoration and independent evaluators only",
+        "evidence": "runs/dynamics_04/regression.xml",
+        "system_closure": false,
+        "limits": "production consumers and hardware unchanged; original status retained"
+      }
     },
     {
       "id": "N41",
@@ -911,7 +929,13 @@
         "runs/final_closeout_20261206/migration.xml",
         "runs/final_closeout_20261206/restore_final.xml",
         "runs/final_closeout_20261206/release.xml"
-      ]
+      ],
+      "concentrated_review_addendum": {
+        "scope": "temporary filesystem restoration and independent evaluators only",
+        "evidence": "runs/dynamics_04/regression.xml",
+        "system_closure": false,
+        "limits": "production consumers and hardware unchanged; original status retained"
+      }
     },
     {
       "id": "N46",
@@ -934,7 +958,13 @@
       "unmet_conditions": [
         "Independent reviewer acceptance outstanding"
       ],
-      "receipt": "manifests/FINAL_PATH_MIGRATION.json"
+      "receipt": "manifests/FINAL_PATH_MIGRATION.json",
+      "concentrated_review_addendum": {
+        "scope": "temporary filesystem restoration and independent evaluators only",
+        "evidence": "runs/dynamics_04/regression.xml",
+        "system_closure": false,
+        "limits": "production consumers and hardware unchanged; original status retained"
+      }
     },
     {
       "id": "N47",
@@ -1069,7 +1099,13 @@
         "按 SE(3) 定义检查输入、失败保留旧状态、正常读写回归。"
       ],
       "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml",
-      "map_check": "runs/audit_remediation_20261206/resumed/map_se3.json; 152 keyframes valid; production map loader unchanged"
+      "map_check": "runs/audit_remediation_20261206/resumed/map_se3.json; 152 keyframes valid; production map loader unchanged",
+      "concentrated_review_addendum": {
+        "scope": "temporary filesystem restoration and independent evaluators only",
+        "evidence": "runs/dynamics_04/regression.xml",
+        "system_closure": false,
+        "limits": "production consumers and hardware unchanged; original status retained"
+      }
     },
     {
       "id": "N53",

@@ -1,0 +1,19 @@
+{
+  "reviewer": "independent_review read-only agent",
+  "candidate": "1be0807157ff5a3280c6ececc2a3c2768fdf536f",
+  "method": "frozen git source evaluated in memory with mutations",
+  "counterexamples_rejected": [
+    "empty evidence",
+    "missing repeat",
+    "metadata mismatch",
+    "malformed vectors",
+    "nonfinite state",
+    "shifted timestamps"
+  ],
+  "retained_failure": "60 Hz rotation repeat 0 and 1; max error 0.04912733523 rad/s > 0.03",
+  "limits": [
+    "recorded physics not independently witnessed",
+    "restore covers synthetic extraction interruption"
+  ],
+  "blocking_code_findings": []
+}

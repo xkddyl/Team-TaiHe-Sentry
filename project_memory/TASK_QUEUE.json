@@ -32,146 +32,184 @@
     {
       "id": "D01",
       "scope": "fall recomputation and repetition",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/accel_review_02/physical.json",
+        "runs/dynamics_04/analysis.json"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "D02",
       "scope": "translation force response",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/samples.jsonl"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "D03",
       "scope": "slider friction",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/analysis.json"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "D04",
       "scope": "rigid contact",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/analysis.json"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "D05",
       "scope": "torque and inertia",
-      "status": "PENDING",
+      "status": "FAIL",
       "dependencies": [],
-      "evidence": [],
-      "blocker": null,
+      "evidence": [
+        "runs/dynamics_03/analysis.json",
+        "runs/dynamics_04/analysis.json"
+      ],
+      "blocker": "60 Hz angular velocity error 0.049127335 > 0.03 rad/s; 120 Hz passes; retained without retuning",
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "D06",
       "scope": "sampling and integration",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/math_revised/samples.csv"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "D07",
       "scope": "historical physical data",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/history_review.json"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "E01",
       "scope": "forced interruption recovery",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
-      "blocker": null,
+      "evidence": [
+        "runs/dynamics_03/restore.xml"
+      ],
+      "blocker": "SIGKILL orphan temporary directory retained; no automatic cleanup of unknown directories",
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "E02",
       "scope": "version evidence binding",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/SOURCE_BINDING.json"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "E03",
       "scope": "invalid evaluation data",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/regression_final.xml"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "E04",
       "scope": "consistent project state",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "project_memory/CURRENT_STATE.json"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "V01",
       "scope": "browser inspection",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/browser.png",
+        "runs/dynamics_04/page_links.json"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "V02",
       "scope": "physics visualization",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/comparison.png"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "A01",
       "scope": "static whole vehicle review",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/protection.json",
+        "runs/skill_usage_20261207/RESULT.md"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "A02",
       "scope": "independent differential review",
-      "status": "PENDING",
+      "status": "PASS_WITH_LIMITS",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "runs/dynamics_04/independent_review.json"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
       "id": "R01",
       "scope": "delivery and recovery",
-      "status": "PENDING",
+      "status": "RUNNING",
       "dependencies": [],
-      "evidence": [],
+      "evidence": [
+        "deliveries/LATEST"
+      ],
       "blocker": null,
       "completion_condition": "actual bounded verification with preserved raw receipt"
     }
-  ]
+  ],
+  "next_task": "R01",
+  "code_checkpoint": "1be0807157ff5a3280c6ececc2a3c2768fdf536f"
 }

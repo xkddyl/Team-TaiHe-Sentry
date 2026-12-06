@@ -1,9 +1,7 @@
-阶段收尾后进入成果展示与独立技术评审，不扩展算法、不启动BIT。
+当前阶段 V016_ACCELERATION_DYNAMICS_REVIEW。任务状态唯一入口 TASK_QUEUE.json。
 
-当前版本以 `git rev-parse HEAD` 为准。运行 `bash scripts/SHOW_CURRENT_RESULTS.sh` 查看历史回放和整改矩阵。Isaac静态入口见 `python3 -m tools.preview_static_model --help`；当前GUI未连接，实时预览NOT_TESTED。
+新增独立 PhysX 平移、摩擦、接触、转动与自由落体重复实验已运行。60 Hz 转动误差超出冻结门限，保留 FAIL。原 RMUL 场景、dirty layer 内容及 timeline 保持一致。此前 GUI 未连接和切场 BLOCKED 为历史状态，已由鉴权连接与独立内存 Stage 方案解除。
 
-N39完整采集链、生产数据消费者、旧恢复发布全链及硬件事项继续保留未关闭，不以本轮离线检查替代系统验收。12项USD补测通过；247项历史通过不重复计数。
+证据 runs/dynamics_03（首次失败）、runs/dynamics_04（显式力模式）、reports/ACCELERATION_REVIEW.md。成果入口 bash scripts/SHOW_CURRENT_RESULTS.sh。
 
-V016_ACCELERATION_DYNAMICS_REVIEW：2026-12-07 实际鉴权查询 PID 123960，RMUL 场景停止，root 和匿名层含未保存修改。独立 PhysX 切场实验 BLOCKED。新增数学研究及测量复算见 reports/ACCELERATION_REVIEW.md。下一入口为 bash scripts/SHOW_CURRENT_RESULTS.sh。
-
-续跑已完成隔离内存 Stage 的 PhysX 自由落体，180 条原始记录，现场哈希保护通过。见 runs/accel_review_02。摩擦/转动、强制中断恢复和浏览器实视检查仍待完成。
+PB 控制器 NOT_TESTED，BIT 未启动。实际机械坐标、传感器标定、生产恢复发布链及实机安全继续待专项验收。

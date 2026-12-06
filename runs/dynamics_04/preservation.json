@@ -1,0 +1,31 @@
+{
+  "firmware_files_hash_verified": 2079,
+  "changed_tracked_files": [
+    "project_memory/TASK_QUEUE.json",
+    "runs/dynamics_03/analysis.json",
+    "runs/dynamics_03/analysis_failure.log",
+    "runs/dynamics_03/comparison.png",
+    "runs/dynamics_03/execution.log",
+    "runs/dynamics_03/experiment.py",
+    "runs/dynamics_03/protection.json",
+    "runs/dynamics_03/protocol.json",
+    "runs/dynamics_03/restore.log",
+    "runs/dynamics_03/restore.xml",
+    "runs/dynamics_03/samples.jsonl",
+    "runs/dynamics_04/analysis.json",
+    "runs/dynamics_04/comparison.png",
+    "runs/dynamics_04/execution.log",
+    "runs/dynamics_04/experiment.py",
+    "runs/dynamics_04/protection.json",
+    "runs/dynamics_04/protocol.json",
+    "runs/dynamics_04/samples.jsonl",
+    "tests/test_dynamics_evaluation.py",
+    "tests/test_restore_interruption.py",
+    "tools/acceleration_sampling.py",
+    "tools/analyze_dynamics_review.py",
+    "tools/render_current_results.py",
+    "tools/review_sampling_history.py"
+  ],
+  "map_files_changed": [],
+  "scope": "tracked diff protection; no rehash of private historical backups"
+}

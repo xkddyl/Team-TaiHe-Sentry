@@ -1,12 +1,12 @@
 {
   "schema": "V016_AUDIT_CURRENT_1",
-  "phase": "STAGE_PRESENTATION_AND_INDEPENDENT_REVIEW_WITH_LIMITS",
-  "status": "READY_FOR_REVIEW_WITH_LIMITS",
+  "phase": "V016_ACCELERATION_DYNAMICS_REVIEW",
+  "status": "PASS_WITH_LIMITS",
   "development_branch": "fix/v016-night-reliability-20261206",
   "current_version_resolution": "git rev-parse HEAD; code_checkpoint identifies the tested code preceding evidence-only commits",
   "audit_baseline": "ad575078993935e934cc433bed1fe74093c10266",
   "resume_baseline": "1913bd73a262b437fab6b8d9781d5e9f41748fff",
-  "code_checkpoint": "a4b263082b5f1adc3248dbf6b38237279313cca2",
+  "code_checkpoint": "1be0807157ff5a3280c6ececc2a3c2768fdf536f",
   "historical_state_directory": "docs/history/pre_independent_audit_resume",
   "matrix": "manifests/V016_INDEPENDENT_REMEDIATION.json",
   "physical_stop": "NOT_VERIFIED; N39 partial offline remediation only",
@@ -17,6 +17,14 @@
   "motion_release_gates": "UNCHANGED",
   "starting_checkpoint": "880b7a65025e51ddbb789afa49be712428cf64da",
   "root_migration": "74 moved, 72 root tracked files retained",
-  "isaac_preview": "OFFLINE_USD_OPEN; GUI unavailable, live preview NOT_TESTED",
-  "regression": "12 formerly skipped tests passed; 247 historical passes reused, changed scope tested separately"
+  "isaac_preview": "PID 123960 authenticated; original stage preserved; isolated cached-stage physics completed",
+  "regression": "26 scoped tests, runs/dynamics_04/regression_final.xml; no historical accumulation",
+  "previous_phase_snapshot": {
+    "phase": "STAGE_PRESENTATION_AND_INDEPENDENT_REVIEW_WITH_LIMITS",
+    "status": "READY_FOR_REVIEW_WITH_LIMITS",
+    "code_checkpoint": "a4b263082b5f1adc3248dbf6b38237279313cca2",
+    "isaac_preview": "OFFLINE_USD_OPEN; GUI unavailable, live preview NOT_TESTED",
+    "regression": "12 formerly skipped tests passed; 247 historical passes reused, changed scope tested separately"
+  },
+  "task_queue": "project_memory/TASK_QUEUE.json"
 }

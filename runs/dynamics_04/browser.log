@@ -1,0 +1,3 @@
+[137324:137324:1207/004244.772107:ERROR:components/edge_auth/edge_auth_errors.cc:561] EDGE_IDENTITY: Image Fetch FAILED: Error: Primary Error: kAccountImageFetchFailure, Secondary Error: kUnspecified, Platform error: 0, Error string: [empty]
+
+277597 bytes written to file /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/dynamics_04/browser.png
