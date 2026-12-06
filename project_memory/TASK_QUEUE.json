@@ -3,9 +3,9 @@
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "generated_at": "2026-12-06T07:54:00.425979+00:00",
   "priority_order": [
-    "GENERIC-DELAY-COMPENSATION-CONTROLLED-STUDY",
-    "SOURCE-TO-MATH-VERIFICATION",
-    "HUMAN-MECHANICAL-REVIEW"
+    "SCOPED-PHYSX-PERTURBATION-PROTOCOL",
+    "HUMAN-MECHANICAL-REVIEW",
+    "GENERIC-DELAY-COMPENSATION-CONTROLLED-STUDY"
   ],
   "validation_tasks": [
     {
@@ -654,5 +654,16 @@
       "status": "PAUSED_BY_USER",
       "scope": "preserve modules/data; handled by teammate"
     }
-  ]
+  ],
+  "physx_path_20261206": {
+    "status": "PASS_WITH_LIMITS",
+    "runtime_source": "f87a02a7f0c8c6e8b149dc7179a5805a4532adf7",
+    "analysis_source": "29704d2",
+    "report": "reports/PHYSX_PATH_20261206_REPORT.md",
+    "result": "runs/physx_path_20261206/physical_01/analysis/RESULT.json",
+    "delivery": "../DELIVERY_PHYSX_PATH_20261206.json",
+    "physical_trials": 2,
+    "physical_samples": 5958,
+    "scope": "Synthetic isolated unarmed PhysX obstacle course; not RMUL or hardware acceptance"
+  }
 }

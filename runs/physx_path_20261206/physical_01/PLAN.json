@@ -1,0 +1,8 @@
+{
+  "wall_s": 0.00815039799635997,
+  "expanded": 253,
+  "discovered": 336,
+  "reference_duration_s": 42.616773530252225,
+  "path_length_m": 3.4093418824201773,
+  "source": "known synthetic static obstacle map; geometric plan only"
+}

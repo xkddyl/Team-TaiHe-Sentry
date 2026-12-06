@@ -1,0 +1,20 @@
+..sFF                                                                    [100%]
+=================================== FAILURES ===================================
+_________________ test_stop_receipt_must_match_actual_samples __________________
+
+    def test_stop_receipt_must_match_actual_samples():
+>       from tools.physx_path_experiment import phase_covered
+E       ImportError: cannot import name 'phase_covered' from 'tools.physx_path_experiment' (/home/xkddyl/RoboMaster/Taihe-sentry/sentry/tools/physx_path_experiment.py)
+
+tests/test_physx_path_experiment.py:33: ImportError
+______________ test_contact_classification_requires_ground_actor _______________
+
+    def test_contact_classification_requires_ground_actor():
+>       from tools.physx_path_experiment import contact_kind
+E       ImportError: cannot import name 'contact_kind' from 'tools.physx_path_experiment' (/home/xkddyl/RoboMaster/Taihe-sentry/sentry/tools/physx_path_experiment.py)
+
+tests/test_physx_path_experiment.py:42: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_physx_path_experiment.py::test_stop_receipt_must_match_actual_samples
+FAILED tests/test_physx_path_experiment.py::test_contact_classification_requires_ground_actor
+2 failed, 2 passed, 1 skipped in 0.22s

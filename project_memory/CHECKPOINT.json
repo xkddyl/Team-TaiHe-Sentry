@@ -49,5 +49,16 @@
   "navigation_study_20261206": {
     "result": "runs/navigation_study_20261206/RESULT.json",
     "delivery": "../DELIVERY_NAVIGATION_STUDY_20261206.json"
+  },
+  "physx_path_20261206": {
+    "status": "PASS_WITH_LIMITS",
+    "runtime_source": "f87a02a7f0c8c6e8b149dc7179a5805a4532adf7",
+    "analysis_source": "29704d2",
+    "report": "reports/PHYSX_PATH_20261206_REPORT.md",
+    "result": "runs/physx_path_20261206/physical_01/analysis/RESULT.json",
+    "delivery": "../DELIVERY_PHYSX_PATH_20261206.json",
+    "physical_trials": 2,
+    "physical_samples": 5958,
+    "scope": "Synthetic isolated unarmed PhysX obstacle course; not RMUL or hardware acceptance"
   }
 }

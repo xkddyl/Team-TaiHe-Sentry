@@ -4,7 +4,7 @@
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "branch": "fix/v016-night-reliability-20261206",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "overall_status": "NAVIGATION_RESEARCH_WITH_OBSERVED_FAILURES",
+  "overall_status": "PHYSX_PATH_PASS_WITH_LIMITS_HISTORICAL_FAILURES_RETAINED",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "cross_device_recovery": "NOT_TESTED",
   "handoff_checkpoint": "v015.3-handoff.3",
@@ -196,5 +196,16 @@
     "isaac": "READ_ONLY_STOPPED_UNCHANGED",
     "frozen_kinematics": "UNCHANGED",
     "perception": "PAUSED_BY_USER"
+  },
+  "physx_path_20261206": {
+    "status": "PASS_WITH_LIMITS",
+    "runtime_source": "f87a02a7f0c8c6e8b149dc7179a5805a4532adf7",
+    "analysis_source": "29704d2",
+    "report": "reports/PHYSX_PATH_20261206_REPORT.md",
+    "result": "runs/physx_path_20261206/physical_01/analysis/RESULT.json",
+    "delivery": "../DELIVERY_PHYSX_PATH_20261206.json",
+    "physical_trials": 2,
+    "physical_samples": 5958,
+    "scope": "Synthetic isolated unarmed PhysX obstacle course; not RMUL or hardware acceptance"
   }
 }

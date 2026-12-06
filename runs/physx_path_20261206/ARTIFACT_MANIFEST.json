@@ -1,0 +1,233 @@
+{
+  "files": [
+    {
+      "path": "runs/physx_path_20261206/analysis.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/analysis.stdout",
+      "size": 2917,
+      "sha256": "da72e074bf65c629a768b1550ee161f378d34d231b2b0156a4500d798f97c192",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/entry.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/entry.stdout",
+      "size": 3192,
+      "sha256": "fd5d30254cc44f0489fc0ad25257c506d6f47f3ecde155096b028adbeca520d5",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/entry_probe.py",
+      "size": 385,
+      "sha256": "10fcb7dae1265ab174f3390d214cc97bcaa26c3862ec1c6e1a08bc2107e58aa5",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/evaluator_green.stdout",
+      "size": 109,
+      "sha256": "1d30725dd93533a022727cd74190c839aa73ed884803a052ebb3c9f2285184cb",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/evaluator_red.stdout",
+      "size": 1307,
+      "sha256": "4451557ea63da14e4fb74981f2f8de4046bfe4a9e8ce5f52c8590a6a4468dc60",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/final_probe.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/final_probe.stdout",
+      "size": 3192,
+      "sha256": "bd22306579f57c1e563fcf7db305d998c1448700d00021f205897b806b6961fe",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/final_tests.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/final_tests.stdout",
+      "size": 98,
+      "sha256": "1997c803566c9ea96ab164bee3c2f662c3c0ed368416a49a4483ec63a25ee54e",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/frozen_maps.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/frozen_maps.stdout",
+      "size": 916,
+      "sha256": "911f93265a2f45c007cf1dfcfb61b2014ada4fe0e263bd3800b9d2b89bfab518",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/EXECUTION.json",
+      "size": 8979,
+      "sha256": "ef8ae9a11742d8b5f0d1271694927081c1c12511d30c185cf3bb813b5f8e48a4",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/FIXTURE_CONFIG.json",
+      "size": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/PLAN.json",
+      "size": 232,
+      "sha256": "b37985667ee985f283793f6855c3413bb6a26cb69ce443bb532e1004d823d4de",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/PRE_RESTORE.json",
+      "size": 2893,
+      "sha256": "4c569df72eafcddc7dffe98b0694f4f76c21cf786a9df976b118a71e463e6ad4",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/PROTOCOL.json",
+      "size": 1525,
+      "sha256": "947098e05f99eb6eaecf8999f55abcac6f6e3ff4ffb623aff6f1be0929c2567e",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/analysis/RESULT.json",
+      "size": 2917,
+      "sha256": "da72e074bf65c629a768b1550ee161f378d34d231b2b0156a4500d798f97c192",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/analysis/physical_tracking.pdf",
+      "size": 34703,
+      "sha256": "64aec02169b83feee73819ef313aa3508992b5c1765c4189d7b6b4476fe7b840",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/analysis/physical_tracking.png",
+      "size": 183533,
+      "sha256": "33eb478f028a167eb9520d92556900ecbb47a657ff6ac1e9498477d7c09ab360",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/analysis/trajectory.csv",
+      "size": 1216275,
+      "sha256": "fa03e687b47ad3e084ccef982a396f24f3d67547fadff8a7edf99fd6d3f57f72",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/contacts.jsonl",
+      "size": 28757669,
+      "sha256": "40c30825b238aa5c3ad8ee3b100b3d7d89caa11811af0152797acbd234f593f0",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/course.usda",
+      "size": 16824,
+      "sha256": "ebbac0d8acdb95706e5faee21438f28769c57c43dd0ca38e10c881aeaea9bf86",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/events.jsonl",
+      "size": 485,
+      "sha256": "ebba4bde40d7b3225d0a9a0da6512280a4ad67726120599aca0c22d67d2bb973",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/original_layers.json",
+      "size": 2122,
+      "sha256": "1834dd97c6e1743456b9a9bf2c224b4e14db7aba6a75796419f8c6c7de98706e",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/path.csv",
+      "size": 365,
+      "sha256": "1583a2a596d540cb7083dd4cea7ecbc2c749d1347bbbd4f7f384443e0b25b6b9",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/samples.jsonl",
+      "size": 8931334,
+      "sha256": "844bb4c5e5d996bfefc2c814c29cb5128ffcbb8a8af5fe3497fcf70cd8394995",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/trial_0_start.png",
+      "size": 273821,
+      "sha256": "b54cef14aae01c3892fa84c026359867c6bf6042103f406dcef9e8642236b766",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/trial_0_stopped.png",
+      "size": 391234,
+      "sha256": "dcf018486d7746859504c61fe86a1577fc3c1f6c1b6b196313893255e52c9eed",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/trial_1_start.png",
+      "size": 272745,
+      "sha256": "55a960e0623f45e257afc46881846a253bdc83b21dbdda826bc40518ff687045",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/trial_1_stopped.png",
+      "size": 393063,
+      "sha256": "4c435c16bbf856bc5f3ede2f2e5536643ba0407e6851b8972a5fd4419428f732",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01.run.json",
+      "size": 375,
+      "sha256": "dd1bc61ebada37da5232c6ac1ed58d71a4b12bfa802d97e0e75a6588ccf1b571",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01.stdout",
+      "size": 2672,
+      "sha256": "44f64c2bb296756bdf2f1f2074e1e3efa249959dc47836d3507493bf70736711",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/preflight_tests.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/preflight_tests.stdout",
+      "size": 98,
+      "sha256": "578bf93c71a73dce967094cc1ec48482e93aeacee93544ee57478aa9bbdef5dc",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/run_01.py",
+      "size": 734,
+      "sha256": "fde6d4033ef009b6ad96517d6634353c5e8424a6aff649c945d8ab624666f86e",
+      "origin": "native"
+    }
+  ],
+  "excluded": "Original layer backups contain private assets and remain local only"
+}
