@@ -1,0 +1,62 @@
+{
+  "schema": "CHASSIS-CONTINUOUS-TRAJECTORY-001",
+  "scope": "Swerve Drive Chassis / Chassis Physics Experiment: fixed-time global minimum jerk, same known synthetic obstacle map; no Sentry control chain",
+  "fixture_config": "config/unarmed_swerve_experiment.json",
+  "repetitions": 2,
+  "bounds": [
+    -1,
+    -2,
+    4,
+    2
+  ],
+  "obstacles": [
+    [
+      0.9,
+      -0.35,
+      1.3,
+      0.35
+    ]
+  ],
+  "obstacle_height_m": 0.6,
+  "start": [
+    0,
+    0
+  ],
+  "goal": [
+    2.2,
+    0
+  ],
+  "grid_m": 0.1,
+  "robot_radius_m": 0.52,
+  "planning_margin_m": 0.15,
+  "reference_peak_speed_m_s": 0.15,
+  "position_gain": 1.5,
+  "yaw_gain": 1.0,
+  "speed_cap_m_s": 0.2,
+  "yaw_cap_rad_s": 0.3,
+  "alignment_threshold_rad": 0.12,
+  "settle_s": 1.0,
+  "goal_hold_s": 4.0,
+  "stop_s": 2.0,
+  "max_sim_s": 120.0,
+  "max_wall_s": 600.0,
+  "max_radius_m": 4.0,
+  "feedback": "Measured articulation joint positions/velocities -> unchanged FK -> odometry integration; known initial placement only. PhysX world pose is evaluation/containment only.",
+  "criteria": {
+    "tracking_rms_m": 0.15,
+    "terminal_error_m": 0.1,
+    "max_tilt_deg": 5.0,
+    "max_sample_gap_s": 0.1,
+    "stop_translation_m_s": 0.05,
+    "stop_yaw_rad_s": 0.05,
+    "stop_hold_s": 0.5,
+    "obstacle_contact_events": 0
+  },
+  "criteria_basis": "Tracking and terminal bounds inherited from navigation research; tilt/stop/time coverage from frozen PhysX fixture. Fixed before first run. Radius .52m conservatively covers ideal fixture footprint including <=5 degree tilt; not real robot calibration.",
+  "reference_mode": "global_minimum_jerk",
+  "reference_validation": {
+    "peak_speed_cap_m_s": 0.2,
+    "geometry_samples": 10001,
+    "tube_factor": 2.0
+  }
+}

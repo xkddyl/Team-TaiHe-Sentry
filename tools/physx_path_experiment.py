@@ -58,7 +58,7 @@ def build_course(config,fixture,fixture_config,path,structural_only=False):
     return stage
 
 
-async def run(output):
+async def run(output, config_path=None):
     import os,traceback
     import omni.usd,omni.timeline,omni.kit.app
     from pxr import PhysicsSchemaTools
@@ -68,13 +68,26 @@ async def run(output):
     fixture,fixture_sha=source_module('unarmed_swerve_experiment.py')
     nav,nav_sha=source_module('unarmed_navigation_experiment.py')
     kin_module,kin_sha=source_module('swerve_kinematics.py')
-    config=json.loads((ROOT/'config/physx_path_experiment.json').read_text())
+    config=json.loads(Path(config_path or ROOT/'config/physx_path_experiment.json').read_text())
     fixture_config=json.loads((ROOT/config['fixture_config']).read_text())
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     (output/'PROTOCOL.json').write_text(json.dumps(config,indent=2)+'\n')
     (output/'FIXTURE_CONFIG.json').write_text(json.dumps(fixture_config,indent=2)+'\n')
     planning_start=time.perf_counter();path,expanded,discovered=nav.astar(config)
-    reference=nav.Reference(path,config['reference_peak_speed_m_s']);duration=float(reference.knots[-1])+config['goal_hold_s']
+    reference=nav.Reference(path,config['reference_peak_speed_m_s']);trajectory_sha=None
+    mode=config.get('reference_mode','independent_minimum_jerk')
+    if mode=='global_minimum_jerk':
+        trajectory,trajectory_sha=source_module('continuous_trajectory.py')
+        reference=trajectory.MinimumJerkTrajectory(path,reference.durations)
+        validation=config['reference_validation'];peak=reference.peak_speed()
+        stamps=np.linspace(0,reference.knots[-1],validation['geometry_samples'])
+        positions=np.array([reference.at(t)[0] for t in stamps]);tube=validation['tube_factor']*peak*(stamps[1]-stamps[0])
+        clear=all(nav.clear_segment(a,b,config,tube) for a,b in zip(positions[:-1],positions[1:]))
+        (output/'REFERENCE_VALIDATION.json').write_text(json.dumps({'mode':mode,'peak_speed_m_s':peak,'tube_m':tube,'geometry_clear':clear,'jerk_cost':reference.jerk_cost,'constraint_residual':reference.constraint_residual,'stationarity_residual':reference.stationarity_residual},indent=2))
+        if not clear or peak>validation['peak_speed_cap_m_s']:raise RuntimeError('Reference rejected before scene change')
+        np.savetxt(output/'reference.csv',np.c_[stamps,positions,np.array([reference.derivative(t,1) for t in stamps])],delimiter=',',header='sim_s,x_m,y_m,vx_m_s,vy_m_s')
+    elif mode!='independent_minimum_jerk':raise ValueError('Unsupported reference mode')
+    duration=float(reference.knots[-1])+config['goal_hold_s']
     if duration+config['settle_s']+config['stop_s']>config['max_sim_s']:raise RuntimeError('Frozen simulation budget insufficient')
     np.savetxt(output/'path.csv',path,delimiter=',',header='x_m,y_m')
     (output/'PLAN.json').write_text(json.dumps({'wall_s':time.perf_counter()-planning_start,'expanded':expanded,'discovered':discovered,'reference_duration_s':float(reference.knots[-1]),'path_length_m':float(np.linalg.norm(np.diff(path,axis=0),axis=1).sum()),'source':'known synthetic static obstacle map; geometric plan only'},indent=2))
@@ -89,7 +102,7 @@ async def run(output):
     timing=(timeline.get_start_time(),timeline.get_end_time(),timeline.is_looping())
     stage=build_course(config,fixture,fixture_config,path);stage.GetRootLayer().Export(str(output/'course.usda'));stage=None
     result={'execution':'STARTED','errors':[],'pid':os.getpid(),'scope':config['scope'],'trials':[],
-            'source_sha256':{'runner':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'fixture':fixture_sha,'navigation':nav_sha,'kinematics':kin_sha}}
+            'source_sha256':{'runner':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'fixture':fixture_sha,'navigation':nav_sha,'kinematics':kin_sha,'trajectory':trajectory_sha}}
     stream=(output/'samples.jsonl').open('x');contacts=(output/'contacts.jsonl').open('x')
     active_trial=-1;active_phase='initial';contact_errors=[];counts={};art=None;zero=None;wall_start=time.monotonic()
     def event(name):
