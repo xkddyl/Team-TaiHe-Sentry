@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="13" time="0.208" timestamp="2026-12-06T23:03:41.171527" hostname="xkddyl-ThinkBook-16-G6-IMH"><testcase classname="tests.test_stop_wall_contract" name="test_wall_interruption_cannot_confirm_stop" time="0.001" /><testcase classname="tests.test_stop_wall_contract" name="test_final_wall_age_is_checked" time="0.000" /><testcase classname="tests.test_stop_wall_contract" name="test_partial_or_invalid_wall_records_rejected" time="0.000" /><testcase classname="tests.test_stop_wall_contract" name="test_missing_final_clock_or_wall_samples_cannot_confirm" time="0.000" /><testcase classname="tests.test_motion_stop_guard" name="test_stop_requires_four_zero_targets_and_measured_hold" time="0.000" /><testcase classname="tests.test_motion_stop_guard" name="test_stop_fails_without_wheel_targets_or_hold" time="0.000" /><testcase classname="tests.test_motion_stop_guard" name="test_stop_rejects_stale_status_or_physx_evidence" time="0.000" /><testcase classname="tests.test_motion_stop_guard" name="test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped" time="0.000"><failure message="AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_NOT_OBSERVED'&#10;  - STOP_NOT_OBSERVED&#10;  + WALL_EVIDENCE_GAP">def test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped():
+        targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+        moving = [
+            sample(1.0, 0.0, targets, physx_speed=0.2),
+            sample(1.6, 0.0, targets, physx_speed=0.2),
+        ]
+&gt;       assert evaluate_stop_evidence(moving)["reason"] == "STOP_NOT_OBSERVED"
+E       AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_NOT_OBSERVED'
+E         - STOP_NOT_OBSERVED
+E         + WALL_EVIDENCE_GAP
+
+tests/test_motion_stop_guard.py:83: AssertionError</failure></testcase><testcase classname="tests.test_motion_stop_guard" name="test_stop_rejects_reversed_duplicate_and_sparse_samples" time="0.000"><failure message="AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_EVIDENCE_GAP'&#10;  - STOP_EVIDENCE_GAP&#10;  ? ^^^^&#10;  + WALL_EVIDENCE_GAP&#10;  ? ^^^^">def test_stop_rejects_reversed_duplicate_and_sparse_samples():
+        targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+        ordered = [
+            sample(1.0, 0.0, targets),
+            sample(1.1, 0.0, targets),
+            sample(1.6, 0.0, targets),
+        ]
+        assert (
+            evaluate_stop_evidence(list(reversed(ordered)))["reason"]
+            == "NON_MONOTONIC_SIM_TIME"
+        )
+        duplicate = [
+            sample(1.0, 0.0, targets),
+            sample(1.0, 0.0, targets),
+            sample(1.6, 0.0, targets),
+        ]
+        assert (
+            evaluate_stop_evidence(duplicate)["reason"]
+            == "NON_MONOTONIC_SIM_TIME"
+        )
+        sparse = [
+            sample(1.0, 0.0, targets),
+            sample(100.0, 0.0, targets),
+        ]
+&gt;       assert evaluate_stop_evidence(sparse)["reason"] == "STOP_EVIDENCE_GAP"
+E       AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_EVIDENCE_GAP'
+E         - STOP_EVIDENCE_GAP
+E         ? ^^^^
+E         + WALL_EVIDENCE_GAP
+E         ? ^^^^
+
+tests/test_motion_stop_guard.py:125: AssertionError</failure></testcase><testcase classname="tests.test_motion_stop_guard" name="test_stop_rejects_nonfinite_and_incomplete_evidence" time="0.000" /><testcase classname="tests.test_motion_stop_guard" name="test_stop_rejects_negative_speed_magnitudes_and_evidence_ages" time="0.000" /><testcase classname="tests.test_ros_message_evidence" name="test_stop_sample_uses_actual_ros_messages" time="0.003" /><testcase classname="tests.test_ros_message_evidence" name="test_stop_confirmation_rejects_r2_reverse_and_99_second_cases" time="0.001"><failure message="AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_EVIDENCE_GAP'&#10;  - STOP_EVIDENCE_GAP&#10;  ? ^^^^&#10;  + WALL_EVIDENCE_GAP&#10;  ? ^^^^">def test_stop_confirmation_rejects_r2_reverse_and_99_second_cases():
+        def messages(sim_s):
+            truth = Odometry()
+            truth.header.stamp.sec = int(sim_s)
+            truth.header.stamp.nanosec = int(round((sim_s % 1.0) * 1e9))
+            physx = TwistStamped()
+            physx.header = truth.header
+            status = String(
+                data=json.dumps(
+                    {
+                        "state": "COMMANDED_STOP",
+                        "simulation_time_s": sim_s,
+                        "wheel_target_rad_s": {
+                            "fl": 0.0,
+                            "fr": 0.0,
+                            "rl": 0.0,
+                            "rr": 0.0,
+                        },
+                        "wheel_actual_rad_s": {
+                            "fl": 0.0,
+                            "fr": 0.0,
+                            "rl": 0.0,
+                            "rr": 0.0,
+                        },
+                    }
+                )
+            )
+            return build_stop_sample(truth, status, physx, sim_s)
+    
+        ordered = [messages(value) for value in (1.0, 1.1, 1.6)]
+        assert (
+            evaluate_stop_evidence(list(reversed(ordered)))["reason"]
+            == "NON_MONOTONIC_SIM_TIME"
+        )
+        long_gap = [messages(1.0), messages(100.0)]
+&gt;       assert (
+            evaluate_stop_evidence(long_gap)["reason"] == "STOP_EVIDENCE_GAP"
+        )
+E       AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_EVIDENCE_GAP'
+E         - STOP_EVIDENCE_GAP
+E         ? ^^^^
+E         + WALL_EVIDENCE_GAP
+E         ? ^^^^
+
+tests/test_ros_message_evidence.py:85: AssertionError</failure></testcase></testsuite></testsuites>

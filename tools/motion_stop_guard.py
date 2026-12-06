@@ -119,26 +119,6 @@ def evaluate_stop_evidence(
             return failure("CONTROL_STATUS_STALE")
         if numeric_values["physx_age_s"] > maximum_evidence_age_s:
             return failure("PHYSX_EVIDENCE_STALE")
-    # Wall timestamps come from one monotonic clock domain. Never sort gaps away.
-    wall_times = []
-    if any("wall_time_s" in row for row in samples):
-        try:
-            wall_times = [float(row["wall_time_s"]) for row in samples]
-        except (KeyError, TypeError, ValueError):
-            return failure("INCOMPLETE_WALL_EVIDENCE")
-        if not all(math.isfinite(value) for value in wall_times):
-            return failure("NONFINITE_WALL_EVIDENCE")
-        gaps = [right - left for left, right in zip(wall_times, wall_times[1:])]
-        if any(gap <= 0.0 for gap in gaps):
-            return failure("NON_MONOTONIC_WALL_TIME")
-        if any(gap > maximum_sample_gap_s + 1.0e-9 for gap in gaps):
-            return failure("WALL_EVIDENCE_GAP")
-    if evaluation_wall_time_s is not None:
-        if not wall_times:
-            return failure("MISSING_WALL_EVIDENCE")
-        age = float(evaluation_wall_time_s) - wall_times[-1]
-        if not math.isfinite(age) or age < 0.0 or age > maximum_evidence_age_s:
-            return failure("FINAL_WALL_EVIDENCE_STALE")
     tail_start = None
     for row in reversed(samples):
         targets = [
@@ -169,6 +149,26 @@ def evaluate_stop_evidence(
             maximum_sample_gap_s=float(maximum_sample_gap_s),
             observed_gap_s=float(observed_gap_s),
         )
+    # Wall timestamps come from one monotonic clock domain. Never sort gaps away.
+    wall_times = []
+    if any("wall_time_s" in row for row in samples):
+        try:
+            wall_times = [float(row["wall_time_s"]) for row in samples]
+        except (KeyError, TypeError, ValueError):
+            return failure("INCOMPLETE_WALL_EVIDENCE")
+        if not all(math.isfinite(value) for value in wall_times):
+            return failure("NONFINITE_WALL_EVIDENCE")
+        gaps = [right - left for left, right in zip(wall_times, wall_times[1:])]
+        if any(gap <= 0.0 for gap in gaps):
+            return failure("NON_MONOTONIC_WALL_TIME")
+        if any(gap > maximum_sample_gap_s + 1.0e-9 for gap in gaps):
+            return failure("WALL_EVIDENCE_GAP")
+    if evaluation_wall_time_s is not None:
+        if not wall_times:
+            return failure("MISSING_WALL_EVIDENCE")
+        age = float(evaluation_wall_time_s) - wall_times[-1]
+        if not math.isfinite(age) or age < 0.0 or age > maximum_evidence_age_s:
+            return failure("FINAL_WALL_EVIDENCE_STALE")
     hold_s = float(samples[-1]["sim_time_s"]) - tail_start
     if hold_s >= minimum_hold_s and (not wall_times or evaluation_wall_time_s is None):
         return failure("WALL_FRESHNESS_NOT_VERIFIED")

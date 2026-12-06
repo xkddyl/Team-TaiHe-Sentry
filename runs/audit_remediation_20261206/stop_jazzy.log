@@ -1,0 +1,103 @@
+.......FF...F                                                            [100%]
+=================================== FAILURES ===================================
+_______ test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped _______
+
+    def test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped():
+        targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+        moving = [
+            sample(1.0, 0.0, targets, physx_speed=0.2),
+            sample(1.6, 0.0, targets, physx_speed=0.2),
+        ]
+>       assert evaluate_stop_evidence(moving)["reason"] == "STOP_NOT_OBSERVED"
+E       AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_NOT_OBSERVED'
+E         - STOP_NOT_OBSERVED
+E         + WALL_EVIDENCE_GAP
+
+tests/test_motion_stop_guard.py:83: AssertionError
+___________ test_stop_rejects_reversed_duplicate_and_sparse_samples ____________
+
+    def test_stop_rejects_reversed_duplicate_and_sparse_samples():
+        targets = {"fl": 0, "fr": 0, "rl": 0, "rr": 0}
+        ordered = [
+            sample(1.0, 0.0, targets),
+            sample(1.1, 0.0, targets),
+            sample(1.6, 0.0, targets),
+        ]
+        assert (
+            evaluate_stop_evidence(list(reversed(ordered)))["reason"]
+            == "NON_MONOTONIC_SIM_TIME"
+        )
+        duplicate = [
+            sample(1.0, 0.0, targets),
+            sample(1.0, 0.0, targets),
+            sample(1.6, 0.0, targets),
+        ]
+        assert (
+            evaluate_stop_evidence(duplicate)["reason"]
+            == "NON_MONOTONIC_SIM_TIME"
+        )
+        sparse = [
+            sample(1.0, 0.0, targets),
+            sample(100.0, 0.0, targets),
+        ]
+>       assert evaluate_stop_evidence(sparse)["reason"] == "STOP_EVIDENCE_GAP"
+E       AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_EVIDENCE_GAP'
+E         - STOP_EVIDENCE_GAP
+E         ? ^^^^
+E         + WALL_EVIDENCE_GAP
+E         ? ^^^^
+
+tests/test_motion_stop_guard.py:125: AssertionError
+________ test_stop_confirmation_rejects_r2_reverse_and_99_second_cases _________
+
+    def test_stop_confirmation_rejects_r2_reverse_and_99_second_cases():
+        def messages(sim_s):
+            truth = Odometry()
+            truth.header.stamp.sec = int(sim_s)
+            truth.header.stamp.nanosec = int(round((sim_s % 1.0) * 1e9))
+            physx = TwistStamped()
+            physx.header = truth.header
+            status = String(
+                data=json.dumps(
+                    {
+                        "state": "COMMANDED_STOP",
+                        "simulation_time_s": sim_s,
+                        "wheel_target_rad_s": {
+                            "fl": 0.0,
+                            "fr": 0.0,
+                            "rl": 0.0,
+                            "rr": 0.0,
+                        },
+                        "wheel_actual_rad_s": {
+                            "fl": 0.0,
+                            "fr": 0.0,
+                            "rl": 0.0,
+                            "rr": 0.0,
+                        },
+                    }
+                )
+            )
+            return build_stop_sample(truth, status, physx, sim_s)
+    
+        ordered = [messages(value) for value in (1.0, 1.1, 1.6)]
+        assert (
+            evaluate_stop_evidence(list(reversed(ordered)))["reason"]
+            == "NON_MONOTONIC_SIM_TIME"
+        )
+        long_gap = [messages(1.0), messages(100.0)]
+>       assert (
+            evaluate_stop_evidence(long_gap)["reason"] == "STOP_EVIDENCE_GAP"
+        )
+E       AssertionError: assert 'WALL_EVIDENCE_GAP' == 'STOP_EVIDENCE_GAP'
+E         - STOP_EVIDENCE_GAP
+E         ? ^^^^
+E         + WALL_EVIDENCE_GAP
+E         ? ^^^^
+
+tests/test_ros_message_evidence.py:85: AssertionError
+- generated xml file: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/audit_remediation_20261206/stop_jazzy.xml -
+=========================== short test summary info ============================
+FAILED tests/test_motion_stop_guard.py::test_stop_requires_physx_and_actual_wheel_velocity_to_be_stopped
+FAILED tests/test_motion_stop_guard.py::test_stop_rejects_reversed_duplicate_and_sparse_samples
+FAILED tests/test_ros_message_evidence.py::test_stop_confirmation_rejects_r2_reverse_and_99_second_cases
+3 failed, 10 passed in 0.21s
