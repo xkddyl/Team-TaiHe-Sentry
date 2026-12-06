@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(grid_lesson)
+find_package(ament_cmake REQUIRED)
+find_package(nav2_theta_star_planner REQUIRED)
+find_package(pluginlib REQUIRED)
+find_package(nav2_core REQUIRED)
+add_executable(grid_lesson grid.cpp)
+ament_target_dependencies(grid_lesson nav2_theta_star_planner nav2_core pluginlib)

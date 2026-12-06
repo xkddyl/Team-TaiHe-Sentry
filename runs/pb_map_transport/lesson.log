@@ -1,0 +1,12 @@
+[ 50%] Building CXX object CMakeFiles/grid_lesson.dir/grid.cpp.o
+[100%] Linking CXX executable grid_lesson
+[100%] Built target grid_lesson
+According to the loaded plugin descriptions the class nav2_theta_star_planner/ThetaStarPlanner with base class type nav2_core::GlobalPlanner does not exist. Declared types are  nav2_navfn_planner::NavfnPlanner nav2_smac_planner::SmacPlanner2D nav2_smac_planner::SmacPlannerHybrid nav2_smac_planner::SmacPlannerLattice nav2_theta_star_planner::ThetaStarPlanner
+Constructed both installed plugin classes
+1.5,1.5
+2.5,2.5
+3.5,3.5
+5.5,5.5
+6.5,6.5
+7.5,7.5
+7.5,7.5

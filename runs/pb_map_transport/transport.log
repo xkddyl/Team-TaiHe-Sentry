@@ -1,0 +1,54 @@
+[INFO] [1796548660.535042195] [pb_static_map]: 
+	pb_static_map lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796548660.535175412] [pb_static_map]: Creating
+[INFO] [1796548663.929257900] [pb_static_map]: Configuring
+[INFO] [1796548663.929329243] [map_io]: Loading yaml file: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/pb_baseline_01/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmul_2025.yaml
+[INFO] [1796548663.929580204] [map_io]: resolution: 0.05
+[INFO] [1796548663.929587323] [map_io]: origin[0]: -1.25
+[INFO] [1796548663.929590823] [map_io]: origin[1]: -7.55
+[INFO] [1796548663.929593108] [map_io]: origin[2]: 0
+[INFO] [1796548663.929595804] [map_io]: free_thresh: 0.25
+[INFO] [1796548663.929598058] [map_io]: occupied_thresh: 0.65
+[INFO] [1796548663.929601484] [map_io]: mode: trinary
+[INFO] [1796548663.929604857] [map_io]: negate: 0
+[INFO] [1796548663.929851684] [map_io]: Loading image_file: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/pb_baseline_01/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmul_2025.pgm
+[INFO] [1796548663.930510244] [map_io]: Read map /home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/pb_baseline_01/install/pb2025_nav_bringup/share/pb2025_nav_bringup/map/simulation/rmul_2025.pgm: 242 X 162 map @ 0.05 m/cell
+Transitioning successful
+[INFO] [1796548665.025286776] [pb_static_map]: Activating
+[INFO] [1796548665.025577939] [pb_static_map]: Creating bond (pb_static_map) to lifecycle manager.
+Transitioning successful
+active [3]
+Type: nav_msgs/msg/OccupancyGrid
+
+Publisher count: 1
+
+Node name: pb_static_map
+Node namespace: /
+Topic type: nav_msgs/msg/OccupancyGrid
+Topic type hash: RIHS01_8d348150c12913a31ee0ec170fbf25089e4745d17035792a1ba94d6f0bc0cfc7
+Endpoint type: PUBLISHER
+GID: 01.0f.6a.d1.2f.54.8f.cf.00.00.00.00.00.00.21.03
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 0
+
+[INFO] [1796548667.279564548] [pb_static_map]: Handling GetMap request
+elapsed_s 0.30827674699685303 topic_count 1
+{"frame": "map", "resolution": 0.05000000074505806, "origin": "geometry_msgs.msg.Pose(position=geometry_msgs.msg.Point(x=-1.25, y=-7.55, z=0.0), orientation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=0.0, w=1.0))", "width": 242, "height": 162, "histogram": {"100": 1192, "0": 38012}, "sha256": "64c16fa131df4d2171c31a59c3dd1c748888ca3e48144b6fea7d8e4d67b50d4f"}
+cli_exit=124
+[INFO] [1796548675.576476473] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796548675.576651583] [pb_static_map]: Running Nav2 LifecycleNode rcl preshutdown (pb_static_map)
+[INFO] [1796548675.576743259] [pb_static_map]: Deactivating
+[INFO] [1796548675.576762328] [pb_static_map]: Destroying bond (pb_static_map) to lifecycle manager.
+[INFO] [1796548675.587007287] [pb_static_map]: Cleaning up
+[INFO] [1796548675.587073661] [pb_static_map]: Destroying bond (pb_static_map) to lifecycle manager.
+[INFO] [1796548675.589313019] [pb_static_map]: Destroying
