@@ -1,10 +1,10 @@
 {
   "schema": "TAIHE-SENTRY-V016-STATUS-001",
-  "generated_at": "2026-12-06T07:25:39.574573+00:00",
+  "generated_at": "2026-12-06T07:54:00.425979+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "branch": "fix/v016-night-reliability-20261206",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "overall_status": "UNARMED_KINEMATICS_NAV_PASS_WITH_LIMITS",
+  "overall_status": "NAVIGATION_RESEARCH_WITH_OBSERVED_FAILURES",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "cross_device_recovery": "NOT_TESTED",
   "handoff_checkpoint": "v015.3-handoff.3",
@@ -178,5 +178,23 @@
     "new_distinct_tests_passed": 40,
     "perception_work": "PAUSED_BY_USER",
     "release_gate": "PENDING_HUMAN_REVIEW"
+  },
+  "navigation_study_20261206": {
+    "study_execution": "PASS_WITH_LIMITS",
+    "controller_acceptance": "FAILURES_RETAINED",
+    "matrix_pass_fail": [
+      75,
+      15
+    ],
+    "ablation_pass_fail": [
+      40,
+      10
+    ],
+    "code_commit": "a5e44dfa6cdeffa16665e6ba817ba745bcf32933",
+    "result": "runs/navigation_study_20261206/RESULT.json",
+    "report": "reports/NAVIGATION_STUDY_20261206_REPORT.md",
+    "isaac": "READ_ONLY_STOPPED_UNCHANGED",
+    "frozen_kinematics": "UNCHANGED",
+    "perception": "PAUSED_BY_USER"
   }
 }

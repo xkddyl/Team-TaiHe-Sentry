@@ -1,0 +1,69 @@
+{
+  "schema": "NAV-RESEARCH-DELIVERY-001",
+  "generated_at": "2026-12-06T07:54:00.425979+00:00",
+  "starting_commit": "6f701039aec90dcdf9fb2a87da51536aceeab6f4",
+  "final_tested_code_commit": "a5e44dfa6cdeffa16665e6ba817ba745bcf32933",
+  "study_execution": "PASS_WITH_LIMITS",
+  "scope": "synthetic CPU-only research; observed controller failures retained; not upstream reproduction or navigation acceptance",
+  "matrix": {
+    "receipt": "experiment_02/RESULT.json",
+    "completed": 90,
+    "criteria_pass": 75,
+    "criteria_fail": 15
+  },
+  "ablation": {
+    "receipt": "ablation_01/RESULT.json",
+    "completed": 50,
+    "criteria_pass": 40,
+    "criteria_fail": 10,
+    "overlapping_matrix_trials": 20
+  },
+  "replay": {
+    "matrix": 90,
+    "ablation": 50,
+    "max_transition_residual": 0.0,
+    "scope": "logged discrete plant consistency, not hardware model validation"
+  },
+  "regression": {
+    "previous_navigation_traces_identical_except_timing": 6,
+    "repeated_matrix_ablation_traces_identical_except_timing": 20,
+    "unit_passed": 22,
+    "unit_failed": 0,
+    "unit_skipped": 0
+  },
+  "solver_probes": [
+    {
+      "name": "infeasible_first_step",
+      "reason": "INFEASIBLE_FIRST_STEP",
+      "message": "velocity bounds and first acceleration interval do not intersect",
+      "expected_reason": "INFEASIBLE_FIRST_STEP",
+      "pass": true
+    },
+    {
+      "name": "iteration_budget",
+      "reason": "ITERATION_LIMIT",
+      "solver_status": 9,
+      "iterations": 1,
+      "message": "Iteration limit reached",
+      "expected_reason": "ITERATION_LIMIT",
+      "pass": true
+    },
+    {
+      "name": "nonfinite_input",
+      "reason": "INVALID_INPUT",
+      "message": "finite 2D position/previous and nonnegative time required",
+      "expected_reason": "INVALID_INPUT",
+      "pass": true
+    }
+  ],
+  "isaac": "ISAAC_READ_ONLY.json",
+  "kinematics": "FROZEN_UNCHANGED_PASS_WITH_LIMITS",
+  "perception": "PAUSED_BY_USER",
+  "frozen_map_files_unchanged": 17,
+  "upstream": "STATIC_SOURCE_AND_SELECTED_PAPER_RESEARCH_ONLY",
+  "known_failures": [
+    "all 15 MPC combined stress trials miss frozen tracking criteria",
+    "open-map MPC delay-only five trials miss tracking and terminal criteria"
+  ],
+  "report": "reports/NAVIGATION_STUDY_20261206_REPORT.md"
+}

@@ -1,0 +1,23 @@
+{
+  "before": {
+    "pid": 69426,
+    "stage": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+    "playing": false,
+    "stopped": true,
+    "root_session_sha256": [
+      "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "a62e16c1a18c1d4e96e1cd864db098ccf269ff74b8e32ac88157299d4857b181"
+    ]
+  },
+  "after": {
+    "pid": 69426,
+    "stage": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+    "playing": false,
+    "stopped": true,
+    "root_session_sha256": [
+      "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "a62e16c1a18c1d4e96e1cd864db098ccf269ff74b8e32ac88157299d4857b181"
+    ]
+  },
+  "unchanged": true
+}

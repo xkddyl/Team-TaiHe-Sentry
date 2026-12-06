@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "kind": "previous_baseline",
+      "trace": "feedforward_p_seed0.csv",
+      "identical_except_timing": true
+    },
+    {
+      "kind": "previous_baseline",
+      "trace": "feedforward_p_seed1.csv",
+      "identical_except_timing": true
+    },
+    {
+      "kind": "previous_baseline",
+      "trace": "feedforward_p_seed2.csv",
+      "identical_except_timing": true
+    },
+    {
+      "kind": "previous_baseline",
+      "trace": "mpc_seed0.csv",
+      "identical_except_timing": true
+    },
+    {
+      "kind": "previous_baseline",
+      "trace": "mpc_seed1.csv",
+      "identical_except_timing": true
+    },
+    {
+      "kind": "previous_baseline",
+      "trace": "mpc_seed2.csv",
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "feedforward_p",
+      "seed": 0,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "feedforward_p",
+      "seed": 1,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "feedforward_p",
+      "seed": 2,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "feedforward_p",
+      "seed": 3,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "feedforward_p",
+      "seed": 4,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "mpc",
+      "seed": 0,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "mpc",
+      "seed": 1,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "mpc",
+      "seed": 2,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "mpc",
+      "seed": 3,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "nominal",
+      "controller": "mpc",
+      "seed": 4,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "feedforward_p",
+      "seed": 0,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "feedforward_p",
+      "seed": 1,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "feedforward_p",
+      "seed": 2,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "feedforward_p",
+      "seed": 3,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "feedforward_p",
+      "seed": 4,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "mpc",
+      "seed": 0,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "mpc",
+      "seed": 1,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "mpc",
+      "seed": 2,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "mpc",
+      "seed": 3,
+      "identical_except_timing": true
+    },
+    {
+      "kind": "repeated_open_condition",
+      "model": "combined",
+      "controller": "mpc",
+      "seed": 4,
+      "identical_except_timing": true
+    }
+  ]
+}

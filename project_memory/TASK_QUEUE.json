@@ -1,10 +1,10 @@
 {
   "schema": "TAIHE-SENTRY-V0154-TASK-QUEUE-001",
   "version": "V016-R4-FOUNDATION-CONTRACT",
-  "generated_at": "2026-12-06T07:25:39.574573+00:00",
+  "generated_at": "2026-12-06T07:54:00.425979+00:00",
   "priority_order": [
-    "GENERIC-NAV-MODEL-MISMATCH-RESEARCH",
-    "UNARMED-FIXTURE-ENVELOPE",
+    "GENERIC-DELAY-COMPENSATION-CONTROLLED-STUDY",
+    "SOURCE-TO-MATH-VERIFICATION",
     "HUMAN-MECHANICAL-REVIEW"
   ],
   "validation_tasks": [
@@ -625,6 +625,34 @@
       "id": "PERCEPTION-PERFORMANCE",
       "status": "PAUSED_BY_USER",
       "scope": "fusion/camera/LiDAR/calibration/historical SLAM performance assigned elsewhere; preserve history"
+    }
+  ],
+  "navigation_research_tasks": [
+    {
+      "id": "PAIRED-MATRIX-AND-ABLATION",
+      "status": "PASS_WITH_LIMITS",
+      "scope": "study executed; 15 matrix and 10 ablation controller failures preserved",
+      "evidence": "runs/navigation_study_20261206/RESULT.json"
+    },
+    {
+      "id": "GENERIC-DELAY-COMPENSATION-CONTROLLED-STUDY",
+      "status": "NOT_TESTED",
+      "scope": "prospective generic model-only comparison, frozen failure baseline; no actuation integration"
+    },
+    {
+      "id": "SOURCE-TO-MATH-VERIFICATION",
+      "status": "NOT_TESTED",
+      "scope": "selected solver residual/time normalization derivation; no claim of upstream reproduction"
+    },
+    {
+      "id": "KINEMATICS",
+      "status": "PASS_WITH_LIMITS",
+      "scope": "frozen prior PhysX result; no new evidence requiring modification"
+    },
+    {
+      "id": "PERCEPTION",
+      "status": "PAUSED_BY_USER",
+      "scope": "preserve modules/data; handled by teammate"
     }
   ]
 }

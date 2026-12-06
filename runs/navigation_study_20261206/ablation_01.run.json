@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "tools/navigation_study.py",
+    "--protocol",
+    "config/navigation_study_ablation.json",
+    "--output",
+    "runs/navigation_study_20261206/ablation_01"
+  ],
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "de0a29096c7d578c96c4fe420c4078342fed5c1b",
+  "started_at": "2026-12-06T07:47:55.847364+00:00",
+  "exit_code": 0
+}

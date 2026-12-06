@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V016-STATUS-001",
-  "generated_at": "2026-12-06T07:25:39.574573+00:00",
+  "generated_at": "2026-12-06T07:54:00.425979+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "branch": "fix/v016-night-reliability-20261206",
   "starting_commit": "642942376903ef2b5693aefc1ab1c3673605400e",
@@ -9,7 +9,7 @@
   "prior_r1_remote_evidence_commit": "06d6b3c",
   "r1_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
   "r2_remote_tested_commit": "7dec314460cd485e9be3ae96e56bbe36f0ef060e",
-  "overall_status": "UNARMED_KINEMATICS_NAV_PASS_WITH_LIMITS",
+  "overall_status": "NAVIGATION_RESEARCH_WITH_OBSERVED_FAILURES",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "v016_baseline": "docs/v016/01_ENGINEERING_BASELINE.md",
   "v016_architecture": "docs/v016/05_ARCHITECTURE_DESIGN.md",
@@ -181,5 +181,23 @@
     "new_distinct_tests_passed": 40,
     "perception_work": "PAUSED_BY_USER",
     "release_gate": "PENDING_HUMAN_REVIEW"
+  },
+  "navigation_study_20261206": {
+    "study_execution": "PASS_WITH_LIMITS",
+    "controller_acceptance": "FAILURES_RETAINED",
+    "matrix_pass_fail": [
+      75,
+      15
+    ],
+    "ablation_pass_fail": [
+      40,
+      10
+    ],
+    "code_commit": "a5e44dfa6cdeffa16665e6ba817ba745bcf32933",
+    "result": "runs/navigation_study_20261206/RESULT.json",
+    "report": "reports/NAVIGATION_STUDY_20261206_REPORT.md",
+    "isaac": "READ_ONLY_STOPPED_UNCHANGED",
+    "frozen_kinematics": "UNCHANGED",
+    "perception": "PAUSED_BY_USER"
   }
 }

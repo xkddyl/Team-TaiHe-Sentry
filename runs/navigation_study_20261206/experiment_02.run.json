@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "tools/navigation_study.py",
+    "--output",
+    "runs/navigation_study_20261206/experiment_02"
+  ],
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "e10aed906081f62d38568e7a5bab5d966500de32",
+  "started_at": "2026-12-06T07:46:11.966518+00:00",
+  "exit_code": 0
+}

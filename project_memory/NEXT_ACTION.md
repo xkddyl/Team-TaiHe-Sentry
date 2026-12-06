@@ -1,11 +1,9 @@
-# 本轮后的恢复入口
+# 导航专项研究后的恢复入口
 
-已测代码 `3681ef77d0a7137da3cf02263a85bb5b7e27342c`；报告 `reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md`；回执 `runs/kinematics_nav_20261206/RESULT.json`。最终交付提交及本地bundle见 `../DELIVERY_KINEMATICS_NAV_20261206.json`。
+当前已测代码 `a5e44dfa6cdeffa16665e6ba817ba745bcf32933`。报告 `reports/NAVIGATION_STUDY_20261206_REPORT.md`；回执 `runs/navigation_study_20261206/RESULT.json`；最终交付提交、源码bundle与证据归档见 `../DELIVERY_NAVIGATION_STUDY_20261206.json`。
 
-四舵轮PhysX低速合成夹具三次重复通过；原运动学不改。通用导航六组理想状态实验通过，非感知导航验收。不要重跑历史整改或转回感知性能优化。新增40个不同用例通过；沿用已有172 ROS +9 USD、两包构建。17冻结地图不变。
+主矩阵90组中75通过15失败；开放地图消融50组中40通过10失败。失败主要是固定MPC未处理0.4s观测延迟。没有改门限或调参掩盖失败，也不据五种子判普遍优越性。140组CSV状态转移复算通过，22项相关测试通过。
 
-最后PID69426，timeline停止，原场景11层内容与本轮入口一致；先 `python3 tools/gui_link.py status` 复核，不能假定旧PID仍有效。已有两个失败实例均结束后才启动替代；失败日志保留。
+继续同一通用CPU实验，先冻结延迟补偿/状态预测对照，再实施研究。命令：`python3 tools/navigation_study.py --output runs/navigation_study/<new-run-id>`；消融加 `--protocol config/navigation_study_ablation.json`；复算用 `--verify-traces runs/navigation_study_20261206/experiment_02`。
 
-复现：已有认证实例可执行 `python3 tools/gui_link.py run-file --allow-remote-exec --timeout 900 --file tools/run_unarmed_swerve_remote.py`；独立CPU导航入口 `python3 tools/unarmed_navigation_experiment.py --output runs/unarmed_navigation/<new-run-id>`。原始数据、曲线、失败与专项命令均在本轮runs。
-
-后续继续同一通用夹具/算法研究，先冻结失配、约束和无解测试标准，再实施；没有新增主框架。机械轴向、实装标定、物理停车、实机安全审批、学生答辩仍需人工。感知/相机/真实标定/历史SLAM性能按用户要求暂停。
+运动学和PhysX夹具冻结；无新增失败证据不要重做。Isaac最后只读核对PID69426、原stage、timeline停止，root/session哈希前后相同；需要使用时先重新核对真实实例。感知、标定和历史SLAM指标继续暂停。真实机械、停车和安全门禁仍需人工；不接自主哨兵执行链。

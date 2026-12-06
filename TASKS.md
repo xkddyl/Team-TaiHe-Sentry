@@ -1,5 +1,11 @@
 # V015.4 Task Queue
 
+## 导航专项当前检查点
+
+主矩阵与消融已执行，失败保留；下一步是先冻结延迟补偿对照，再在同一通用CPU基准验证。运动学冻结，感知暂停。
+
+见 `reports/NAVIGATION_STUDY_20261206_REPORT.md` 和 `runs/navigation_study_20261206/RESULT.json`。
+
 ## 2026-12-06 当前任务方向
 
 无武装四舵轮PhysX基线与通用导航基线已PASS_WITH_LIMITS；下一步按project_memory/TASK_QUEUE.json开展预冻结的通用失配/约束研究。感知/相机/雷达/标定/历史SLAM性能暂停，原运动学保留。

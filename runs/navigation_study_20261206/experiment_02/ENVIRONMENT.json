@@ -1,0 +1,10 @@
+{
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "scipy": "1.11.4",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "source_sha256": {
+    "tools/navigation_study.py": "f99f6ad21cec78490f42498af6569088c377d9c29035797734a5dc2010c01f19",
+    "tools/unarmed_navigation_experiment.py": "1ed7a70c47a2ea5e2b7e15c5e65cae77fd4332bd6b88ef70bcb1b6bdb98148bc"
+  }
+}

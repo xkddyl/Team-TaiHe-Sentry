@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_navigation_study.py",
+    "tests/test_unarmed_navigation.py",
+    "--junitxml=runs/navigation_study_20261206/verified_tests.xml"
+  ],
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "exit_code": 0,
+  "source_sha": "a5e44dfa6cdeffa16665e6ba817ba745bcf32933",
+  "source_binding": "Final code matches the tested working files committed immediately after this test. No later code edits.",
+  "stdout": "verified_tests.stdout",
+  "stderr": "verified_tests.stderr",
+  "completed_file_mtime_utc": "2026-12-06T07:51:29.626765+00:00",
+  "source_hashes": {
+    "tools/navigation_study.py": "6465cbdf8baead89e1814306d4253505a5b217f98e4581dcb355e583586aa90a",
+    "tools/unarmed_navigation_experiment.py": "1ed7a70c47a2ea5e2b7e15c5e65cae77fd4332bd6b88ef70bcb1b6bdb98148bc",
+    "tests/test_navigation_study.py": "6b79dfbefada5e6a67003dd7c79dd1c144c031b2aa2d1d6dbc7d4daf942d0d0e"
+  }
+}
