@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "tools/gui_link.py",
+    "run-file",
+    "--allow-remote-exec",
+    "--timeout",
+    "600",
+    "--file",
+    "tools/run_chassis_continuous_remote.py"
+  ],
+  "source_sha": "5be2f9946ddf46d949bb128b50d15bfbe53760f8",
+  "started_at": "2026-12-06T08:57:22.339739+00:00",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "exit_code": 0
+}

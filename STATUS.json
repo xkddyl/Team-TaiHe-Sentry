@@ -4,7 +4,7 @@
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "branch": "fix/v016-night-reliability-20261206",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "overall_status": "PHYSX_PATH_PASS_WITH_LIMITS_HISTORICAL_FAILURES_RETAINED",
+  "overall_status": "CHASSIS_CONTINUOUS_PASS_WITH_LIMITS_TRACKING_DEGRADATION_RETAINED",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "cross_device_recovery": "NOT_TESTED",
   "handoff_checkpoint": "v015.3-handoff.3",
@@ -207,5 +207,17 @@
     "physical_trials": 2,
     "physical_samples": 5958,
     "scope": "Synthetic isolated unarmed PhysX obstacle course; not RMUL or hardware acceptance"
+  },
+  "chassis_continuous_20261206": {
+    "status": "PASS_WITH_LIMITS_WITH_TRACKING_DEGRADATION",
+    "runtime_source": "5be2f9946ddf46d949bb128b50d15bfbe53760f8",
+    "analysis_source": "b631176",
+    "report": "reports/CHASSIS_CONTINUOUS_20261206_REPORT.md",
+    "theory": "reports/CONTINUOUS_TRAJECTORY_THEORY_20261206.md",
+    "run": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z",
+    "delivery": "../DELIVERY_CHASSIS_CONTINUOUS_20261206.json",
+    "trials": 2,
+    "samples": 5958,
+    "next": "synchronized physical-substep velocity/pose/contact measurement diagnosis; do not retune kinematics without evidence"
   }
 }

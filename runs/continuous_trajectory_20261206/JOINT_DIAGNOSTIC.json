@@ -1,0 +1,22 @@
+[
+  {
+    "label": "independent",
+    "trial": 0,
+    "physical_final_yaw_rad": 0.009842622461092979,
+    "odometry_final_yaw_rad": 0.00023519380804812068,
+    "max_yaw_disagreement_rad": 0.012982487606982514,
+    "steer_target_feedback_rms_rad": 0.20703543843136463,
+    "steer_target_feedback_max_rad": 2.434399311649182,
+    "scope": "offline recorded joint/pose comparison; no contact-point relative velocity was recorded, so no direct tire slip coefficient estimate"
+  },
+  {
+    "label": "continuous",
+    "trial": 0,
+    "physical_final_yaw_rad": -0.021569407074566845,
+    "odometry_final_yaw_rad": 0.00021694673099492763,
+    "max_yaw_disagreement_rad": 0.03551471644977537,
+    "steer_target_feedback_rms_rad": 0.08073348809340614,
+    "steer_target_feedback_max_rad": 2.8364980930233257,
+    "scope": "offline recorded joint/pose comparison; no contact-point relative velocity was recorded, so no direct tire slip coefficient estimate"
+  }
+]

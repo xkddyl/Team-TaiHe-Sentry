@@ -1,0 +1,9 @@
+{
+  "mode": "global_minimum_jerk",
+  "peak_speed_m_s": 0.125591615060656,
+  "tube_m": 0.001070461883267718,
+  "geometry_clear": true,
+  "jerk_cost": 0.002071217453506598,
+  "constraint_residual": 4.440892098500626e-16,
+  "stationarity_residual": 1.1275702593849246e-17
+}

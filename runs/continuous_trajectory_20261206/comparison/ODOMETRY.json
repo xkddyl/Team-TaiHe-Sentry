@@ -1,0 +1,146 @@
+[
+  {
+    "label": "independent",
+    "trial": 0,
+    "samples": 2979,
+    "max_gap_s": 0.06666666666666687,
+    "odom_goal_error_m": 0.0012693659892704426,
+    "physical_goal_error_m": 0.024799658800240675,
+    "terminal_odom_minus_physx_xy_m": [
+      0.022123472661154775,
+      0.011955409877019558
+    ],
+    "recorded_odometry_replay_max_m": 0.0,
+    "integration_terminal_xy_m": {
+      "right": [
+        2.19975556609072,
+        0.0012456091195518115
+      ],
+      "left": [
+        2.1997540258485238,
+        0.001230272231104892
+      ],
+      "trapezoid": [
+        2.1997547386605443,
+        0.0012380248394432782
+      ]
+    },
+    "trapezoid_vs_right_terminal_m": 7.62928210651146e-06,
+    "physical_velocity_integral_vs_displacement_m": 0.01720382960014044,
+    "wheel_fk_minus_body_translation_rms_m_s": 0.004764059495957602,
+    "wheel_fk_minus_body_yaw_rms_rad_s": 0.011211481810155105,
+    "body_residual_rotated_with_truth_yaw_integral_m": [
+      0.006575915010475327,
+      0.0035772274187920216
+    ],
+    "interpretation": "Actual joint-FK/body-velocity disagreement is observed; integral method sensitivity is measured, not proof of friction or radius root cause. Truth yaw used offline only."
+  },
+  {
+    "label": "independent",
+    "trial": 1,
+    "samples": 2979,
+    "max_gap_s": 0.06666666666666687,
+    "odom_goal_error_m": 0.0012693659892704426,
+    "physical_goal_error_m": 0.024799658800240675,
+    "terminal_odom_minus_physx_xy_m": [
+      0.022123472661154775,
+      0.011955409877019558
+    ],
+    "recorded_odometry_replay_max_m": 0.0,
+    "integration_terminal_xy_m": {
+      "right": [
+        2.19975556609072,
+        0.0012456091195518115
+      ],
+      "left": [
+        2.1997540258485238,
+        0.001230272231104892
+      ],
+      "trapezoid": [
+        2.1997547386605443,
+        0.0012380248394432782
+      ]
+    },
+    "trapezoid_vs_right_terminal_m": 7.62928210651146e-06,
+    "physical_velocity_integral_vs_displacement_m": 0.01720382960014044,
+    "wheel_fk_minus_body_translation_rms_m_s": 0.004764059495957602,
+    "wheel_fk_minus_body_yaw_rms_rad_s": 0.011211481810155105,
+    "body_residual_rotated_with_truth_yaw_integral_m": [
+      0.006575915010475327,
+      0.0035772274187920216
+    ],
+    "interpretation": "Actual joint-FK/body-velocity disagreement is observed; integral method sensitivity is measured, not proof of friction or radius root cause. Truth yaw used offline only."
+  },
+  {
+    "label": "continuous",
+    "trial": 0,
+    "samples": 2979,
+    "max_gap_s": 0.06666666666666687,
+    "odom_goal_error_m": 0.0003087011857412912,
+    "physical_goal_error_m": 0.06379835598956446,
+    "terminal_odom_minus_physx_xy_m": [
+      -0.05668063330946094,
+      0.029565613326032344
+    ],
+    "recorded_odometry_replay_max_m": 0.0,
+    "integration_terminal_xy_m": {
+      "right": [
+        2.2000136835545527,
+        0.00030839776654976986
+      ],
+      "left": [
+        2.200008610218568,
+        0.0003064327082545828
+      ],
+      "trapezoid": [
+        2.200011114818854,
+        0.00030725319390325853
+      ]
+    },
+    "trapezoid_vs_right_terminal_m": 2.8121965851470108e-06,
+    "physical_velocity_integral_vs_displacement_m": 0.02394332282526879,
+    "wheel_fk_minus_body_translation_rms_m_s": 0.010459980623344089,
+    "wheel_fk_minus_body_yaw_rms_rad_s": 0.018053556895967503,
+    "body_residual_rotated_with_truth_yaw_integral_m": [
+      -0.04339131449121278,
+      -0.008418467237390148
+    ],
+    "interpretation": "Actual joint-FK/body-velocity disagreement is observed; integral method sensitivity is measured, not proof of friction or radius root cause. Truth yaw used offline only."
+  },
+  {
+    "label": "continuous",
+    "trial": 1,
+    "samples": 2979,
+    "max_gap_s": 0.06666666666666687,
+    "odom_goal_error_m": 0.0003087011857412912,
+    "physical_goal_error_m": 0.06379835598956446,
+    "terminal_odom_minus_physx_xy_m": [
+      -0.05668063330946094,
+      0.029565613326032344
+    ],
+    "recorded_odometry_replay_max_m": 0.0,
+    "integration_terminal_xy_m": {
+      "right": [
+        2.2000136835545527,
+        0.00030839776654976986
+      ],
+      "left": [
+        2.200008610218568,
+        0.0003064327082545828
+      ],
+      "trapezoid": [
+        2.200011114818854,
+        0.00030725319390325853
+      ]
+    },
+    "trapezoid_vs_right_terminal_m": 2.8121965851470108e-06,
+    "physical_velocity_integral_vs_displacement_m": 0.02394332282526879,
+    "wheel_fk_minus_body_translation_rms_m_s": 0.010459980623344089,
+    "wheel_fk_minus_body_yaw_rms_rad_s": 0.018053556895967503,
+    "body_residual_rotated_with_truth_yaw_integral_m": [
+      -0.04339131449121278,
+      -0.008418467237390148
+    ],
+    "interpretation": "Actual joint-FK/body-velocity disagreement is observed; integral method sensitivity is measured, not proof of friction or radius root cause. Truth yaw used offline only."
+  }
+]

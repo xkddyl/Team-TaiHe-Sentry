@@ -1,0 +1,13 @@
+{
+  "source_sha": "b63117618cf8ebb2390135619397f1b077c86701",
+  "physical_command_receipt": "physical.run.json",
+  "math_command": "python3 -m tools.trajectory_math_analysis --output runs/continuous_trajectory_20261206/math",
+  "acceptance_command": "python3 tools/physx_path_experiment.py --analyze runs/continuous_trajectory_20261206/physical_20261206T085722401587Z",
+  "acceptance_exit_code": 0,
+  "targeted_tests": "9 passed, 0 failed, 0 skipped in existing Isaac Python",
+  "frozen_maps_verified": 17,
+  "frozen_kinematics_and_fixture_unchanged": true,
+  "final_pid": 69426,
+  "final_stage": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+  "timeline_stopped": true
+}

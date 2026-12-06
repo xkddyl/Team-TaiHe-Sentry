@@ -1,0 +1,443 @@
+{
+  "files": [
+    {
+      "path": "runs/continuous_trajectory_20261206/JOINT_DIAGNOSTIC.json",
+      "size": 953,
+      "sha256": "b648f4f67d4c0941a87c028f419f4ebd62de337704dcfaad651695294cba7377",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/VERIFICATION.json",
+      "size": 835,
+      "sha256": "d0159817c16d227c7a35a4006d5951c69fbe2d4903b5d1715237d4be0350bba8",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/acceptance.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/acceptance.stdout",
+      "size": 2909,
+      "sha256": "6a4696f4df3a00d9d40ad5bda2fe7e4a887765974fe9cfc375a572ecbaeaea5d",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/analysis_tests.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/analysis_tests.stdout",
+      "size": 109,
+      "sha256": "e59789b2f73ba77a6dcd80cae37a5ec5c9f7cd4318d43caffb5f00c78bcde76a",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/baseline_odometry/ODOMETRY.json",
+      "size": 2457,
+      "sha256": "a1931da87526ac8eac7f33b0df63de910010f09567a8dfa3b1391bca8e590560",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/baseline_odometry/feedback_comparison.pdf",
+      "size": 55454,
+      "sha256": "e49084389900837ba2b054bde31a5cbc8968aa93b564fca85a14d2d265f2fa2a",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/baseline_odometry/feedback_comparison.png",
+      "size": 235626,
+      "sha256": "3f5c2d9ae1d95bc1325ade51739c2fac97ebb48008763a6fb8275692901b3e6c",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/baseline_odometry/independent_0_feedback.csv",
+      "size": 559254,
+      "sha256": "10204a94b70dd24a78e302a2c711dfc45c8aa1a026deffc7f41d45060f4b8fa0",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/baseline_odometry/independent_1_feedback.csv",
+      "size": 559254,
+      "sha256": "10204a94b70dd24a78e302a2c711dfc45c8aa1a026deffc7f41d45060f4b8fa0",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/baseline_odometry.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/baseline_odometry.stdout",
+      "size": 2457,
+      "sha256": "a1931da87526ac8eac7f33b0df63de910010f09567a8dfa3b1391bca8e590560",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison/ODOMETRY.json",
+      "size": 4917,
+      "sha256": "20cb950dfb26b253a56a4db780d2d23844e8d38ed577b7ed5ddb0e94820a18aa",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison/continuous_0_feedback.csv",
+      "size": 550606,
+      "sha256": "699f70cce3c80e47a9727910a256bdcfccf4def7c693b61314ec56da5bf9e583",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison/continuous_1_feedback.csv",
+      "size": 550606,
+      "sha256": "699f70cce3c80e47a9727910a256bdcfccf4def7c693b61314ec56da5bf9e583",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison/feedback_comparison.pdf",
+      "size": 113081,
+      "sha256": "2be4c5887d27f4fc83e22c29584d65eaa2b8cc3dc3fc36d87e23b5a9034a3835",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison/feedback_comparison.png",
+      "size": 307828,
+      "sha256": "36f5efd7dc92bcb7c5eca1fc095328860f825e403d7d087daaaf27a3b83d9cb4",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison/independent_0_feedback.csv",
+      "size": 559254,
+      "sha256": "10204a94b70dd24a78e302a2c711dfc45c8aa1a026deffc7f41d45060f4b8fa0",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison/independent_1_feedback.csv",
+      "size": 559254,
+      "sha256": "10204a94b70dd24a78e302a2c711dfc45c8aa1a026deffc7f41d45060f4b8fa0",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/comparison.stdout",
+      "size": 4917,
+      "sha256": "20cb950dfb26b253a56a4db780d2d23844e8d38ed577b7ed5ddb0e94820a18aa",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/entry.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/entry.stdout",
+      "size": 3192,
+      "sha256": "bd22306579f57c1e563fcf7db305d998c1448700d00021f205897b806b6961fe",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/final_probe.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/final_probe.stdout",
+      "size": 3192,
+      "sha256": "bd22306579f57c1e563fcf7db305d998c1448700d00021f205897b806b6961fe",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/final_tests.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/final_tests.stdout",
+      "size": 98,
+      "sha256": "edcdda1cde6f19537942f62aa6d82d2aaf5dd88b87a8332c1833280caa2fb10a",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/frozen_maps.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/frozen_maps.stdout",
+      "size": 916,
+      "sha256": "911f93265a2f45c007cf1dfcfb61b2014ada4fe0e263bd3800b9d2b89bfab518",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math/MATH.json",
+      "size": 1033,
+      "sha256": "29adeab7eb40733f1f49493d6e9f3882e3608c79667ef3d9d047e3ab9a0a7c00",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math/global_derivatives.csv",
+      "size": 914119,
+      "sha256": "44237ceee4298df07b80dd6341be0e436ce4a018456898427cf7b50a1f585e56",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math/independent_derivatives.csv",
+      "size": 914847,
+      "sha256": "8521a3503aab8da730d5f36d13f328861750492faf26afdae908513c5c528c20",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math/trajectory_derivatives.pdf",
+      "size": 30715,
+      "sha256": "8c9c533c1ed8bac4be0dc15ed1a588c5f225cfebdceedd68bfa1b6f4b6d81f7a",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math/trajectory_derivatives.png",
+      "size": 296568,
+      "sha256": "3965f0b74f24a3f378de51c0318bddcdc3d0170c8562a5f8a6a4233509912a62",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math.stdout",
+      "size": 1033,
+      "sha256": "29adeab7eb40733f1f49493d6e9f3882e3608c79667ef3d9d047e3ab9a0a7c00",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math_tests.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/math_tests.stdout",
+      "size": 98,
+      "sha256": "28f94f35a697eb110a559cd36372f2edb63dbb960fb282482e1dcc485cb9a73e",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical.run.json",
+      "size": 379,
+      "sha256": "7a8679191dbde77ffecbfe22052531b2cfe05956ea30898346666f6c355d7954",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical.stdout",
+      "size": 2881,
+      "sha256": "15da952e0f9bb7d024e6e5c719a273ef841d67696b31e2940db09529d0feb165",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/EXECUTION.json",
+      "size": 9177,
+      "sha256": "f6c4b55e98262eef72aff9e390638c99c4c05e790b611fac0dfac046f844b93e",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/FIXTURE_CONFIG.json",
+      "size": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/PLAN.json",
+      "size": 232,
+      "sha256": "444e066d98e6ebc6dbdda54f074c7f0e5aea2436abed6b0acc1b994807d50892",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/PRE_RESTORE.json",
+      "size": 3091,
+      "sha256": "fe89bfaa7fa3544168252d5f088dd88d6df30daf60491438b77210e1c40bf26a",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/PROTOCOL.json",
+      "size": 1742,
+      "sha256": "8656c6a25a0211b2e033f3c8548f63dd373717cd316f9842e58d697c4b92ae41",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/REFERENCE_VALIDATION.json",
+      "size": 270,
+      "sha256": "c4149131bb4341526a86b9d6f41a9df8206c1cc292acb804cc066a3e846787f5",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/analysis/RESULT.json",
+      "size": 2909,
+      "sha256": "6a4696f4df3a00d9d40ad5bda2fe7e4a887765974fe9cfc375a572ecbaeaea5d",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/analysis/physical_tracking.pdf",
+      "size": 85886,
+      "sha256": "4ce5123f90e63ceea4dc91673a7f474f4327f7827c3a6f204271f82ba56629fc",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/analysis/physical_tracking.png",
+      "size": 148245,
+      "sha256": "ada2c9852aef4a51cba243626e01e4dc6213fe90b0b7d4ec5afb9debca619d32",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/analysis/trajectory.csv",
+      "size": 1213895,
+      "sha256": "2c78263af7a1e88be51190e8b1a7dc986d44f73f5f103bcab4879772e93a6c73",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/contacts.jsonl",
+      "size": 28464404,
+      "sha256": "bb0650efffefc6dc6db22561c8f6e1738441db3bf589fe41ade62e390daa3bf9",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/course.usda",
+      "size": 16824,
+      "sha256": "ebbac0d8acdb95706e5faee21438f28769c57c43dd0ca38e10c881aeaea9bf86",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/events.jsonl",
+      "size": 488,
+      "sha256": "5356f2ee59b9a966701b5b2021d575bd5f4a63e35f08238934ca032c28296c7d",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/original_layers.json",
+      "size": 2122,
+      "sha256": "ac53a6120dce72b40a1defaffe2563a36c9e6e421f4aab849a5498de2dcc9a36",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/path.csv",
+      "size": 365,
+      "sha256": "1583a2a596d540cb7083dd4cea7ecbc2c749d1347bbbd4f7f384443e0b25b6b9",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/reference.csv",
+      "size": 1265262,
+      "sha256": "9a3c3a60bc61177b8abaa163df33bcc6074ffdc0eae7f9f24f3ef643bc746364",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/samples.jsonl",
+      "size": 8895169,
+      "sha256": "7dd4c08f480df7bc33f4fe5b128c2eef4147094ba016e6a8ae7d0c91ebfe7c99",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/trial_0_start.png",
+      "size": 272751,
+      "sha256": "2b897e190bcd75f6abf2f7ba3605fc0cb928aff8ff0a4dece08751cb0e4e4bc8",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/trial_0_stopped.png",
+      "size": 396823,
+      "sha256": "bc65d98ccde6c9d17d0737545cdf02fd984cb7a70b2d5662ca70b5d63d5a70b5",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/trial_1_start.png",
+      "size": 273420,
+      "sha256": "89a4210d89e99dbc057f81aa37e41087ace76f7b7c053787995b455cfe3524a1",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/trial_1_stopped.png",
+      "size": 391178,
+      "sha256": "486f25c6d303162342dc0c3780168acc14f0ed55c4723da43bbf127b08b96827",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/preflight.json",
+      "size": 496,
+      "sha256": "1c0892fd9b321260dd962f612580055889fe962e38fe0d1417cfc0ffeed2b49d",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/preflight_tests.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native"
+    },
+    {
+      "path": "runs/continuous_trajectory_20261206/preflight_tests.stdout",
+      "size": 98,
+      "sha256": "e2718a8540e96d2d4d02ae3036337f4a6edcd4364d9c1031dbfbd0c67ee6bba8",
+      "origin": "native"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/samples.jsonl",
+      "size": 8931334,
+      "sha256": "844bb4c5e5d996bfefc2c814c29cb5128ffcbb8a8af5fe3497fcf70cd8394995",
+      "origin": "inherited"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/contacts.jsonl",
+      "size": 28757669,
+      "sha256": "40c30825b238aa5c3ad8ee3b100b3d7d89caa11811af0152797acbd234f593f0",
+      "origin": "inherited"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/PROTOCOL.json",
+      "size": 1525,
+      "sha256": "947098e05f99eb6eaecf8999f55abcac6f6e3ff4ffb623aff6f1be0929c2567e",
+      "origin": "inherited"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/EXECUTION.json",
+      "size": 8979,
+      "sha256": "ef8ae9a11742d8b5f0d1271694927081c1c12511d30c185cf3bb813b5f8e48a4",
+      "origin": "inherited"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/PLAN.json",
+      "size": 232,
+      "sha256": "b37985667ee985f283793f6855c3413bb6a26cb69ce443bb532e1004d823d4de",
+      "origin": "inherited"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/path.csv",
+      "size": 365,
+      "sha256": "1583a2a596d540cb7083dd4cea7ecbc2c749d1347bbbd4f7f384443e0b25b6b9",
+      "origin": "inherited"
+    },
+    {
+      "path": "runs/physx_path_20261206/physical_01/analysis/RESULT.json",
+      "size": 2917,
+      "sha256": "da72e074bf65c629a768b1550ee161f378d34d231b2b0156a4500d798f97c192",
+      "origin": "inherited"
+    }
+  ],
+  "excluded": "Private original_layer snapshots remain local only"
+}

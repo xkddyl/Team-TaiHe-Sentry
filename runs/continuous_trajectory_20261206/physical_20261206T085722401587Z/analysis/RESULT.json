@@ -1,0 +1,93 @@
+{
+  "status": "PASS_WITH_LIMITS",
+  "scope": "Actual PhysX unarmed obstacle-course tracking with wheel odometry feedback; not CPU plant or sensor/hardware navigation acceptance",
+  "checks": {
+    "execution": true,
+    "contact_recording": true,
+    "scene_restored": true,
+    "timeline_stopped": true
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "samples": 2979,
+      "tracking_samples": 2798,
+      "tracking_rms_m": 0.03812568471459891,
+      "tracking_max_m": 0.06579425534593983,
+      "tracking_terminal_error_m": 0.06349323442658217,
+      "terminal_error_m": 0.06379835598956446,
+      "max_all_phase_gap_s": 0.06666666666666687,
+      "odometry_position_rms_m": 0.03776066195390842,
+      "actual_path_length_m": 3.526088785478672,
+      "physical_peak_speed_m_s": 0.13180291773268163,
+      "max_tilt_deg": 0.0008814570993592533,
+      "max_tracking_gap_s": 0.016666666666672825,
+      "contacts": {
+        "ground": 23984,
+        "obstacle": 0,
+        "other": 0
+      },
+      "conservative_collision_segments": 0,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9833333333333343,
+        "terminal_samples": 120,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "coverage": true,
+        "stop_coverage": true,
+        "tracking": true,
+        "goal": true,
+        "tilt": true,
+        "sampling": true,
+        "physics_contact_monitor_active": true,
+        "no_obstacle_contact": true,
+        "geometry_clear": true,
+        "stop": true
+      },
+      "status": "PASS"
+    },
+    {
+      "trial": 1,
+      "samples": 2979,
+      "tracking_samples": 2798,
+      "tracking_rms_m": 0.03812568471459891,
+      "tracking_max_m": 0.06579425534593983,
+      "tracking_terminal_error_m": 0.06349323442658217,
+      "terminal_error_m": 0.06379835598956446,
+      "max_all_phase_gap_s": 0.06666666666666687,
+      "odometry_position_rms_m": 0.03776066195390842,
+      "actual_path_length_m": 3.526088785478672,
+      "physical_peak_speed_m_s": 0.13180291773268163,
+      "max_tilt_deg": 0.0008814570993592533,
+      "max_tracking_gap_s": 0.016666666666672825,
+      "contacts": {
+        "ground": 23984,
+        "obstacle": 0,
+        "other": 0
+      },
+      "conservative_collision_segments": 0,
+      "stop": {
+        "status": "PASS",
+        "hold_s": 1.9833333333333343,
+        "terminal_samples": 120,
+        "reason": "terminal actual feedback and zero targets"
+      },
+      "checks": {
+        "coverage": true,
+        "stop_coverage": true,
+        "tracking": true,
+        "goal": true,
+        "tilt": true,
+        "sampling": true,
+        "physics_contact_monitor_active": true,
+        "no_obstacle_contact": true,
+        "geometry_clear": true,
+        "stop": true
+      },
+      "status": "PASS"
+    }
+  ],
+  "protocol_sha256": "8656c6a25a0211b2e033f3c8548f63dd373717cd316f9842e58d697c4b92ae41"
+}

@@ -1,0 +1,32 @@
+{
+  "fixed_duration_s": 42.616773530252225,
+  "global_jerk_cost_m2_s5": 0.0020712174535065984,
+  "independent_jerk_cost_m2_s5": 0.13129185146053898,
+  "internal_derivative_jumps": {
+    "independent": {
+      "0": 8.08254562088053e-16,
+      "1": 6.661338147750939e-16,
+      "2": 3.1401849173675503e-16,
+      "3": 0.20290435803467857,
+      "4": 0.5053502486411267
+    },
+    "global": {
+      "0": 2.220446049250313e-16,
+      "1": 1.1295700899707568e-16,
+      "2": 4.0943034646803536e-17,
+      "3": 5.606542074666262e-17,
+      "4": 9.112356454349505e-17
+    }
+  },
+  "global_peak_speed_m_s": 0.12559161506065605,
+  "global_internal_knot_speeds": [
+    0.10765992072109658,
+    0.07257999569763633,
+    0.08324889130588223,
+    0.07290979584401795,
+    0.10939060028064486
+  ],
+  "constraint_residual": 2.220446049250313e-16,
+  "stationarity_residual": 6.938893903907228e-18,
+  "scope": "Dense equality-constrained fixed-time minimum jerk, not MINCO; C4 at internal knots, only C2 where joined to stationary endpoint holds."
+}
