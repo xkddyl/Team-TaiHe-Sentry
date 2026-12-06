@@ -1,0 +1,3071 @@
+{
+  "scope": "local experiment evidence; private layer snapshots excluded from git and publication",
+  "artifacts": [
+    {
+      "path": "config/unarmed_navigation_experiment.json",
+      "bytes": 887,
+      "sha256": "117e5dfa0510686c49dc38cf3d645548b168f90b6ba4b0271dd9f28e11f4601e",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "config/unarmed_swerve_experiment.json",
+      "bytes": 2041,
+      "sha256": "9bbb2be31137f8aca6c1db6b34287fefd4af7ac254e0a4d2b5d7330b7f56cb71",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md",
+      "bytes": 11210,
+      "sha256": "b96206c0100d119afe12139b910ea44ea5d87bedf7663d0086632870fa5e47cf",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "reports/UNARMED_NAV_RESEARCH_20261206.md",
+      "bytes": 9621,
+      "sha256": "173e3f4bf3fafcf0fe283296bd07b7dc93be6b348fd8b45771855497cef2925e",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/ENVIRONMENT.json",
+      "bytes": 726,
+      "sha256": "903eb3d4e46ea38a19315735d439269416ff9aef1801cf8b93444d5995425dc1",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/FINAL_SESSION.json",
+      "bytes": 5590,
+      "sha256": "dab4acf62e6b026ba875263762d51fb36fb160220ff10482f723e9e044044c5f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/FINAL_SESSION_RECHECK.json",
+      "bytes": 5587,
+      "sha256": "050f13cface8edaa9cfe38e43099232369393526c4d5127f09065af2f15dd45f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/RESULT.json",
+      "bytes": 2262,
+      "sha256": "78c6b5927ae3f293deb992b09f5cd8e7f6690d02a61a5e02bf01a088bf712b2c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/RESULT.json",
+      "bytes": 1108,
+      "sha256": "f34f8b2f72120feac8fc69a1a721db8e371895d181d94136e3180604f9f234c2",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/baseline.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/baseline.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/baseline.stdout",
+      "bytes": 104,
+      "sha256": "83c4e16a2976b20911ca5469f6e4fecad9adf8bed8badef3a0362fbe1577a768",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/green.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/green.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/green.stdout",
+      "bytes": 99,
+      "sha256": "19b1c863d00f164a0845b87f152bc9d0fc873112c979cb125ba54aaf2037a421",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/red.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/red.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_serialization/red.stdout",
+      "bytes": 6341,
+      "sha256": "b9d111f43dc10c26ab6946aa3c966cf0f749c9cef731767dd672f1f753878f03",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_unit/RESULT.json",
+      "bytes": 1297,
+      "sha256": "6fce4ecaee19efeba272b70067f30fc84957a0a762c0c68b8edcfbb1669be049",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_unit/pytest.exitcode",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_unit/pytest.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/analyzer_unit/pytest.stdout",
+      "bytes": 99,
+      "sha256": "35bd51c20293720137c63a616139b2b056a80d5c3a397cfc6525fa67feaab8bb",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/EXECUTION.json",
+      "bytes": 81325,
+      "sha256": "04ddee92fae750a9e7a4e74c72a791fb5e3cc83b0624d42e4a4b2bd0ba2497e6",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/PRE_RESTORE.json",
+      "bytes": 81145,
+      "sha256": "bd5a849a954d163996d6b0ade89dff7b36a94cf57dd7552505bb0801d7af8139",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/analysis/RESULT.json",
+      "bytes": 64640,
+      "sha256": "4bd5765aae5a871a94d7cb011290f704466ef39b4056876876cb86f002c2528b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/analysis/phase_summary.csv",
+      "bytes": 3110,
+      "sha256": "3e72e3bd1a21a47a423e54e49e29fb28a02ad898b23cec91af1eddf0ecbab711",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/analysis/repeatability.csv",
+      "bytes": 1477,
+      "sha256": "cf205b86429187c59030fa3546d7e01b53395b290bd82a66532809d22ecaa65a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/analysis/summary.csv",
+      "bytes": 14416,
+      "sha256": "c4cfb181caecc25cbb78b4a0a11e96f428f1170299d5b3102a53232252d07335",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/analysis/tracking.pdf",
+      "bytes": 170616,
+      "sha256": "26a9f1e185be1da39b322454685e692b4688c07ea315335ce73c77ab78092164",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/analysis/tracking.png",
+      "bytes": 292721,
+      "sha256": "3dfe1cf6f6fad76dfe6bab0df50ecdfa8ba5a068ca081a479e6b3c44ac6d62fd",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/body_transforms_after_settle.json",
+      "bytes": 3981,
+      "sha256": "e83b79487f7ec3cdde879d98fac0a53a10ce851fd1992dea252335a8dea3a6ea",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/events.jsonl",
+      "bytes": 289,
+      "sha256": "9909bf9c49f64bf0a25363e89c8a95fce17f5f0ba684f150a5644d348f855299",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/fixture.usda",
+      "bytes": 15194,
+      "sha256": "b7a2f6a0b77275282049d1d274c237946500b88a0a29897f575f5111a10c6d24",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/fixture_settle.png",
+      "bytes": 223137,
+      "sha256": "a5eec0409f7526cc986844a68885e18e613d8c03a426c3ac615157993fe44a91",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_1.usda",
+      "bytes": 5857,
+      "sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/original_layers.json",
+      "bytes": 2122,
+      "sha256": "4be5bf13b9d0bf87ff5f4b06be8543e66ed0f8192976d5062b2d26f675106ad8",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01/samples.jsonl",
+      "bytes": 11542676,
+      "sha256": "9ef3cd36b9aa80d2b369c3ad59bb3ff6039906cc21ecf7299fe75e624f4c6701",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_01.stdout",
+      "bytes": 1236,
+      "sha256": "910ae941c0219f27e591455df16052cbac9c51e1469a9d5cce96db484264da92",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/EXECUTION.json",
+      "bytes": 84562,
+      "sha256": "d0e8ebf3c305d7c26183379a5a45edf1ba0ce44eecf68bcede67743c662e6ac5",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/PRE_RESTORE.json",
+      "bytes": 84382,
+      "sha256": "07a1fe90c94e0c4df19a7479dc780100012e50369d9d09a4495bd309195fe5f3",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/analysis/RESULT.json",
+      "bytes": 65000,
+      "sha256": "fb0ec346d8b837f192ba0ab1e59181f4ab11a67154f254b800d41ec67157a29d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/analysis/errors.pdf",
+      "bytes": 163338,
+      "sha256": "3c2fa1336bab057e006823f89d49ffba7e003d5eb748bc3ebea5db77937fb0cb",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/analysis/errors.png",
+      "bytes": 160863,
+      "sha256": "32273efe656e198b7dc3422dc082b628b8142f26c804cddfc6327dba919b1fbc",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/analysis/phase_summary.csv",
+      "bytes": 3211,
+      "sha256": "cdac2ddda924e9d44fa0c3608ebb4e802361865e99df854ce6d380d7d38f5dbc",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/analysis/repeatability.csv",
+      "bytes": 1513,
+      "sha256": "591d74be554d5f0c7adca76be49c34df502f8add7a9d3851118f4798a4d9879f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/analysis/summary.csv",
+      "bytes": 14615,
+      "sha256": "7014728de300e581e99910f81eeffcf184615674a53a7f97b6b6471e525e0b7d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/analysis/tracking.pdf",
+      "bytes": 174295,
+      "sha256": "a4a8b653e04893f7d44f5fbcf492191ccc1b11fbb5be06f2e81af9e1774e9fdc",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/analysis/tracking.png",
+      "bytes": 336895,
+      "sha256": "96a662d7b822873c47842d586866c0c58f1aea4af70724f7153f99146882fb8d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/body_transforms_after_settle.json",
+      "bytes": 3248,
+      "sha256": "891c0b622888cb0a3d8d8b36c16db2a3f6bc33fbb86bb211ec004eb9a655771d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/events.jsonl",
+      "bytes": 289,
+      "sha256": "bb86845dfc1af95dc442ab06906b11fffbaaeda16db40cb3d0684688c34a7464",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/fixture.usda",
+      "bytes": 15296,
+      "sha256": "285660af59aa36a352adfbf1e74e58eb9ca8c7fa8b7dda9d730b5d6f8a36b39d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/fixture_settle.png",
+      "bytes": 228092,
+      "sha256": "6d178effe4893bb1ac5a8e3c6957f2eb317b3f88c395e73c68ace61c46a54ca6",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_1.usda",
+      "bytes": 5906,
+      "sha256": "8a2d7a164d39f95942e6be1e288fa665d553fc8b2dd4d1f42fc3c10365e8c813",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/original_layers.json",
+      "bytes": 2122,
+      "sha256": "0737597e7b4e18a255c6dd692872dd0bf8dd21b2e39a1637a1b4363fa388ee25",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02/samples.jsonl",
+      "bytes": 11598565,
+      "sha256": "5b0b8e2f427b3ba91135361881cbc20a2eb9b5db2426df789441543ac0470703",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02.stdout",
+      "bytes": 2654,
+      "sha256": "4b0cf3e5c373a04c2b59f02875486939443b90a42ea62c295bfe139e18e4e936",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02_analysis.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_02_analysis.stdout",
+      "bytes": 104,
+      "sha256": "7580a46235a16cd388f34cf6a15e1923bbee7b5ddad991e0d9010ea7de71b2e6",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_analysis.stderr",
+      "bytes": 1724,
+      "sha256": "bf608807a53f35647b72a90399d5a6e066386d09aa2697cdb1de4f470cb48647",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/baseline_analysis.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/check_collision.py",
+      "bytes": 449,
+      "sha256": "ff8da9c8161801e4af8a95848333647b01f894428ce7ccc127553c0234339e80",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/check_live_source.py",
+      "bytes": 463,
+      "sha256": "3ba3e8d412fa506bf79947576aea0d56e6bb748842a07ac2dfa7e139198a4097",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/EXECUTION.json",
+      "bytes": 83788,
+      "sha256": "e4b5068443b0bc082beec92713d724b36a9cc7517d1e2963676c6b4d8af70544",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/PRE_RESTORE.json",
+      "bytes": 77702,
+      "sha256": "9384d501f1c2ecc6903ca26405379a63b3946ec92997ec8b0b38e0a1a72cd84c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/body_transforms_after_settle.json",
+      "bytes": 3248,
+      "sha256": "891c0b622888cb0a3d8d8b36c16db2a3f6bc33fbb86bb211ec004eb9a655771d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/events.jsonl",
+      "bytes": 289,
+      "sha256": "b2b88116a282ed9a8847fed5203411af3a69043ca9e5d8a32b2a7d9b67d3411b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/fixture.usda",
+      "bytes": 15296,
+      "sha256": "285660af59aa36a352adfbf1e74e58eb9ca8c7fa8b7dda9d730b5d6f8a36b39d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/fixture_settle.png",
+      "bytes": 226888,
+      "sha256": "d0ea442bb8626a0e3ecea4113610bf5839c229e4a6159ed6bd9f0c684660e4f0",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_1.usda",
+      "bytes": 5906,
+      "sha256": "8a2d7a164d39f95942e6be1e288fa665d553fc8b2dd4d1f42fc3c10365e8c813",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layers.json",
+      "bytes": 2122,
+      "sha256": "61d7221187a84b45a940f7ca251e33d543ed513bbf1da5e7934287faa7bd5228",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01/samples.jsonl",
+      "bytes": 731196,
+      "sha256": "15a8f3c1b4afa1218f6e69d9b764910ce02219b82428ebf4a51ded33b83a236f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_01.stdout",
+      "bytes": 8592,
+      "sha256": "ef3029510e96be36bb3e78625f1fa24755c3a49228b1fb4361ab51f97ac4c84f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/EXECUTION.json",
+      "bytes": 83789,
+      "sha256": "16656e33c213f23eacbe7d77210f7f5b998a9bb1811a0e03e2dd767fe5963fd8",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/PRE_RESTORE.json",
+      "bytes": 77703,
+      "sha256": "f5cd6bfccc052e13da3b838ddb789c199e2668a0d1c02308b3f77072cd70a193",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/body_transforms_after_settle.json",
+      "bytes": 3248,
+      "sha256": "891c0b622888cb0a3d8d8b36c16db2a3f6bc33fbb86bb211ec004eb9a655771d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/events.jsonl",
+      "bytes": 288,
+      "sha256": "483d507839f4e00b26e0c0437a40f53182659e6bf464bb5a08d3282044d05038",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/fixture.usda",
+      "bytes": 15296,
+      "sha256": "285660af59aa36a352adfbf1e74e58eb9ca8c7fa8b7dda9d730b5d6f8a36b39d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/fixture_settle.png",
+      "bytes": 229197,
+      "sha256": "06207ccc88dd2777bc9edf9df933dd5ceb241caafb2cfd6991829c849efe292c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "a62e16c1a18c1d4e96e1cd864db098ccf269ff74b8e32ac88157299d4857b181",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_1.usda",
+      "bytes": 5857,
+      "sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layers.json",
+      "bytes": 2122,
+      "sha256": "740381cd0327c23b2dc294db5575efcac1365071183cb8ddbbcfddb2dd988149",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02/samples.jsonl",
+      "bytes": 731189,
+      "sha256": "e89ae9a192888dadb4cb25702d748dd21f68ad95b817b0bb732867b0c4a6eac8",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/cleanup_smoke_02.stdout",
+      "bytes": 8592,
+      "sha256": "c0f0fcca8d07085539e8b11d964bd6153e03414c9c0ba6be8aaaf67c50764321",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/EXECUTION.json",
+      "bytes": 81262,
+      "sha256": "b688f8a2b7c80bc6271711ba7f3ad0e847994673ae740c5ae1810d7affc79a55",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/PRE_RESTORE.json",
+      "bytes": 81082,
+      "sha256": "5e3289a01bf584ded30938fd3d58bd65d7a26089e770421d1a1f0659d39f72e0",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/body_transforms_after_settle.json",
+      "bytes": 3981,
+      "sha256": "e83b79487f7ec3cdde879d98fac0a53a10ce851fd1992dea252335a8dea3a6ea",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/contacts.jsonl",
+      "bytes": 1104362,
+      "sha256": "4979863db2979b3cb12e811dba9077ffbaeace0500dfeac8681073d94a01882b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/events.jsonl",
+      "bytes": 290,
+      "sha256": "3504fdfb33d559548f1a97d0a5ee4e6a1cd6b55c4d75a7f8429896e08ae92bde",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/fixture.usda",
+      "bytes": 15842,
+      "sha256": "6796ab64cbde27927656e0f6c2a4277ba3f4298c7ad4697b47e0bdeb58e82359",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/fixture_settle.png",
+      "bytes": 224828,
+      "sha256": "107a062068c9f6efdd738f3d4b48002e28ac6f503f2a37260257a8e202040819",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_1.usda",
+      "bytes": 5906,
+      "sha256": "8a2d7a164d39f95942e6be1e288fa665d553fc8b2dd4d1f42fc3c10365e8c813",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/original_layers.json",
+      "bytes": 2122,
+      "sha256": "4f938803e8e3a2ce1ea0f9fd03d9293649c042182317c4ef1c53e17269abecdb",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01/samples.jsonl",
+      "bytes": 709560,
+      "sha256": "e8de7b579ebdd3122453d42f635002f1be70b7ce39ace9b6fd965b8a76696433",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/contact_smoke_01.stdout",
+      "bytes": 2533,
+      "sha256": "e8a0c6163c456f4914a4079c04727cd0250731c2fe26b282ea708b9df63b337e",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/EXECUTION.json",
+      "bytes": 81257,
+      "sha256": "ac919ff85f3fcce4b7a9258d57a48e8b6acd3044cf057f6ed9d2cb9e6f32845f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/PRE_RESTORE.json",
+      "bytes": 81078,
+      "sha256": "efd3f5e041b0c08c723e0cd2fe888677adb2a24be4b118d3ab14b47a3480d7b1",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/body_transforms_after_settle.json",
+      "bytes": 3981,
+      "sha256": "e83b79487f7ec3cdde879d98fac0a53a10ce851fd1992dea252335a8dea3a6ea",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/events.jsonl",
+      "bytes": 290,
+      "sha256": "e236d7de6f99fef3f04e05ce1f4b57101b4112bbb9338097809473b2c877156f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/fixture.usda",
+      "bytes": 15194,
+      "sha256": "b7a2f6a0b77275282049d1d274c237946500b88a0a29897f575f5111a10c6d24",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/fixture_settle.png",
+      "bytes": 226660,
+      "sha256": "07497680ad802369e71ec3088c2a35fc0e28d1ebaedb4b7ac26c69e29e1efbd1",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_1.usda",
+      "bytes": 5968,
+      "sha256": "9d1abec0d549bedbfa5afcc7157038f1959961f97b6a49581f4d9c8093805bae",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/original_layers.json",
+      "bytes": 2122,
+      "sha256": "78bb7429d85f2c7cad73083c6900447d16194b6719aa1b69d6522c74b58b1da0",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01/samples.jsonl",
+      "bytes": 710680,
+      "sha256": "d24fe2243bff2b0b7fa3d2ac0d10b95fd14b923551b2462b7472bd7df371864f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/convex_smoke_01.stdout",
+      "bytes": 2783,
+      "sha256": "80e0e17f7e84d0361cb3f1ca9b682b9970028437050f30bdaecf3cd0e6326066",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_fixture_tests.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_fixture_tests.stdout",
+      "bytes": 99,
+      "sha256": "9420e1c2fa229c60ba298003d1c07c7714bd0fa4d6cc704d2f01fe9515146ad6",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_layer_1.usda",
+      "bytes": 5906,
+      "sha256": "8a2d7a164d39f95942e6be1e288fa665d553fc8b2dd4d1f42fc3c10365e8c813",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_regression.json",
+      "bytes": 573,
+      "sha256": "119a0fe3eb42b190c184d94d1f7842d14619809bdb4c031acf9af7f691346d6d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_regression.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_regression.stdout",
+      "bytes": 228,
+      "sha256": "b23eed70a3a7bc14e25f9ac6ecb3f799e61b05c0ddb23a2aab4ca7a119d03bea",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_regression.xml",
+      "bytes": 6318,
+      "sha256": "67aad24869ee241af94c580f446401494b5fa6dbac697ab529c3c58171b3038b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_session.py",
+      "bytes": 1348,
+      "sha256": "e2e948851d6cfcaeca60232a48a572cca4b56ad01e5a5903084a314d91927dbc",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_session.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_session.stdout",
+      "bytes": 509,
+      "sha256": "52f4c583a9675c7c3b404e92ca03e1a3da3f52e10f0bde15b6b4b010c8179365",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_session_recheck.py",
+      "bytes": 1356,
+      "sha256": "fdcabc5c598b34e8b3e7b526034cfb9aebb83f6142a1d7d7ab8abf48ba6f4243",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_session_recheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_session_recheck.stdout",
+      "bytes": 508,
+      "sha256": "731f931a019e37207c31b35cecdbcefe325c0360374a1f4245e8e65c1e4e810b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_tests.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_tests.stdout",
+      "bytes": 223,
+      "sha256": "e197098b755f1acf76fe95346adadffff7302a53a401d45b814ea0762c61de5a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_tests.xml",
+      "bytes": 6318,
+      "sha256": "bbc4bab877a8d549048875830a8127faf562733b0c6a5a80258ffa2594054f8c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_usd_fixture.json",
+      "bytes": 626,
+      "sha256": "80a848d7197f9b6a2fd1b78051c160937643c92f8b56cf9ef87fd9233b982538",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_usd_fixture.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/final_usd_fixture.stdout",
+      "bytes": 99,
+      "sha256": "42790f1f4cee88a8b8ad8e0d2cc06fa49ed803c84fc349d16722dc1aa029fe77",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_alias_red.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_alias_red.stdout",
+      "bytes": 225,
+      "sha256": "11ba5b190c792a342332477a21ba3832b61562fbf666cb4fab1242c09bbf5130",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_cleanup/RESULT.json",
+      "bytes": 777,
+      "sha256": "e5cf9b1fc342e3e17f29c684f095d11a2ed70c72a60b6c0ac78c49357f1b009f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_cleanup/exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_cleanup/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_cleanup/stdout",
+      "bytes": 109,
+      "sha256": "ca493ea17f9487af30687653ef072c2531a92ee4a42b68e0fe14ec9a3d64c623",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_final.stdout",
+      "bytes": 98,
+      "sha256": "20a13ad4b34409de2f55808835ad5c4e627977339b4feeeb2094ff79f04738f7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_tests.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_tests.stdout",
+      "bytes": 1355,
+      "sha256": "27cd69e8e44ddd29fe4919e543163fa74536964770e4b3b13cbc689e21b1d204",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_tests_fixed.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/fixture_tests_fixed.stdout",
+      "bytes": 98,
+      "sha256": "e4083fe9e4460d574f7457091b53ead8da9062ae08a9bb4ccda3fb2e698522cc",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/frozen_maps.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/frozen_maps.stdout",
+      "bytes": 916,
+      "sha256": "911f93265a2f45c007cf1dfcfb61b2014ada4fe0e263bd3800b9d2b89bfab518",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/live_source.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/live_source.stdout",
+      "bytes": 383,
+      "sha256": "c189215e425f7e12feb78267fefb74f5f1b91f96991b228daa59fae94855ef71",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/PROTOCOL.json",
+      "bytes": 1121,
+      "sha256": "a434fbbabe640578f8d410408bcc26b33ca9403e165d5055ae8da3c49ef5bba4",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/RESULT.json",
+      "bytes": 4416,
+      "sha256": "29b97cd2f9f9ee306b0f9bba10649e4de2898e53f83b87245518f274454f8a94",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/feedforward_p_seed0.csv",
+      "bytes": 540746,
+      "sha256": "c75c29efa7cc52cec044541aa64d4228baae899f8e47e44c743ac212e0e7c625",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/feedforward_p_seed1.csv",
+      "bytes": 540642,
+      "sha256": "0e47dd0e4f8f1b9062990dd8c0a175ea07b0efeb57f1cb256561e76814bb321a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/feedforward_p_seed2.csv",
+      "bytes": 540691,
+      "sha256": "8d4dd77d631d921d5b579c3ff33193fde3f13f9a5c2aca6f551c25539e8a9482",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/mpc_seed0.csv",
+      "bytes": 540489,
+      "sha256": "06886ee3a417d552be83a58a6580bc076c942697ac9a3da0b29089a79e4464aa",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/mpc_seed1.csv",
+      "bytes": 540470,
+      "sha256": "d0b7f5089f56e668c5dd7ade737663fe2ebf5f73d4f723df35da1a622737bd4c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/mpc_seed2.csv",
+      "bytes": 540450,
+      "sha256": "4be48bdc5f3f344affe7ffc8df31dad0efb9a74f288f6a45ea4bab7a5ce7af95",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/navigation.pdf",
+      "bytes": 39827,
+      "sha256": "ab28cd6f413e1362e246dac9d83b2079d4c0c72589bf206ce7ba152a2f86442b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/navigation.png",
+      "bytes": 120814,
+      "sha256": "9106efd3ce9b609d2d65b8c487760f342c8a8d16b163dfb4245b4077c766e276",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01/path.csv",
+      "bytes": 410,
+      "sha256": "0a099e9e0560bd2a48401102322946ed26a5ae42ac7e1285c28ad23e017ba0b7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01.stderr",
+      "bytes": 63,
+      "sha256": "cace1071573ef725e762e8856427937617c8c67e5d0784c45c0e854e56a803a8",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_01.stdout",
+      "bytes": 4416,
+      "sha256": "29b97cd2f9f9ee306b0f9bba10649e4de2898e53f83b87245518f274454f8a94",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/PROTOCOL.json",
+      "bytes": 1121,
+      "sha256": "a434fbbabe640578f8d410408bcc26b33ca9403e165d5055ae8da3c49ef5bba4",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/RESULT.json",
+      "bytes": 4437,
+      "sha256": "0a8e5ef2c29d151a2e3f79d75b6422cc40b39ef7df5bcab1061875592335ac4a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/feedforward_p_seed0.csv",
+      "bytes": 540746,
+      "sha256": "39ed9e29f7b4dd4d0957f75ee1c6a5144cb2aedd9361b8faab1774f6a55ddffa",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/feedforward_p_seed1.csv",
+      "bytes": 540642,
+      "sha256": "85276a092366ff4cf6fe2eeb21df6831a8c5f198043bc1e4e76d3b07f200d3ba",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/feedforward_p_seed2.csv",
+      "bytes": 540691,
+      "sha256": "bc51776a302e1c20a299c00dca1c1ced7f4364df56c9fadd661024afefd70f63",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/mpc_seed0.csv",
+      "bytes": 540489,
+      "sha256": "12ba784b08382c7c83390d09a0562b7af5c635a38b827f51a07a8398499d2cdf",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/mpc_seed1.csv",
+      "bytes": 540470,
+      "sha256": "56334dc7622686825045f68b6813bf96b86eabd56385db6e3f68626970f1d305",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/mpc_seed2.csv",
+      "bytes": 540450,
+      "sha256": "23e97eb458fab975b686d34a866f96a2fa25c03f7a98b497f65fffda7e31e6ec",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/navigation.pdf",
+      "bytes": 39827,
+      "sha256": "79c2f765e79e7ef033206f3a0c4149fdc6e206fb269baf600b7e5ec3c301efe1",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/navigation.png",
+      "bytes": 120814,
+      "sha256": "9106efd3ce9b609d2d65b8c487760f342c8a8d16b163dfb4245b4077c766e276",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02/path.csv",
+      "bytes": 410,
+      "sha256": "0a099e9e0560bd2a48401102322946ed26a5ae42ac7e1285c28ad23e017ba0b7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02.run.json",
+      "bytes": 918,
+      "sha256": "16a396f61aa4dc8a3bf4d894dadd80449d36460c0e2fab4649a29907fb826181",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02.stderr",
+      "bytes": 355,
+      "sha256": "9d7d58ab4384040df869638a46cb2fe66ff9e529df2acf8791a0e1c60ac59a28",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_02.stdout",
+      "bytes": 4437,
+      "sha256": "0a8e5ef2c29d151a2e3f79d75b6422cc40b39ef7df5bcab1061875592335ac4a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/PROTOCOL.json",
+      "bytes": 1121,
+      "sha256": "a434fbbabe640578f8d410408bcc26b33ca9403e165d5055ae8da3c49ef5bba4",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/RESULT.json",
+      "bytes": 4741,
+      "sha256": "739e3dce2c80170c548a8307ed9c73efb37e03d24a252fef62debe40db89e7a4",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/feedforward_p_seed0.csv",
+      "bytes": 582589,
+      "sha256": "8c615104cbaa3aac42470fb1bac280f9ca9f7be49459f74276e813605d86f4a2",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/feedforward_p_seed1.csv",
+      "bytes": 582485,
+      "sha256": "a30e56a400377dc766fb6ff1fb18494da94e3d61b247392f1230f242adefd438",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/feedforward_p_seed2.csv",
+      "bytes": 582536,
+      "sha256": "62b75d8c67a0aaea73c47b25d8fa631450f15585b91b9a86ed34dcf0bae0ad24",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/mpc_seed0.csv",
+      "bytes": 582334,
+      "sha256": "a69e0733e3c59399cd35e4e12747fbf0da14ec75605d257d45837b27d6a4f47f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/mpc_seed1.csv",
+      "bytes": 582313,
+      "sha256": "9d10d99de306d4a3819a9eea8d9c987fd995889a63c00c655cd911fcbb176000",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/mpc_seed2.csv",
+      "bytes": 582294,
+      "sha256": "79df0a59a2b404c7435e068d25fd81fcf787e42e1ac09e0eaade8641b0fea301",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/navigation.pdf",
+      "bytes": 39751,
+      "sha256": "2533b55972975409aad425b4c8fd8601933c7ad1bbc76793666236eeb066f05c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/navigation.png",
+      "bytes": 120601,
+      "sha256": "9243c216dada804b9adcd23c23412d04aad76a998d6200fb9bf6792466ed468e",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03/path.csv",
+      "bytes": 410,
+      "sha256": "0a099e9e0560bd2a48401102322946ed26a5ae42ac7e1285c28ad23e017ba0b7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03.run.json",
+      "bytes": 732,
+      "sha256": "8b9b3bc8bea85d79d62df6a6e6afde011f98fd2d632a4ab39a416486dba0e978",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03.stderr",
+      "bytes": 355,
+      "sha256": "fdda73db7c31d89613bd9e11bd8153eb2cc0971727ea024edba588cb8ae0e71b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_03.stdout",
+      "bytes": 4741,
+      "sha256": "739e3dce2c80170c548a8307ed9c73efb37e03d24a252fef62debe40db89e7a4",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/RESULT.json",
+      "bytes": 3317,
+      "sha256": "bec7f9d60a5d39a17830be543fa337a08f4407c4b210a2550e640cdcd37adde0",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/TERMINAL_RESULT.json",
+      "bytes": 3922,
+      "sha256": "636913797c6e7e4e97760b5595f1e4e92d5c04852a5f141845877b52f63c0e7f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/profile_after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/profile_after.stdout",
+      "bytes": 2237,
+      "sha256": "5e108c7ef3c22c054406eecf8f0b8d8a27d5a30ff185ce20375f82e81fb0cb0a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/profile_before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/profile_before.stdout",
+      "bytes": 2321,
+      "sha256": "ba04058a828ad13af2c255ba62dfff4518b86eb84f249711d8d0125b63c246f6",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/terminal_after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/terminal_after.stdout",
+      "bytes": 99,
+      "sha256": "b7819626b9e8c2283fdc2a47754064f012f265920c0c5bf7005751698bbc8186",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/terminal_before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/terminal_before.stdout",
+      "bytes": 2408,
+      "sha256": "8a3ce23c7d057ea2f99b37bf7aaeade008347f5eecf0ac74adc041218f266575",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/tests_after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/tests_after.stdout",
+      "bytes": 98,
+      "sha256": "808216c1e906665a6311eea3399af7e63a60328f6537b9bcf2f6f7027e943f4a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/tests_before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/tests_before.stdout",
+      "bytes": 1835,
+      "sha256": "bd32a9006215012c1fe8fb1ca1dc216f0129906c68c26ec5991d585255975b66",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/tests_final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/navigation_optimization/tests_final.stdout",
+      "bytes": 99,
+      "sha256": "b4834b2a0cf9b73c5500a820c4a8d03446e726232b921601195e95808beb1768",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/EXECUTION.json",
+      "bytes": 77723,
+      "sha256": "74afa15d7914364dd9d736e81ebaf8ea1e62709d1816c9d1343eba5c97f1dc6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/PRE_RESTORE.json",
+      "bytes": 77543,
+      "sha256": "046388541f38eda5ef910041592143778df00e97958e78cfd47a132050ee1cfe",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/body_transforms_after_settle.json",
+      "bytes": 3248,
+      "sha256": "891c0b622888cb0a3d8d8b36c16db2a3f6bc33fbb86bb211ec004eb9a655771d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/contacts.jsonl",
+      "bytes": 3029212,
+      "sha256": "41d74b9ba947cc81d7efbc7edc4571380bb765d3176ba5f1a468b350162139fe",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/events.jsonl",
+      "bytes": 290,
+      "sha256": "d4550450646a4ccda75b94538d2956ab17b20df6cd68a6e2051f54f61e54460b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/fixture.usda",
+      "bytes": 16394,
+      "sha256": "b7d559075947b82b840d62caef5ac7a859bffbeef5b2e286fea6377dd5f9b66d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/fixture_settle.png",
+      "bytes": 228386,
+      "sha256": "333e69658a87b578f19b1c0f950c5af2d84d82da8c21ba098ced29ef4b3e5147",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_1.usda",
+      "bytes": 5906,
+      "sha256": "8a2d7a164d39f95942e6be1e288fa665d553fc8b2dd4d1f42fc3c10365e8c813",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/original_layers.json",
+      "bytes": 2122,
+      "sha256": "768dc3f6c9a6c0095a94239a74cf350ee4597e3ad5359a5addf576014951d126",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01/samples.jsonl",
+      "bytes": 731181,
+      "sha256": "30e275cb580a526fb9529561a7a30a8f5278a25d8e710f8fe16e3e57d4be9506",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plane_smoke_01.stdout",
+      "bytes": 2533,
+      "sha256": "60c425c35cd1585c2bef367a6e4d58d3b1bd3de8ff850d9cdedba79aa7a09598",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plot_error_curves.py",
+      "bytes": 1071,
+      "sha256": "afa050721137e35dec84d4e1296baa0c9de3dc934183093744dfa1c3b332c596",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plot_error_curves.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/plot_error_curves.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/read_final_layers.py",
+      "bytes": 304,
+      "sha256": "4eac28b8322a850a29ec7a758267955826d7989b1f65928100f81fb4d79022a5",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/read_final_layers.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/read_final_layers.stdout",
+      "bytes": 139,
+      "sha256": "eb9f414892f7ba5ced7d8447699cf09e6cc0e9b08f14dc7178425329c65c1f63",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/recovery_02_launch.json",
+      "bytes": 131,
+      "sha256": "e74d40119caf57f7a8a2ec1a9d21dffdeb5f0e0a9de707aeb2a0f39cdc8f892c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/recovery_02_launcher.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/recovery_launch.json",
+      "bytes": 176,
+      "sha256": "10ea4efa4dde8194c5f891cf59cc79c319deed25de3d9f8eb6e9572aa0b37a8a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/recovery_launcher.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/research/SOURCES.json",
+      "bytes": 4151,
+      "sha256": "e8c006afc7c931c80cae3dd1fb2fa4a4875f2ad0a882a68ff5449b3e7f016681",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/restore_after_crash.py",
+      "bytes": 951,
+      "sha256": "c5a4e75988a5814f96bae9fa7071c6dc84993f488eade09b80e6d7f2d84590b3",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/restore_after_crash.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/restore_after_crash.stdout",
+      "bytes": 756,
+      "sha256": "3418cb862790aedf6c3a328b2bf2cdfd7d0532e5733b85a159d8c2a1acf6b03f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/restore_after_crash_02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/restore_after_crash_02.stdout",
+      "bytes": 756,
+      "sha256": "41518fe40ea2d9105183d5b32d758d5a83854fa7a84a1240c6ea1f849da8c2e2",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/restore_entry_final.py",
+      "bytes": 753,
+      "sha256": "a989e203336fd7547595e01c7496fb0e975ad5f82b4323feadc49c1ff9376cee",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/restore_entry_final.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/restore_entry_final.stdout",
+      "bytes": 199,
+      "sha256": "583900ee278928ef09f96322e1027ca174bf0e722513e86d04dd12771db70df3",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_baseline_01.py",
+      "bytes": 491,
+      "sha256": "61f1c8723133a6843d4de07c5d1e1caeb9f73a5a6f75c1debf2dc62d937af7eb",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_baseline_02.py",
+      "bytes": 491,
+      "sha256": "24e6f3e0c637f0a1b9d628db2eca558b9cc53d551ab84c6ad8faf42c40ba48c7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_cleanup_smoke.py",
+      "bytes": 495,
+      "sha256": "bc8bb15dd478624e31d7ba30f994097c7f2e812b3a25fe33aaa670ccd676d1c0",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_cleanup_smoke_02.py",
+      "bytes": 495,
+      "sha256": "d6598503d458488d5659c92dfcef4a3cef02c978c6c3292ae94c6f97b3cf5835",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_contact_smoke.py",
+      "bytes": 1713,
+      "sha256": "fbe30c799d4d10d8d3c89d151c92b34d4b0e0fb5feb71bbb5111c795318dc65d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_convex_smoke.py",
+      "bytes": 1161,
+      "sha256": "61b53faa8aab6c62741267e29f9fd1296cadec2335848f0acc6af7953a19ff4d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_plane_smoke.py",
+      "bytes": 2221,
+      "sha256": "84d158e091673c4a734fe8989a5c22078a58f4c776f7205d4617a28604bfb8f9",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_smoke.py",
+      "bytes": 244,
+      "sha256": "10bedaf2c3b263548603d55a0568631217ad68e7dd928c30e35121a5c4ca403c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_smoke_02.py",
+      "bytes": 244,
+      "sha256": "086b31c6152ef14b995026c53544d3d7a19b9eb3c96e3695026151b7a8bd5c55",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_smoke_03.py",
+      "bytes": 244,
+      "sha256": "37a953e1e0de1f23dfee76f0ca7d8f1f63ffd15ca77eef9e5f3317a917c22199",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_smoke_04.py",
+      "bytes": 299,
+      "sha256": "1ddb7a11f82ff395eeff7ee1d3e4ea9b3deff6ed2995a201ae9abf07bd226675",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/run_smoke_05.py",
+      "bytes": 487,
+      "sha256": "d4c44dd37dce3f3956a1f3869c0a1296342a0b0eaa17513bce7cdabfceb269b3",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/sanitized_gui_logs/20261206_143303_61938.log",
+      "bytes": 3659747,
+      "sha256": "e7f9e37039af52d6fcb38097148c5e1821e5a7dcd3d3e1fcd443fb72ee16a041",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/sanitized_gui_logs/20261206_145618_68546.log",
+      "bytes": 36617,
+      "sha256": "e58b20479d470defc1b5abd883792b443bff1618c0be6799061c57a792318836",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/sanitized_gui_logs/20261206_145924_69426.log",
+      "bytes": 49629,
+      "sha256": "4e69c9c635ece914737372ea0af8f05ad1a3a2d4ec799f7831a0016ee81c275a",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/session_entry.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/session_entry.stdout",
+      "bytes": 113740,
+      "sha256": "29172aa1b8c82a78a7dd2ea281e3b489b8dca6df60271a7e3afd4271db4350a8",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/fixture.usda",
+      "bytes": 14253,
+      "sha256": "244dfa74ddc50cebc9b9bf0387b4c42ed5a1d44311b196a0bed10721e53f5029",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "a62e16c1a18c1d4e96e1cd864db098ccf269ff74b8e32ac88157299d4857b181",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_1.usda",
+      "bytes": 5857,
+      "sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01/samples.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01.stderr",
+      "bytes": 986,
+      "sha256": "7d2dc4a56eb648f2f91828b9ebec609f523d804a4f1760092ec8806f3787d88c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/fixture.usda",
+      "bytes": 15194,
+      "sha256": "b7a2f6a0b77275282049d1d274c237946500b88a0a29897f575f5111a10c6d24",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "a62e16c1a18c1d4e96e1cd864db098ccf269ff74b8e32ac88157299d4857b181",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_1.usda",
+      "bytes": 5857,
+      "sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02/samples.jsonl",
+      "bytes": 708954,
+      "sha256": "74a6777e566d688af4af03b263569666d70cee293ea6abf89170a291d2632f4c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02.stderr",
+      "bytes": 986,
+      "sha256": "7d2dc4a56eb648f2f91828b9ebec609f523d804a4f1760092ec8806f3787d88c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_02.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/EXECUTION.json",
+      "bytes": 77668,
+      "sha256": "3a998f334b01dd4179745f9828de1419a339413b60c15c74a29c1a786f4f60c5",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/PRE_RESTORE.json",
+      "bytes": 77488,
+      "sha256": "f071b0e1b59588119f449bcd863220776238aaf58056883e42fe55981cb15670",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/events.jsonl",
+      "bytes": 290,
+      "sha256": "70edea20081e5da680ec7c334434f44c36f46ed24b55118612d1a3d15000124f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/fixture.usda",
+      "bytes": 15194,
+      "sha256": "b7a2f6a0b77275282049d1d274c237946500b88a0a29897f575f5111a10c6d24",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "a62e16c1a18c1d4e96e1cd864db098ccf269ff74b8e32ac88157299d4857b181",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_1.usda",
+      "bytes": 5857,
+      "sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/original_layers.json",
+      "bytes": 2122,
+      "sha256": "4060ce0eab6ef343d42c4ab795eb6d7e5d2a0e7585432d35d3e514268bd713a0",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03/samples.jsonl",
+      "bytes": 708945,
+      "sha256": "197d25cc14337529ea32b29039c58b8cc46e4c5ec30a9fc3fe54088f2cd74808",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_03.stdout",
+      "bytes": 806,
+      "sha256": "294e99d1d8d4600b64e6b096036f15c9517c63c5b31ad93d7c88a113fc2daca9",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/EXECUTION.json",
+      "bytes": 77662,
+      "sha256": "8da7cb08303ddc805cb23d3d54b70628cce75cc83a42d82baae0cb821e2a4318",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/PRE_RESTORE.json",
+      "bytes": 77483,
+      "sha256": "31252cd4ba238858a565b1217a0fe817a57865feaf21806b5878bcdf3c06646f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/events.jsonl",
+      "bytes": 290,
+      "sha256": "e6a76cb950be72d02febaf432c0e1c40f51e1fef377d157ea52f60efaae59575",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/fixture.usda",
+      "bytes": 15194,
+      "sha256": "b7a2f6a0b77275282049d1d274c237946500b88a0a29897f575f5111a10c6d24",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_1.usda",
+      "bytes": 5857,
+      "sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/original_layers.json",
+      "bytes": 2122,
+      "sha256": "3272b854b411504c6d96d06aaae97c3ceab486d7ec1c035eb0de14d5bd624a79",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04/samples.jsonl",
+      "bytes": 708941,
+      "sha256": "a5ef0c1a9c2b6bf85cbb2972e99e70b80ad428f805810ca5cba1c122bd6450ee",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_04.stdout",
+      "bytes": 805,
+      "sha256": "950569fd9ad6c9fb66345e4d0c107c4d76c3bdead7cc88b369c5c44a152c5c2b",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/EXECUTION.json",
+      "bytes": 78171,
+      "sha256": "74c05d60d769d61b22338669131d31f9a294374167e62415935bb50eb655fd01",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/PRE_RESTORE.json",
+      "bytes": 77992,
+      "sha256": "12361ad4d7896e2d1d4346f923a6f668c2f6e3dea67c3774e76e94379795b0b6",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/PROTOCOL.json",
+      "bytes": 2634,
+      "sha256": "1cf60ac9ff181e48edc36b7d8644085ed4166379aa339b89f8179ffd79db8a3c",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/body_transforms_after_settle.json",
+      "bytes": 3981,
+      "sha256": "e83b79487f7ec3cdde879d98fac0a53a10ce851fd1992dea252335a8dea3a6ea",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/dof_names.json",
+      "bytes": 96,
+      "sha256": "fef189082dafb1c9f45d01eb28b6dcb6790e8c8f9b791a51d5aad7f10aee3c6f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/events.jsonl",
+      "bytes": 290,
+      "sha256": "2b95f55966288e25bc26491e960b176c053e6dccf974d61503f4bbab28b12de7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/fixture.usda",
+      "bytes": 15194,
+      "sha256": "b7a2f6a0b77275282049d1d274c237946500b88a0a29897f575f5111a10c6d24",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/fixture_settle.png",
+      "bytes": 227766,
+      "sha256": "ce84236e0a1891eeb2cbda0d772d2b50f05271699c361dbb552ae81b0d858a86",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_0.usda",
+      "bytes": 8297,
+      "sha256": "e2685026837708e2d83ba322a6e4e426e00a9198300957467505cbc4f4618519",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_1.usda",
+      "bytes": 5857,
+      "sha256": "5495403ce51276aa0d30fac549cb3c9014eb7affc2905e7ad2b2a21afc25471a",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_10.usda",
+      "bytes": 501960675,
+      "sha256": "b30248bc3f1b003b808426326b905cca0844ccecba51a6774a9bbf8427f2c069",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_2.usda",
+      "bytes": 785,
+      "sha256": "b3919be8154599777509a7f4d63c792cdfcec5343dd364cb73102a3ec44a7ec4",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_3.usda",
+      "bytes": 7331,
+      "sha256": "4d46b229392c81567603599e520257a11b62db3adac807f989d4318838782897",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_4.usda",
+      "bytes": 25829,
+      "sha256": "4219284c51847000934798ed899c0ccbb24e096a646427a9b159c48a23b60022",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_5.usda",
+      "bytes": 89597,
+      "sha256": "77ab178de66f0d46ff83f1bcc44815cd7cafe9e33e204428f172951fba6f9980",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_6.usda",
+      "bytes": 6651,
+      "sha256": "067724cb31f3720dda17e7d8150d71c26b0d0a7d00359d49532b878f394225e5",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_7.usda",
+      "bytes": 211,
+      "sha256": "210684f064f3e5e22687a09f03fc501879171de6c9c6c0f096b2c788d9edba38",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_8.usda",
+      "bytes": 2333,
+      "sha256": "0ac7920bd1fe0df15970d8f52b0720d766875db7714d4e7fd807d58bbad7ba65",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layer_9.usda",
+      "bytes": 6940,
+      "sha256": "ee99b8d0ae984329ea77e67c5b50558942d582f22458edb0b47cf11b50b8d870",
+      "origin": "inherited-private-local-layer-snapshot",
+      "local_only": true
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/original_layers.json",
+      "bytes": 2122,
+      "sha256": "dcd093f49da43733b31a6b65563c0e592eb0e7550d9d9ca7d26669798ea6c8c7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05/samples.jsonl",
+      "bytes": 709554,
+      "sha256": "60347feeaa886e86efa80300ce0dab50cf4fd75fe88106535070d1e08e780c25",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "runs/kinematics_nav_20261206/smoke_05.stdout",
+      "bytes": 1235,
+      "sha256": "2f4ca52e7905bd92e1f118726e8809f882dd721f7b30b1f9208da72935b1de1f",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_unarmed_navigation.py",
+      "bytes": 5215,
+      "sha256": "061d2f67aff277880788df16c93f23ab03622508adf7d463fb48c8e190c8b009",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_unarmed_swerve_analysis.py",
+      "bytes": 5877,
+      "sha256": "20a115a381500b3df0f287eca1084fd59c8da03a6f43c1043529d5ea3db19117",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "tests/test_unarmed_swerve_fixture.py",
+      "bytes": 6249,
+      "sha256": "970387cd8a0220ecab44467142eb76eddcbdeb4818b685a1c4264ba70438c0e7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "tools/analyze_unarmed_swerve.py",
+      "bytes": 18489,
+      "sha256": "006ed684e218485984e46ec4d26a284f37d1a3137b18c9ddcaed6f5427d0828d",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "tools/run_unarmed_swerve_remote.py",
+      "bytes": 1084,
+      "sha256": "8a9092915dc78386e6c56e69766bc2d80622eb34d5bd7f50936288f722d6e3ba",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "tools/unarmed_navigation_experiment.py",
+      "bytes": 13628,
+      "sha256": "a3e5794d1984c6df7a2b3a01557336653183ca87b6aebbdb4c2f95a9470026d7",
+      "origin": "native",
+      "local_only": false
+    },
+    {
+      "path": "tools/unarmed_swerve_experiment.py",
+      "bytes": 19192,
+      "sha256": "7feb7718528ea0c9c9cbe972d90e7a54bbf93b52eb2c3b1eaaf0a9c1228ad8f0",
+      "origin": "native",
+      "local_only": false
+    }
+  ]
+}
