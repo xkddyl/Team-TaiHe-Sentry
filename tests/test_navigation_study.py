@@ -91,3 +91,16 @@ def test_plots_use_actual_model_identity_not_previous_stress_label(tmp_path):
         np.savetxt(folder/f'new_condition_{controller}_0.csv',np.zeros((2,18)),delimiter=',')
     plot_results({'trials':[{'map':'open','model':'new_condition'}],'paired_differences':[]},[],tmp_path)
     assert (tmp_path/'paths.png').is_file()
+
+
+def test_first_step_solver_failure_retains_replayable_single_observation(tmp_path):
+    from tools.navigation_study import rollout,verify_traces
+    folder=tmp_path/'failure';folder.mkdir()
+    c=dict(CONFIG,start=[0.,0.],goal=[.02,0.],bounds=[-2,-2,2,2],obstacles=[],mpc_max_iterations=1)
+    model={'name':'limited','tau_s':.15,'observation_delay_s':0.,'velocity_bias':[0.,0.]}
+    r=rollout(c,model,'mpc',0,nav.Reference(np.array([[0.,0.],[.02,0.]]),.25),folder/'trial')
+    assert r['status']=='SOLVER_FAILURE' and r['samples']==1
+    r['map']='failure';(folder/'CONFIG.json').write_text(json.dumps(c))
+    (tmp_path/'PROTOCOL.json').write_text(json.dumps({'models':[model]}))
+    (tmp_path/'RESULT.json').write_text(json.dumps({'trials':[r]}))
+    assert verify_traces(tmp_path)['status']=='PASS'  # consistency of a failed run, not controller success

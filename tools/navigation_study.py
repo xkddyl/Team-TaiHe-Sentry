@@ -121,7 +121,7 @@ def verify_traces(run):
     models={m['name']:m for m in protocol['models']};receipts=[]
     for trial in result['trials']:
         config=json.loads((run/trial['map']/'CONFIG.json').read_text())
-        data=np.loadtxt(run/trial['map']/trial['trace'],delimiter=',')
+        data=np.loadtxt(run/trial['map']/trial['trace'],delimiter=',',ndmin=2)
         receipts.append(dict(map=trial['map'],model=trial['model'],controller=trial['controller'],seed=trial['seed'],
                              **verify_trial(data,config,models[trial['model']],trial)))
     return {'status':'PASS' if receipts and all(x['pass'] for x in receipts) else 'FAIL','trials':receipts,
@@ -234,12 +234,12 @@ def plot_results(result,polynomials,output):
     from matplotlib.patches import Rectangle
     names=sorted({r['map'] for r in result['trials']});fig,axes=plt.subplots(1,len(names),figsize=(13,4))
     for name,ax in zip(names,np.atleast_1d(axes)):
-        config=json.loads((output/name/'CONFIG.json').read_text());path=np.loadtxt(output/name/'path.csv',delimiter=',')
+        config=json.loads((output/name/'CONFIG.json').read_text());path=np.loadtxt(output/name/'path.csv',delimiter=',',ndmin=2)
         for a,b,c,d in config['obstacles']:ax.add_patch(Rectangle((a,b),c-a,d-b,color='.5'))
         ax.plot(path[:,0],path[:,1],'k--',label='planned geometry')
         model=[r['model'] for r in result['trials'] if r['map']==name][-1]
         for controller in ['feedforward_p','mpc']:
-            data=np.loadtxt(output/name/f'{model}_{controller}_0.csv',delimiter=',')
+            data=np.loadtxt(output/name/f'{model}_{controller}_0.csv',delimiter=',',ndmin=2)
             ax.plot(data[:,1],data[:,2],label=controller)
         ax.set(title=name+' / '+model+' seed 0',aspect='equal',xlim=(0,6),ylim=(0,4));ax.legend(fontsize=7)
     fig.tight_layout();fig.savefig(output/'paths.png',dpi=160);plt.close(fig)
