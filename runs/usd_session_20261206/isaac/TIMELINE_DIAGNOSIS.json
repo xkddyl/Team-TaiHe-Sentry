@@ -1,0 +1,13 @@
+{
+  "pid": 61938,
+  "stopped": true,
+  "playing": false,
+  "current": 0.0,
+  "start": 0.0,
+  "end": 0.041666666666666664,
+  "looping": true,
+  "stage_start": 0.0,
+  "stage_end": 0.0,
+  "tcps": 60.0,
+  "authored_time_range": false
+}

@@ -1,0 +1,6 @@
+    PID    PPID   UID     SID                  STARTED COMMAND
+  30940   30902  1000   30902 Sun Dec  6 01:05:38 2026 /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/python /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/isaacsim isaacsim.exp.full
+/usr/bin/python3.12
+/home/xkddyl
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      100        127.0.0.1:8226      0.0.0.0:*    users:(("isaacsim",pid=30940,fd=325))

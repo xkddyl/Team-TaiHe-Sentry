@@ -1,0 +1,73 @@
+{
+  "schema": "TAIHE-SENTRY-USD-SESSION-001",
+  "generated_at": "2026-12-06T06:44:09.286710+00:00",
+  "starting_commit": "d4cb49c254d6985adbc548596687826fa5743d5c",
+  "tested_code_commit": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
+  "branch": "fix/v016-night-reliability-20261206",
+  "overall_status": "PASS_WITH_LIMITS",
+  "scope": "Portable fusion-scene closure, actual existing/replacement Isaac connection and static original sensor message observation; not whole-project or performance acceptance.",
+  "assets": {
+    "status": "STATIC_VERIFIED",
+    "layers": 13,
+    "prims": 248,
+    "unresolved": 0,
+    "manifest": "assets/fusion_tf_fixed_derivation.json",
+    "four_references": "assets/FOUR_REFERENCE_MAPPING.json",
+    "actual_gui_load": "isaac/open_tf_fixed.json",
+    "hash_check": "assets/final_hash_preservation.json"
+  },
+  "isaac": {
+    "status": "ISAAC_CONNECTED",
+    "original_pid": 30940,
+    "original_connected": true,
+    "restart_explicitly_authorized": true,
+    "replacement_pid": 61938,
+    "domain": 57,
+    "authenticated": true,
+    "host": "127.0.0.1",
+    "final_timeline": {
+      "playing": false,
+      "stopped": true,
+      "current_time_s": 0.0
+    },
+    "stage": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda"
+  },
+  "sensors": {
+    "status": "ISAAC_SENSOR_VERIFIED",
+    "scope": "Format-valid LiDAR/IMU/image/CameraInfo/clock/raw dynamic TF/static TF messages; source graph and independent DDS receipts correlated in static run. No hardware or calibration/performance claim.",
+    "receipt": "sensors/project_observation_03/RESULT.json",
+    "observation_exit_code": 0
+  },
+  "tests": {
+    "installed_ros_environment": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 9,
+      "receipt": "final_all_tests.json"
+    },
+    "isaac_python_offline": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "receipt": "final_usd_tests.json"
+    },
+    "distinct_passed": 181,
+    "builds_this_round": 0,
+    "unchanged_prior_built_packages": 2,
+    "module_paths": "installed_module_paths.json"
+  },
+  "preservation": {
+    "formal_map_hashes_unchanged": 17,
+    "receipt": "final_maps.json",
+    "external_dependency_layers_unchanged": 12,
+    "production_fusion_overlay_changed_intentionally": true
+  },
+  "remaining": [
+    "Camera observed receipt rate below historical 5Hz gate; historical FAIL retained, conditions differ.",
+    "PhysX getMaterialFromInternalFaceIndex warnings remain; no physics quality acceptance.",
+    "Only raw /tf_isaac_raw observed; normalized /tf pipeline and mapping overlay not validated this round.",
+    "Frozen release archive/pinned-commit recovery remains separate from locally derived closure.",
+    "Mechanical axes, real calibration, physical stop and safety/student review remain pending human review."
+  ],
+  "report": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md"
+}

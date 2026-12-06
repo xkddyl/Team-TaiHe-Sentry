@@ -1,6 +1,6 @@
 {
   "schema": "TAIHE-SENTRY-V016-STATUS-001",
-  "generated_at": "2026-12-05T17:41:29.987269+00:00",
+  "generated_at": "2026-12-06T06:44:09.286710+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "branch": "fix/v016-night-reliability-20261206",
   "starting_commit": "642942376903ef2b5693aefc1ab1c3673605400e",
@@ -9,7 +9,7 @@
   "prior_r1_remote_evidence_commit": "06d6b3c",
   "r1_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
   "r2_remote_tested_commit": "7dec314460cd485e9be3ae96e56bbe36f0ef060e",
-  "overall_status": "NIGHT_20261206_PARTIAL_COMPLETION",
+  "overall_status": "USD_SESSION_20261206_PARTIAL_COMPLETION",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "v016_baseline": "docs/v016/01_ENGINEERING_BASELINE.md",
   "v016_architecture": "docs/v016/05_ARCHITECTURE_DESIGN.md",
@@ -21,11 +21,11 @@
   "remediation_matrix": "docs/audit/REMEDIATION_MATRIX.json",
   "core_audit_report": "docs/audit/V015_4_CODE_AUDIT.md",
   "remediation_report": "reports/V015_4_R1_REMEDIATION_REPORT.md",
-  "unit_test_status": "UNIT_VERIFIED_INSTALLED_PACKAGES",
-  "unit_tests": 165,
+  "unit_test_status": "UNIT_VERIFIED_172_ROS_PLUS_9_USD",
+  "unit_tests": 181,
   "build_status": "BUILT_TWO_PACKAGES",
   "runtime_parameter_snapshot": "PASS_56_PARAMETERS",
-  "isaac_simulation_status": "BLOCKED_HOST_SOCKET_ACCESS",
+  "isaac_simulation_status": "ISAAC_SENSOR_VERIFIED_STATIC_MESSAGE_SCOPE",
   "coordinate_contract": "BLOCKED_PENDING_MECHANICAL_REVIEW",
   "historical_acquisition_evidence": "BLOCKED",
   "human_review": "PENDING_HUMAN_REVIEW",
@@ -138,9 +138,12 @@
     }
   ],
   "final_runtime": {
-    "state": "HOST_SESSION_NOT_OBSERVED",
-    "isaac_running": null,
-    "note": "No host processes stopped; historical final_runtime retained in STARTING snapshot"
+    "state": "SIMULATION_TIMELINE_STOPPED",
+    "isaac_running": true,
+    "pid": 61938,
+    "scene": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+    "domain": 57,
+    "physical_stop": "NOT_TESTED"
   },
   "night_20261206": {
     "source_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
@@ -158,5 +161,11 @@
     "disaster_recovery": "REMOTE_CLEAN_RECOVERY_PASS"
   },
   "github_ci": "NOT_TESTED_THIS_ROUND_LOCAL_ONLY",
-  "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY"
+  "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY",
+  "usd_session_20261206": {
+    "result": "runs/usd_session_20261206/RESULT.json",
+    "report": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md",
+    "tested_code_commit": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
+    "status": "PASS_WITH_LIMITS"
+  }
 }

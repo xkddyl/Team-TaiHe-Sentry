@@ -1,0 +1,787 @@
+{
+  "status": "INCOMPLETE_OBSERVATION",
+  "mode": "READ_ONLY_SUBSCRIBER",
+  "pid": 63406,
+  "ros_domain_id": 57,
+  "observation_wall_duration_s": 40.00072596300015,
+  "source_sha": "60aa6bc92649dcd99c45245a7accc5b7755768ce",
+  "configuration": "config/S_ROS_FUSION_01_V014_2.json",
+  "configuration_sha256": "a9b8c21222b3059dd24142f7d9107c3ab7e989d5019404bf37ed3690d1a19293",
+  "initial_graph": {
+    "image": {
+      "topic": "/sentry/camera/image_raw",
+      "types": [
+        "sensor_msgs/msg/Image"
+      ],
+      "publishers": [],
+      "subscribers": [
+        {
+          "node_name": "sentry_readonly_sensor_observer",
+          "node_namespace": "/",
+          "topic_type": "sensor_msgs/msg/Image",
+          "gid": [
+            1,
+            15,
+            106,
+            209,
+            174,
+            247,
+            247,
+            136,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            4
+          ],
+          "qos": {
+            "reliability": "BEST_EFFORT",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0,
+            "deadline_ns": 9223372036854775807,
+            "lifespan_ns": 9223372036854775807
+          }
+        }
+      ]
+    },
+    "camera_info": {
+      "topic": "/sentry/camera/camera_info",
+      "types": [
+        "sensor_msgs/msg/CameraInfo"
+      ],
+      "publishers": [],
+      "subscribers": [
+        {
+          "node_name": "sentry_readonly_sensor_observer",
+          "node_namespace": "/",
+          "topic_type": "sensor_msgs/msg/CameraInfo",
+          "gid": [
+            1,
+            15,
+            106,
+            209,
+            174,
+            247,
+            247,
+            136,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            4
+          ],
+          "qos": {
+            "reliability": "BEST_EFFORT",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0,
+            "deadline_ns": 9223372036854775807,
+            "lifespan_ns": 9223372036854775807
+          }
+        }
+      ]
+    },
+    "lidar": {
+      "topic": "/sentry/lidar/points",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": [],
+      "subscribers": [
+        {
+          "node_name": "sentry_readonly_sensor_observer",
+          "node_namespace": "/",
+          "topic_type": "sensor_msgs/msg/PointCloud2",
+          "gid": [
+            1,
+            15,
+            106,
+            209,
+            174,
+            247,
+            247,
+            136,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            4
+          ],
+          "qos": {
+            "reliability": "BEST_EFFORT",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0,
+            "deadline_ns": 9223372036854775807,
+            "lifespan_ns": 9223372036854775807
+          }
+        }
+      ]
+    },
+    "imu": {
+      "topic": "/sentry/imu",
+      "types": [
+        "sensor_msgs/msg/Imu"
+      ],
+      "publishers": [],
+      "subscribers": [
+        {
+          "node_name": "sentry_readonly_sensor_observer",
+          "node_namespace": "/",
+          "topic_type": "sensor_msgs/msg/Imu",
+          "gid": [
+            1,
+            15,
+            106,
+            209,
+            174,
+            247,
+            247,
+            136,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            4
+          ],
+          "qos": {
+            "reliability": "BEST_EFFORT",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0,
+            "deadline_ns": 9223372036854775807,
+            "lifespan_ns": 9223372036854775807
+          }
+        }
+      ]
+    },
+    "clock": {
+      "topic": "/clock",
+      "types": [
+        "rosgraph_msgs/msg/Clock"
+      ],
+      "publishers": [],
+      "subscribers": [
+        {
+          "node_name": "sentry_readonly_sensor_observer",
+          "node_namespace": "/",
+          "topic_type": "rosgraph_msgs/msg/Clock",
+          "gid": [
+            1,
+            15,
+            106,
+            209,
+            174,
+            247,
+            247,
+            136,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            4
+          ],
+          "qos": {
+            "reliability": "BEST_EFFORT",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0,
+            "deadline_ns": 9223372036854775807,
+            "lifespan_ns": 9223372036854775807
+          }
+        }
+      ]
+    },
+    "tf": {
+      "topic": "/tf",
+      "types": [
+        "tf2_msgs/msg/TFMessage"
+      ],
+      "publishers": [],
+      "subscribers": [
+        {
+          "node_name": "sentry_readonly_sensor_observer",
+          "node_namespace": "/",
+          "topic_type": "tf2_msgs/msg/TFMessage",
+          "gid": [
+            1,
+            15,
+            106,
+            209,
+            174,
+            247,
+            247,
+            136,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            4
+          ],
+          "qos": {
+            "reliability": "BEST_EFFORT",
+            "durability": "VOLATILE",
+            "history": "UNKNOWN",
+            "depth": 0,
+            "deadline_ns": 9223372036854775807,
+            "lifespan_ns": 9223372036854775807
+          }
+        }
+      ]
+    },
+    "tf_static": {
+      "topic": "/tf_static",
+      "types": [
+        "tf2_msgs/msg/TFMessage"
+      ],
+      "publishers": [],
+      "subscribers": [
+        {
+          "node_name": "sentry_readonly_sensor_observer",
+          "node_namespace": "/",
+          "topic_type": "tf2_msgs/msg/TFMessage",
+          "gid": [
+            1,
+            15,
+            106,
+            209,
+            174,
+            247,
+            247,
+            136,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            4
+          ],
+          "qos": {
+            "reliability": "BEST_EFFORT",
+            "durability": "TRANSIENT_LOCAL",
+            "history": "UNKNOWN",
+            "depth": 0,
+            "deadline_ns": 9223372036854775807,
+            "lifespan_ns": 9223372036854775807
+          }
+        }
+      ]
+    }
+  },
+  "topics": {
+    "image": {
+      "status": "NOT_TESTED",
+      "count": 19,
+      "valid_count": 19,
+      "invalid_count": 0,
+      "errors": [],
+      "frame_ids": [
+        "camera_optical_frame"
+      ],
+      "first_source_stamps_ns": [
+        300000000
+      ],
+      "last_source_stamps_ns": [
+        3000000000
+      ],
+      "receipt_rate_over_window_hz": 0.47499137934583013,
+      "receipt_interval_rate_hz": 3.8252587584362314,
+      "source_stamp_rate_hz": 6.666666666666667,
+      "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim",
+      "duplicate_stamp_pairs": 0,
+      "backward_stamp_pairs": 0,
+      "graph": {
+        "topic": "/sentry/camera/image_raw",
+        "types": [
+          "sensor_msgs/msg/Image"
+        ],
+        "publishers": [],
+        "subscribers": [
+          {
+            "node_name": "sentry_readonly_sensor_observer",
+            "node_namespace": "/",
+            "topic_type": "sensor_msgs/msg/Image",
+            "gid": [
+              1,
+              15,
+              106,
+              209,
+              174,
+              247,
+              247,
+              136,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              4
+            ],
+            "qos": {
+              "reliability": "BEST_EFFORT",
+              "durability": "VOLATILE",
+              "history": "UNKNOWN",
+              "depth": 0,
+              "deadline_ns": 9223372036854775807,
+              "lifespan_ns": 9223372036854775807
+            }
+          }
+        ]
+      }
+    },
+    "camera_info": {
+      "status": "NOT_TESTED",
+      "count": 32,
+      "valid_count": 32,
+      "invalid_count": 0,
+      "errors": [],
+      "frame_ids": [
+        "camera_optical_frame"
+      ],
+      "first_source_stamps_ns": [
+        200000000
+      ],
+      "last_source_stamps_ns": [
+        3300000000
+      ],
+      "receipt_rate_over_window_hz": 0.7999854810035033,
+      "receipt_interval_rate_hz": 5.599368478512995,
+      "source_stamp_rate_hz": 10.0,
+      "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim",
+      "duplicate_stamp_pairs": 0,
+      "backward_stamp_pairs": 0,
+      "graph": {
+        "topic": "/sentry/camera/camera_info",
+        "types": [
+          "sensor_msgs/msg/CameraInfo"
+        ],
+        "publishers": [],
+        "subscribers": [
+          {
+            "node_name": "sentry_readonly_sensor_observer",
+            "node_namespace": "/",
+            "topic_type": "sensor_msgs/msg/CameraInfo",
+            "gid": [
+              1,
+              15,
+              106,
+              209,
+              174,
+              247,
+              247,
+              136,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              7,
+              4
+            ],
+            "qos": {
+              "reliability": "BEST_EFFORT",
+              "durability": "VOLATILE",
+              "history": "UNKNOWN",
+              "depth": 0,
+              "deadline_ns": 9223372036854775807,
+              "lifespan_ns": 9223372036854775807
+            }
+          }
+        ]
+      }
+    },
+    "lidar": {
+      "status": "NOT_TESTED",
+      "count": 32,
+      "valid_count": 32,
+      "invalid_count": 0,
+      "errors": [],
+      "frame_ids": [
+        "mid360_link"
+      ],
+      "first_source_stamps_ns": [
+        200000000
+      ],
+      "last_source_stamps_ns": [
+        3300000000
+      ],
+      "receipt_rate_over_window_hz": 0.7999854810035033,
+      "receipt_interval_rate_hz": 5.600027343740721,
+      "source_stamp_rate_hz": 10.0,
+      "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim",
+      "duplicate_stamp_pairs": 0,
+      "backward_stamp_pairs": 0,
+      "graph": {
+        "topic": "/sentry/lidar/points",
+        "types": [
+          "sensor_msgs/msg/PointCloud2"
+        ],
+        "publishers": [],
+        "subscribers": [
+          {
+            "node_name": "sentry_readonly_sensor_observer",
+            "node_namespace": "/",
+            "topic_type": "sensor_msgs/msg/PointCloud2",
+            "gid": [
+              1,
+              15,
+              106,
+              209,
+              174,
+              247,
+              247,
+              136,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              4
+            ],
+            "qos": {
+              "reliability": "BEST_EFFORT",
+              "durability": "VOLATILE",
+              "history": "UNKNOWN",
+              "depth": 0,
+              "deadline_ns": 9223372036854775807,
+              "lifespan_ns": 9223372036854775807
+            }
+          }
+        ]
+      }
+    },
+    "imu": {
+      "status": "NOT_TESTED",
+      "count": 267,
+      "valid_count": 267,
+      "invalid_count": 0,
+      "errors": [],
+      "frame_ids": [
+        "imu_link"
+      ],
+      "first_source_stamps_ns": [
+        37500001
+      ],
+      "last_source_stamps_ns": [
+        3354166746
+      ],
+      "receipt_rate_over_window_hz": 6.674878857122981,
+      "receipt_interval_rate_hz": 17.383048632846428,
+      "source_stamp_rate_hz": null,
+      "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim",
+      "duplicate_stamp_pairs": 67,
+      "backward_stamp_pairs": 0,
+      "graph": {
+        "topic": "/sentry/imu",
+        "types": [
+          "sensor_msgs/msg/Imu"
+        ],
+        "publishers": [],
+        "subscribers": [
+          {
+            "node_name": "sentry_readonly_sensor_observer",
+            "node_namespace": "/",
+            "topic_type": "sensor_msgs/msg/Imu",
+            "gid": [
+              1,
+              15,
+              106,
+              209,
+              174,
+              247,
+              247,
+              136,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              4
+            ],
+            "qos": {
+              "reliability": "BEST_EFFORT",
+              "durability": "VOLATILE",
+              "history": "UNKNOWN",
+              "depth": 0,
+              "deadline_ns": 9223372036854775807,
+              "lifespan_ns": 9223372036854775807
+            }
+          }
+        ]
+      }
+    },
+    "clock": {
+      "status": "NOT_TESTED",
+      "count": 267,
+      "valid_count": 267,
+      "invalid_count": 0,
+      "errors": [],
+      "frame_ids": [],
+      "first_source_stamps_ns": [
+        37500000
+      ],
+      "last_source_stamps_ns": [
+        3354166666
+      ],
+      "receipt_rate_over_window_hz": 6.674878857122981,
+      "receipt_interval_rate_hz": 17.2945235270364,
+      "source_stamp_rate_hz": null,
+      "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim",
+      "duplicate_stamp_pairs": 67,
+      "backward_stamp_pairs": 0,
+      "graph": {
+        "topic": "/clock",
+        "types": [
+          "rosgraph_msgs/msg/Clock"
+        ],
+        "publishers": [],
+        "subscribers": [
+          {
+            "node_name": "sentry_readonly_sensor_observer",
+            "node_namespace": "/",
+            "topic_type": "rosgraph_msgs/msg/Clock",
+            "gid": [
+              1,
+              15,
+              106,
+              209,
+              174,
+              247,
+              247,
+              136,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              10,
+              4
+            ],
+            "qos": {
+              "reliability": "BEST_EFFORT",
+              "durability": "VOLATILE",
+              "history": "UNKNOWN",
+              "depth": 0,
+              "deadline_ns": 9223372036854775807,
+              "lifespan_ns": 9223372036854775807
+            }
+          }
+        ]
+      }
+    },
+    "tf": {
+      "status": "NOT_TESTED",
+      "count": 0,
+      "valid_count": 0,
+      "invalid_count": 0,
+      "errors": [],
+      "frame_ids": [],
+      "first_source_stamps_ns": null,
+      "last_source_stamps_ns": null,
+      "receipt_rate_over_window_hz": null,
+      "receipt_interval_rate_hz": null,
+      "source_stamp_rate_hz": null,
+      "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim",
+      "duplicate_stamp_pairs": 0,
+      "backward_stamp_pairs": 0,
+      "graph": {
+        "topic": "/tf",
+        "types": [
+          "tf2_msgs/msg/TFMessage"
+        ],
+        "publishers": [],
+        "subscribers": [
+          {
+            "node_name": "sentry_readonly_sensor_observer",
+            "node_namespace": "/",
+            "topic_type": "tf2_msgs/msg/TFMessage",
+            "gid": [
+              1,
+              15,
+              106,
+              209,
+              174,
+              247,
+              247,
+              136,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              4
+            ],
+            "qos": {
+              "reliability": "BEST_EFFORT",
+              "durability": "VOLATILE",
+              "history": "UNKNOWN",
+              "depth": 0,
+              "deadline_ns": 9223372036854775807,
+              "lifespan_ns": 9223372036854775807
+            }
+          }
+        ]
+      }
+    },
+    "tf_static": {
+      "status": "NOT_TESTED",
+      "count": 4,
+      "valid_count": 4,
+      "invalid_count": 0,
+      "errors": [],
+      "frame_ids": [
+        "camera_link",
+        "mid360_link",
+        "pitch_Link",
+        "yaw1_Link"
+      ],
+      "first_source_stamps_ns": [
+        0
+      ],
+      "last_source_stamps_ns": [
+        0
+      ],
+      "receipt_rate_over_window_hz": 0.09999818512543791,
+      "receipt_interval_rate_hz": 4113.54480155497,
+      "source_stamp_rate_hz": null,
+      "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim",
+      "duplicate_stamp_pairs": 3,
+      "backward_stamp_pairs": 0,
+      "graph": {
+        "topic": "/tf_static",
+        "types": [
+          "tf2_msgs/msg/TFMessage"
+        ],
+        "publishers": [],
+        "subscribers": [
+          {
+            "node_name": "sentry_readonly_sensor_observer",
+            "node_namespace": "/",
+            "topic_type": "tf2_msgs/msg/TFMessage",
+            "gid": [
+              1,
+              15,
+              106,
+              209,
+              174,
+              247,
+              247,
+              136,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              4
+            ],
+            "qos": {
+              "reliability": "BEST_EFFORT",
+              "durability": "TRANSIENT_LOCAL",
+              "history": "UNKNOWN",
+              "depth": 0,
+              "deadline_ns": 9223372036854775807,
+              "lifespan_ns": 9223372036854775807
+            }
+          }
+        ]
+      }
+    }
+  },
+  "first_messages": {
+    "clock": {
+      "file": "clock.first.cdr",
+      "bytes": 12,
+      "sha256": "1dc45561b33d5f6b27d4433fd2a7ed02f7c24f3be9e17f818f3e0dca254edc21"
+    },
+    "imu": {
+      "file": "imu.first.cdr",
+      "bytes": 324,
+      "sha256": "6943e303bb58f26fe201b29e8b0a7e2fdf818abacf0f5baf87a2a999396d6710"
+    },
+    "tf_static": {
+      "file": "tf_static.first.cdr",
+      "bytes": 116,
+      "sha256": "0fa1a4fd00edf7ac22a37e4e4565d8eb723fbc0bffe0fc42e2521a671a650bb5"
+    },
+    "camera_info": {
+      "file": "camera_info.first.cdr",
+      "bytes": 373,
+      "sha256": "ea92a9c292f2bf16dbe70ffcc3ef943009e3e2ee53c44fa7fc91cdacb1224adb"
+    },
+    "lidar": {
+      "file": "lidar.first.cdr",
+      "bytes": 118845,
+      "sha256": "c687af18e43536ed6477a388918fdb7249447f74187343ae9e669ac17144d45d"
+    },
+    "image": {
+      "file": "image.first.cdr",
+      "bytes": 4665668,
+      "sha256": "562be161750d710a6cbcbc32fec9ca5da261e8e0c84f6e0d65b7b9e666e18ea1"
+    }
+  },
+  "all_discovered_topics": {
+    "/clock": [
+      "rosgraph_msgs/msg/Clock"
+    ],
+    "/parameter_events": [
+      "rcl_interfaces/msg/ParameterEvent"
+    ],
+    "/sentry/camera/camera_info": [
+      "sensor_msgs/msg/CameraInfo"
+    ],
+    "/sentry/camera/image_raw": [
+      "sensor_msgs/msg/Image"
+    ],
+    "/sentry/imu": [
+      "sensor_msgs/msg/Imu"
+    ],
+    "/sentry/lidar/points": [
+      "sensor_msgs/msg/PointCloud2"
+    ],
+    "/tf": [
+      "tf2_msgs/msg/TFMessage"
+    ],
+    "/tf_static": [
+      "tf2_msgs/msg/TFMessage"
+    ]
+  },
+  "limits": [
+    "ROS graph endpoints identify node names and GIDs, not OS publisher PIDs or Isaac stage identity",
+    "Missing messages may reflect absent publishers, QoS, paused timeline or bridge failure; no scene state is assumed",
+    "No motion command, algorithm node, or simulator is started; source timestamps are unchanged",
+    "Receipt frequencies are independent subscriber observations, not hardware acquisition-rate proof"
+  ]
+}

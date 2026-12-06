@@ -1,0 +1,621 @@
+{"topic": "/clock", "receipt_monotonic_s": 53363.981531631, "source_stamps_ns": [37500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53364.059518259, "source_stamps_ns": [37500001], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/tf_static", "receipt_monotonic_s": 53364.059905141, "source_stamps_ns": [0], "frame_ids": ["camera_link"], "transforms": [{"parent": "camera_link", "child": "camera_optical_frame", "stamp_ns": 0}]}
+{"topic": "/tf_static", "receipt_monotonic_s": 53364.060265988, "source_stamps_ns": [0], "frame_ids": ["pitch_Link"], "transforms": [{"parent": "pitch_Link", "child": "camera_link", "stamp_ns": 0}]}
+{"topic": "/tf_static", "receipt_monotonic_s": 53364.060458274, "source_stamps_ns": [0], "frame_ids": ["yaw1_Link"], "transforms": [{"parent": "yaw1_Link", "child": "mid360_link", "stamp_ns": 0}]}
+{"topic": "/tf_static", "receipt_monotonic_s": 53364.060634439, "source_stamps_ns": [0], "frame_ids": ["mid360_link"], "transforms": [{"parent": "mid360_link", "child": "imu_link", "stamp_ns": 0}]}
+{"topic": "/clock", "receipt_monotonic_s": 53365.139548448, "source_stamps_ns": [54166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53365.139914956, "source_stamps_ns": [54166667], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53365.142568474, "source_stamps_ns": [54166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53365.142780064, "source_stamps_ns": [54166667], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53365.598082013, "source_stamps_ns": [70833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53365.598720145, "source_stamps_ns": [70833332], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.045580502, "source_stamps_ns": [87499998], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53372.045795366, "source_stamps_ns": [87500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53372.135791686, "source_stamps_ns": [104166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.136406377, "source_stamps_ns": [104166664], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.137725642, "source_stamps_ns": [104166664], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53372.138022684, "source_stamps_ns": [104166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53372.366942155, "source_stamps_ns": [120833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.367749682, "source_stamps_ns": [120833329], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.451092902, "source_stamps_ns": [137500002], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53372.451749602, "source_stamps_ns": [137500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.493731044, "source_stamps_ns": [154166668], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53372.494101972, "source_stamps_ns": [154166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.49480328, "source_stamps_ns": [154166668], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53372.495202209, "source_stamps_ns": [154166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.523754253, "source_stamps_ns": [170833334], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53372.524177948, "source_stamps_ns": [170833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53372.558274097, "source_stamps_ns": [187500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53372.558922661, "source_stamps_ns": [187500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.629471478, "source_stamps_ns": [204166665], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53373.630182132, "source_stamps_ns": [204166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53373.630967011, "source_stamps_ns": [204166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.631507634, "source_stamps_ns": [204166665], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53373.757725948, "source_stamps_ns": [220833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.758301753, "source_stamps_ns": [220833331], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53373.782442484, "source_stamps_ns": [200000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53373.783595425, "source_stamps_ns": [200000000], "frame_ids": ["mid360_link"], "points": 9894, "finite_points": 9894, "nonfinite_points": 0, "point_step": 12, "row_step": 118728}
+{"topic": "/clock", "receipt_monotonic_s": 53373.799103619, "source_stamps_ns": [237500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.799712125, "source_stamps_ns": [237499997], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53373.830367441, "source_stamps_ns": [254166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.831032342, "source_stamps_ns": [254166662], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.832224448, "source_stamps_ns": [254166662], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53373.832411098, "source_stamps_ns": [254166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.861820331, "source_stamps_ns": [270833343], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53373.862174625, "source_stamps_ns": [270833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53373.895422722, "source_stamps_ns": [287500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.896099036, "source_stamps_ns": [287499994], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53373.924602562, "source_stamps_ns": [304166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.925432595, "source_stamps_ns": [304166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53373.927008708, "source_stamps_ns": [304166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53373.927290776, "source_stamps_ns": [304166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53374.159936282, "source_stamps_ns": [300000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53374.160878965, "source_stamps_ns": [300000000], "frame_ids": ["mid360_link"], "points": 9923, "finite_points": 9923, "nonfinite_points": 0, "point_step": 12, "row_step": 119076}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53374.170422458, "source_stamps_ns": [300000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.183277244, "source_stamps_ns": [320833325], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.183634965, "source_stamps_ns": [320833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.290129821, "source_stamps_ns": [337500005], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.290378563, "source_stamps_ns": [337500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.327419462, "source_stamps_ns": [354166656], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.328073275, "source_stamps_ns": [354166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53374.328542767, "source_stamps_ns": [354166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.328893364, "source_stamps_ns": [354166656], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.358845576, "source_stamps_ns": [370833337], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.359639198, "source_stamps_ns": [370833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.391016255, "source_stamps_ns": [387499988], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.391429899, "source_stamps_ns": [387500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.424218064, "source_stamps_ns": [404166668], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.42468941, "source_stamps_ns": [404166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.425577408, "source_stamps_ns": [404166668], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.42584087, "source_stamps_ns": [404166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53374.466438874, "source_stamps_ns": [420833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.466818106, "source_stamps_ns": [420833319], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53374.485577171, "source_stamps_ns": [400000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53374.486418784, "source_stamps_ns": [400000000], "frame_ids": ["mid360_link"], "points": 9903, "finite_points": 9903, "nonfinite_points": 0, "point_step": 12, "row_step": 118836}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53374.496813102, "source_stamps_ns": [400000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.500388634, "source_stamps_ns": [437500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.500705563, "source_stamps_ns": [437500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.533571683, "source_stamps_ns": [454166680], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.53406608, "source_stamps_ns": [454166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53374.535562341, "source_stamps_ns": [454166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.535792004, "source_stamps_ns": [454166680], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.573818484, "source_stamps_ns": [470833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.57422054, "source_stamps_ns": [470833331], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.608481052, "source_stamps_ns": [487500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.609071058, "source_stamps_ns": [487500011], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.646528677, "source_stamps_ns": [504166662], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.646763573, "source_stamps_ns": [504166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53374.648700825, "source_stamps_ns": [504166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.6491255, "source_stamps_ns": [504166662], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.701099888, "source_stamps_ns": [520833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.701784287, "source_stamps_ns": [520833313], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53374.727791719, "source_stamps_ns": [500000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53374.728645128, "source_stamps_ns": [500000000], "frame_ids": ["mid360_link"], "points": 9885, "finite_points": 9885, "nonfinite_points": 0, "point_step": 12, "row_step": 118620}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.748195092, "source_stamps_ns": [537500023], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.748649124, "source_stamps_ns": [537500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.783897143, "source_stamps_ns": [554166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.784336414, "source_stamps_ns": [554166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.785103206, "source_stamps_ns": [554166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.785339684, "source_stamps_ns": [554166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.821915078, "source_stamps_ns": [570833325], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.822731031, "source_stamps_ns": [570833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.856322057, "source_stamps_ns": [587499976], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.857077876, "source_stamps_ns": [587500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53374.888326995, "source_stamps_ns": [604166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.889112685, "source_stamps_ns": [604166686], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.890879295, "source_stamps_ns": [604166686], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.891123216, "source_stamps_ns": [604166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.931457116, "source_stamps_ns": [620833337], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.931796183, "source_stamps_ns": [620833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53374.951465591, "source_stamps_ns": [600000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53374.952341778, "source_stamps_ns": [600000000], "frame_ids": ["mid360_link"], "points": 9850, "finite_points": 9850, "nonfinite_points": 0, "point_step": 12, "row_step": 118200}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53374.961305013, "source_stamps_ns": [600000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/clock", "receipt_monotonic_s": 53374.967021049, "source_stamps_ns": [637500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.967372781, "source_stamps_ns": [637499988], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53374.997914298, "source_stamps_ns": [654166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53374.998592879, "source_stamps_ns": [654166638], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.000326931, "source_stamps_ns": [654166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.000579113, "source_stamps_ns": [654166638], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.029509758, "source_stamps_ns": [670833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.030432477, "source_stamps_ns": [670833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.05759424, "source_stamps_ns": [687500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.058009403, "source_stamps_ns": [687500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.080310467, "source_stamps_ns": [704166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.080539387, "source_stamps_ns": [704166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.081516634, "source_stamps_ns": [704166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.081755419, "source_stamps_ns": [704166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.112360288, "source_stamps_ns": [720833361], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.11275242, "source_stamps_ns": [720833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53375.127548661, "source_stamps_ns": [700000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53375.127991705, "source_stamps_ns": [700000000], "frame_ids": ["mid360_link"], "points": 9870, "finite_points": 9870, "nonfinite_points": 0, "point_step": 12, "row_step": 118440}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53375.136823719, "source_stamps_ns": [700000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.137734137, "source_stamps_ns": [737500011], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.137904287, "source_stamps_ns": [737500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.161859533, "source_stamps_ns": [754166662], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.162270553, "source_stamps_ns": [754166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.163036794, "source_stamps_ns": [754166662], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.163694243, "source_stamps_ns": [754166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.189455864, "source_stamps_ns": [770833313], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.189856449, "source_stamps_ns": [770833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53375.211685676, "source_stamps_ns": [787500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.21239203, "source_stamps_ns": [787500023], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.239141108, "source_stamps_ns": [804166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.239375843, "source_stamps_ns": [804166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.240577497, "source_stamps_ns": [804166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.241053267, "source_stamps_ns": [804166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.273958797, "source_stamps_ns": [820833325], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.274329571, "source_stamps_ns": [820833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53375.290033474, "source_stamps_ns": [800000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53375.29078301, "source_stamps_ns": [800000000], "frame_ids": ["mid360_link"], "points": 9912, "finite_points": 9912, "nonfinite_points": 0, "point_step": 12, "row_step": 118944}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53375.299148459, "source_stamps_ns": [800000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.300037679, "source_stamps_ns": [837499976], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.300219377, "source_stamps_ns": [837500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.320451811, "source_stamps_ns": [854166686], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.321760837, "source_stamps_ns": [854166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.323487542, "source_stamps_ns": [854166686], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.323760229, "source_stamps_ns": [854166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.344851075, "source_stamps_ns": [870833337], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.34551053, "source_stamps_ns": [870833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.367312033, "source_stamps_ns": [887499988], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.367805557, "source_stamps_ns": [887500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53375.389900803, "source_stamps_ns": [904166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.391604831, "source_stamps_ns": [904166638], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.393161405, "source_stamps_ns": [904166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.393735536, "source_stamps_ns": [904166638], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.423007408, "source_stamps_ns": [920833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.42336461, "source_stamps_ns": [920833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53375.438097434, "source_stamps_ns": [900000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53375.438979332, "source_stamps_ns": [900000000], "frame_ids": ["mid360_link"], "points": 9864, "finite_points": 9864, "nonfinite_points": 0, "point_step": 12, "row_step": 118368}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53375.450174076, "source_stamps_ns": [900000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.451483169, "source_stamps_ns": [937500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.451684768, "source_stamps_ns": [937500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53375.471262389, "source_stamps_ns": [954166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.471647393, "source_stamps_ns": [954166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.472482479, "source_stamps_ns": [954166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.473120182, "source_stamps_ns": [954166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.49529803, "source_stamps_ns": [970833361], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.495541515, "source_stamps_ns": [970833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53375.518600944, "source_stamps_ns": [987500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.519998023, "source_stamps_ns": [987500011], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.540971624, "source_stamps_ns": [1004166722], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.5416471, "source_stamps_ns": [1004166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.542425881, "source_stamps_ns": [1004166722], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.542809871, "source_stamps_ns": [1004166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.578356563, "source_stamps_ns": [1020833373], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.578742453, "source_stamps_ns": [1020833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53375.593592087, "source_stamps_ns": [1000000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53375.594328151, "source_stamps_ns": [1000000000], "frame_ids": ["mid360_link"], "points": 9826, "finite_points": 9826, "nonfinite_points": 0, "point_step": 12, "row_step": 117912}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53375.603848438, "source_stamps_ns": [1000000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.604762418, "source_stamps_ns": [1037500023], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.604948766, "source_stamps_ns": [1037500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53375.627300419, "source_stamps_ns": [1054166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.628086621, "source_stamps_ns": [1054166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.630118442, "source_stamps_ns": [1054166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.630502104, "source_stamps_ns": [1054166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.653008981, "source_stamps_ns": [1070833325], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.653262527, "source_stamps_ns": [1070833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.677122059, "source_stamps_ns": [1087499976], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.677400298, "source_stamps_ns": [1087500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.698875346, "source_stamps_ns": [1104166626], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.699313585, "source_stamps_ns": [1104166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.700800423, "source_stamps_ns": [1104166626], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.701334427, "source_stamps_ns": [1104166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.733621606, "source_stamps_ns": [1120833277], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.733841723, "source_stamps_ns": [1120833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53375.75158063, "source_stamps_ns": [1100000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53375.752631459, "source_stamps_ns": [1100000000], "frame_ids": ["mid360_link"], "points": 9835, "finite_points": 9835, "nonfinite_points": 0, "point_step": 12, "row_step": 118020}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53375.761923525, "source_stamps_ns": [1100000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.762761722, "source_stamps_ns": [1137500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.762930114, "source_stamps_ns": [1137500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.787803167, "source_stamps_ns": [1154166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.788227024, "source_stamps_ns": [1154166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.789648922, "source_stamps_ns": [1154166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.789824138, "source_stamps_ns": [1154166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.811254539, "source_stamps_ns": [1170833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.811494745, "source_stamps_ns": [1170833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53375.836852278, "source_stamps_ns": [1187500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.83750926, "source_stamps_ns": [1187500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.858982196, "source_stamps_ns": [1204166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.859213559, "source_stamps_ns": [1204166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53375.860644877, "source_stamps_ns": [1204166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.860838162, "source_stamps_ns": [1204166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.891071777, "source_stamps_ns": [1220833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.892059454, "source_stamps_ns": [1220833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53375.908281845, "source_stamps_ns": [1200000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53375.908965433, "source_stamps_ns": [1200000000], "frame_ids": ["mid360_link"], "points": 9892, "finite_points": 9892, "nonfinite_points": 0, "point_step": 12, "row_step": 118704}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53375.917485757, "source_stamps_ns": [1200000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/clock", "receipt_monotonic_s": 53375.919381607, "source_stamps_ns": [1237500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.919934918, "source_stamps_ns": [1237499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.941021911, "source_stamps_ns": [1254166722], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.941635964, "source_stamps_ns": [1254166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.942355094, "source_stamps_ns": [1254166722], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.942823467, "source_stamps_ns": [1254166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.964096877, "source_stamps_ns": [1270833373], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.964317708, "source_stamps_ns": [1270833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53375.987275588, "source_stamps_ns": [1287500023], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53375.987697771, "source_stamps_ns": [1287500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.008436497, "source_stamps_ns": [1304166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.009231342, "source_stamps_ns": [1304166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.010354226, "source_stamps_ns": [1304166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.010595063, "source_stamps_ns": [1304166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.037936417, "source_stamps_ns": [1320833325], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.038624648, "source_stamps_ns": [1320833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53376.053054815, "source_stamps_ns": [1300000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53376.053567866, "source_stamps_ns": [1300000000], "frame_ids": ["mid360_link"], "points": 9921, "finite_points": 9921, "nonfinite_points": 0, "point_step": 12, "row_step": 119052}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.062067154, "source_stamps_ns": [1337499976], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.062432291, "source_stamps_ns": [1337500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.087549794, "source_stamps_ns": [1354166626], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.087967087, "source_stamps_ns": [1354166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.089473571, "source_stamps_ns": [1354166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.089684695, "source_stamps_ns": [1354166626], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.122779333, "source_stamps_ns": [1370833277], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.123246958, "source_stamps_ns": [1370833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.154759464, "source_stamps_ns": [1387500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.155724888, "source_stamps_ns": [1387500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.184642104, "source_stamps_ns": [1404166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.18598097, "source_stamps_ns": [1404166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.187476908, "source_stamps_ns": [1404166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.187943254, "source_stamps_ns": [1404166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.22651793, "source_stamps_ns": [1420833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.226826036, "source_stamps_ns": [1420833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53376.244630513, "source_stamps_ns": [1400000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53376.245092698, "source_stamps_ns": [1400000000], "frame_ids": ["mid360_link"], "points": 9858, "finite_points": 9858, "nonfinite_points": 0, "point_step": 12, "row_step": 118296}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53376.253458741, "source_stamps_ns": [1400000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/clock", "receipt_monotonic_s": 53376.255472233, "source_stamps_ns": [1437500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.256424913, "source_stamps_ns": [1437500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.281559466, "source_stamps_ns": [1454166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.281795601, "source_stamps_ns": [1454166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.284141557, "source_stamps_ns": [1454166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.284616493, "source_stamps_ns": [1454166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.308365876, "source_stamps_ns": [1470833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.30858898, "source_stamps_ns": [1470833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.333481532, "source_stamps_ns": [1487500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.334600987, "source_stamps_ns": [1487499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.357592849, "source_stamps_ns": [1504166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.358481458, "source_stamps_ns": [1504166722], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.360049565, "source_stamps_ns": [1504166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.360468728, "source_stamps_ns": [1504166722], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.39226157, "source_stamps_ns": [1520833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.393152632, "source_stamps_ns": [1520833373], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53376.414509293, "source_stamps_ns": [1500000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53376.415132993, "source_stamps_ns": [1500000000], "frame_ids": ["mid360_link"], "points": 9903, "finite_points": 9903, "nonfinite_points": 0, "point_step": 12, "row_step": 118836}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.422678897, "source_stamps_ns": [1537500023], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.423605575, "source_stamps_ns": [1537500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.44924651, "source_stamps_ns": [1554166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.450201486, "source_stamps_ns": [1554166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.451788074, "source_stamps_ns": [1554166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.452028582, "source_stamps_ns": [1554166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.476742221, "source_stamps_ns": [1570833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.477359219, "source_stamps_ns": [1570833325], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.504271962, "source_stamps_ns": [1587500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.505047831, "source_stamps_ns": [1587499976], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.525481844, "source_stamps_ns": [1604166626], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.526592342, "source_stamps_ns": [1604166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.528139771, "source_stamps_ns": [1604166626], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.528995956, "source_stamps_ns": [1604166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.558665419, "source_stamps_ns": [1620833277], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.559094394, "source_stamps_ns": [1620833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53376.575157384, "source_stamps_ns": [1600000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53376.575604882, "source_stamps_ns": [1600000000], "frame_ids": ["mid360_link"], "points": 9937, "finite_points": 9937, "nonfinite_points": 0, "point_step": 12, "row_step": 119244}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53376.58457613, "source_stamps_ns": [1600000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.585542954, "source_stamps_ns": [1637500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.585736898, "source_stamps_ns": [1637500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.605874099, "source_stamps_ns": [1654166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.606511208, "source_stamps_ns": [1654166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.608337029, "source_stamps_ns": [1654166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.608538142, "source_stamps_ns": [1654166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.636025308, "source_stamps_ns": [1670833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.636432715, "source_stamps_ns": [1670833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.664697639, "source_stamps_ns": [1687500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.66512121, "source_stamps_ns": [1687500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.689166702, "source_stamps_ns": [1704166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.689571594, "source_stamps_ns": [1704166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.690117446, "source_stamps_ns": [1704166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.690860217, "source_stamps_ns": [1704166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.722695973, "source_stamps_ns": [1720833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.723104009, "source_stamps_ns": [1720833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53376.74235614, "source_stamps_ns": [1700000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53376.743158105, "source_stamps_ns": [1700000000], "frame_ids": ["mid360_link"], "points": 9734, "finite_points": 9734, "nonfinite_points": 0, "point_step": 12, "row_step": 116808}
+{"topic": "/clock", "receipt_monotonic_s": 53376.750329116, "source_stamps_ns": [1737500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.750664528, "source_stamps_ns": [1737499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.774521839, "source_stamps_ns": [1754166722], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.774770125, "source_stamps_ns": [1754166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.776444152, "source_stamps_ns": [1754166722], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.776706629, "source_stamps_ns": [1754166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.796570596, "source_stamps_ns": [1770833373], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.797747318, "source_stamps_ns": [1770833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.823811112, "source_stamps_ns": [1787500023], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.824232215, "source_stamps_ns": [1787500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.848654913, "source_stamps_ns": [1804166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.848976505, "source_stamps_ns": [1804166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.84953995, "source_stamps_ns": [1804166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.850056547, "source_stamps_ns": [1804166674], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.882768682, "source_stamps_ns": [1820833325], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.882987299, "source_stamps_ns": [1820833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53376.907045705, "source_stamps_ns": [1800000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53376.907797766, "source_stamps_ns": [1800000000], "frame_ids": ["mid360_link"], "points": 9912, "finite_points": 9912, "nonfinite_points": 0, "point_step": 12, "row_step": 118944}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53376.91832635, "source_stamps_ns": [1800000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.919807183, "source_stamps_ns": [1837499976], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.920179048, "source_stamps_ns": [1837500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53376.938325261, "source_stamps_ns": [1854166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.939206268, "source_stamps_ns": [1854166626], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.941236391, "source_stamps_ns": [1854166626], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.941463798, "source_stamps_ns": [1854166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.961658814, "source_stamps_ns": [1870833277], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.961877104, "source_stamps_ns": [1870833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53376.98458404, "source_stamps_ns": [1887500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53376.98488358, "source_stamps_ns": [1887500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.003961411, "source_stamps_ns": [1904166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.004648971, "source_stamps_ns": [1904166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.006331238, "source_stamps_ns": [1904166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.006727506, "source_stamps_ns": [1904166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.041311018, "source_stamps_ns": [1920833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.042698029, "source_stamps_ns": [1920833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53377.060670674, "source_stamps_ns": [1900000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53377.061440761, "source_stamps_ns": [1900000000], "frame_ids": ["mid360_link"], "points": 9941, "finite_points": 9941, "nonfinite_points": 0, "point_step": 12, "row_step": 119292}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53377.071007043, "source_stamps_ns": [1900000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.072325079, "source_stamps_ns": [1937500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.07259987, "source_stamps_ns": [1937500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.092112434, "source_stamps_ns": [1954166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.093484519, "source_stamps_ns": [1954166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.09478575, "source_stamps_ns": [1954166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.095245138, "source_stamps_ns": [1954166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.118479014, "source_stamps_ns": [1970833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.119185244, "source_stamps_ns": [1970833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.141371925, "source_stamps_ns": [1987499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.142391374, "source_stamps_ns": [1987500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.16346941, "source_stamps_ns": [2004166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.16426752, "source_stamps_ns": [2004166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.165048165, "source_stamps_ns": [2004166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.165530241, "source_stamps_ns": [2004166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.196937699, "source_stamps_ns": [2020833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.197566949, "source_stamps_ns": [2020833253], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53377.213899395, "source_stamps_ns": [2000000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53377.214534998, "source_stamps_ns": [2000000000], "frame_ids": ["mid360_link"], "points": 9906, "finite_points": 9906, "nonfinite_points": 0, "point_step": 12, "row_step": 118872}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53377.224101539, "source_stamps_ns": [2000000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.225483137, "source_stamps_ns": [2037499904], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.225830444, "source_stamps_ns": [2037500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.244447863, "source_stamps_ns": [2054166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.245099583, "source_stamps_ns": [2054166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.246416634, "source_stamps_ns": [2054166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.247027962, "source_stamps_ns": [2054166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.270169834, "source_stamps_ns": [2070833444], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.270536251, "source_stamps_ns": [2070833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.295330372, "source_stamps_ns": [2087500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.296474881, "source_stamps_ns": [2087500095], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.32108129, "source_stamps_ns": [2104166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.321839319, "source_stamps_ns": [2104166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.322388939, "source_stamps_ns": [2104166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.323021019, "source_stamps_ns": [2104166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.35588498, "source_stamps_ns": [2120833396], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.35613724, "source_stamps_ns": [2120833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53377.37217614, "source_stamps_ns": [2100000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53377.372710945, "source_stamps_ns": [2100000000], "frame_ids": ["mid360_link"], "points": 9928, "finite_points": 9928, "nonfinite_points": 0, "point_step": 12, "row_step": 119136}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53377.381747329, "source_stamps_ns": [2100000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.382604459, "source_stamps_ns": [2137500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.382778412, "source_stamps_ns": [2137500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.408576039, "source_stamps_ns": [2154166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.408970291, "source_stamps_ns": [2154166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.412737704, "source_stamps_ns": [2154166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.412989552, "source_stamps_ns": [2154166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.436561474, "source_stamps_ns": [2170833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.437015617, "source_stamps_ns": [2170833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.463145921, "source_stamps_ns": [2187500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.463502005, "source_stamps_ns": [2187500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.489683737, "source_stamps_ns": [2204166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.49004946, "source_stamps_ns": [2204166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.491743818, "source_stamps_ns": [2204166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.492644035, "source_stamps_ns": [2204166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.522075501, "source_stamps_ns": [2220833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.523079192, "source_stamps_ns": [2220833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53377.539873094, "source_stamps_ns": [2200000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53377.5406376, "source_stamps_ns": [2200000000], "frame_ids": ["mid360_link"], "points": 9941, "finite_points": 9941, "nonfinite_points": 0, "point_step": 12, "row_step": 119292}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53377.549885872, "source_stamps_ns": [2200000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.551309897, "source_stamps_ns": [2237499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.551594061, "source_stamps_ns": [2237500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.575454699, "source_stamps_ns": [2254166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.575853139, "source_stamps_ns": [2254166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.578813611, "source_stamps_ns": [2254166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.579514633, "source_stamps_ns": [2254166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.605235399, "source_stamps_ns": [2270833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.605689501, "source_stamps_ns": [2270833253], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.637258899, "source_stamps_ns": [2287499904], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.637691745, "source_stamps_ns": [2287500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.664549839, "source_stamps_ns": [2304166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.666018688, "source_stamps_ns": [2304166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.667513483, "source_stamps_ns": [2304166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.667947102, "source_stamps_ns": [2304166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.70329999, "source_stamps_ns": [2320833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.703977657, "source_stamps_ns": [2320833444], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53377.717319928, "source_stamps_ns": [2300000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53377.718218075, "source_stamps_ns": [2300000000], "frame_ids": ["mid360_link"], "points": 9910, "finite_points": 9910, "nonfinite_points": 0, "point_step": 12, "row_step": 118920}
+{"topic": "/clock", "receipt_monotonic_s": 53377.731143658, "source_stamps_ns": [2337500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.732654941, "source_stamps_ns": [2337500095], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.754319276, "source_stamps_ns": [2354166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.755456533, "source_stamps_ns": [2354166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.756911607, "source_stamps_ns": [2354166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.757216181, "source_stamps_ns": [2354166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.778141766, "source_stamps_ns": [2370833396], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.77863999, "source_stamps_ns": [2370833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.808846867, "source_stamps_ns": [2387500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.809823846, "source_stamps_ns": [2387500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.831891564, "source_stamps_ns": [2404166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.832452224, "source_stamps_ns": [2404166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.833102589, "source_stamps_ns": [2404166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.833681996, "source_stamps_ns": [2404166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.861734477, "source_stamps_ns": [2420833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.863124867, "source_stamps_ns": [2420833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53377.876570499, "source_stamps_ns": [2400000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53377.877352941, "source_stamps_ns": [2400000000], "frame_ids": ["mid360_link"], "points": 9872, "finite_points": 9872, "nonfinite_points": 0, "point_step": 12, "row_step": 118464}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.886198635, "source_stamps_ns": [2437500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.886630637, "source_stamps_ns": [2437500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.909041336, "source_stamps_ns": [2454166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.909384357, "source_stamps_ns": [2454166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.910194229, "source_stamps_ns": [2454166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.910405346, "source_stamps_ns": [2454166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.932341417, "source_stamps_ns": [2470833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.933075554, "source_stamps_ns": [2470833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53377.958014642, "source_stamps_ns": [2487500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.958662799, "source_stamps_ns": [2487499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.980273228, "source_stamps_ns": [2504166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.980966982, "source_stamps_ns": [2504166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53377.981796698, "source_stamps_ns": [2504166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53377.981997209, "source_stamps_ns": [2504166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.015698031, "source_stamps_ns": [2520833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.016655903, "source_stamps_ns": [2520833253], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53378.031283183, "source_stamps_ns": [2500000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53378.031770136, "source_stamps_ns": [2500000000], "frame_ids": ["mid360_link"], "points": 9870, "finite_points": 9870, "nonfinite_points": 0, "point_step": 12, "row_step": 118440}
+{"topic": "/clock", "receipt_monotonic_s": 53378.038690403, "source_stamps_ns": [2537500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.039575596, "source_stamps_ns": [2537499904], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.061273132, "source_stamps_ns": [2554166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.061631869, "source_stamps_ns": [2554166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.063278464, "source_stamps_ns": [2554166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.063588906, "source_stamps_ns": [2554166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.084096091, "source_stamps_ns": [2570833444], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.084538653, "source_stamps_ns": [2570833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.110248419, "source_stamps_ns": [2587500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.111201708, "source_stamps_ns": [2587500095], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.135507022, "source_stamps_ns": [2604166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.136190239, "source_stamps_ns": [2604166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.138317807, "source_stamps_ns": [2604166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.138835439, "source_stamps_ns": [2604166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.178588968, "source_stamps_ns": [2620833396], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.179284245, "source_stamps_ns": [2620833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53378.199726299, "source_stamps_ns": [2600000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53378.200518621, "source_stamps_ns": [2600000000], "frame_ids": ["mid360_link"], "points": 9882, "finite_points": 9882, "nonfinite_points": 0, "point_step": 12, "row_step": 118584}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53378.209618783, "source_stamps_ns": [2600000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.210669244, "source_stamps_ns": [2637500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.210920903, "source_stamps_ns": [2637500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.230183689, "source_stamps_ns": [2654166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.230646481, "source_stamps_ns": [2654166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.232234955, "source_stamps_ns": [2654166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.23248408, "source_stamps_ns": [2654166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.25717695, "source_stamps_ns": [2670833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.257911039, "source_stamps_ns": [2670833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.285847746, "source_stamps_ns": [2687500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.28664427, "source_stamps_ns": [2687500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.309699278, "source_stamps_ns": [2704166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.310093828, "source_stamps_ns": [2704166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.311646428, "source_stamps_ns": [2704166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.31218902, "source_stamps_ns": [2704166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.349199959, "source_stamps_ns": [2720833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.349616472, "source_stamps_ns": [2720833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53378.369349888, "source_stamps_ns": [2700000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53378.369806924, "source_stamps_ns": [2700000000], "frame_ids": ["mid360_link"], "points": 9872, "finite_points": 9872, "nonfinite_points": 0, "point_step": 12, "row_step": 118464}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.379615768, "source_stamps_ns": [2737499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.379896993, "source_stamps_ns": [2737500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.410035671, "source_stamps_ns": [2754166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.410432797, "source_stamps_ns": [2754166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.411212565, "source_stamps_ns": [2754166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.411875434, "source_stamps_ns": [2754166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.433118201, "source_stamps_ns": [2770833253], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.433348367, "source_stamps_ns": [2770833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.458752264, "source_stamps_ns": [2787500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.459421726, "source_stamps_ns": [2787499904], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.483185818, "source_stamps_ns": [2804166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.483583946, "source_stamps_ns": [2804166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.48474107, "source_stamps_ns": [2804166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.484942619, "source_stamps_ns": [2804166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.518512261, "source_stamps_ns": [2820833444], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.518952481, "source_stamps_ns": [2820833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53378.535057337, "source_stamps_ns": [2800000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53378.535530043, "source_stamps_ns": [2800000000], "frame_ids": ["mid360_link"], "points": 9854, "finite_points": 9854, "nonfinite_points": 0, "point_step": 12, "row_step": 118248}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53378.545370541, "source_stamps_ns": [2800000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.546506756, "source_stamps_ns": [2837500095], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.546724402, "source_stamps_ns": [2837500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.566794632, "source_stamps_ns": [2854166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.568044624, "source_stamps_ns": [2854166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.570403637, "source_stamps_ns": [2854166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.570986425, "source_stamps_ns": [2854166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.591753896, "source_stamps_ns": [2870833396], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.592528989, "source_stamps_ns": [2870833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.615042747, "source_stamps_ns": [2887500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.615680186, "source_stamps_ns": [2887500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.637128651, "source_stamps_ns": [2904166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.637807239, "source_stamps_ns": [2904166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.639461438, "source_stamps_ns": [2904166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.639998003, "source_stamps_ns": [2904166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.67009508, "source_stamps_ns": [2920833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.670464717, "source_stamps_ns": [2920833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53378.689455243, "source_stamps_ns": [2900000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53378.690442212, "source_stamps_ns": [2900000000], "frame_ids": ["mid360_link"], "points": 9770, "finite_points": 9770, "nonfinite_points": 0, "point_step": 12, "row_step": 117240}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.698285688, "source_stamps_ns": [2937500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.698573966, "source_stamps_ns": [2937500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.731447175, "source_stamps_ns": [2954166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.732462588, "source_stamps_ns": [2954166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.734246653, "source_stamps_ns": [2954166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.734743766, "source_stamps_ns": [2954166666], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.7592883, "source_stamps_ns": [2970833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.759676191, "source_stamps_ns": [2970833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.784781965, "source_stamps_ns": [2987499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.785168926, "source_stamps_ns": [2987500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.809023786, "source_stamps_ns": [3004166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.809677464, "source_stamps_ns": [3004166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.811745406, "source_stamps_ns": [3004166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.812025077, "source_stamps_ns": [3004166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.849189512, "source_stamps_ns": [3020833253], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.849668792, "source_stamps_ns": [3020833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53378.864738041, "source_stamps_ns": [3000000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53378.865674987, "source_stamps_ns": [3000000000], "frame_ids": ["mid360_link"], "points": 10010, "finite_points": 10010, "nonfinite_points": 0, "point_step": 12, "row_step": 120120}
+{"topic": "/sentry/camera/image_raw", "receipt_monotonic_s": 53378.875986483, "source_stamps_ns": [3000000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "encoding": "rgb8", "step": 4320, "bytes": 4665600}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.877372228, "source_stamps_ns": [3037499904], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.877580324, "source_stamps_ns": [3037500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.897290039, "source_stamps_ns": [3054166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.897729157, "source_stamps_ns": [3054166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.898477502, "source_stamps_ns": [3054166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.899099276, "source_stamps_ns": [3054166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.920798243, "source_stamps_ns": [3070833444], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.921404252, "source_stamps_ns": [3070833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53378.943715966, "source_stamps_ns": [3087500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.944178597, "source_stamps_ns": [3087500095], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.964893391, "source_stamps_ns": [3104166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.965371804, "source_stamps_ns": [3104166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.966627086, "source_stamps_ns": [3104166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.967643608, "source_stamps_ns": [3104166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53378.995861082, "source_stamps_ns": [3120833396], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53378.996469447, "source_stamps_ns": [3120833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53379.011671958, "source_stamps_ns": [3100000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53379.0121446, "source_stamps_ns": [3100000000], "frame_ids": ["mid360_link"], "points": 9922, "finite_points": 9922, "nonfinite_points": 0, "point_step": 12, "row_step": 119064}
+{"topic": "/clock", "receipt_monotonic_s": 53379.020362118, "source_stamps_ns": [3137500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.021222134, "source_stamps_ns": [3137500047], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.044582283, "source_stamps_ns": [3154166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.044939797, "source_stamps_ns": [3154166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.045497321, "source_stamps_ns": [3154166698], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.04587882, "source_stamps_ns": [3154166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.069994319, "source_stamps_ns": [3170833349], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.070350478, "source_stamps_ns": [3170833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53379.094676393, "source_stamps_ns": [3187500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.095439594, "source_stamps_ns": [3187500000], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.117583979, "source_stamps_ns": [3204166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.118298752, "source_stamps_ns": [3204166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.119296749, "source_stamps_ns": [3204166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.119686988, "source_stamps_ns": [3204166650], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.156401623, "source_stamps_ns": [3220833333], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.15705084, "source_stamps_ns": [3220833301], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53379.173308953, "source_stamps_ns": [3200000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53379.173754705, "source_stamps_ns": [3200000000], "frame_ids": ["mid360_link"], "points": 9891, "finite_points": 9891, "nonfinite_points": 0, "point_step": 12, "row_step": 118692}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.181978647, "source_stamps_ns": [3237499952], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.182461513, "source_stamps_ns": [3237500000], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53379.204512789, "source_stamps_ns": [3254166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.205463243, "source_stamps_ns": [3254166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.207928076, "source_stamps_ns": [3254166603], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.208338685, "source_stamps_ns": [3254166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.229663734, "source_stamps_ns": [3270833253], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.230020517, "source_stamps_ns": [3270833333], "frame_ids": []}
+{"topic": "/clock", "receipt_monotonic_s": 53379.252314756, "source_stamps_ns": [3287500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.252742808, "source_stamps_ns": [3287499904], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.272801034, "source_stamps_ns": [3304166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.27328983, "source_stamps_ns": [3304166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.274313586, "source_stamps_ns": [3304166555], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.274826048, "source_stamps_ns": [3304166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.304022642, "source_stamps_ns": [3320833444], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.304437867, "source_stamps_ns": [3320833333], "frame_ids": []}
+{"topic": "/sentry/camera/camera_info", "receipt_monotonic_s": 53379.318781112, "source_stamps_ns": [3300000000], "frame_ids": ["camera_optical_frame"], "width": 1440, "height": 1080, "distortion_model": "plumb_bob", "k": [1100.275297150387, 0.0, 720.0, 0.0, 1100.275297150387, 540.0, 0.0, 0.0, 1.0], "d": [0.0, 0.0, 0.0, 0.0, 0.0]}
+{"topic": "/sentry/lidar/points", "receipt_monotonic_s": 53379.319282681, "source_stamps_ns": [3300000000], "frame_ids": ["mid360_link"], "points": 9842, "finite_points": 9842, "nonfinite_points": 0, "point_step": 12, "row_step": 118104}
+{"topic": "/clock", "receipt_monotonic_s": 53379.327373859, "source_stamps_ns": [3337500000], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.328167608, "source_stamps_ns": [3337500095], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.359567082, "source_stamps_ns": [3354166666], "frame_ids": []}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.360743818, "source_stamps_ns": [3354166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/sentry/imu", "receipt_monotonic_s": 53379.361782299, "source_stamps_ns": [3354166746], "frame_ids": ["imu_link"], "orientation_available": true}
+{"topic": "/clock", "receipt_monotonic_s": 53379.362123041, "source_stamps_ns": [3354166666], "frame_ids": []}

@@ -1,0 +1,76 @@
+....FF                                                                   [100%]
+=================================== FAILURES ===================================
+__________ test_report_inside_new_bundle_cannot_overwrite_derivation ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-50/test_report_inside_new_bundle_0')
+
+    def test_report_inside_new_bundle_cannot_overwrite_derivation(tmp_path):
+        import subprocess
+        import sys
+        source = tmp_path / 'source.usda'
+        make_layer(source, 'def Xform "World" {}')
+        output = tmp_path / 'bundle'
+        report = output / 'DERIVATION.json'
+        script = Path(__file__).resolve().parents[1] / 'scripts/derive_portable_usd.py'
+        process = subprocess.run([sys.executable, str(script), '--entry', str(source),
+                                  '--output', str(output), '--allowed-root', str(tmp_path),
+                                  '--report', str(report)], capture_output=True, text=True)
+>       assert process.returncode != 0
+E       assert 0 != 0
+E        +  where 0 = CompletedProcess(args=['/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/python', '/home/xkddyl/RoboMas...ency and composition check only; Kit schemas, rendering, sensors, articulation and ROS are NOT_TESTED."}\n', stderr='').returncode
+
+tests/test_usd_derivation.py:114: AssertionError
+___________ test_report_created_during_derivation_is_not_overwritten ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-50/test_report_created_during_der0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71a6cce0f5f0>
+
+    def test_report_created_during_derivation_is_not_overwritten(tmp_path, monkeypatch):
+        import sys
+        import scripts.derive_portable_usd as module
+        source = tmp_path / 'source.usda'
+        make_layer(source, 'def Xform "World" {}')
+        report = tmp_path / 'report.json'
+        monkeypatch.setattr(sys, 'argv', ['derive', '--entry', str(source), '--output',
+                            str(tmp_path / 'bundle'), '--allowed-root', str(tmp_path),
+                            '--report', str(report)])
+    
+        def concurrent_report(*args):
+            report.write_text('existing independent evidence')
+            return {'status': 'STATIC_VERIFIED'}
+    
+        monkeypatch.setattr(module, 'derive', concurrent_report)
+        with pytest.raises(FileExistsError):
+>           module.main()
+
+tests/test_usd_derivation.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def main():
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('--entry', type=Path, required=True)
+        parser.add_argument('--output', type=Path, required=True)
+        parser.add_argument('--allowed-root', action='append', type=Path, required=True)
+        parser.add_argument('--report', type=Path, required=True)
+        args = parser.parse_args()
+        if args.report.exists():
+            raise FileExistsError(f'refusing existing report: {args.report}')
+        try:
+            result = derive(args.entry, args.output, args.allowed_root)
+            code = 0
+        except Exception as error:
+            result = {'status': 'FAIL', 'source_entry': str(args.entry), 'error': str(error)}
+            code = 1
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(result, indent=2) + '\n')
+        print(json.dumps({k: v for k, v in result.items() if k not in ('files', 'rewrites')}))
+>       raise SystemExit(code)
+E       SystemExit: 0
+
+scripts/derive_portable_usd.py:141: SystemExit
+----------------------------- Captured stdout call -----------------------------
+{"status": "STATIC_VERIFIED"}
+=========================== short test summary info ============================
+FAILED tests/test_usd_derivation.py::test_report_inside_new_bundle_cannot_overwrite_derivation
+FAILED tests/test_usd_derivation.py::test_report_created_during_derivation_is_not_overwritten
+2 failed, 4 passed in 0.39s

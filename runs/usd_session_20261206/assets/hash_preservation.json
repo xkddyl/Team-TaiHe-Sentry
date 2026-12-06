@@ -1,0 +1,7 @@
+{
+  "command": "python3 runs/usd_session_20261206/assets/verify_preserved_hashes.py",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "60aa6bc92649dcd99c45245a7accc5b7755768ce",
+  "started_at": "2026-12-06T06:36:58.944637+00:00",
+  "exit_code": 0
+}

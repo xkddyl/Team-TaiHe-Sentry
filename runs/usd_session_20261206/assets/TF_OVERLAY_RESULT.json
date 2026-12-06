@@ -1,0 +1,37 @@
+{
+  "status": "STATIC_VERIFIED",
+  "source_sha": "d29ba8b56ee5c4027892b6508524990cae56eaa8",
+  "scope": "Existing V015.3 fusion overlay only. Dynamic TF publisher receives simulator generation time; no downstream stamp repair or claim of physical sensor acquisition time.",
+  "modified_scene": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
+  "scene_sha256": "8e5938d97eba6b1e5c592e582f23b7194ec6d48ded90fe126e4ada0868c00217",
+  "before": {
+    "log": "tf_overlay_before.stdout",
+    "exit_code": 1,
+    "result": "2 failed"
+  },
+  "after": {
+    "log": "tf_overlay_after.stdout",
+    "exit_code": 0,
+    "result": "9 passed"
+  },
+  "derived_entry": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+  "layer_count": 13,
+  "prim_count": 248,
+  "unresolved": [],
+  "unchanged_upstream_layers": 12,
+  "changed_source_layers": [
+    "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda"
+  ],
+  "time_range": {
+    "start": 0,
+    "end": 3600,
+    "time_codes_per_second": 60,
+    "seconds": 60
+  },
+  "runtime_validation": "NOT_TESTED_BY_THIS_AGENT; coordinator owns existing GUI observations",
+  "limits": [
+    "The independent V015.3 mapping overlay is unchanged.",
+    "Existing opened fusion_portable_final is unchanged.",
+    "Timeline end is a bounded observation range, not a guarantee against loops in longer sessions."
+  ]
+}

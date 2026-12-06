@@ -562,5 +562,42 @@
       "status": "PENDING_HUMAN_REVIEW",
       "reason": "Mechanical axes, real calibration, physical stop, safety and student defense."
     }
+  ],
+  "usd_session_tasks": [
+    {
+      "id": "USD-CLOSURE",
+      "status": "FIXED_VERIFIED",
+      "evidence": "runs/usd_session_20261206/assets/fusion_tf_fixed_derivation.json"
+    },
+    {
+      "id": "ISAAC-CONNECTION",
+      "status": "ISAAC_CONNECTED",
+      "evidence": "runs/usd_session_20261206/isaac/FINAL_IDENTITY.json"
+    },
+    {
+      "id": "STATIC-SENSOR-FORMATS",
+      "status": "ISAAC_SENSOR_VERIFIED",
+      "evidence": "runs/usd_session_20261206/sensors/project_observation_03/RESULT.json"
+    },
+    {
+      "id": "CAMERA-PERFORMANCE",
+      "status": "FAIL",
+      "reason": "Observed 1.804Hz; historical 5Hz gate not met; do not overwrite historical run."
+    },
+    {
+      "id": "PHYSX-MATERIAL-WARNINGS",
+      "status": "NOT_TESTED",
+      "reason": "Warnings captured; physics quality not accepted."
+    },
+    {
+      "id": "MAPPING-TF-CONTRACT",
+      "status": "NOT_TESTED",
+      "reason": "This round changes only fusion overlay; inspect separate mapping entry before using it."
+    },
+    {
+      "id": "HUMAN-REVIEW",
+      "status": "PENDING_HUMAN_REVIEW",
+      "reason": "Axes, real calibration, physical stop, safety and student defense."
+    }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "status": "UNIT_VERIFIED",
+  "baseline_sha": "60aa6bc92649dcd99c45245a7accc5b7755768ce",
+  "source_sha256": {
+    "tools/run_v014_3v3_sensor_acceptance.py": "e30966b5623e5a2bdd9ec6d5e9852576b092ac42704547a793a713805b690a7c",
+    "tests/test_sensor_readonly_observation.py": "a5014ca11fc1373dc2b3c054b030f02305942d265111831575a81a671542eaf8"
+  },
+  "problem": "Actual project_observation_01 received six message categories but final graph had no publishers after timeline stopped; tool lost publisher QoS and marked all NOT_TESTED. Historical receipt preserved unchanged.",
+  "fix": "Capture initial/final and 1-second graph snapshots. Accumulate publisher/subscriber endpoint observations by GID across the same run and use observed graph in summary. Optional --tf-topic explicitly records actual source override, default remains unchanged.",
+  "commands": {
+    "red": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_sensor_readonly_observation.py -k midrun",
+    "final": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_sensor_readonly_observation.py"
+  },
+  "red": {
+    "failed": 1,
+    "passed": 0
+  },
+  "final": {
+    "passed": 7,
+    "failed": 0
+  },
+  "runs": {
+    "graph_history_red": {
+      "exit_code": 1,
+      "stdout": "graph_history_red.stdout",
+      "stderr": "graph_history_red.stderr"
+    },
+    "graph_history_green": {
+      "exit_code": 0,
+      "stdout": "graph_history_green.stdout",
+      "stderr": "graph_history_green.stderr"
+    },
+    "graph_history_final": {
+      "exit_code": 0,
+      "stdout": "graph_history_final.stdout",
+      "stderr": "graph_history_final.stderr"
+    }
+  },
+  "limits": "Offline ROS transport double models publisher lifetime, real Clock serialization retained. Host observation rerun required; graph snapshots can miss endpoints whose lifetime is shorter than the sampling interval; no source PID or hardware-rate claim."
+}

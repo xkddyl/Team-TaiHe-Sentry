@@ -1,0 +1,7 @@
+{
+  "command": "ps -p 30940 -o pid,ppid,uid,sid,lstart,args && readlink /proc/30940/exe && readlink /proc/30940/cwd && ss -ltnp \"( sport = :8226 )\"",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "d4cb49c254d6985adbc548596687826fa5743d5c",
+  "started_at": "2026-12-06T06:24:33.094138+00:00",
+  "exit_code": 0
+}

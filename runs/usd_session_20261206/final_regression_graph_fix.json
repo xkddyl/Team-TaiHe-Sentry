@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/final-install/setup.bash && export ROS_LOG_DIR=\"$PWD/runs/usd_session_20261206/ros-log\" ROS_DOMAIN_ID=174 RMW_IMPLEMENTATION=rmw_fastrtps_cpp MPLCONFIGDIR=\"$PWD/runs/usd_session_20261206/mpl-cache\" && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -o pythonpath= -p no:cacheprovider --junitxml=runs/usd_session_20261206/final_regression_graph_fix.xml",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "d29ba8b56ee5c4027892b6508524990cae56eaa8",
+  "started_at": "2026-12-06T06:37:39.989678+00:00",
+  "exit_code": 0
+}

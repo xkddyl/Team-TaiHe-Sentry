@@ -1,0 +1,33 @@
+{
+  "status": "UNIT_VERIFIED",
+  "source_sha": "d4cb49c254d6985adbc548596687826fa5743d5c",
+  "generator_sha256": "e53b64fe81db8c04d711f4b891a0bef9aecd7aa9898b2e36d15b42cfe37f405d",
+  "files_sha256": {
+    "scripts/derive_portable_usd.py": "e53b64fe81db8c04d711f4b891a0bef9aecd7aa9898b2e36d15b42cfe37f405d",
+    "tests/test_usd_derivation.py": "e949e7626b9087a88d0d3a3e3914d0d9c394c62f3814dbe82ba03a0754450d69"
+  },
+  "findings": [
+    {
+      "bug": "Report path inside new output can overwrite validated USD/manifest; concurrent external report creation can be overwritten.",
+      "before": "report_overwrite_before.stdout",
+      "exit_code": 1,
+      "result": "2 failed, 4 passed",
+      "fix": "Resolve and reject report under output before derivation; external report opened in exclusive x mode."
+    },
+    {
+      "bug": "Dirty cached Sdf source content can differ from disk bytes bound by source hash.",
+      "before": "dirty_source_before.stdout",
+      "exit_code": 1,
+      "result": "1 failed, 6 deselected",
+      "fix": "Reject dirty source layers; do not Reload, Save or discard user edits."
+    }
+  ],
+  "after": {
+    "command": "existing Isaac Python; append installed system dist-packages for pytest; pytest -q -p no:cacheprovider tests/test_usd_derivation.py",
+    "log": "review_hardening_after.stdout",
+    "exit_code": 0,
+    "result": "7 passed"
+  },
+  "current_gui_bundle": "fusion_portable_final left untouched; its original generator hash stays in DERIVATION.json. This hardening modifies rejection paths only.",
+  "concurrency": "Concurrent generation to the same destination remains unsupported and explicitly documented."
+}

@@ -1,0 +1,7 @@
+{
+  "command": "python3 tools/gui_link.py run-file --allow-remote-exec --timeout 30 --file runs/usd_session_20261206/isaac/read_existing_session.py",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
+  "started_at": "2026-12-06T06:41:47.943595+00:00",
+  "exit_code": 0
+}

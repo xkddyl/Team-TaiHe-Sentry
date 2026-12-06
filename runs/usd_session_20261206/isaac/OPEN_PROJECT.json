@@ -1,0 +1,400 @@
+{
+  "opened": true,
+  "pid": 30940,
+  "root": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_final/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+  "prims": 247,
+  "stopped": true,
+  "composition_errors": [],
+  "inspection": [
+    {
+      "prim": "/Sentry",
+      "attribute": "isaac:description",
+      "value": ""
+    },
+    {
+      "prim": "/Sentry/Physics/steer_fr_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/steer_fr_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/wheel_fr_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/wheel_fr_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/steer_fl_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/steer_fl_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/wheel_fl_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/wheel_fl_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/steer_rl_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/steer_rl_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/wheel_rl_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/wheel_rl_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/steer_rr_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/steer_rr_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/wheel_rr_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/wheel_rr_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/yaw1_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/yaw1_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/yaw2_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/yaw2_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/pitch_joint",
+      "attribute": "drive:angular:physics:targetPosition",
+      "value": "0.0"
+    },
+    {
+      "prim": "/Sentry/Physics/pitch_joint",
+      "attribute": "drive:angular:physics:targetVelocity",
+      "value": "0.0"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/OnPlaybackTick",
+      "attribute": "node:type",
+      "value": "omni.graph.action.OnPlaybackTick"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/OnPlaybackTick",
+      "attribute": "node:typeVersion",
+      "value": "2"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CreateRenderProduct",
+      "attribute": "node:type",
+      "value": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CreateRenderProduct",
+      "attribute": "node:typeVersion",
+      "value": "3"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CameraPublisher",
+      "attribute": "inputs:semanticLabelsTopicName",
+      "value": "None"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CameraPublisher",
+      "attribute": "inputs:topicName",
+      "value": "/sentry/camera/image_raw"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CameraPublisher",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2CameraHelper"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CameraPublisher",
+      "attribute": "node:typeVersion",
+      "value": "3"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CameraInfoPublisher",
+      "attribute": "inputs:topicName",
+      "value": "/sentry/camera/camera_info"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CameraInfoPublisher",
+      "attribute": "inputs:topicNameRight",
+      "value": "None"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CameraInfoPublisher",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2CameraInfoHelper"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Camera/CameraInfoPublisher",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Clock/OnPlaybackTick",
+      "attribute": "node:type",
+      "value": "omni.graph.action.OnPlaybackTick"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Clock/OnPlaybackTick",
+      "attribute": "node:typeVersion",
+      "value": "2"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Clock/ReadSimulationTime",
+      "attribute": "node:type",
+      "value": "isaacsim.core.nodes.IsaacReadSimulationTime"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Clock/ReadSimulationTime",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Clock/ClockPublisher",
+      "attribute": "inputs:topicName",
+      "value": "/clock"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Clock/ClockPublisher",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2PublishClock"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Clock/ClockPublisher",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2TransformTree/OnPlaybackTick",
+      "attribute": "node:type",
+      "value": "omni.graph.action.OnPlaybackTick"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2TransformTree/OnPlaybackTick",
+      "attribute": "node:typeVersion",
+      "value": "2"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2TransformTree/TransformPublisher",
+      "attribute": "inputs:topicName",
+      "value": "/tf_isaac_raw"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2TransformTree/TransformPublisher",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2PublishTransformTree"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2TransformTree/TransformPublisher",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Mid360/OnPlaybackTick",
+      "attribute": "node:type",
+      "value": "omni.graph.action.OnPlaybackTick"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Mid360/OnPlaybackTick",
+      "attribute": "node:typeVersion",
+      "value": "2"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Mid360/CreateRenderProduct",
+      "attribute": "node:type",
+      "value": "isaacsim.core.nodes.IsaacCreateRenderProduct"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Mid360/CreateRenderProduct",
+      "attribute": "node:typeVersion",
+      "value": "3"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Mid360/PointCloudPublisher",
+      "attribute": "inputs:objectIdMapTopicName",
+      "value": "None"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Mid360/PointCloudPublisher",
+      "attribute": "inputs:topicName",
+      "value": "/sentry/lidar/points"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Mid360/PointCloudPublisher",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2RtxLidarHelper"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2Mid360/PointCloudPublisher",
+      "attribute": "node:typeVersion",
+      "value": "3"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2SensorTransformsV002/OnPlaybackTick",
+      "attribute": "node:type",
+      "value": "omni.graph.action.OnPlaybackTick"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2SensorTransformsV002/OnPlaybackTick",
+      "attribute": "node:typeVersion",
+      "value": "2"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2SensorTransformsV002/Mid360Transform",
+      "attribute": "inputs:topicName",
+      "value": "/tf_static"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2SensorTransformsV002/Mid360Transform",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2PublishRawTransformTree"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2SensorTransformsV002/Mid360Transform",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2SensorTransformsV002/ImuTransform",
+      "attribute": "inputs:topicName",
+      "value": "/tf_static"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2SensorTransformsV002/ImuTransform",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2PublishRawTransformTree"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2SensorTransformsV002/ImuTransform",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2CameraOpticalTFV003/OnPlaybackTick",
+      "attribute": "node:type",
+      "value": "omni.graph.action.OnPlaybackTick"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2CameraOpticalTFV003/OnPlaybackTick",
+      "attribute": "node:typeVersion",
+      "value": "2"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2CameraOpticalTFV003/OpticalTransform",
+      "attribute": "inputs:topicName",
+      "value": "/tf_static"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2CameraOpticalTFV003/OpticalTransform",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2PublishRawTransformTree"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2CameraOpticalTFV003/OpticalTransform",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2CameraOpticalTFV003/CameraMountPublisher",
+      "attribute": "inputs:topicName",
+      "value": "/tf_static"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2CameraOpticalTFV003/CameraMountPublisher",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2PublishRawTransformTree"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2CameraOpticalTFV003/CameraMountPublisher",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2ImuV013/OnPlaybackTick",
+      "attribute": "node:type",
+      "value": "omni.graph.action.OnPlaybackTick"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2ImuV013/OnPlaybackTick",
+      "attribute": "node:typeVersion",
+      "value": "2"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2ImuV013/ReadImu",
+      "attribute": "node:type",
+      "value": "isaacsim.sensors.physics.IsaacReadIMU"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2ImuV013/ReadImu",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2ImuV013/PublishImu",
+      "attribute": "inputs:topicName",
+      "value": "/sentry/imu"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2ImuV013/PublishImu",
+      "attribute": "node:type",
+      "value": "isaacsim.ros2.bridge.ROS2PublishImu"
+    },
+    {
+      "prim": "/World/SRosFusion01/ROS2ImuV013/PublishImu",
+      "attribute": "node:typeVersion",
+      "value": "1"
+    }
+  ]
+}

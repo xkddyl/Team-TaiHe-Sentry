@@ -1,0 +1,29 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________ test_dynamic_tf_publisher_receives_simulation_source_time ___________
+
+    def test_dynamic_tf_publisher_receives_simulation_source_time():
+        stage = Usd.Stage.Open(str(SCENE))
+        publisher = stage.GetPrimAtPath(GRAPH + '/TransformPublisher')
+        assert publisher.GetAttribute('inputs:staticPublisher').Get() is False
+>       assert publisher.GetAttribute('inputs:timeStamp').GetConnections() == [
+            Sdf.Path(GRAPH + '/ReadSimulationTime.outputs:simulationTime')]
+E       AssertionError: assert [] == [Sdf.Path('/W...ulationTime')]
+E         Right contains one more item: Sdf.Path('/World/SRosFusion01/ROS2TransformTree/ReadSimulationTime.outputs:simulationTime')
+E         Use -v to get more diff
+
+tests/test_usd_scene_contract.py:22: AssertionError
+____ test_observation_scene_authors_sixty_second_range_without_unit_change _____
+
+    def test_observation_scene_authors_sixty_second_range_without_unit_change():
+        stage = Usd.Stage.Open(str(SCENE))
+>       assert stage.HasAuthoredTimeCodeRange()
+E       AssertionError: assert False
+E        +  where False = <bound method HasAuthoredTimeCodeRange of Usd.Stage.Open(rootLayer=Sdf.Find('/home/xkddyl/RoboMaster/Taihe-sentry/sent...ResolverContext=Ar.ResolverContext(Ar.DefaultResolverContext(['/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes'])))>()
+E        +    where <bound method HasAuthoredTimeCodeRange of Usd.Stage.Open(rootLayer=Sdf.Find('/home/xkddyl/RoboMaster/Taihe-sentry/sent...ResolverContext=Ar.ResolverContext(Ar.DefaultResolverContext(['/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes'])))> = Usd.Stage.Open(rootLayer=Sdf.Find('/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda'...hResolverContext=Ar.ResolverContext(Ar.DefaultResolverContext(['/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes']))).HasAuthoredTimeCodeRange
+
+tests/test_usd_scene_contract.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_usd_scene_contract.py::test_dynamic_tf_publisher_receives_simulation_source_time
+FAILED tests/test_usd_scene_contract.py::test_observation_scene_authors_sixty_second_range_without_unit_change
+2 failed in 0.16s

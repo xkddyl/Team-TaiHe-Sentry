@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/final-install/setup.bash && PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -o pythonpath= -p no:cacheprovider tests/test_sensor_readonly_observation.py",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "d29ba8b56ee5c4027892b6508524990cae56eaa8",
+  "started_at": "2026-12-06T06:40:26.363300+00:00",
+  "exit_code": 0
+}

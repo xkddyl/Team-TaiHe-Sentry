@@ -1,0 +1,15 @@
+{
+  "status": "UNIT_VERIFIED",
+  "source_sha": "d4cb49c254d6985adbc548596687826fa5743d5c",
+  "working_tree_sha256": {
+    "tools/run_v014_3v3_sensor_acceptance.py": "99a3f7e7f1d3a1ff3a458221ba770d61ede13ac7c446664ad9328605175be62b",
+    "tests/test_sensor_readonly_observation.py": "fec8c087e84960913edba61a97fccbfcce1353e60cc5c5faf95671dd5e312513"
+  },
+  "passed": 6,
+  "failed": 0,
+  "command": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_sensor_readonly_observation.py",
+  "stdout": "unit_verified.stdout",
+  "stderr": "unit_verified.stderr",
+  "exit_code": 0,
+  "limits": "Offline real-message parsing and mocked ROS transport only; actual host observation belongs to coordinator. Initial unit failure exposed default quaternion w=1 in test fixture; second exposed numpy.bool_ JSON incompatibility and was fixed."
+}

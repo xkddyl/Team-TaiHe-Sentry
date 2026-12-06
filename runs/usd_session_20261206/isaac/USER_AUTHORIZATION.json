@@ -1,0 +1,7 @@
+{
+  "discard_world0": "用户明确允许丢弃World0修改并切换",
+  "restart": "用户明确允许正常重启并继续传感器验证",
+  "old_pid": 30940,
+  "replacement_pid": 61938,
+  "controls": "No control publisher or actuator integration; only zero-target static scene observations."
+}

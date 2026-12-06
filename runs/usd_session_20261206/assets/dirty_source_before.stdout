@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_dirty_cached_source_is_rejected_without_reloading_user_edits _______
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-51/test_dirty_cached_source_is_re0')
+
+    def test_dirty_cached_source_is_rejected_without_reloading_user_edits(tmp_path):
+        source = tmp_path / 'source.usda'
+        layer = make_layer(source, 'def Xform "World" {}')
+        original_hash = sha256(source)
+        Sdf.CreatePrimInLayer(layer, '/UnsavedEdit')
+        assert layer.dirty
+>       with pytest.raises(ValueError, match='dirty'):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_usd_derivation.py:144: Failed
+=========================== short test summary info ============================
+FAILED tests/test_usd_derivation.py::test_dirty_cached_source_is_rejected_without_reloading_user_edits
+1 failed, 6 deselected in 0.17s

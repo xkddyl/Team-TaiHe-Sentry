@@ -1,0 +1,7 @@
+{
+  "command": "python3 /home/xkddyl/RoboMaster/isaacsim-skill-source/skills/isaac-sim-remote/scripts/isaacsim_send.py --raw --timeout 30 --file runs/usd_session_20261206/isaac/read_existing_session.py",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "d4cb49c254d6985adbc548596687826fa5743d5c",
+  "started_at": "2026-12-06T06:24:38.501170+00:00",
+  "exit_code": 0
+}

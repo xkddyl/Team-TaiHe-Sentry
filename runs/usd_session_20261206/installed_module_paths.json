@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && source runs/night_20261206/final-install/setup.bash && python3 -c 'import sentry_slam,sentry_fusion; print(sentry_slam.__file__); print(sentry_fusion.__file__)'",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "60aa6bc92649dcd99c45245a7accc5b7755768ce",
+  "started_at": "2026-12-06T06:34:00.220588+00:00",
+  "exit_code": 0
+}

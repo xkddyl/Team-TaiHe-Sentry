@@ -1,0 +1,8 @@
+{
+  "pid": 61938,
+  "old_pid_absent": true,
+  "port_free_before_launch": true,
+  "command": "ISAAC_SIM_ROOT=/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1 ROS_DOMAIN_ID=57 bash tools/launch_gui.sh",
+  "time": 1796538782.8893762,
+  "source_sha": "7f6895176f1e0af0f87af0c5b8a61465169da444"
+}

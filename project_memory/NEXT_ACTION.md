@@ -1,45 +1,9 @@
-# Next Action
+# 本轮检查点后的下一步
 
-本轮代码检查点：`7816a81db835fb408aa8a05c7f6c76a7833b5292`；分支 `fix/v016-night-reliability-20261206`。
-先读 `reports/NIGHT_20261206_ENGINEERING_REPORT.md` 和 `runs/night_20261206/RESULT.json`。
-原 V016 R4 历史回执和人工门禁保持，不合并 main、不发布稳定版本、不启动自主控制。
+已测生产提交 `b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56`；报告 `reports/USD_SESSION_20261206_ENGINEERING_REPORT.md`；机器回执 `runs/usd_session_20261206/RESULT.json`。
 
-1. 在具备宿主 PID/loopback 权限的上下文中，只读连接已有 Isaac python_server；核实 PID、cmdline、启动时间、stage、timeline、ROS Bridge。当前沙箱 EPERM 不等于 Isaac 未安装。
-2. 按 `runs/night_20261206/assets/recovered_references.json` 处理4处USD绝对引用。保留受信原始字节；衍生层应有来源和独立哈希。获取有效release归档/固定机器人提交后才可完成干净远端恢复。
-3. 取得真实传感器发布源、QoS、frame、时间与频率证据前，传感器链继续 NOT_TESTED。
-4. 保留机械轴向、实装标定、物理停车、学生答辩及安全审批门禁；不要重建冻结正式地图。
+Isaac替代PID61938、domain57、认证localhost8226，停在派生融合场景；先用 `python3 tools/gui_link.py status` 重新核对。禁止直接复用旧PID假设。没有第二实例。
 
-本机复现（只构建/测试，不启动机器人）：
+四处绝对引用闭包和原场景消息验证完成；此前night_tasks中的连接/组合BLOCKED是历史状态，本轮新结果见usd_session_tasks。后续优先检查相机吞吐与PhysX材料警告，独立mapping入口尚未验证TF时间契约。原始资产、17个冻结地图、旧失败指标和人工门禁保留。
 
-```bash
-cd /home/xkddyl/RoboMaster/Taihe-sentry/sentry
-source /opt/ros/jazzy/setup.bash
-colcon --log-base runs/recheck/log build --base-paths ros2_ws/src \
-  --build-base runs/recheck/build --install-base runs/recheck/install --executor sequential
-source runs/recheck/install/setup.bash
-export ROS_LOG_DIR="$PWD/runs/recheck/ros-log"
-export ROS_DOMAIN_ID=174
-PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -o pythonpath= -p no:cacheprovider
-```
-
-本轮已有安装可直接 `source runs/night_20261206/final-install/setup.bash`。
-本机 `ros2_ws/install` 是指向该安装目录的链接，仅供旧运维脚本定位；不是另一次构建。
-从bundle恢复且尚无传统安装入口时，先为旧运维脚本建立本地链接（已有入口不覆盖）：
-
-```bash
-if [ ! -e ros2_ws/install ] && [ ! -L ros2_ws/install ]; then
-  ln -s ../runs/recheck/install ros2_ws/install
-fi
-```
-
-参数采集必须用新目录，防止覆盖旧回执：
-
-```bash
-export ROS_LOG_DIR="$PWD/runs/recheck/ros-log"
-SENTRY_PARAMETER_RUN_DIR="$PWD/runs/recheck/parameters" bash scripts/capture_runtime_parameters.sh
-python3 scripts/check_asset_root.py --output runs/recheck/assets.json
-bash CHECK_PROJECT_STATE.sh
-```
-
-上层 `Team-TaiHe-Sentry-night-20261206.bundle` 是本地Git恢复入口，`DELIVERY.json`记录最终HEAD/校验。
-外部资产、正式地图与安装产物不放入bundle；本机原资产副本及校验来源记录在本轮 evidence 中。
+`--observe-only --domain 57 --tf-topic /tf_isaac_raw` 是无控制订阅入口；当前timeline停止，未播放时没有动态消息属于预期。原始日志和每类首条CDR保留在本轮runs。源码bundle及私有本地证据归档路径见 `../DELIVERY_USD_SESSION_20261206.json`。

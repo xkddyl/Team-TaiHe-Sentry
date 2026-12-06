@@ -1,0 +1,105 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_______ test_binary_and_relative_dependencies_are_closed_and_relocatable _______
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-42/test_binary_and_relative_depen0')
+
+    def test_binary_and_relative_dependencies_are_closed_and_relocatable(tmp_path):
+        source = tmp_path / 'source'
+        root = make_layer(source / 'root.usda', '''
+    (
+        subLayers = [@left/part.usdc@, @right/part.usdc@]
+    )
+    ''')
+        for name in ['left', 'right']:
+            (source / name).mkdir(exist_ok=True)
+            (source / name / 'texture.png').write_bytes(name.encode())
+            make_layer(source / name / 'part.usdc', f'''
+    def Xform "{name}" {{
+        asset texture = @texture.png@
+    }}
+    ''')
+        hashes = {p: sha256(p) for p in source.rglob('*') if p.is_file()}
+        output = tmp_path / 'derived'
+>       result = derive(source / 'root.usda', output, [source])
+
+tests/test_usd_derivation.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entry = PosixPath('/tmp/pytest-of-xkddyl/pytest-42/test_binary_and_relative_depen0/source/root.usda')
+destination = PosixPath('/tmp/pytest-of-xkddyl/pytest-42/test_binary_and_relative_depen0/derived')
+allowed_roots = [PosixPath('/tmp/pytest-of-xkddyl/pytest-42/test_binary_and_relative_depen0/source')]
+
+    def derive(entry, destination, allowed_roots):
+        entry = Path(entry).resolve(strict=True)
+        destination = Path(destination).absolute()
+        if destination.exists():
+            raise FileExistsError(f'refusing existing destination: {destination}')
+        allowed_roots = [Path(p).resolve(strict=True) for p in allowed_roots]
+        layers, assets = dependencies(entry)
+        sources = {Path(layer.realPath).resolve(): layer for layer in layers}
+        for asset in assets:
+            sources.setdefault(Path(asset).resolve(), None)
+        if entry not in sources:
+            raise ValueError('entry is not in the dependency closure')
+        for path in sources:
+            if not path.is_file() or not any(path.is_relative_to(root) for root in allowed_roots):
+                raise ValueError(f'asset outside authorized local roots: {path}')
+        hashes = {path: sha256(path) for path in sources}
+        # Source identity, not basename, disambiguates equally named files and their
+        # different relative dependency contexts. The manifest preserves provenance.
+        mapping = {path: Path('assets') / hashlib.sha256(str(path).encode()).hexdigest() / path.name
+                   for path in sources}
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        stage_dir = Path(tempfile.mkdtemp(prefix='.usd-derive-', dir=destination.parent))
+        try:
+            rewrites = []
+            for path, source_layer in sorted(sources.items()):
+                output = stage_dir / mapping[path]
+                output.parent.mkdir(parents=True, exist_ok=True)
+                if source_layer is None:
+                    shutil.copyfile(path, output)
+                    continue
+                derived_layer = Sdf.Layer.CreateAnonymous(path.name)
+                derived_layer.TransferContent(source_layer)
+    
+                def rewrite(authored):
+                    if not authored:
+                        return authored
+                    anchored = Sdf.ComputeAssetPathRelativeToLayer(source_layer, authored)
+                    resolved = str(Ar.GetResolver().Resolve(anchored))
+                    if not resolved or Path(resolved).resolve() not in mapping:
+                        raise ValueError(f'unresolved asset in {path}: {authored}')
+                    dependency = Path(resolved).resolve()
+                    replacement = os.path.relpath(mapping[dependency], mapping[path].parent)
+                    rewrites.append({'layer': str(path), 'authored': authored,
+                                     'resolved_source': str(dependency), 'derived': replacement})
+                    return replacement
+    
+                UsdUtils.ModifyAssetPaths(derived_layer, rewrite)
+                if not derived_layer.Export(str(output)):
+                    raise RuntimeError(f'USD export failed: {output}')
+            derived_entry = stage_dir / mapping[entry]
+            derived_layers, derived_assets = dependencies(derived_entry)
+            for path in [layer.realPath for layer in derived_layers] + list(derived_assets):
+                if not Path(path).resolve().is_relative_to(stage_dir):
+                    raise ValueError(f'derived dependency escapes output: {path}')
+            original_stage = Usd.Stage.Open(str(entry))
+            derived_stage = Usd.Stage.Open(str(derived_entry))
+            if not original_stage or not derived_stage:
+                raise ValueError('USD stage could not be composed')
+            errors = list(original_stage.GetCompositionErrors()) + list(derived_stage.GetCompositionErrors())
+            if errors:
+                raise ValueError(f'USD composition errors: {[str(error) for error in errors]}')
+            def topology(stage):
+                return [(str(prim.GetPath()), prim.GetTypeName(), prim.IsActive(), prim.IsInstanceable())
+                        for prim in stage.TraverseAll()]
+            original_topology = topology(original_stage)
+            if not original_topology or original_topology != topology(derived_stage):
+>               raise ValueError(f'derived stage prim topology differs: original={original_topology}, derived={topology(derived_stage)}')
+E               ValueError: derived stage prim topology differs: original=[], derived=[]
+
+scripts/derive_portable_usd.py:96: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_usd_derivation.py::test_binary_and_relative_dependencies_are_closed_and_relocatable
+1 failed, 2 passed in 0.18s

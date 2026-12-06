@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-12-06T14:23:40.133978+08:00",
+  "records": [
+    {
+      "command": [
+        "ps",
+        "-eo",
+        "pid,ppid,user,lstart,comm"
+      ],
+      "exit_code": 0,
+      "stdout": "    PID    PPID USER                      STARTED COMMAND\n      1       0 xkddyl   Sun Dec  6 14:23:39 2026 codex\n      2       1 xkddyl   Sun Dec  6 14:23:39 2026 bash\n      7       2 xkddyl   Sun Dec  6 14:23:39 2026 python3\n      8       7 xkddyl   Sun Dec  6 14:23:39 2026 ps\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "readlink",
+        "/proc/self/ns/pid",
+        "/proc/self/ns/net"
+      ],
+      "exit_code": 0,
+      "stdout": "pid:[4026533161]\nnet:[4026533162]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ss",
+        "-ltnp",
+        "( sport = :8226 )"
+      ],
+      "exit_code": 0,
+      "stdout": "State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\n",
+      "stderr": "Cannot open netlink socket: Operation not permitted\n"
+    },
+    {
+      "command": [
+        "python3",
+        "/home/xkddyl/RoboMaster/isaacsim-skill-source/skills/isaac-sim-remote/scripts/isaacsim_send.py",
+        "--timeout",
+        "5",
+        "--raw",
+        "import os; print(os.getpid())"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/xkddyl/RoboMaster/isaacsim-skill-source/skills/isaac-sim-remote/scripts/isaacsim_send.py\", line 335, in <module>\n    asyncio.run(main())\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 194, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 687, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/home/xkddyl/RoboMaster/isaacsim-skill-source/skills/isaac-sim-remote/scripts/isaacsim_send.py\", line 301, in main\n    result = await send_and_receive(args.host, args.port, source, args.timeout)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xkddyl/RoboMaster/isaacsim-skill-source/skills/isaac-sim-remote/scripts/isaacsim_send.py\", line 77, in send_and_receive\n    reader, writer = await asyncio.wait_for(asyncio.open_connection(host, port), timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/streams.py\", line 48, in open_connection\n    transport, _ = await loop.create_connection(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 1122, in create_connection\n    raise exceptions[0]\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 1104, in create_connection\n    sock = await self._connect_sock(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 984, in _connect_sock\n    sock = socket.socket(family=family, type=type_, proto=proto)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 233, in __init__\n    _socket.socket.__init__(self, family, type, proto, fileno)\nPermissionError: [Errno 1] Operation not permitted\n"
+    }
+  ]
+}

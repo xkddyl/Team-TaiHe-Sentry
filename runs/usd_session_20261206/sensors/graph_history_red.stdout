@@ -1,0 +1,52 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_observation_retains_midrun_publishers_after_they_disappear ________
+
+tmp_path = PosixPath('/tmp/pytest-of-xkddyl/pytest-55/test_observation_retains_midru0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7256d1e7e5d0>
+
+    def test_observation_retains_midrun_publishers_after_they_disappear(tmp_path, monkeypatch):
+        from rosgraph_msgs.msg import Clock
+    
+        ticks, subscriptions = [0.], {}
+        def alive():
+            return 0. < ticks[0] < 2.8
+        info = SimpleNamespace(
+            node_name='isaac_clock', node_namespace='/', topic_type='rosgraph_msgs/msg/Clock',
+            endpoint_gid=[1]*16, qos_profile=observer.QoSProfile(depth=1),
+        )
+        node = SimpleNamespace(
+            create_subscription=lambda typ, topic, callback, qos: subscriptions.update({topic: callback}),
+            get_topic_names_and_types=lambda: [('/clock', ['rosgraph_msgs/msg/Clock'])] if alive() else [],
+            get_publishers_info_by_topic=lambda topic: [info] if topic == '/clock' and alive() else [],
+            get_subscriptions_info_by_topic=lambda topic: [],
+            destroy_node=lambda: None,
+        )
+        def spin(*args, **kwargs):
+            ticks[0] += .4
+            if alive():
+                message = Clock()
+                message.clock.sec = int(ticks[0])
+                message.clock.nanosec = int((ticks[0] % 1) * 1e9)
+                subscriptions['/clock'](message)
+        monkeypatch.setattr(observer.time, 'monotonic', lambda: ticks[0])
+        monkeypatch.setattr(observer.rclpy, 'init', lambda **kwargs: None)
+        monkeypatch.setattr(observer.rclpy, 'create_node', lambda *args, **kwargs: node)
+        monkeypatch.setattr(observer.rclpy, 'spin_once', spin)
+        monkeypatch.setattr(observer.rclpy, 'shutdown', lambda: None)
+        out = tmp_path / 'midrun'
+        assert observer.observe_only(0, 3., out) == 1  # Other required streams are absent.
+        result = json.loads((out / 'RESULT.json').read_text())
+        clock = result['topics']['clock']
+        assert clock['count'] > 2
+>       assert clock['status'] == 'ROS_MESSAGES_OBSERVED'
+E       AssertionError: assert 'NOT_TESTED' == 'ROS_MESSAGES_OBSERVED'
+E         - ROS_MESSAGES_OBSERVED
+E         + NOT_TESTED
+
+tests/test_sensor_readonly_observation.py:125: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"status": "INCOMPLETE_OBSERVATION", "mode": "READ_ONLY_SUBSCRIBER", "pid": 14, "ros_domain_id": 0, "observation_wall_duration_s": 3.1999999999999997, "source_sha": "60aa6bc92649dcd99c45245a7accc5b7755768ce", "configuration": "config/S_ROS_FUSION_01_V014_2.json", "configuration_sha256": "a9b8c21222b3059dd24142f7d9107c3ab7e989d5019404bf37ed3690d1a19293", "initial_graph": {"image": {"topic": "/sentry/camera/image_raw", "types": [], "publishers": [], "subscribers": []}, "camera_info": {"topic": "/sentry/camera/camera_info", "types": [], "publishers": [], "subscribers": []}, "lidar": {"topic": "/sentry/lidar/points", "types": [], "publishers": [], "subscribers": []}, "imu": {"topic": "/sentry/imu", "types": [], "publishers": [], "subscribers": []}, "clock": {"topic": "/clock", "types": [], "publishers": [], "subscribers": []}, "tf": {"topic": "/tf", "types": [], "publishers": [], "subscribers": []}, "tf_static": {"topic": "/tf_static", "types": [], "publishers": [], "subscribers": []}}, "topics": {"image": {"status": "NOT_TESTED", "count": 0, "valid_count": 0, "invalid_count": 0, "errors": [], "frame_ids": [], "first_source_stamps_ns": null, "last_source_stamps_ns": null, "receipt_rate_over_window_hz": null, "receipt_interval_rate_hz": null, "source_stamp_rate_hz": null, "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim", "duplicate_stamp_pairs": 0, "backward_stamp_pairs": 0, "graph": {"topic": "/sentry/camera/image_raw", "types": [], "publishers": [], "subscribers": []}}, "camera_info": {"status": "NOT_TESTED", "count": 0, "valid_count": 0, "invalid_count": 0, "errors": [], "frame_ids": [], "first_source_stamps_ns": null, "last_source_stamps_ns": null, "receipt_rate_over_window_hz": null, "receipt_interval_rate_hz": null, "source_stamp_rate_hz": null, "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim", "duplicate_stamp_pairs": 0, "backward_stamp_pairs": 0, "graph": {"topic": "/sentry/camera/camera_info", "types": [], "publishers": [], "subscribers": []}}, "lidar": {"status": "NOT_TESTED", "count": 0, "valid_count": 0, "invalid_count": 0, "errors": [], "frame_ids": [], "first_source_stamps_ns": null, "last_source_stamps_ns": null, "receipt_rate_over_window_hz": null, "receipt_interval_rate_hz": null, "source_stamp_rate_hz": null, "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim", "duplicate_stamp_pairs": 0, "backward_stamp_pairs": 0, "graph": {"topic": "/sentry/lidar/points", "types": [], "publishers": [], "subscribers": []}}, "imu": {"status": "NOT_TESTED", "count": 0, "valid_count": 0, "invalid_count": 0, "errors": [], "frame_ids": [], "first_source_stamps_ns": null, "last_source_stamps_ns": null, "receipt_rate_over_window_hz": null, "receipt_interval_rate_hz": null, "source_stamp_rate_hz": null, "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim", "duplicate_stamp_pairs": 0, "backward_stamp_pairs": 0, "graph": {"topic": "/sentry/imu", "types": [], "publishers": [], "subscribers": []}}, "clock": {"status": "NOT_TESTED", "count": 6, "valid_count": 6, "invalid_count": 0, "errors": [], "frame_ids": [], "first_source_stamps_ns": [400000000], "last_source_stamps_ns": [2399999999], "receipt_rate_over_window_hz": 1.8750000000000002, "receipt_interval_rate_hz": 2.5, "source_stamp_rate_hz": 2.50000000125, "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim", "duplicate_stamp_pairs": 0, "backward_stamp_pairs": 0, "graph": {"topic": "/clock", "types": [], "publishers": [], "subscribers": []}}, "tf": {"status": "NOT_TESTED", "count": 0, "valid_count": 0, "invalid_count": 0, "errors": [], "frame_ids": [], "first_source_stamps_ns": null, "last_source_stamps_ns": null, "receipt_rate_over_window_hz": null, "receipt_interval_rate_hz": null, "source_stamp_rate_hz": null, "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim", "duplicate_stamp_pairs": 0, "backward_stamp_pairs": 0, "graph": {"topic": "/tf", "types": [], "publishers": [], "subscribers": []}}, "tf_static": {"status": "NOT_TESTED", "count": 0, "valid_count": 0, "invalid_count": 0, "errors": [], "frame_ids": [], "first_source_stamps_ns": null, "last_source_stamps_ns": null, "receipt_rate_over_window_hz": null, "receipt_interval_rate_hz": null, "source_stamp_rate_hz": null, "source_rate_note": "Only defined for a strictly increasing single-stamp sequence; no acquisition-rate claim", "duplicate_stamp_pairs": 0, "backward_stamp_pairs": 0, "graph": {"topic": "/tf_static", "types": [], "publishers": [], "subscribers": []}}}, "first_messages": {"clock": {"file": "clock.first.cdr", "bytes": 12, "sha256": "7f07a63b9f0e23a4d70c1b71b61ef469c9cd32ab37bfdd9ebe4d3581128817b5"}}, "all_discovered_topics": {}, "limits": ["ROS graph endpoints identify node names and GIDs, not OS publisher PIDs or Isaac stage identity", "Missing messages may reflect absent publishers, QoS, paused timeline or bridge failure; no scene state is assumed", "No motion command, algorithm node, or simulator is started; source timestamps are unchanged", "Receipt frequencies are independent subscriber observations, not hardware acquisition-rate proof"]}
+=========================== short test summary info ============================
+FAILED tests/test_sensor_readonly_observation.py::test_observation_retains_midrun_publishers_after_they_disappear
+1 failed, 6 deselected in 0.73s

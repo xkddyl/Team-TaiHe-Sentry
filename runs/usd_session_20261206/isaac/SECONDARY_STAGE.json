@@ -1,0 +1,1007 @@
+{
+  "pid": 30940,
+  "entry": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+  "usd_version": [
+    0,
+    25,
+    11
+  ],
+  "stage_loaded": true,
+  "composition_errors": [],
+  "layer_count": 13,
+  "asset_count": 0,
+  "unresolved": [],
+  "prim_count": 247,
+  "prims": [
+    {
+      "path": "/Sentry",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/wheel_fr_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/wheel_fr_Link/wheel_fr_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/wheel_fr_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/wheel_fr_Link/VisualMaterials/material_3",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/wheel_fr_Link/VisualMaterials/material_3/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/wheel_fr_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/wheel_fr_Link_1/wheel_fr_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/SPFI_EngineeringCollision",
+      "type": ""
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/SPFI_EngineeringCollision/Wheel",
+      "type": "Cylinder"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/wheel_fr_Link/SPFI_EngineeringCollision/ContactSensor",
+      "type": "IsaacContactSensor"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/steer_fr_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/steer_fr_Link/steer_fr_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/steer_fr_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/steer_fr_Link/VisualMaterials/material_2",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/steer_fr_Link/VisualMaterials/material_2/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/steer_fr_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fr_Link/steer_fr_Link_1/steer_fr_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/wheel_fl_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/wheel_fl_Link/wheel_fl_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/wheel_fl_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/wheel_fl_Link/VisualMaterials/material_5",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/wheel_fl_Link/VisualMaterials/material_5/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/wheel_fl_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/wheel_fl_Link_1/wheel_fl_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/SPFI_EngineeringCollision",
+      "type": ""
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/SPFI_EngineeringCollision/Wheel",
+      "type": "Cylinder"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/wheel_fl_Link/SPFI_EngineeringCollision/ContactSensor",
+      "type": "IsaacContactSensor"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/steer_fl_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/steer_fl_Link/steer_fl_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/steer_fl_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/steer_fl_Link/VisualMaterials/material_4",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/steer_fl_Link/VisualMaterials/material_4/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/steer_fl_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_fl_Link/steer_fl_Link_1/steer_fl_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/wheel_rl_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/wheel_rl_Link/wheel_rl_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/wheel_rl_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/wheel_rl_Link/VisualMaterials/material_7",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/wheel_rl_Link/VisualMaterials/material_7/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/wheel_rl_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/wheel_rl_Link_1/wheel_rl_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/SPFI_EngineeringCollision",
+      "type": ""
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/SPFI_EngineeringCollision/Wheel",
+      "type": "Cylinder"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/wheel_rl_Link/SPFI_EngineeringCollision/ContactSensor",
+      "type": "IsaacContactSensor"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/steer_rl_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/steer_rl_Link/steer_rl_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/steer_rl_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/steer_rl_Link/VisualMaterials/material_6",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/steer_rl_Link/VisualMaterials/material_6/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/steer_rl_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rl_Link/steer_rl_Link_1/steer_rl_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/wheel_rr_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/wheel_rr_Link/wheel_rr_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/wheel_rr_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/wheel_rr_Link/VisualMaterials/material_9",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/wheel_rr_Link/VisualMaterials/material_9/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/wheel_rr_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/wheel_rr_Link_1/wheel_rr_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/SPFI_EngineeringCollision",
+      "type": ""
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/SPFI_EngineeringCollision/Wheel",
+      "type": "Cylinder"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/wheel_rr_Link/SPFI_EngineeringCollision/ContactSensor",
+      "type": "IsaacContactSensor"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/steer_rr_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/steer_rr_Link/steer_rr_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/steer_rr_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/steer_rr_Link/VisualMaterials/material_8",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/steer_rr_Link/VisualMaterials/material_8/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/steer_rr_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/steer_rr_Link/steer_rr_Link_1/steer_rr_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link/pitch_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link/yaw2_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link/yaw2_Link/yaw2_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link/yaw2_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link/yaw2_Link/VisualMaterials/material_11",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link/yaw2_Link/VisualMaterials/material_11/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link/yaw2_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw2_Link/yaw2_Link_1/yaw2_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw1_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw1_Link/yaw1_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw1_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw1_Link/VisualMaterials/material_10",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw1_Link/VisualMaterials/material_10/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw1_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/yaw1_Link_1/yaw1_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/MID360_Mount",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/MID360_Mount/MID360_APPROX_RTX",
+      "type": "OmniLidar"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/MID360_Mount/mid360_link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/MID360_Mount/mid360_link/imu_link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/MID360_Mount/mid360_link/imu_link/imu_sensor",
+      "type": "IsaacImuSensor"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/MID360_Mount/mid360_link/MID360_RTX",
+      "type": "OmniLidar"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/pitch_Link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/pitch_Link/pitch_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/pitch_Link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/pitch_Link/VisualMaterials/material_12",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/pitch_Link/VisualMaterials/material_12/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/pitch_Link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/pitch_Link_1/pitch_Link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/camera_link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/camera_link/camera_optical_frame",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/yaw1_Link/pitch_Link/camera_link/camera_optical",
+      "type": "Camera"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/base_link",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/base_link/base_link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/base_link/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/base_link/VisualMaterials/material_1",
+      "type": "Material"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/base_link/VisualMaterials/material_1/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/base_link_1",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/base_link_1/base_link",
+      "type": "Mesh"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/SPFI_EngineeringCollision",
+      "type": ""
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/SPFI_EngineeringCollision/Chassis",
+      "type": "Xform"
+    },
+    {
+      "path": "/Sentry/Geometry/base_link/SPFI_EngineeringCollision/Chassis/Geometry",
+      "type": "Sphere"
+    },
+    {
+      "path": "/Sentry/Physics",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/Physics/root_joint",
+      "type": "PhysicsFixedJoint"
+    },
+    {
+      "path": "/Sentry/Physics/steer_fr_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/wheel_fr_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/steer_fl_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/wheel_fl_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/steer_rl_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/wheel_rl_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/steer_rr_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/wheel_rr_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/yaw1_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/yaw2_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/pitch_joint",
+      "type": "PhysicsRevoluteJoint"
+    },
+    {
+      "path": "/Sentry/Physics/M_PHY_WorldFix",
+      "type": "PhysicsFixedJoint"
+    },
+    {
+      "path": "/Sentry/Materials",
+      "type": "Scope"
+    },
+    {
+      "path": "/Sentry/VisualMaterials",
+      "type": "Scope"
+    },
+    {
+      "path": "/PhysicsScene",
+      "type": "PhysicsScene"
+    },
+    {
+      "path": "/World",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/Materials",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/Materials/EngineeringRubberGroundApprox",
+      "type": "Material"
+    },
+    {
+      "path": "/World/Materials/EngineeringGeneric",
+      "type": "Material"
+    },
+    {
+      "path": "/World/Materials/EngineeringGroundVisual",
+      "type": "Material"
+    },
+    {
+      "path": "/World/TestField",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/Lighting",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/Lighting/DomeLight",
+      "type": "DomeLight"
+    },
+    {
+      "path": "/World/Lighting/KeyLight",
+      "type": "DistantLight"
+    },
+    {
+      "path": "/World/TestGround",
+      "type": ""
+    },
+    {
+      "path": "/World/V004_Diagnostics",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/V004_Diagnostics/CenterYawAxis",
+      "type": "BasisCurves"
+    },
+    {
+      "path": "/World/V004_Diagnostics/CenterYawBearing",
+      "type": "Sphere"
+    },
+    {
+      "path": "/World/V004_Diagnostics/PitchAxis",
+      "type": "BasisCurves"
+    },
+    {
+      "path": "/World/V004_Diagnostics/PitchCenter",
+      "type": "Sphere"
+    },
+    {
+      "path": "/World/SRosFusion01",
+      "type": ""
+    },
+    {
+      "path": "/World/SRosFusion01/CameraAudit",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/SRosFusion01/CameraAudit/HousingEnvelope",
+      "type": "Cube"
+    },
+    {
+      "path": "/World/SRosFusion01/CameraAudit/OpticalAxis",
+      "type": "BasisCurves"
+    },
+    {
+      "path": "/World/SRosFusion01/Targets",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/SRosFusion01/Targets/CalibrationBoard",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/SRosFusion01/Targets/CalibrationBoard/RedLeft",
+      "type": "Cube"
+    },
+    {
+      "path": "/World/SRosFusion01/Targets/CalibrationBoard/GreenRight",
+      "type": "Cube"
+    },
+    {
+      "path": "/World/SRosFusion01/Targets/CalibrationBoard/BlueBottom",
+      "type": "Cube"
+    },
+    {
+      "path": "/World/SRosFusion01/Targets/CalibrationBoard/WhiteBottom",
+      "type": "Cube"
+    },
+    {
+      "path": "/World/SRosFusion01/Targets/CalibrationBoard/Slab",
+      "type": "Cube"
+    },
+    {
+      "path": "/World/SRosFusion01/Targets/ColoredBox",
+      "type": "Cube"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials",
+      "type": ""
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/RedLeft",
+      "type": "Material"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/RedLeft/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/GreenRight",
+      "type": "Material"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/GreenRight/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/BlueBottom",
+      "type": "Material"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/BlueBottom/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/WhiteBottom",
+      "type": "Material"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/WhiteBottom/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/Board",
+      "type": "Material"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/Board/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/OrangeBox",
+      "type": "Material"
+    },
+    {
+      "path": "/World/SRosFusion01/Materials/OrangeBox/PreviewSurface",
+      "type": "Shader"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Camera",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Camera/OnPlaybackTick",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Camera/CreateRenderProduct",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Camera/CameraPublisher",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Camera/CameraInfoPublisher",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Clock",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Clock/OnPlaybackTick",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Clock/ReadSimulationTime",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Clock/ClockPublisher",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2TransformTree",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2TransformTree/OnPlaybackTick",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2TransformTree/TransformPublisher",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2CameraTransform",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Mid360",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Mid360/OnPlaybackTick",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Mid360/CreateRenderProduct",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2Mid360/PointCloudPublisher",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2SensorTransformsV002",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2SensorTransformsV002/OnPlaybackTick",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2SensorTransformsV002/Mid360Transform",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2SensorTransformsV002/ImuTransform",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2CameraOpticalTFV003",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2CameraOpticalTFV003/OnPlaybackTick",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2CameraOpticalTFV003/OpticalTransform",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2CameraOpticalTFV003/CameraMountPublisher",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2ImuV013",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2ImuV013/OnPlaybackTick",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2ImuV013/ReadImu",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2ImuV013/PublishImu",
+      "type": "OmniGraphNode"
+    },
+    {
+      "path": "/World/SRosFusion01/ROS2DynamicTFV013",
+      "type": "OmniGraph"
+    },
+    {
+      "path": "/World/Field3V3",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/visual_0",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/visual_1",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/visual_2",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/visual_3",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/visual_4",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/visual_5",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/visual_6",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/visual_7",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/collision_0",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/collision_1",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/collision_2",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/collision_3",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/collision_4",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/collision_5",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/collision_6",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Field3V3/link_0_root/collision_7",
+      "type": "Mesh"
+    },
+    {
+      "path": "/World/Environment",
+      "type": "Xform"
+    },
+    {
+      "path": "/World/Environment/FieldFinish",
+      "type": "Material"
+    },
+    {
+      "path": "/World/Environment/FieldFinish/Surface",
+      "type": "Shader"
+    },
+    {
+      "path": "/World/Environment/FieldFinish/Color",
+      "type": "Shader"
+    },
+    {
+      "path": "/World/Environment/ContactMaterial",
+      "type": "Material"
+    },
+    {
+      "path": "/Render",
+      "type": ""
+    },
+    {
+      "path": "/Render/OmniverseKit",
+      "type": ""
+    },
+    {
+      "path": "/Render/OmniverseKit/HydraTextures",
+      "type": ""
+    },
+    {
+      "path": "/Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0",
+      "type": "RenderProduct"
+    },
+    {
+      "path": "/Render/OmniverseKit/HydraTextures/Replicator",
+      "type": "RenderProduct"
+    },
+    {
+      "path": "/Render/OmniverseKit/HydraTextures/Replicator_01",
+      "type": "RenderProduct"
+    },
+    {
+      "path": "/Render/OmniverseGlobalRenderSettings",
+      "type": "RenderSettings"
+    },
+    {
+      "path": "/Render/Vars",
+      "type": ""
+    },
+    {
+      "path": "/Render/Vars/LdrColor",
+      "type": "RenderVar"
+    },
+    {
+      "path": "/Render/Vars/GenericModelOutput",
+      "type": "RenderVar"
+    },
+    {
+      "path": "/OmniverseKit_Persp",
+      "type": ""
+    },
+    {
+      "path": "/OmniverseKit_Front",
+      "type": ""
+    },
+    {
+      "path": "/OmniverseKit_Right",
+      "type": ""
+    },
+    {
+      "path": "/OmniverseKit_Top",
+      "type": ""
+    }
+  ],
+  "active_context_unchanged": true,
+  "scope": "Secondary Usd.Stage composition inside existing Kit process; no GUI stage replacement, rendering, timeline advancement or sensor execution."
+}

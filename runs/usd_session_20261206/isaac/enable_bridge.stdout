@@ -1,0 +1,5 @@
+{
+  "status": "ok",
+  "output": "Could not load the dynamic library from /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/jazzy/lib/librmw_implementation.so. Error: libament_index_cpp.so: cannot open shared object file: No such file or directory\n\n{\"pid\": 30940, \"bridge_before\": false, \"bridge_after\": true, \"timeline_stopped\": true}",
+  "result": null
+}

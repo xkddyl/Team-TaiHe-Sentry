@@ -1,0 +1,7 @@
+{
+  "command": "git rev-parse HEAD && git --no-optional-locks status --short --branch && sha256sum -c runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "d4cb49c254d6985adbc548596687826fa5743d5c",
+  "started_at": "2026-12-06T06:24:19.528391+00:00",
+  "exit_code": 0
+}

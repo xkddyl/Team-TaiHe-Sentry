@@ -1,12 +1,12 @@
 {
   "schema": "TAIHE-SENTRY-CHECKPOINT-005",
-  "updated_at": "2026-12-05T17:41:29.987269+00:00",
+  "updated_at": "2026-12-06T06:44:09.286710+00:00",
   "version": "V016-R4-FOUNDATION-CONTRACT",
-  "git_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+  "git_commit": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
   "branch": "fix/v016-night-reliability-20261206",
-  "task_id": "NIGHT-ISAAC-READONLY",
-  "task_status": "BLOCKED",
+  "task_id": "USD-SESSION-STATIC-SENSORS",
+  "task_status": "PASS_WITH_LIMITS",
   "completed_steps": [
     "R3/N22-N28 source and evidence audit",
     "three reference project provenance and architecture study",
@@ -18,10 +18,10 @@
     "complete runtime parameter snapshot coverage",
     "V016 project configuration contract"
   ],
-  "next_task": "NIGHT-ISAAC-READONLY",
-  "next_action": "Use authorized host PID/loopback access to inspect existing Isaac; retain authentication and scene.",
-  "unit_test_status": "PASS_165_INSTALLED_TESTS",
-  "simulation_status": "NOT_TESTED",
+  "next_task": "SENSOR-PERFORMANCE-AND-PHYSX-DIAGNOSTICS",
+  "next_action": "Inspect low camera receipt rate and PhysX material warnings without changing calibration or frozen assets; read current session identity first.",
+  "unit_test_status": "PASS_172_ROS_PLUS_9_USD",
+  "simulation_status": "ISAAC_SENSOR_VERIFIED_STATIC_MESSAGE_SCOPE",
   "synced": false,
   "unsynced": true,
   "sync_note": "Local commits and bundle only; no remote publication authorized.",
@@ -40,5 +40,6 @@
     "final_documentation_ci_status": "PASS"
   },
   "github_ci": "NOT_TESTED_THIS_ROUND_LOCAL_ONLY",
-  "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY"
+  "disaster_recovery": "NOT_TESTED_REMOTE_THIS_ROUND_LOCAL_ASSET_COPY_ONLY",
+  "usd_session_20261206": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md"
 }

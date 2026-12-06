@@ -1,0 +1,7 @@
+{
+  "command": "PYTHONDONTWRITEBYTECODE=1 /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/bin/python -c 'import sys; sys.path.append(\"/usr/lib/python3/dist-packages\"); import pytest; raise SystemExit(pytest.main([\"-q\",\"-p\",\"no:cacheprovider\",\"tests/test_usd_derivation.py\",\"tests/test_usd_scene_contract.py\"]))'",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "d29ba8b56ee5c4027892b6508524990cae56eaa8",
+  "started_at": "2026-12-06T06:40:27.519692+00:00",
+  "exit_code": 0
+}

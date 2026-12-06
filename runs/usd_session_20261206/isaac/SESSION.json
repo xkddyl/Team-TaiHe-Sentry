@@ -1,0 +1,3416 @@
+{
+  "observed_at": "2026-12-06T06:24:38.559113+00:00",
+  "pid": 30940,
+  "uid": 1000,
+  "cwd": "/home/xkddyl",
+  "session_id": 30902,
+  "app_name": "Isaac-Sim Full",
+  "app_version": "6.0.1",
+  "ros_environment": {
+    "ROS_DISTRO": "jazzy",
+    "ROS_DOMAIN_ID": null,
+    "RMW_IMPLEMENTATION": null
+  },
+  "python_server": {
+    "host": "127.0.0.1",
+    "port": 8226,
+    "require_auth": false
+  },
+  "timeline": {
+    "playing": false,
+    "stopped": true,
+    "current_time_s": 0.0
+  },
+  "extensions": [
+    {
+      "id": "isaacsim.exp.full-6.0.1",
+      "name": "isaacsim.exp.full",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.exp.action_and_event_data_generation.base-0.4.0",
+      "name": "isaacsim.exp.action_and_event_data_generation.base",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.action_and_event_data_generation.full-0.4.0",
+      "name": "isaacsim.exp.action_and_event_data_generation.full",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.base-6.0.1",
+      "name": "isaacsim.exp.base",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.exp.base.python-6.0.1",
+      "name": "isaacsim.exp.base.python",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.base.xr.vr-6.0.1",
+      "name": "isaacsim.exp.base.xr.vr",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.base.zero_delay-6.0.1",
+      "name": "isaacsim.exp.base.zero_delay",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.compatibility_check-6.0.1",
+      "name": "isaacsim.exp.compatibility_check",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.full.fabric-6.0.1",
+      "name": "isaacsim.exp.full.fabric",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.full.newton-6.0.1",
+      "name": "isaacsim.exp.full.newton",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.full.streaming-6.0.1",
+      "name": "isaacsim.exp.full.streaming",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.exp.uidoc-6.0.1",
+      "name": "isaacsim.exp.uidoc",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.core.api-5.2.13",
+      "name": "isaacsim.core.api",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.prims-0.11.7",
+      "name": "isaacsim.core.prims",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.utils-4.1.7",
+      "name": "isaacsim.core.utils",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.cortex.behaviors-2.0.17",
+      "name": "isaacsim.cortex.behaviors",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.cortex.examples-0.2.4",
+      "name": "isaacsim.cortex.examples",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.cortex.framework-1.0.18",
+      "name": "isaacsim.cortex.framework",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.examples.extension-2.3.1",
+      "name": "isaacsim.examples.extension",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.domain_randomization-1.2.2",
+      "name": "isaacsim.replicator.domain_randomization",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.manipulators-3.4.4",
+      "name": "isaacsim.robot.manipulators",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.manipulators.examples-2.0.1",
+      "name": "isaacsim.robot.manipulators.examples",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.manipulators.ui-2.2.1",
+      "name": "isaacsim.robot.manipulators.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.wheeled_robots-5.2.4",
+      "name": "isaacsim.robot.wheeled_robots",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_motion.lula-4.1.3",
+      "name": "isaacsim.robot_motion.lula",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_motion.lula_test_widget-1.2.2",
+      "name": "isaacsim.robot_motion.lula_test_widget",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.robot_motion.motion_generation-8.2.9",
+      "name": "isaacsim.robot_motion.motion_generation",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_motion.motion_generation.examples-0.3.2",
+      "name": "isaacsim.robot_motion.motion_generation.examples",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.robot_setup.wizard-0.3.0",
+      "name": "isaacsim.robot_setup.wizard",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.sensors.camera-1.7.9",
+      "name": "isaacsim.sensors.camera",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.physics-1.1.8",
+      "name": "isaacsim.sensors.physics",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.sensors.physx-2.5.5",
+      "name": "isaacsim.sensors.physx",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.physx.examples-2.4.3",
+      "name": "isaacsim.sensors.physx.examples",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.physx.ui-2.5.1",
+      "name": "isaacsim.sensors.physx.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.rtx-15.17.1",
+      "name": "isaacsim.sensors.rtx",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.util.merge_mesh-2.0.19",
+      "name": "isaacsim.util.merge_mesh",
+      "enabled": false
+    },
+    {
+      "id": "carb.audio-0.1.0",
+      "name": "carb.audio",
+      "enabled": true
+    },
+    {
+      "id": "carb.windowing.plugins-1.0.1",
+      "name": "carb.windowing.plugins",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.action_and_event_data_generation.setup-0.6.0",
+      "name": "isaacsim.action_and_event_data_generation.setup",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.anim.robot.bt_nodes-0.1.1",
+      "name": "isaacsim.anim.robot.bt_nodes",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.anim.robot.core-1.4.2",
+      "name": "isaacsim.anim.robot.core",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.anim.robot.schema-0.1.1",
+      "name": "isaacsim.anim.robot.schema",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.kit.xr.teleop.bridge-1.1.2",
+      "name": "isaacsim.kit.xr.teleop.bridge",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.agent.core-1.6.8",
+      "name": "isaacsim.replicator.agent.core",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.agent.schema-0.1.1",
+      "name": "isaacsim.replicator.agent.schema",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.agent.ui-1.0.36",
+      "name": "isaacsim.replicator.agent.ui",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.caption.core-0.7.10",
+      "name": "isaacsim.replicator.caption.core",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.incident.core-0.11.8",
+      "name": "isaacsim.replicator.incident.core",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.incident.ui-0.6.4",
+      "name": "isaacsim.replicator.incident.ui",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.object.core-0.11.12",
+      "name": "isaacsim.replicator.object.core",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.object.ui-0.11.5",
+      "name": "isaacsim.replicator.object.ui",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.sensors.rtx.calibration-0.3.10",
+      "name": "isaacsim.sensors.rtx.calibration",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.sensors.rtx.placement-0.16.10",
+      "name": "isaacsim.sensors.rtx.placement",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.util.debug_draw-3.2.3",
+      "name": "isaacsim.util.debug_draw",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.xr.input_devices-1.0.4",
+      "name": "isaacsim.xr.input_devices",
+      "enabled": false
+    },
+    {
+      "id": "omni.activity.core-1.0.3",
+      "name": "omni.activity.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.activity.profiler-1.0.4",
+      "name": "omni.activity.profiler",
+      "enabled": false
+    },
+    {
+      "id": "omni.activity.pump-1.0.1",
+      "name": "omni.activity.pump",
+      "enabled": false
+    },
+    {
+      "id": "omni.activity.ui-1.3.0",
+      "name": "omni.activity.ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.activity.usd_resolver-1.0.4",
+      "name": "omni.activity.usd_resolver",
+      "enabled": false
+    },
+    {
+      "id": "omni.ai.behavior_tree_gen.bridge-1.0.4",
+      "name": "omni.ai.behavior_tree_gen.bridge",
+      "enabled": false
+    },
+    {
+      "id": "omni.ai.behavior_tree_gen.core-1.0.2",
+      "name": "omni.ai.behavior_tree_gen.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.ai.langchain.agent.chat_iro-2.2.11",
+      "name": "omni.ai.langchain.agent.chat_iro",
+      "enabled": false
+    },
+    {
+      "id": "omni.ai.langchain.core-2.3.1",
+      "name": "omni.ai.langchain.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.ai.langchain.widget.core-3.0.0",
+      "name": "omni.ai.langchain.widget.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.anim.asset-110.1.0",
+      "name": "omni.anim.asset",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.behavior.bundle-110.1.0",
+      "name": "omni.anim.behavior.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.behavior.core-110.1.4",
+      "name": "omni.anim.behavior.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.behavior.schema-110.1.0",
+      "name": "omni.anim.behavior.schema",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.behavior.tree-110.1.3",
+      "name": "omni.anim.behavior.tree",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.behavior.ui-110.1.4",
+      "name": "omni.anim.behavior.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.curve.bundle-1.4.0",
+      "name": "omni.anim.curve.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.curve.core-1.6.0",
+      "name": "omni.anim.curve.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.curve.ui-1.7.0",
+      "name": "omni.anim.curve.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.curve_editor-110.0.0",
+      "name": "omni.anim.curve_editor",
+      "enabled": false
+    },
+    {
+      "id": "omni.anim.graph.bundle-110.1.1",
+      "name": "omni.anim.graph.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.graph.core-110.1.2",
+      "name": "omni.anim.graph.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.graph.schema-110.1.1",
+      "name": "omni.anim.graph.schema",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.graph.ui-110.1.2",
+      "name": "omni.anim.graph.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.navigation.bundle-110.1.0",
+      "name": "omni.anim.navigation.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.navigation.core-110.1.4",
+      "name": "omni.anim.navigation.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.navigation.schema-110.1.0",
+      "name": "omni.anim.navigation.schema",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.navigation.ui-110.1.1",
+      "name": "omni.anim.navigation.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.retarget.bundle-110.1.0",
+      "name": "omni.anim.retarget.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.retarget.core-110.1.0",
+      "name": "omni.anim.retarget.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.retarget.preview-110.1.0",
+      "name": "omni.anim.retarget.preview",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.retarget.ui-110.1.0",
+      "name": "omni.anim.retarget.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.shared.core-110.0.0",
+      "name": "omni.anim.shared.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.skelJoint-110.1.0",
+      "name": "omni.anim.skelJoint",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.timeline-110.0.0",
+      "name": "omni.anim.timeline",
+      "enabled": false
+    },
+    {
+      "id": "omni.anim.widget.timeline-0.4.0",
+      "name": "omni.anim.widget.timeline",
+      "enabled": true
+    },
+    {
+      "id": "omni.anim.window.timeline-110.0.1",
+      "name": "omni.anim.window.timeline",
+      "enabled": false
+    },
+    {
+      "id": "omni.appwindow-1.2.2",
+      "name": "omni.appwindow",
+      "enabled": true
+    },
+    {
+      "id": "omni.asset_validator.core-1.19.3",
+      "name": "omni.asset_validator.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.asset_validator.ui-1.19.3",
+      "name": "omni.asset_validator.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.assets.plugins-0.0.0",
+      "name": "omni.assets.plugins",
+      "enabled": true
+    },
+    {
+      "id": "omni.behavior.scripting.bundle-110.1.0",
+      "name": "omni.behavior.scripting.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.behavior.scripting.core-110.1.0",
+      "name": "omni.behavior.scripting.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.behavior.scripting.ui-110.1.0",
+      "name": "omni.behavior.scripting.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.behavior.tree.bundle-110.1.0",
+      "name": "omni.behavior.tree.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.behavior.tree.core-110.1.9",
+      "name": "omni.behavior.tree.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.behavior.tree.schema-110.1.0",
+      "name": "omni.behavior.tree.schema",
+      "enabled": true
+    },
+    {
+      "id": "omni.behavior.tree.ui-110.1.12",
+      "name": "omni.behavior.tree.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.blobkey-1.1.2",
+      "name": "omni.blobkey",
+      "enabled": true
+    },
+    {
+      "id": "omni.cip.core-2.0.23",
+      "name": "omni.cip.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.mega-2.0.18",
+      "name": "omni.cip.mega",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.mega.occupancy_map_ui-2.0.7",
+      "name": "omni.cip.mega.occupancy_map_ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.mega.scenario_payload_ui-2.0.6",
+      "name": "omni.cip.mega.scenario_payload_ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.mega.ui-2.0.18",
+      "name": "omni.cip.mega.ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.mega.waypoints_ui-2.0.5",
+      "name": "omni.cip.mega.waypoints_ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.pip-2.0.5",
+      "name": "omni.cip.pip",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.ui-2.0.5",
+      "name": "omni.cip.ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.workspace-2.0.3",
+      "name": "omni.cip.workspace",
+      "enabled": false
+    },
+    {
+      "id": "omni.cip.wrapp_ui-2.0.2",
+      "name": "omni.cip.wrapp_ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.client-1.3.0",
+      "name": "omni.client",
+      "enabled": true
+    },
+    {
+      "id": "omni.convexdecomposition-110.1.13",
+      "name": "omni.convexdecomposition",
+      "enabled": true
+    },
+    {
+      "id": "omni.cubric-0.1.0",
+      "name": "omni.cubric",
+      "enabled": true
+    },
+    {
+      "id": "omni.cuopt.examples-1.4.2",
+      "name": "omni.cuopt.examples",
+      "enabled": false
+    },
+    {
+      "id": "omni.cuopt.service-1.3.3",
+      "name": "omni.cuopt.service",
+      "enabled": false
+    },
+    {
+      "id": "omni.cuopt.visualization-1.4.2",
+      "name": "omni.cuopt.visualization",
+      "enabled": false
+    },
+    {
+      "id": "omni.curve.creator-110.0.0",
+      "name": "omni.curve.creator",
+      "enabled": true
+    },
+    {
+      "id": "omni.curve.manipulator-110.0.0",
+      "name": "omni.curve.manipulator",
+      "enabled": true
+    },
+    {
+      "id": "omni.datastore-0.0.0",
+      "name": "omni.datastore",
+      "enabled": true
+    },
+    {
+      "id": "omni.debugdraw-0.1.4",
+      "name": "omni.debugdraw",
+      "enabled": true
+    },
+    {
+      "id": "omni.fabric.commands-2.0.0",
+      "name": "omni.fabric.commands",
+      "enabled": false
+    },
+    {
+      "id": "omni.flowusd-110.0.3",
+      "name": "omni.flowusd",
+      "enabled": false
+    },
+    {
+      "id": "omni.genproc.core-110.0.0",
+      "name": "omni.genproc.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.gpu_foundation-0.0.0",
+      "name": "omni.gpu_foundation",
+      "enabled": true
+    },
+    {
+      "id": "omni.gpu_foundation.shadercache.vulkan-1.0.0",
+      "name": "omni.gpu_foundation.shadercache.vulkan",
+      "enabled": true
+    },
+    {
+      "id": "omni.gpucompute.plugins-0.0.0",
+      "name": "omni.gpucompute.plugins",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph-1.142.5",
+      "name": "omni.graph",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.action-2.10.2",
+      "name": "omni.graph.action",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.action_core-1.1.9",
+      "name": "omni.graph.action_core",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.action_nodes-2.11.0",
+      "name": "omni.graph.action_nodes",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.action_nodes_core-2.11.0",
+      "name": "omni.graph.action_nodes_core",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.bundle.action-3.10.2",
+      "name": "omni.graph.bundle.action",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.core-3.1.2",
+      "name": "omni.graph.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.examples.cpp-2.11.0",
+      "name": "omni.graph.examples.cpp",
+      "enabled": false
+    },
+    {
+      "id": "omni.graph.exec-0.9.6",
+      "name": "omni.graph.exec",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.image.core-0.6.1",
+      "name": "omni.graph.image.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.image.nodes-1.3.1",
+      "name": "omni.graph.image.nodes",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.nodes-2.12.0",
+      "name": "omni.graph.nodes",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.nodes_core-2.11.0",
+      "name": "omni.graph.nodes_core",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.scriptnode-2.10.2",
+      "name": "omni.graph.scriptnode",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.telemetry-3.11.1",
+      "name": "omni.graph.telemetry",
+      "enabled": false
+    },
+    {
+      "id": "omni.graph.tools-1.81.0",
+      "name": "omni.graph.tools",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.ui-2.10.3",
+      "name": "omni.graph.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.ui_nodes-2.11.1",
+      "name": "omni.graph.ui_nodes",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.visualization.nodes-2.1.4",
+      "name": "omni.graph.visualization.nodes",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.window.action-2.10.2",
+      "name": "omni.graph.window.action",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.window.core-3.10.4",
+      "name": "omni.graph.window.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.graph.window.generic-2.10.2",
+      "name": "omni.graph.window.generic",
+      "enabled": true
+    },
+    {
+      "id": "omni.grpc.lib-1.0.0",
+      "name": "omni.grpc.lib",
+      "enabled": true
+    },
+    {
+      "id": "omni.hsscclient-1.1.4",
+      "name": "omni.hsscclient",
+      "enabled": true
+    },
+    {
+      "id": "omni.hydra.engine.stats-1.0.5",
+      "name": "omni.hydra.engine.stats",
+      "enabled": true
+    },
+    {
+      "id": "omni.hydra.rtx-1.0.4",
+      "name": "omni.hydra.rtx",
+      "enabled": true
+    },
+    {
+      "id": "omni.hydra.rtx.shadercache.vulkan-1.0.0",
+      "name": "omni.hydra.rtx.shadercache.vulkan",
+      "enabled": true
+    },
+    {
+      "id": "omni.hydra.scene_api-0.1.3",
+      "name": "omni.hydra.scene_api",
+      "enabled": true
+    },
+    {
+      "id": "omni.hydra.scene_delegate-0.3.5",
+      "name": "omni.hydra.scene_delegate",
+      "enabled": true
+    },
+    {
+      "id": "omni.hydra.usdrt_delegate-7.5.2",
+      "name": "omni.hydra.usdrt_delegate",
+      "enabled": true
+    },
+    {
+      "id": "omni.importer.onshape-2.0.3",
+      "name": "omni.importer.onshape",
+      "enabled": true
+    },
+    {
+      "id": "omni.index-1.0.1",
+      "name": "omni.index",
+      "enabled": true
+    },
+    {
+      "id": "omni.index.libs-387500.4413.0",
+      "name": "omni.index.libs",
+      "enabled": true
+    },
+    {
+      "id": "omni.inspect-1.0.2",
+      "name": "omni.inspect",
+      "enabled": true
+    },
+    {
+      "id": "omni.iray.libs-0.0.1",
+      "name": "omni.iray.libs",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.actions.core-1.0.0",
+      "name": "omni.kit.actions.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.actions.window-1.1.3",
+      "name": "omni.kit.actions.window",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.asset_converter-6.0.1",
+      "name": "omni.kit.asset_converter",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.audiodeviceenum-1.0.2",
+      "name": "omni.kit.audiodeviceenum",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.browser.asset-1.3.16",
+      "name": "omni.kit.browser.asset",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.browser.core-2.3.18",
+      "name": "omni.kit.browser.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.browser.folder.core-2.0.2",
+      "name": "omni.kit.browser.folder.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.browser.material-1.6.5",
+      "name": "omni.kit.browser.material",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.browser.sample-1.4.9",
+      "name": "omni.kit.browser.sample",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.capture.viewport-2.10.0",
+      "name": "omni.kit.capture.viewport",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.clipboard-1.1.1",
+      "name": "omni.kit.clipboard",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.collaboration.channel_manager-1.1.1",
+      "name": "omni.kit.collaboration.channel_manager",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.collaboration.presence_layer-1.2.1",
+      "name": "omni.kit.collaboration.presence_layer",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.collaboration.telemetry-1.1.0",
+      "name": "omni.kit.collaboration.telemetry",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.commands-1.5.0",
+      "name": "omni.kit.commands",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.context_menu-1.9.0",
+      "name": "omni.kit.context_menu",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.cad-209.4.0",
+      "name": "omni.kit.converter.cad",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.common-510.1.3",
+      "name": "omni.kit.converter.common",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.dgn-510.1.5",
+      "name": "omni.kit.converter.dgn",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.dgn_core-512.3.3",
+      "name": "omni.kit.converter.dgn_core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.gsplat-0.1.14",
+      "name": "omni.kit.converter.gsplat",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.hoops-510.3.0",
+      "name": "omni.kit.converter.hoops",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.hoops_core-511.3.2",
+      "name": "omni.kit.converter.hoops_core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.jt-509.1.2",
+      "name": "omni.kit.converter.jt",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.converter.jt_core-510.1.1",
+      "name": "omni.kit.converter.jt_core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.core.collection-0.2.4",
+      "name": "omni.kit.core.collection",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.data2ui.core-1.1.4",
+      "name": "omni.kit.data2ui.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.data2ui.usd-1.1.4",
+      "name": "omni.kit.data2ui.usd",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.debug.python-1.0.1",
+      "name": "omni.kit.debug.python",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.debug.vscode-0.1.7",
+      "name": "omni.kit.debug.vscode",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.environment.core-1.4.2",
+      "name": "omni.kit.environment.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.exec.core-0.13.5",
+      "name": "omni.kit.exec.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.gfn-108.0.0",
+      "name": "omni.kit.gfn",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.graph.delegate.default-1.2.5",
+      "name": "omni.kit.graph.delegate.default",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.graph.delegate.modern-1.10.15",
+      "name": "omni.kit.graph.delegate.modern",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.graph.editor.core-1.5.8",
+      "name": "omni.kit.graph.editor.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.graph.usd.commands-1.3.6",
+      "name": "omni.kit.graph.usd.commands",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.graph.widget.variables-2.1.1",
+      "name": "omni.kit.graph.widget.variables",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.helper.file_utils-0.1.10",
+      "name": "omni.kit.helper.file_utils",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.hotkeys.core-1.3.12",
+      "name": "omni.kit.hotkeys.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.hotkeys.window-1.4.10",
+      "name": "omni.kit.hotkeys.window",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.hydra_texture-1.6.0",
+      "name": "omni.kit.hydra_texture",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.livestream.app-10.1.1",
+      "name": "omni.kit.livestream.app",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.livestream.core-10.2.1",
+      "name": "omni.kit.livestream.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.livestream.messaging-1.3.0",
+      "name": "omni.kit.livestream.messaging",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.livestream.rtsp-10.2.3",
+      "name": "omni.kit.livestream.rtsp",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.livestream.webrtc-10.3.2",
+      "name": "omni.kit.livestream.webrtc",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.mainwindow-1.0.3",
+      "name": "omni.kit.mainwindow",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.camera-110.0.0",
+      "name": "omni.kit.manipulator.camera",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.prim-108.0.0",
+      "name": "omni.kit.manipulator.prim",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.prim.core-108.0.2",
+      "name": "omni.kit.manipulator.prim.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.prim.fabric-108.0.1",
+      "name": "omni.kit.manipulator.prim.fabric",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.manipulator.prim.usd-107.0.3",
+      "name": "omni.kit.manipulator.prim.usd",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.selection-109.0.1",
+      "name": "omni.kit.manipulator.selection",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.selector-1.1.4",
+      "name": "omni.kit.manipulator.selector",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.tool.snap-1.5.14",
+      "name": "omni.kit.manipulator.tool.snap",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.transform-107.0.0",
+      "name": "omni.kit.manipulator.transform",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.manipulator.viewport-107.0.1",
+      "name": "omni.kit.manipulator.viewport",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.material.library-3.1.2",
+      "name": "omni.kit.material.library",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.menu.common-2.0.2",
+      "name": "omni.kit.menu.common",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.menu.core-1.2.0",
+      "name": "omni.kit.menu.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.menu.create-2.0.2",
+      "name": "omni.kit.menu.create",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.menu.stage-1.2.7",
+      "name": "omni.kit.menu.stage",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.menu.utils-2.2.4",
+      "name": "omni.kit.menu.utils",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.mesh.raycast-110.0.0",
+      "name": "omni.kit.mesh.raycast",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.ngsearch-0.3.3",
+      "name": "omni.kit.ngsearch",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.notification_manager-1.0.11",
+      "name": "omni.kit.notification_manager",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.numpy.common-0.1.3",
+      "name": "omni.kit.numpy.common",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.pipapi-0.0.0",
+      "name": "omni.kit.pipapi",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.playlist.core-1.3.7",
+      "name": "omni.kit.playlist.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.pointclouds-1.6.14",
+      "name": "omni.kit.pointclouds",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.preferences.animation-1.5.0",
+      "name": "omni.kit.preferences.animation",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.prim.icon-1.1.1",
+      "name": "omni.kit.prim.icon",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.primitive.mesh-1.1.0",
+      "name": "omni.kit.primitive.mesh",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.profiler.tracy-1.2.0",
+      "name": "omni.kit.profiler.tracy",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.profiler.window-2.5.0",
+      "name": "omni.kit.profiler.window",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.adapter.core-1.1.1",
+      "name": "omni.kit.property.adapter.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.adapter.fabric-1.0.6",
+      "name": "omni.kit.property.adapter.fabric",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.property.adapter.usd-1.0.5",
+      "name": "omni.kit.property.adapter.usd",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.audio-1.0.16",
+      "name": "omni.kit.property.audio",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.bundle-1.5.1",
+      "name": "omni.kit.property.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.camera-1.0.14",
+      "name": "omni.kit.property.camera",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.collection-0.2.4",
+      "name": "omni.kit.property.collection",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.environment-1.2.3",
+      "name": "omni.kit.property.environment",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.property.geometry-2.1.2",
+      "name": "omni.kit.property.geometry",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.layer-1.2.6",
+      "name": "omni.kit.property.layer",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.light-1.0.14",
+      "name": "omni.kit.property.light",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.material-1.14.6",
+      "name": "omni.kit.property.material",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.physics-110.1.13",
+      "name": "omni.kit.property.physics",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.render-1.2.2",
+      "name": "omni.kit.property.render",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.skel-1.1.4",
+      "name": "omni.kit.property.skel",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.transform-1.6.9",
+      "name": "omni.kit.property.transform",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.property.usd-4.9.4",
+      "name": "omni.kit.property.usd",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.quicklayout-1.0.12",
+      "name": "omni.kit.quicklayout",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.raycast.query-1.2.0",
+      "name": "omni.kit.raycast.query",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.renderer.capture-2.0.1",
+      "name": "omni.kit.renderer.capture",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.renderer.core-1.2.2",
+      "name": "omni.kit.renderer.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.renderer.imgui-2.0.6",
+      "name": "omni.kit.renderer.imgui",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.renderer.init-1.0.1",
+      "name": "omni.kit.renderer.init",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.scene_view.xr-1.0.4",
+      "name": "omni.kit.scene_view.xr",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.scene_view.xr_utils-1.0.1",
+      "name": "omni.kit.scene_view.xr_utils",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.search.files-1.0.4",
+      "name": "omni.kit.search.files",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.search.service-0.1.12",
+      "name": "omni.kit.search.service",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.search_core-1.0.8",
+      "name": "omni.kit.search_core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.selection-0.1.6",
+      "name": "omni.kit.selection",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.sequencer.core-110.0.0",
+      "name": "omni.kit.sequencer.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.sequencer.usd-110.0.0",
+      "name": "omni.kit.sequencer.usd",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.stage.copypaste-1.2.4",
+      "name": "omni.kit.stage.copypaste",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.stage.mdl_converter-1.0.8",
+      "name": "omni.kit.stage.mdl_converter",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.stage_column.payload-2.0.5",
+      "name": "omni.kit.stage_column.payload",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.stage_column.variant-1.0.20",
+      "name": "omni.kit.stage_column.variant",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.stage_template.core-1.1.22",
+      "name": "omni.kit.stage_template.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.stage_templates-2.0.2",
+      "name": "omni.kit.stage_templates",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.stagerecorder.bundle-110.0.2",
+      "name": "omni.kit.stagerecorder.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.stagerecorder.core-110.0.14",
+      "name": "omni.kit.stagerecorder.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.stagerecorder.ui-110.0.2",
+      "name": "omni.kit.stagerecorder.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.telemetry-0.5.2",
+      "name": "omni.kit.telemetry",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.test-2.0.7",
+      "name": "omni.kit.test",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.test_suite.helpers-1.1.3",
+      "name": "omni.kit.test_suite.helpers",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.thumbnails.mdl-1.0.28",
+      "name": "omni.kit.thumbnails.mdl",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.thumbnails.usd-1.0.12",
+      "name": "omni.kit.thumbnails.usd",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.timeline.minibar-1.2.13",
+      "name": "omni.kit.timeline.minibar",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.tool.asset_exporter-5.0.1",
+      "name": "omni.kit.tool.asset_exporter",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.tool.asset_importer-6.0.1",
+      "name": "omni.kit.tool.asset_importer",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.tool.collect-2.2.19",
+      "name": "omni.kit.tool.collect",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.tool.measure-200.0.12",
+      "name": "omni.kit.tool.measure",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.tool.remove_unused.controller-0.2.0",
+      "name": "omni.kit.tool.remove_unused.controller",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.tool.remove_unused.core-0.1.4",
+      "name": "omni.kit.tool.remove_unused.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.ui.actions-1.0.5",
+      "name": "omni.kit.ui.actions",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.ui_test-1.4.4",
+      "name": "omni.kit.ui_test",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.uiapp-0.0.0",
+      "name": "omni.kit.uiapp",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.usd.collect-3.0.6",
+      "name": "omni.kit.usd.collect",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.usd.layers-2.6.1",
+      "name": "omni.kit.usd.layers",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.usd.mdl-1.1.9",
+      "name": "omni.kit.usd.mdl",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.usd_undo-0.1.8",
+      "name": "omni.kit.usd_undo",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.usda_edit-1.1.19",
+      "name": "omni.kit.usda_edit",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.usdz_export-1.1.0",
+      "name": "omni.kit.usdz_export",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.variant.editor-107.5.8",
+      "name": "omni.kit.variant.editor",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.variant.presenter-107.1.6",
+      "name": "omni.kit.variant.presenter",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.actions-110.0.0",
+      "name": "omni.kit.viewport.actions",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.bundle-107.0.0",
+      "name": "omni.kit.viewport.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.legacy_gizmos-1.0.24",
+      "name": "omni.kit.viewport.legacy_gizmos",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.manipulator.transform-107.0.4",
+      "name": "omni.kit.viewport.manipulator.transform",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.menubar.camera-107.0.10",
+      "name": "omni.kit.viewport.menubar.camera",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.menubar.core-107.2.2",
+      "name": "omni.kit.viewport.menubar.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.menubar.display-107.1.3",
+      "name": "omni.kit.viewport.menubar.display",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.menubar.lighting-107.3.2",
+      "name": "omni.kit.viewport.menubar.lighting",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.menubar.render-110.0.0",
+      "name": "omni.kit.viewport.menubar.render",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.menubar.settings-110.0.1",
+      "name": "omni.kit.viewport.menubar.settings",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.menubar.waypoint-104.2.16",
+      "name": "omni.kit.viewport.menubar.waypoint",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.viewport.registry-104.0.6",
+      "name": "omni.kit.viewport.registry",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.rtx-107.0.0",
+      "name": "omni.kit.viewport.rtx",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.scene_camera_model-1.0.7",
+      "name": "omni.kit.viewport.scene_camera_model",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.utility-2.0.1",
+      "name": "omni.kit.viewport.utility",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport.window-109.0.2",
+      "name": "omni.kit.viewport.window",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.viewport_widgets_manager-1.0.9",
+      "name": "omni.kit.viewport_widgets_manager",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.waypoint.core-1.6.9",
+      "name": "omni.kit.waypoint.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.waypoint.playlist-1.1.1",
+      "name": "omni.kit.waypoint.playlist",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.widget.browser_bar-2.0.10",
+      "name": "omni.kit.widget.browser_bar",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.cache_indicator-3.0.12",
+      "name": "omni.kit.widget.cache_indicator",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.calendar-1.0.9",
+      "name": "omni.kit.widget.calendar",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.collection-0.3.3",
+      "name": "omni.kit.widget.collection",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.context_menu-1.4.0",
+      "name": "omni.kit.widget.context_menu",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.extended_searchfield-1.0.31",
+      "name": "omni.kit.widget.extended_searchfield",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.filebrowser-2.13.4",
+      "name": "omni.kit.widget.filebrowser",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.filter-1.1.5",
+      "name": "omni.kit.widget.filter",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.graph-2.1.0",
+      "name": "omni.kit.widget.graph",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.highlight_label-1.0.3",
+      "name": "omni.kit.widget.highlight_label",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.imageview-1.0.5",
+      "name": "omni.kit.widget.imageview",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.layers-1.9.2",
+      "name": "omni.kit.widget.layers",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.live-2.1.12",
+      "name": "omni.kit.widget.live",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.live_session_management-1.2.28",
+      "name": "omni.kit.widget.live_session_management",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.live_session_management.ui-1.0.4",
+      "name": "omni.kit.widget.live_session_management.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.material_preview-1.1.3",
+      "name": "omni.kit.widget.material_preview",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.nucleus_connector-2.3.1",
+      "name": "omni.kit.widget.nucleus_connector",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.nucleus_info-2.0.2",
+      "name": "omni.kit.widget.nucleus_info",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.options_button-1.0.3",
+      "name": "omni.kit.widget.options_button",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.options_menu-1.1.6",
+      "name": "omni.kit.widget.options_menu",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.path_field-2.0.13",
+      "name": "omni.kit.widget.path_field",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.prompt-1.0.7",
+      "name": "omni.kit.widget.prompt",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.search_delegate-1.0.9",
+      "name": "omni.kit.widget.search_delegate",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.searchable_combobox-1.0.7",
+      "name": "omni.kit.widget.searchable_combobox",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.searchfield-1.1.8",
+      "name": "omni.kit.widget.searchfield",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.settings-2.0.0",
+      "name": "omni.kit.widget.settings",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.sliderbar-1.1.0",
+      "name": "omni.kit.widget.sliderbar",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.widget.stage-4.4.0",
+      "name": "omni.kit.widget.stage",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.stage_icons-1.0.8",
+      "name": "omni.kit.widget.stage_icons",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.text_editor-1.1.1",
+      "name": "omni.kit.widget.text_editor",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.timeline-107.0.2",
+      "name": "omni.kit.widget.timeline",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.toolbar-2.1.0",
+      "name": "omni.kit.widget.toolbar",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.versioning-1.4.11",
+      "name": "omni.kit.widget.versioning",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.viewport-109.2.0",
+      "name": "omni.kit.widget.viewport",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widget.zoombar-1.0.7",
+      "name": "omni.kit.widget.zoombar",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.widgets.custom-1.1.2",
+      "name": "omni.kit.widgets.custom",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.collection-0.3.5",
+      "name": "omni.kit.window.collection",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.commands-0.2.9",
+      "name": "omni.kit.window.commands",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.console-1.1.9",
+      "name": "omni.kit.window.console",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.content_browser-3.1.8",
+      "name": "omni.kit.window.content_browser",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.content_browser_registry-0.0.6",
+      "name": "omni.kit.window.content_browser_registry",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.cursor-1.1.6",
+      "name": "omni.kit.window.cursor",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.drop_support-1.0.8",
+      "name": "omni.kit.window.drop_support",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.extensions-1.5.10",
+      "name": "omni.kit.window.extensions",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.file-2.0.10",
+      "name": "omni.kit.window.file",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.file_exporter-1.0.36",
+      "name": "omni.kit.window.file_exporter",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.file_importer-1.1.21",
+      "name": "omni.kit.window.file_importer",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.filepicker-2.15.5",
+      "name": "omni.kit.window.filepicker",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.material-1.8.0",
+      "name": "omni.kit.window.material",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.material_graph-2.2.0",
+      "name": "omni.kit.window.material_graph",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.movie_capture-3.0.1",
+      "name": "omni.kit.window.movie_capture",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.window.popup_dialog-2.0.25",
+      "name": "omni.kit.window.popup_dialog",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.preferences-1.8.3",
+      "name": "omni.kit.window.preferences",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.property-1.15.1",
+      "name": "omni.kit.window.property",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.quicksearch-2.4.4",
+      "name": "omni.kit.window.quicksearch",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.script_editor-2.0.7",
+      "name": "omni.kit.window.script_editor",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.section-107.1.4",
+      "name": "omni.kit.window.section",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.window.stage-2.6.1",
+      "name": "omni.kit.window.stage",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.stats-0.1.8",
+      "name": "omni.kit.window.stats",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.status_bar-0.1.11",
+      "name": "omni.kit.window.status_bar",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.tests-0.3.10",
+      "name": "omni.kit.window.tests",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.window.title-1.1.8",
+      "name": "omni.kit.window.title",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.toolbar-3.0.3",
+      "name": "omni.kit.window.toolbar",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.usd_paths-1.0.9",
+      "name": "omni.kit.window.usd_paths",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.window.usddebug-1.1.4",
+      "name": "omni.kit.window.usddebug",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.xr.core-109.0.0",
+      "name": "omni.kit.xr.core",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.xr.system.openxr-109.0.0",
+      "name": "omni.kit.xr.system.openxr",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.xr.system.simulatedxr-109.0.0",
+      "name": "omni.kit.xr.system.simulatedxr",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.xr.ui.stage-109.0.0",
+      "name": "omni.kit.xr.ui.stage",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.xr.ui.window.profile-109.0.0",
+      "name": "omni.kit.xr.ui.window.profile",
+      "enabled": false
+    },
+    {
+      "id": "omni.kit.xr.ui.window.viewport-109.0.0",
+      "name": "omni.kit.xr.ui.window.viewport",
+      "enabled": false
+    },
+    {
+      "id": "omni.materialx.libs-1.0.9",
+      "name": "omni.materialx.libs",
+      "enabled": true
+    },
+    {
+      "id": "omni.mdl-57.0.3",
+      "name": "omni.mdl",
+      "enabled": true
+    },
+    {
+      "id": "omni.mdl.neuraylib-0.2.20",
+      "name": "omni.mdl.neuraylib",
+      "enabled": true
+    },
+    {
+      "id": "omni.mdl.usd_converter-1.0.38",
+      "name": "omni.mdl.usd_converter",
+      "enabled": true
+    },
+    {
+      "id": "omni.mega.schema-2.0.5",
+      "name": "omni.mega.schema",
+      "enabled": false
+    },
+    {
+      "id": "omni.metrics.core-0.0.3",
+      "name": "omni.metrics.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.metropolis.agent_registry-0.1.2",
+      "name": "omni.metropolis.agent_registry",
+      "enabled": false
+    },
+    {
+      "id": "omni.metropolis.pipeline-0.0.9",
+      "name": "omni.metropolis.pipeline",
+      "enabled": false
+    },
+    {
+      "id": "omni.metropolis.schema-0.0.3",
+      "name": "omni.metropolis.schema",
+      "enabled": true
+    },
+    {
+      "id": "omni.metropolis.utils-1.1.2",
+      "name": "omni.metropolis.utils",
+      "enabled": false
+    },
+    {
+      "id": "omni.no_code_ui.bundle-1.1.4",
+      "name": "omni.no_code_ui.bundle",
+      "enabled": false
+    },
+    {
+      "id": "omni.ocio-0.1.1",
+      "name": "omni.ocio",
+      "enabled": true
+    },
+    {
+      "id": "omni.physics-110.1.13",
+      "name": "omni.physics",
+      "enabled": true
+    },
+    {
+      "id": "omni.physics.isaacsimready-110.1.13",
+      "name": "omni.physics.isaacsimready",
+      "enabled": true
+    },
+    {
+      "id": "omni.physics.physx-110.1.13",
+      "name": "omni.physics.physx",
+      "enabled": true
+    },
+    {
+      "id": "omni.physics.physx.ui-110.1.13",
+      "name": "omni.physics.physx.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.physics.stageupdate-110.1.13",
+      "name": "omni.physics.stageupdate",
+      "enabled": true
+    },
+    {
+      "id": "omni.physics.tensors-110.1.13",
+      "name": "omni.physics.tensors",
+      "enabled": true
+    },
+    {
+      "id": "omni.physics.ui-110.1.13",
+      "name": "omni.physics.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx-110.1.13",
+      "name": "omni.physx",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.asset_validator-110.1.13",
+      "name": "omni.physx.asset_validator",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.bundle-110.1.13",
+      "name": "omni.physx.bundle",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.camera-110.1.13",
+      "name": "omni.physx.camera",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.cct-110.1.13",
+      "name": "omni.physx.cct",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.commands-110.1.13",
+      "name": "omni.physx.commands",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.cooking-110.1.13",
+      "name": "omni.physx.cooking",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.demos-110.1.13",
+      "name": "omni.physx.demos",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.fabric-110.1.13",
+      "name": "omni.physx.fabric",
+      "enabled": false
+    },
+    {
+      "id": "omni.physx.foundation-110.1.13",
+      "name": "omni.physx.foundation",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.gpu-110.1.13",
+      "name": "omni.physx.gpu",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.graph-110.1.13",
+      "name": "omni.physx.graph",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.pvd-110.1.13",
+      "name": "omni.physx.pvd",
+      "enabled": false
+    },
+    {
+      "id": "omni.physx.supportui-110.1.13",
+      "name": "omni.physx.supportui",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.tensors-110.1.13",
+      "name": "omni.physx.tensors",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.tests-110.1.13",
+      "name": "omni.physx.tests",
+      "enabled": false
+    },
+    {
+      "id": "omni.physx.tests.visual-110.1.13",
+      "name": "omni.physx.tests.visual",
+      "enabled": false
+    },
+    {
+      "id": "omni.physx.ui-110.1.13",
+      "name": "omni.physx.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.physx.vehicle-110.1.13",
+      "name": "omni.physx.vehicle",
+      "enabled": true
+    },
+    {
+      "id": "omni.protobuf.lib-1.0.0",
+      "name": "omni.protobuf.lib",
+      "enabled": true
+    },
+    {
+      "id": "omni.ramp-110.0.0",
+      "name": "omni.ramp",
+      "enabled": true
+    },
+    {
+      "id": "omni.replicator.core-1.13.27",
+      "name": "omni.replicator.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.replicator.nv-1.1.1",
+      "name": "omni.replicator.nv",
+      "enabled": true
+    },
+    {
+      "id": "omni.replicator.replicator_yaml-2.0.12",
+      "name": "omni.replicator.replicator_yaml",
+      "enabled": true
+    },
+    {
+      "id": "omni.replicator.srtx-1.1.11",
+      "name": "omni.replicator.srtx",
+      "enabled": false
+    },
+    {
+      "id": "omni.resourcemonitor-107.1.1",
+      "name": "omni.resourcemonitor",
+      "enabled": true
+    },
+    {
+      "id": "omni.rtx.settings.core-0.7.1",
+      "name": "omni.rtx.settings.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.rtx.shadercache.vulkan-1.0.0",
+      "name": "omni.rtx.shadercache.vulkan",
+      "enabled": false
+    },
+    {
+      "id": "omni.rtx.spg-0.2.1",
+      "name": "omni.rtx.spg",
+      "enabled": false
+    },
+    {
+      "id": "omni.rtx.window.settings-0.8.0",
+      "name": "omni.rtx.window.settings",
+      "enabled": true
+    },
+    {
+      "id": "omni.scene.optimizer.analysis-110.1.0",
+      "name": "omni.scene.optimizer.analysis",
+      "enabled": false
+    },
+    {
+      "id": "omni.scene.optimizer.bundle-110.1.0",
+      "name": "omni.scene.optimizer.bundle",
+      "enabled": false
+    },
+    {
+      "id": "omni.scene.optimizer.core-110.1.0",
+      "name": "omni.scene.optimizer.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.scene.optimizer.ui-110.1.0",
+      "name": "omni.scene.optimizer.ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.scene.optimizer.validators-110.1.0",
+      "name": "omni.scene.optimizer.validators",
+      "enabled": false
+    },
+    {
+      "id": "omni.scene.visualization.bundle-105.1.0",
+      "name": "omni.scene.visualization.bundle",
+      "enabled": false
+    },
+    {
+      "id": "omni.scene.visualization.core-110.0.0",
+      "name": "omni.scene.visualization.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.scene.visualization.ui-107.0.1",
+      "name": "omni.scene.visualization.ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.sensors.net-1.0.1",
+      "name": "omni.sensors.net",
+      "enabled": true
+    },
+    {
+      "id": "omni.sensors.nv.acoustic-3.0.0",
+      "name": "omni.sensors.nv.acoustic",
+      "enabled": true
+    },
+    {
+      "id": "omni.sensors.nv.camera-1.0.0",
+      "name": "omni.sensors.nv.camera",
+      "enabled": false
+    },
+    {
+      "id": "omni.sensors.nv.common-3.0.0",
+      "name": "omni.sensors.nv.common",
+      "enabled": true
+    },
+    {
+      "id": "omni.sensors.nv.ids-2.0.1",
+      "name": "omni.sensors.nv.ids",
+      "enabled": true
+    },
+    {
+      "id": "omni.sensors.nv.lidar-3.0.0",
+      "name": "omni.sensors.nv.lidar",
+      "enabled": true
+    },
+    {
+      "id": "omni.sensors.nv.materials-2.0.0",
+      "name": "omni.sensors.nv.materials",
+      "enabled": true
+    },
+    {
+      "id": "omni.sensors.nv.radar-3.0.0",
+      "name": "omni.sensors.nv.radar",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.client-0.5.6",
+      "name": "omni.services.client",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.convert.asset-510.0.2",
+      "name": "omni.services.convert.asset",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.convert.cad-508.0.4",
+      "name": "omni.services.convert.cad",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.core-1.11.0",
+      "name": "omni.services.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.facilities.base-1.0.5",
+      "name": "omni.services.facilities.base",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.facilities.monitoring.metrics-0.3.1",
+      "name": "omni.services.facilities.monitoring.metrics",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.facilities.monitoring.progress-0.2.4",
+      "name": "omni.services.facilities.monitoring.progress",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.pip_archive-0.18.7",
+      "name": "omni.services.pip_archive",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.starfleet.auth-0.1.6",
+      "name": "omni.services.starfleet.auth",
+      "enabled": false
+    },
+    {
+      "id": "omni.services.transport.client.base-1.2.5",
+      "name": "omni.services.transport.client.base",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.transport.client.http_async-1.4.2",
+      "name": "omni.services.transport.client.http_async",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.transport.server.base-1.1.2",
+      "name": "omni.services.transport.server.base",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.transport.server.http-1.3.2",
+      "name": "omni.services.transport.server.http",
+      "enabled": true
+    },
+    {
+      "id": "omni.services.transport.server.zeroconf-1.0.10",
+      "name": "omni.services.transport.server.zeroconf",
+      "enabled": false
+    },
+    {
+      "id": "omni.services.usd-1.1.1",
+      "name": "omni.services.usd",
+      "enabled": false
+    },
+    {
+      "id": "omni.simready.content.browser-0.3.7",
+      "name": "omni.simready.content.browser",
+      "enabled": true
+    },
+    {
+      "id": "omni.simready.explorer-1.1.4",
+      "name": "omni.simready.explorer",
+      "enabled": true
+    },
+    {
+      "id": "omni.stats-1.0.1",
+      "name": "omni.stats",
+      "enabled": true
+    },
+    {
+      "id": "omni.syntheticdata-0.6.15",
+      "name": "omni.syntheticdata",
+      "enabled": true
+    },
+    {
+      "id": "omni.timeline-1.1.0",
+      "name": "omni.timeline",
+      "enabled": true
+    },
+    {
+      "id": "omni.timeline.live_session-1.1.2",
+      "name": "omni.timeline.live_session",
+      "enabled": false
+    },
+    {
+      "id": "omni.ui-3.2.0",
+      "name": "omni.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.ui.scene-2.0.3",
+      "name": "omni.ui.scene",
+      "enabled": true
+    },
+    {
+      "id": "omni.ui_query-1.1.10",
+      "name": "omni.ui_query",
+      "enabled": true
+    },
+    {
+      "id": "omni.uiaudio-1.0.0",
+      "name": "omni.uiaudio",
+      "enabled": true
+    },
+    {
+      "id": "omni.ujitso.client-0.0.0",
+      "name": "omni.ujitso.client",
+      "enabled": true
+    },
+    {
+      "id": "omni.ujitso.default-1.0.0",
+      "name": "omni.ujitso.default",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd-1.16.0",
+      "name": "omni.usd",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.config-1.0.7",
+      "name": "omni.usd.config",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.core-1.8.3",
+      "name": "omni.usd.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.fileformat.e57-1.7.4",
+      "name": "omni.usd.fileformat.e57",
+      "enabled": false
+    },
+    {
+      "id": "omni.usd.fileformat.pts-110.0.2",
+      "name": "omni.usd.fileformat.pts",
+      "enabled": false
+    },
+    {
+      "id": "omni.usd.libs-1.0.3",
+      "name": "omni.usd.libs",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.metrics.assembler-110.1.2",
+      "name": "omni.usd.metrics.assembler",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.metrics.assembler.physics-110.1.13",
+      "name": "omni.usd.metrics.assembler.physics",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.metrics.assembler.ui-110.1.1",
+      "name": "omni.usd.metrics.assembler.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.metrics.assembler.usdgeom-0.1.0",
+      "name": "omni.usd.metrics.assembler.usdgeom",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.anim-0.0.1",
+      "name": "omni.usd.schema.anim",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.audio-0.0.1",
+      "name": "omni.usd.schema.audio",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.flow-110.0.0",
+      "name": "omni.usd.schema.flow",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.geospatial-0.0.1",
+      "name": "omni.usd.schema.geospatial",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.metrics.assembler-110.1.0",
+      "name": "omni.usd.schema.metrics.assembler",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.omni_lens_distortion-1.0.0",
+      "name": "omni.usd.schema.omni_lens_distortion",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.omni_projectors-1.0.0",
+      "name": "omni.usd.schema.omni_projectors",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.omni_sensors-0.0.0",
+      "name": "omni.usd.schema.omni_sensors",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.omnigraph-1.0.1",
+      "name": "omni.usd.schema.omnigraph",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.omniscripting-1.0.1",
+      "name": "omni.usd.schema.omniscripting",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.physical_lighting-0.1.0",
+      "name": "omni.usd.schema.physical_lighting",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.physx-110.1.13",
+      "name": "omni.usd.schema.physx",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.playback-1.0.0",
+      "name": "omni.usd.schema.playback",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.render_settings.rtx-1.0.2",
+      "name": "omni.usd.schema.render_settings.rtx",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.scene.visualization-2.0.2",
+      "name": "omni.usd.schema.scene.visualization",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.semantics-0.0.0",
+      "name": "omni.usd.schema.semantics",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.sequence-3.2.0",
+      "name": "omni.usd.schema.sequence",
+      "enabled": false
+    },
+    {
+      "id": "omni.usd.schema.usd_particle_field-1.0.0",
+      "name": "omni.usd.schema.usd_particle_field",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd_resolver-1.0.0",
+      "name": "omni.usd_resolver",
+      "enabled": true
+    },
+    {
+      "id": "omni.usdex.libs-2.2.2",
+      "name": "omni.usdex.libs",
+      "enabled": true
+    },
+    {
+      "id": "omni.usdphysics-110.1.13",
+      "name": "omni.usdphysics",
+      "enabled": true
+    },
+    {
+      "id": "omni.usdphysics.ui-110.1.13",
+      "name": "omni.usdphysics.ui",
+      "enabled": true
+    },
+    {
+      "id": "omni.vdb_timesample_editor-0.2.3",
+      "name": "omni.vdb_timesample_editor",
+      "enabled": false
+    },
+    {
+      "id": "omni.videoencoding-0.2.1",
+      "name": "omni.videoencoding",
+      "enabled": true
+    },
+    {
+      "id": "omni.volume-0.5.2",
+      "name": "omni.volume",
+      "enabled": true
+    },
+    {
+      "id": "omni.warehouse.creator.api-1.1.2",
+      "name": "omni.warehouse.creator.api",
+      "enabled": false
+    },
+    {
+      "id": "omni.warehouse.creator.ui-1.3.0",
+      "name": "omni.warehouse.creator.ui",
+      "enabled": false
+    },
+    {
+      "id": "omni.warehouse_creator-1.0.0",
+      "name": "omni.warehouse_creator",
+      "enabled": false
+    },
+    {
+      "id": "omni.warp.core-1.13.0",
+      "name": "omni.warp.core",
+      "enabled": true
+    },
+    {
+      "id": "omni.wrapp.package_explorer-2.4.3",
+      "name": "omni.wrapp.package_explorer",
+      "enabled": false
+    },
+    {
+      "id": "semantics.schema.editor-2.0.2",
+      "name": "semantics.schema.editor",
+      "enabled": true
+    },
+    {
+      "id": "semantics.schema.property-2.0.2",
+      "name": "semantics.schema.property",
+      "enabled": true
+    },
+    {
+      "id": "usdrt.scenegraph-7.6.3",
+      "name": "usdrt.scenegraph",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.app.about-2.3.1",
+      "name": "isaacsim.app.about",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.app.compatibility_check-1.1.4",
+      "name": "isaacsim.app.compatibility_check",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.app.setup-1.12.0",
+      "name": "isaacsim.app.setup",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.exporter.urdf-2.0.5",
+      "name": "isaacsim.asset.exporter.urdf",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.exporter.urdf.ui-1.0.2",
+      "name": "isaacsim.asset.exporter.urdf.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.gen.conveyor-1.2.3",
+      "name": "isaacsim.asset.gen.conveyor",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.asset.gen.conveyor.ui-2.3.1",
+      "name": "isaacsim.asset.gen.conveyor.ui",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.asset.gen.omap-2.3.2",
+      "name": "isaacsim.asset.gen.omap",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.gen.omap.ui-2.6.1",
+      "name": "isaacsim.asset.gen.omap.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.importer.heightmap-2.3.4",
+      "name": "isaacsim.asset.importer.heightmap",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.importer.mjcf-3.10.1",
+      "name": "isaacsim.asset.importer.mjcf",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.importer.mjcf.ui-1.4.4",
+      "name": "isaacsim.asset.importer.mjcf.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.importer.urdf-3.11.2",
+      "name": "isaacsim.asset.importer.urdf",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.importer.urdf.ui-1.4.3",
+      "name": "isaacsim.asset.importer.urdf.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.importer.utils-1.8.1",
+      "name": "isaacsim.asset.importer.utils",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.transformer-1.2.5",
+      "name": "isaacsim.asset.transformer",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.transformer.rules-1.7.10",
+      "name": "isaacsim.asset.transformer.rules",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.transformer.ui-1.1.2",
+      "name": "isaacsim.asset.transformer.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.asset.validation-1.3.6",
+      "name": "isaacsim.asset.validation",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.benchmark.services-4.2.3",
+      "name": "isaacsim.benchmark.services",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.code_editor.jupyter-1.2.1",
+      "name": "isaacsim.code_editor.jupyter",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.code_editor.python_server-1.3.1",
+      "name": "isaacsim.code_editor.python_server",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.code_editor.vscode-1.2.3",
+      "name": "isaacsim.code_editor.vscode",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.cloner-1.7.3",
+      "name": "isaacsim.core.cloner",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.deprecation_manager-0.4.2",
+      "name": "isaacsim.core.deprecation_manager",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.experimental.actuators-0.1.2",
+      "name": "isaacsim.core.experimental.actuators",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.experimental.materials-0.7.1",
+      "name": "isaacsim.core.experimental.materials",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.experimental.objects-0.8.1",
+      "name": "isaacsim.core.experimental.objects",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.experimental.primdata-0.3.2",
+      "name": "isaacsim.core.experimental.primdata",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.experimental.prims-1.8.9",
+      "name": "isaacsim.core.experimental.prims",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.experimental.utils-0.17.2",
+      "name": "isaacsim.core.experimental.utils",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.includes-2.9.1",
+      "name": "isaacsim.core.includes",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.core.nodes-5.10.5",
+      "name": "isaacsim.core.nodes",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.rendering_manager-0.4.3",
+      "name": "isaacsim.core.rendering_manager",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.simulation_manager-1.15.6",
+      "name": "isaacsim.core.simulation_manager",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.throttling-2.3.5",
+      "name": "isaacsim.core.throttling",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.core.version-2.1.1",
+      "name": "isaacsim.core.version",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.examples.base-1.3.2",
+      "name": "isaacsim.examples.base",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.examples.browser-0.3.2",
+      "name": "isaacsim.examples.browser",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.examples.interactive-4.16.1",
+      "name": "isaacsim.examples.interactive",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.examples.ipc-1.0.2",
+      "name": "isaacsim.examples.ipc",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.examples.ui-1.2.3",
+      "name": "isaacsim.examples.ui",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.gui.components-1.8.5",
+      "name": "isaacsim.gui.components",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.gui.content_browser-0.4.3",
+      "name": "isaacsim.gui.content_browser",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.gui.menu-2.10.5",
+      "name": "isaacsim.gui.menu",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.gui.property-1.6.4",
+      "name": "isaacsim.gui.property",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.gui.sensors.icon-2.2.1",
+      "name": "isaacsim.gui.sensors.icon",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.hsb.bridge-1.0.2",
+      "name": "isaacsim.hsb.bridge",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.hsb.core-1.0.1",
+      "name": "isaacsim.hsb.core",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.hsb.nodes-1.0.3",
+      "name": "isaacsim.hsb.nodes",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.kit.xr.teleop.bridge-1.1.3",
+      "name": "isaacsim.kit.xr.teleop.bridge",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.physics.newton-0.8.1",
+      "name": "isaacsim.physics.newton",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.physics.newton.tensors-0.1.9",
+      "name": "isaacsim.physics.newton.tensors",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.physics.newton.ui-1.3.1",
+      "name": "isaacsim.physics.newton.ui",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.behavior-1.5.4",
+      "name": "isaacsim.replicator.behavior",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.behavior.ui-1.2.1",
+      "name": "isaacsim.replicator.behavior.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.episode_recorder-0.1.4",
+      "name": "isaacsim.replicator.episode_recorder",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.episode_recorder.ui-0.1.3",
+      "name": "isaacsim.replicator.episode_recorder.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.examples-1.11.6",
+      "name": "isaacsim.replicator.examples",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.experimental.domain_randomization-1.2.5",
+      "name": "isaacsim.replicator.experimental.domain_randomization",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.experimental.mobility_gen-0.2.10",
+      "name": "isaacsim.replicator.experimental.mobility_gen",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.grasping-1.1.5",
+      "name": "isaacsim.replicator.grasping",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.grasping.ui-1.1.3",
+      "name": "isaacsim.replicator.grasping.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.mobility_gen.examples-0.3.4",
+      "name": "isaacsim.replicator.mobility_gen.examples",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.mobility_gen.ui-0.4.8",
+      "name": "isaacsim.replicator.mobility_gen.ui",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.nurec_utils-0.1.2",
+      "name": "isaacsim.replicator.nurec_utils",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.replicator.synthetic_recorder-2.4.5",
+      "name": "isaacsim.replicator.synthetic_recorder",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.teleop-0.3.6",
+      "name": "isaacsim.replicator.teleop",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.teleop.ui-0.3.4",
+      "name": "isaacsim.replicator.teleop.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.replicator.writers-1.5.4",
+      "name": "isaacsim.replicator.writers",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.experimental.manipulators.examples-0.2.1",
+      "name": "isaacsim.robot.experimental.manipulators.examples",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.experimental.wheeled_robots-0.2.11",
+      "name": "isaacsim.robot.experimental.wheeled_robots",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.policy.examples-5.2.12",
+      "name": "isaacsim.robot.policy.examples",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.poser-1.1.3",
+      "name": "isaacsim.robot.poser",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.poser.ui-1.1.1",
+      "name": "isaacsim.robot.poser.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.schema-6.3.7",
+      "name": "isaacsim.robot.schema",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.schema.ui-0.3.5",
+      "name": "isaacsim.robot.schema.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.surface_gripper-3.6.2",
+      "name": "isaacsim.robot.surface_gripper",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.surface_gripper.ui-3.1.4",
+      "name": "isaacsim.robot.surface_gripper.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.wheeled_robots.nodes-0.1.5",
+      "name": "isaacsim.robot.wheeled_robots.nodes",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot.wheeled_robots.ui-2.3.3",
+      "name": "isaacsim.robot.wheeled_robots.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_motion.cumotion-1.3.1",
+      "name": "isaacsim.robot_motion.cumotion",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_motion.cumotion.examples-0.4.1",
+      "name": "isaacsim.robot_motion.cumotion.examples",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.robot_motion.experimental.motion_generation-6.1.3",
+      "name": "isaacsim.robot_motion.experimental.motion_generation",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_motion.pink-0.1.3",
+      "name": "isaacsim.robot_motion.pink",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_motion.pink.examples-0.1.2",
+      "name": "isaacsim.robot_motion.pink.examples",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.robot_motion.schema-0.2.1",
+      "name": "isaacsim.robot_motion.schema",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_setup.assembler-3.3.3",
+      "name": "isaacsim.robot_setup.assembler",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_setup.collision_detector-0.2.1",
+      "name": "isaacsim.robot_setup.collision_detector",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_setup.gain_tuner-3.5.3",
+      "name": "isaacsim.robot_setup.gain_tuner",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_setup.grasp_editor-2.3.3",
+      "name": "isaacsim.robot_setup.grasp_editor",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.robot_setup.xrdf_editor-3.6.2",
+      "name": "isaacsim.robot_setup.xrdf_editor",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.ros2.bridge-5.1.2",
+      "name": "isaacsim.ros2.bridge",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ros2.core-1.9.4",
+      "name": "isaacsim.ros2.core",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ros2.examples-1.2.4",
+      "name": "isaacsim.ros2.examples",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ros2.nodes-1.18.13",
+      "name": "isaacsim.ros2.nodes",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ros2.sim_control-1.6.6",
+      "name": "isaacsim.ros2.sim_control",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ros2.tf_viewer-2.3.3",
+      "name": "isaacsim.ros2.tf_viewer",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ros2.ui-1.6.5",
+      "name": "isaacsim.ros2.ui",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ros2.urdf-2.3.7",
+      "name": "isaacsim.ros2.urdf",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.sensors.camera.ui-0.7.2",
+      "name": "isaacsim.sensors.camera.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.experimental.physics-3.0.2",
+      "name": "isaacsim.sensors.experimental.physics",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.experimental.rtx-1.4.6",
+      "name": "isaacsim.sensors.experimental.rtx",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.physics.examples-1.2.4",
+      "name": "isaacsim.sensors.physics.examples",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.physics.nodes-1.5.3",
+      "name": "isaacsim.sensors.physics.nodes",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.physics.ui-1.2.2",
+      "name": "isaacsim.sensors.physics.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.rtx.nodes-0.1.2",
+      "name": "isaacsim.sensors.rtx.nodes",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.sensors.rtx.ui-1.5.1",
+      "name": "isaacsim.sensors.rtx.ui",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.simulation_app-2.18.4",
+      "name": "isaacsim.simulation_app",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.storage.native-1.9.3",
+      "name": "isaacsim.storage.native",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.streaming.rtsp-0.1.4",
+      "name": "isaacsim.streaming.rtsp",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.test.collection-2.6.8",
+      "name": "isaacsim.test.collection",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.test.docstring-1.3.2",
+      "name": "isaacsim.test.docstring",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.test.utils-0.14.7",
+      "name": "isaacsim.test.utils",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ucx.bridge-1.2.2",
+      "name": "isaacsim.ucx.bridge",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ucx.core-1.4.4",
+      "name": "isaacsim.ucx.core",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.ucx.nodes-1.6.7",
+      "name": "isaacsim.ucx.nodes",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.util.camera_inspector-1.2.2",
+      "name": "isaacsim.util.camera_inspector",
+      "enabled": true
+    },
+    {
+      "id": "isaacsim.util.clash_detection-0.2.2",
+      "name": "isaacsim.util.clash_detection",
+      "enabled": false
+    },
+    {
+      "id": "isaacsim.util.physics-1.2.2",
+      "name": "isaacsim.util.physics",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.loop-isaac-1.6.0",
+      "name": "omni.kit.loop-isaac",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.mujoco-1.1.1",
+      "name": "omni.usd.schema.mujoco",
+      "enabled": true
+    },
+    {
+      "id": "omni.usd.schema.newton-1.2.1",
+      "name": "omni.usd.schema.newton",
+      "enabled": true
+    },
+    {
+      "id": "omni.client.lib-1.1.1",
+      "name": "omni.client.lib",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.async_engine-0.0.3",
+      "name": "omni.kit.async_engine",
+      "enabled": true
+    },
+    {
+      "id": "omni.kit.registry.nucleus-0.0.0",
+      "name": "omni.kit.registry.nucleus",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.dev-1.0.0",
+      "name": "omni.app.dev",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.dev.nvcf-1.0.0",
+      "name": "omni.app.dev.nvcf",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.dev.xr.avp-1.0.0",
+      "name": "omni.app.dev.xr.avp",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.dev.xr.ipad-1.0.0",
+      "name": "omni.app.dev.xr.ipad",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.editor.base-1.0.0",
+      "name": "omni.app.editor.base",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.empty-0.1.0",
+      "name": "omni.app.empty",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.full-1.0.1",
+      "name": "omni.app.full",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.hydra-1.0.0",
+      "name": "omni.app.hydra",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.mini-0.1.1",
+      "name": "omni.app.mini",
+      "enabled": false
+    },
+    {
+      "id": "omni.app.viewport-1.0.0",
+      "name": "omni.app.viewport",
+      "enabled": false
+    }
+  ],
+  "stage": {
+    "root_layer": {
+      "identifier": "anon:0x7e9fe40015c0:World0.usd",
+      "real_path": "",
+      "anonymous": true,
+      "dirty": true,
+      "permission_to_edit": true,
+      "permission_to_save": false
+    },
+    "session_layer": {
+      "identifier": "anon:0x7e9fe4005630:World0-session.usda",
+      "real_path": "",
+      "anonymous": true,
+      "dirty": true,
+      "permission_to_edit": true,
+      "permission_to_save": false
+    },
+    "used_layers": [
+      {
+        "identifier": "anon:0x7e9fe40015c0:World0.usd",
+        "real_path": "",
+        "anonymous": true,
+        "dirty": true,
+        "permission_to_edit": true,
+        "permission_to_save": false
+      },
+      {
+        "identifier": "anon:0x7e9fe4005630:World0-session.usda",
+        "real_path": "",
+        "anonymous": true,
+        "dirty": true,
+        "permission_to_edit": true,
+        "permission_to_save": false
+      }
+    ],
+    "default_prim": "/World",
+    "prim_count": 14,
+    "sensor_and_graph_prims": [
+      {
+        "path": "/OmniverseKit_Persp",
+        "type": "Camera",
+        "active": true,
+        "attributes": {}
+      },
+      {
+        "path": "/OmniverseKit_Front",
+        "type": "Camera",
+        "active": true,
+        "attributes": {}
+      },
+      {
+        "path": "/OmniverseKit_Top",
+        "type": "Camera",
+        "active": true,
+        "attributes": {}
+      },
+      {
+        "path": "/OmniverseKit_Right",
+        "type": "Camera",
+        "active": true,
+        "attributes": {}
+      }
+    ]
+  },
+  "scope": "Read-only session and composed prim inventory; no message publication or sensor-frequency verification."
+}

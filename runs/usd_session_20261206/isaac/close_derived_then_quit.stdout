@@ -1,0 +1,5 @@
+{
+  "status": "ok",
+  "output": "{\"pid\": 30940, \"derived_stage_closed\": [true, \"\"], \"action\": \"authorized_restart_no_asset_save\"}",
+  "result": null
+}

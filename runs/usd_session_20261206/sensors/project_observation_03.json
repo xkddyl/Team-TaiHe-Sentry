@@ -1,0 +1,7 @@
+{
+  "command": "sleep 4 && source /opt/ros/jazzy/setup.bash && source runs/night_20261206/final-install/setup.bash && export ROS_LOG_DIR=\"$PWD/runs/usd_session_20261206/sensors/ros-log\" && PYTHONDONTWRITEBYTECODE=1 python3 tools/run_v014_3v3_sensor_acceptance.py --observe-only --domain 57 --duration 20 --tf-topic /tf_isaac_raw --output runs/usd_session_20261206/sensors/project_observation_03",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
+  "started_at": "2026-12-06T06:41:07.042675+00:00",
+  "exit_code": 0
+}

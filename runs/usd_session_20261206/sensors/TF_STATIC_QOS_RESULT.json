@@ -1,0 +1,23 @@
+{
+  "status": "UNIT_VERIFIED",
+  "baseline_sha": "d29ba8b56ee5c4027892b6508524990cae56eaa8",
+  "change": "Only tf_static subscriber now requests RELIABLE TRANSIENT_LOCAL; remaining sensor subscriptions keep BEST_EFFORT. No publisher or retransmission code added.",
+  "installed_reference": "/opt/ros/jazzy/lib/python3.12/site-packages/tf2_ros/transform_listener.py:74-80 constructs depth100 TRANSIENT_LOCAL KEEP_LAST QoS; rclpy default reliability evaluates to RELIABLE.",
+  "command": "source /opt/ros/jazzy/setup.bash; PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tests/test_sensor_readonly_observation.py",
+  "red_failed": 1,
+  "green_passed": 7,
+  "source_sha256": "eb71c19098d768cc941a5fe8e1415fd01cd733af87ce6451ce6ff3081bddde81",
+  "runs": {
+    "tf_static_qos_red": {
+      "exit_code": 1,
+      "stdout": "tf_static_qos_red.stdout",
+      "stderr": "tf_static_qos_red.stderr"
+    },
+    "tf_static_qos_green": {
+      "exit_code": 0,
+      "stdout": "tf_static_qos_green.stdout",
+      "stderr": "tf_static_qos_green.stderr"
+    }
+  },
+  "limits": "QoS request contract verified offline; retained static TF delivery from the existing Isaac publishers is NOT_TESTED until coordinator host rerun."
+}

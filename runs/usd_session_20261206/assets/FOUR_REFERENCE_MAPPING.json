@@ -1,0 +1,243 @@
+{
+  "status": "STATIC_VERIFIED",
+  "items": [
+    {
+      "prior_recovered_layer": "upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+      "actual_source_layer": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/assets/external/upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+      "source_sha256": "6e488f0c9bdaa94aa940d4fc2e26be02e147e727f8f53efb4d1d8b83a9879bdf",
+      "original_reference": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+      "reference_type": "sublayer",
+      "entry_to_layer_chain": [
+        "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/assets/external/upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda"
+      ],
+      "resolved_target": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+      "nested_dependency_edges": [
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+          "derived": "../c09b0f862042bc6d651d072c2b4ee7b0a11a4927902ca7b3020105845ce0a0c2/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+          "authored": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/scenes/rmul2027_arena.usda",
+          "resolved_source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/scenes/rmul2027_arena.usda",
+          "derived": "../3ea848655dcf3266c9223489c1c6e366cf2adb44105d9dc4deb367020bb4bb4c/rmul2027_arena.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/scenes/rmul2027_arena.usda",
+          "authored": "../assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+          "resolved_source": "/home/xkddyl/RmNature/project/RMUL2027_IsaacSim_PreRL_Starter/RMUL2027_IsaacSim_PreRL/assets/field/raw/simulators/rmul2027-3v3/rm_map_equipment/arena/model.usdc",
+          "derived": "../688bb9850be2ea03c102b926dbe236d9d39319e340a06d5b8212db199b7497f3/model.usdc"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+          "derived": "../7c89c593a66656aff4113dcf1a1f1b7b6e999804f3f0f90f1cd12413bb15dba4/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "derived": "../4495277a59204f5d5cc5962310a5e9d49233ee37b3084ee3d2ee7c9cb251cf83/Sentry_Fixed_NoContact_v2.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+          "derived": "../d969a198f4b0f68c97afacb1ff3ac9245457849d7a87d374c5ad8dee04a1aa99/Sentry_Engineering_Swerve_GUI_v004.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "derived": "../4495277a59204f5d5cc5962310a5e9d49233ee37b3084ee3d2ee7c9cb251cf83/Sentry_Fixed_NoContact_v2.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../physics/RootIsolation.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/physics/RootIsolation.usda",
+          "derived": "../7c17df3f889f1ddb5395c92194d1f056689c685e863a0b2d1582452c5e12dd36/RootIsolation.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../../m_phy_02/20261116_v001/assets/v005/InertiaConvention.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/InertiaConvention.usda",
+          "derived": "../1ded244c96c5856e64ff1dbaadd4d6c917e409d1152680b6fd36cfad38bc74cb/InertiaConvention.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../../m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "derived": "../a507116619ef29fb97bf66514ee4ff87fa2faeb2cc3365704944d20ffc49a4b0/MechanicalPreparation_v004.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "authored": "RobotBaseline_v004.usdc",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/RobotBaseline_v004.usdc",
+          "derived": "../4a10b5ea226d1d1b13d3518985ca85fdf270f1f51eab40c6c32035119d4c07e5/RobotBaseline_v004.usdc"
+        }
+      ],
+      "derived_layer": "assets/0a23250171c131c139c618dd461c95654dddc8cf100a6f30937e40642d2722c4/Sentry_V015_RMUL2027_3V3.usda",
+      "derived_reference": "../78a3c22a99a0628c97a04e410a7cedb7e23955accda4883a7b5a4ad826533b39/Sentry_V014_2_RMUL2027_3V3.usda",
+      "derived_target": "assets/78a3c22a99a0628c97a04e410a7cedb7e23955accda4883a7b5a4ad826533b39/Sentry_V014_2_RMUL2027_3V3.usda"
+    },
+    {
+      "prior_recovered_layer": "upstream/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+      "actual_source_layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+      "source_sha256": "31c37de358d2bb8acedaddca08a527b9ce602e226267054f51eabec1af9ee4dd",
+      "original_reference": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "reference_type": "sublayer",
+      "entry_to_layer_chain": [
+        "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/assets/external/upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda"
+      ],
+      "resolved_target": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "nested_dependency_edges": [
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "derived": "../4495277a59204f5d5cc5962310a5e9d49233ee37b3084ee3d2ee7c9cb251cf83/Sentry_Fixed_NoContact_v2.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+          "derived": "../d969a198f4b0f68c97afacb1ff3ac9245457849d7a87d374c5ad8dee04a1aa99/Sentry_Engineering_Swerve_GUI_v004.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "derived": "../4495277a59204f5d5cc5962310a5e9d49233ee37b3084ee3d2ee7c9cb251cf83/Sentry_Fixed_NoContact_v2.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../physics/RootIsolation.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/physics/RootIsolation.usda",
+          "derived": "../7c17df3f889f1ddb5395c92194d1f056689c685e863a0b2d1582452c5e12dd36/RootIsolation.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../../m_phy_02/20261116_v001/assets/v005/InertiaConvention.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/InertiaConvention.usda",
+          "derived": "../1ded244c96c5856e64ff1dbaadd4d6c917e409d1152680b6fd36cfad38bc74cb/InertiaConvention.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../../m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "derived": "../a507116619ef29fb97bf66514ee4ff87fa2faeb2cc3365704944d20ffc49a4b0/MechanicalPreparation_v004.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "authored": "RobotBaseline_v004.usdc",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/RobotBaseline_v004.usdc",
+          "derived": "../4a10b5ea226d1d1b13d3518985ca85fdf270f1f51eab40c6c32035119d4c07e5/RobotBaseline_v004.usdc"
+        }
+      ],
+      "derived_layer": "assets/c09b0f862042bc6d651d072c2b4ee7b0a11a4927902ca7b3020105845ce0a0c2/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+      "derived_reference": "../7c89c593a66656aff4113dcf1a1f1b7b6e999804f3f0f90f1cd12413bb15dba4/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "derived_target": "assets/7c89c593a66656aff4113dcf1a1f1b7b6e999804f3f0f90f1cd12413bb15dba4/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda"
+    },
+    {
+      "prior_recovered_layer": "upstream/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "actual_source_layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "source_sha256": "c897f42a65385c73e778a726f3fd239efc84e362564859881ffce18dbe321150",
+      "original_reference": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+      "reference_type": "sublayer",
+      "entry_to_layer_chain": [
+        "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/assets/external/upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda"
+      ],
+      "resolved_target": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+      "nested_dependency_edges": [
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../physics/RootIsolation.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/physics/RootIsolation.usda",
+          "derived": "../7c17df3f889f1ddb5395c92194d1f056689c685e863a0b2d1582452c5e12dd36/RootIsolation.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../../m_phy_02/20261116_v001/assets/v005/InertiaConvention.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/InertiaConvention.usda",
+          "derived": "../1ded244c96c5856e64ff1dbaadd4d6c917e409d1152680b6fd36cfad38bc74cb/InertiaConvention.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../../m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "derived": "../a507116619ef29fb97bf66514ee4ff87fa2faeb2cc3365704944d20ffc49a4b0/MechanicalPreparation_v004.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "authored": "RobotBaseline_v004.usdc",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/RobotBaseline_v004.usdc",
+          "derived": "../4a10b5ea226d1d1b13d3518985ca85fdf270f1f51eab40c6c32035119d4c07e5/RobotBaseline_v004.usdc"
+        }
+      ],
+      "derived_layer": "assets/7c89c593a66656aff4113dcf1a1f1b7b6e999804f3f0f90f1cd12413bb15dba4/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "derived_reference": "../4495277a59204f5d5cc5962310a5e9d49233ee37b3084ee3d2ee7c9cb251cf83/Sentry_Fixed_NoContact_v2.usda",
+      "derived_target": "assets/4495277a59204f5d5cc5962310a5e9d49233ee37b3084ee3d2ee7c9cb251cf83/Sentry_Fixed_NoContact_v2.usda"
+    },
+    {
+      "prior_recovered_layer": "upstream/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "actual_source_layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "source_sha256": "c897f42a65385c73e778a726f3fd239efc84e362564859881ffce18dbe321150",
+      "original_reference": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+      "reference_type": "prim_reference",
+      "entry_to_layer_chain": [
+        "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/scenes/Sentry_V015_3_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/assets/external/upstream/S-ROS-FUSION-01-V015/scenes/Sentry_V015_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014-2/scenes/Sentry_V014_2_RMUL2027_3V3.usda",
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01-V014/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v014.usda",
+        "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/S-ROS-FUSION-01/scenes/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda"
+      ],
+      "resolved_target": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+      "nested_dependency_edges": [
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_engineering_swerve_v003/scenes/Sentry_Engineering_Swerve_GUI_v004.usda",
+          "authored": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "derived": "../4495277a59204f5d5cc5962310a5e9d49233ee37b3084ee3d2ee7c9cb251cf83/Sentry_Fixed_NoContact_v2.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../physics/RootIsolation.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/physics/RootIsolation.usda",
+          "derived": "../7c17df3f889f1ddb5395c92194d1f056689c685e863a0b2d1582452c5e12dd36/RootIsolation.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../../m_phy_02/20261116_v001/assets/v005/InertiaConvention.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/InertiaConvention.usda",
+          "derived": "../1ded244c96c5856e64ff1dbaadd4d6c917e409d1152680b6fd36cfad38bc74cb/InertiaConvention.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/spfi_01_final_integration/scenes/Sentry_Fixed_NoContact_v2.usda",
+          "authored": "../../m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "derived": "../a507116619ef29fb97bf66514ee4ff87fa2faeb2cc3365704944d20ffc49a4b0/MechanicalPreparation_v004.usda"
+        },
+        {
+          "layer": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/MechanicalPreparation_v004.usda",
+          "authored": "RobotBaseline_v004.usdc",
+          "resolved_source": "/home/xkddyl/RoboMaster/Sentinel/sentryusd/Sentry/Sentry/urdf/Sentry_fixed_2/mid360_specialist_20261106/generated/m_phy_02/20261116_v001/assets/v005/original/RobotBaseline_v004.usdc",
+          "derived": "../4a10b5ea226d1d1b13d3518985ca85fdf270f1f51eab40c6c32035119d4c07e5/RobotBaseline_v004.usdc"
+        }
+      ],
+      "derived_layer": "assets/7c89c593a66656aff4113dcf1a1f1b7b6e999804f3f0f90f1cd12413bb15dba4/Sentry_S_ROS_FUSION_01_SENSORS_v005.usda",
+      "derived_reference": "../d969a198f4b0f68c97afacb1ff3ac9245457849d7a87d374c5ad8dee04a1aa99/Sentry_Engineering_Swerve_GUI_v004.usda",
+      "derived_target": "assets/d969a198f4b0f68c97afacb1ff3ac9245457849d7a87d374c5ad8dee04a1aa99/Sentry_Engineering_Swerve_GUI_v004.usda"
+    }
+  ]
+}

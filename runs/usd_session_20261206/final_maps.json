@@ -1,0 +1,7 @@
+{
+  "command": "sha256sum -c runs/v015_4_r1_static_validation/FORMAL_MAP_BEFORE.sha256",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "60aa6bc92649dcd99c45245a7accc5b7755768ce",
+  "started_at": "2026-12-06T06:33:26.315634+00:00",
+  "exit_code": 0
+}

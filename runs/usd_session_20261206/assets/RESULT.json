@@ -1,0 +1,24 @@
+{
+  "source_sha": "d4cb49c254d6985adbc548596687826fa5743d5c",
+  "generator_sha256": "ef969ae1299bd0c5a18d911a008705132d9f81dbdddc29fa16d9d50859a0897b",
+  "status": "STATIC_VERIFIED",
+  "entry": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/fusion_portable_final/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+  "layers": 13,
+  "prims": 247,
+  "unresolved": [],
+  "source_files_unchanged": true,
+  "final_files_identical_to_initial_secondary_stage_candidate": true,
+  "tests": {
+    "offline_unit": "4 passed",
+    "log": "unit_frozen.stdout",
+    "relocated_fresh_process_exit_code": 0,
+    "relocated_log": "relocated_final.stdout"
+  },
+  "mapping_report": "FOUR_REFERENCE_MAPPING.json",
+  "scope": "No Kit, GPU, SimulationApp or active stage mutation. Offline pxr 0.26.8. Parent has separate existing-Isaac pxr0.25.11 secondary-stage receipt for byte-identical initial layers.",
+  "attempts": [
+    "Isaac Python initially lacked pytest; appended existing system dist-packages for pytest only, no installation.",
+    "Synthetic binary fixture ImportFromString/CreateNew did not persist; changed fixture to anonymous ASCII layer Export binary. These failed receipts preserved.",
+    "System ROS pytest collection compatibility fixed via skipif instead of module importorskip."
+  ]
+}

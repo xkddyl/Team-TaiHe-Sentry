@@ -1,0 +1,15 @@
+{
+  "status": "STATIC_VERIFIED",
+  "entry": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/usd_session_20261206/assets/relocated_bundle_probe/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+  "layers": 13,
+  "assets": 0,
+  "unresolved": [],
+  "prims": 247,
+  "source_entry_not_loaded": true,
+  "usd_version": [
+    0,
+    26,
+    8
+  ],
+  "pid": 8
+}

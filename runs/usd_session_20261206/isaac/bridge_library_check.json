@@ -1,0 +1,7 @@
+{
+  "command": "source /opt/ros/jazzy/setup.bash && export ROS_DISTRO=jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp && export LD_LIBRARY_PATH=\"$LD_LIBRARY_PATH:/home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/jazzy/lib\" && cd /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/bin && ./isaacsim.ros2.core.check /home/xkddyl/RoboMaster/toolchains/isaac601_lab_beta2p1/env/lib/python3.12/site-packages/isaacsim/exts/isaacsim.ros2.core/jazzy/lib/",
+  "cwd": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+  "source_sha": "d4cb49c254d6985adbc548596687826fa5743d5c",
+  "started_at": "2026-12-06T06:31:40.851449+00:00",
+  "exit_code": 0
+}
