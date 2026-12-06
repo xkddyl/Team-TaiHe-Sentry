@@ -1,0 +1,287 @@
+{
+  "cases": [
+    {
+      "kind": "fall",
+      "dt": 0.016666666666666666,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "fall",
+      "dt": 0.016666666666666666,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "fall",
+      "dt": 0.008333333333333333,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "fall",
+      "dt": 0.008333333333333333,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "translation",
+      "dt": 0.016666666666666666,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "translation",
+      "dt": 0.016666666666666666,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "translation",
+      "dt": 0.008333333333333333,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "translation",
+      "dt": 0.008333333333333333,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "rotation",
+      "dt": 0.016666666666666666,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "rotation",
+      "dt": 0.016666666666666666,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "rotation",
+      "dt": 0.008333333333333333,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "rotation",
+      "dt": 0.008333333333333333,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "friction_static",
+      "dt": 0.016666666666666666,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 1.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "friction_static",
+      "dt": 0.016666666666666666,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 1.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "friction_static",
+      "dt": 0.008333333333333333,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 1.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "friction_static",
+      "dt": 0.008333333333333333,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 1.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "friction_dynamic",
+      "dt": 0.016666666666666666,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 8.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "friction_dynamic",
+      "dt": 0.016666666666666666,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 8.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "friction_dynamic",
+      "dt": 0.008333333333333333,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 8.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "friction_dynamic",
+      "dt": 0.008333333333333333,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 8.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "contact",
+      "dt": 0.016666666666666666,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "contact",
+      "dt": 0.016666666666666666,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "contact",
+      "dt": 0.008333333333333333,
+      "repeat": 0,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    },
+    {
+      "kind": "contact",
+      "dt": 0.008333333333333333,
+      "repeat": 1,
+      "mass": 1.0,
+      "duration": 1.0,
+      "side": 0.2,
+      "force": 2.0,
+      "torque": 0.02,
+      "mu": 0.4
+    }
+  ],
+  "sampling": "after simulate/fetch_results; USD angular velocity deg/s converted to rad/s",
+  "thresholds": {
+    "free_position_m": 0.1,
+    "free_velocity_m_s": 0.02,
+    "rotation_rad_s": 0.03,
+    "static_travel_m": 0.02,
+    "friction_accel_m_s2": 1.0,
+    "contact_final_height_error_m": 0.03,
+    "contact_final_speed_m_s": 0.1,
+    "repeat_max_difference": 1e-05
+  },
+  "limits": [
+    "no contact force accuracy claim",
+    "contact detected from gap and velocity only",
+    "independent reinitialization, same solver and hardware"
+  ],
+  "initial": "zero default velocity; contact drop z=.5; sliding z=.1; free bodies z=2",
+  "gravity": 9.81,
+  "inertia_kg_m2": 0.006666666666666668
+}

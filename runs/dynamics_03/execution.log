@@ -1,0 +1,6 @@
+session: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/gui_runs/20261206_145924_69426
+{
+  "status": "ok",
+  "output": "{'pid': 123960, 'stage_same': True, 'layer_content_same': True, 'timeline_stopped': True, 'physx_stopped': True}",
+  "result": null
+}

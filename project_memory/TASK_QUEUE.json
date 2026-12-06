@@ -1,27 +1,177 @@
 {
-  "phase": "STAGE_PRESENTATION_AND_INDEPENDENT_REVIEW_WITH_LIMITS",
+  "phase": "V016_ACCELERATION_DYNAMICS_REVIEW",
+  "base": "407f5e8402048a4cdffdd07bb731388d7880ac6a",
+  "historical_queue": {
+    "phase": "STAGE_PRESENTATION_AND_INDEPENDENT_REVIEW_WITH_LIMITS",
+    "tasks": [
+      {
+        "id": "N39",
+        "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
+        "scope": "Complete offline consumer-chain evidence semantics; no physical stop claim"
+      },
+      {
+        "id": "N35/N40",
+        "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
+        "scope": "Complete recovery and release multi-file/version transactions"
+      },
+      {
+        "id": "N05/N52",
+        "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
+        "scope": "Production consumers remain outside verified standalone validator scope"
+      },
+      {
+        "id": "N51",
+        "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
+        "scope": "144 private/large registrations deferred; no distribution authorization inferred"
+      }
+    ],
+    "matrix": "manifests/V016_INDEPENDENT_REMEDIATION.json",
+    "note": "No new algorithm, BIT or repeated research work queued. Scope stops at stage presentation; remaining system contracts stay open."
+  },
   "tasks": [
     {
-      "id": "N39",
-      "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
-      "scope": "Complete offline consumer-chain evidence semantics; no physical stop claim"
+      "id": "D01",
+      "scope": "fall recomputation and repetition",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
-      "id": "N35/N40",
-      "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
-      "scope": "Complete recovery and release multi-file/version transactions"
+      "id": "D02",
+      "scope": "translation force response",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
-      "id": "N05/N52",
-      "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
-      "scope": "Production consumers remain outside verified standalone validator scope"
+      "id": "D03",
+      "scope": "slider friction",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
     },
     {
-      "id": "N51",
-      "status": "LIMITATION_FOR_INDEPENDENT_REVIEW",
-      "scope": "144 private/large registrations deferred; no distribution authorization inferred"
+      "id": "D04",
+      "scope": "rigid contact",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "D05",
+      "scope": "torque and inertia",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "D06",
+      "scope": "sampling and integration",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "D07",
+      "scope": "historical physical data",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "E01",
+      "scope": "forced interruption recovery",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "E02",
+      "scope": "version evidence binding",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "E03",
+      "scope": "invalid evaluation data",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "E04",
+      "scope": "consistent project state",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "V01",
+      "scope": "browser inspection",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "V02",
+      "scope": "physics visualization",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "A01",
+      "scope": "static whole vehicle review",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "A02",
+      "scope": "independent differential review",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
+    },
+    {
+      "id": "R01",
+      "scope": "delivery and recovery",
+      "status": "PENDING",
+      "dependencies": [],
+      "evidence": [],
+      "blocker": null,
+      "completion_condition": "actual bounded verification with preserved raw receipt"
     }
-  ],
-  "matrix": "manifests/V016_INDEPENDENT_REMEDIATION.json",
-  "note": "No new algorithm, BIT or repeated research work queued. Scope stops at stage presentation; remaining system contracts stay open."
+  ]
 }
