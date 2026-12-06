@@ -1,0 +1,11 @@
+{
+  "schema":"UNARMED-NAV-LAB-001",
+  "input_source":"KNOWN_SYNTHETIC_STATIC_MAP_AND_IDEAL_PLANAR_STATE; not sensor navigation acceptance",
+  "bounds":[0,0,10,6],"obstacles":[[3.5,0,4.5,3.8],[6,3.3,6.7,6]],"start":[1,1],"goal":[8.5,4.8],
+  "grid_m":0.1,"robot_radius_m":0.2,"planning_margin_m":0.15,
+  "reference_peak_speed_m_s":0.25,"dt_s":0.05,"actuator_tau_s":0.15,
+  "control_component_bound_m_s":0.35,"control_acceleration_bound_m_s2":0.8,
+  "mpc_horizon":10,"seeds":[0,1,2],"velocity_disturbance_std_m_s":0.002,
+  "criteria":{"planning_wall_s":0.5,"tracking_rms_m":0.15,"terminal_error_m":0.1,"collisions":0,"max_sim_s":150,"repeat_tracking_rms_std_m":0.03},
+  "criteria_basis":"Frozen exploratory laboratory criteria before execution; not competition, perception, hardware or safety certification. Collision uses exact known rectangles and circular footprint at 0.05s samples."
+}
