@@ -42,7 +42,7 @@ gh release create "$TAG" \
   "${tag_args[@]}" \
   --prerelease \
   --title "V015.3 Development Handoff - Partial Acceptance" \
-  --notes-file RELEASE_NOTES.md
+  --notes-file docs/history/root_handoff/RELEASE_NOTES.md
 
 mapfile -t ASSETS < <(
   python3 - <<'PY'
@@ -60,5 +60,5 @@ done
 
 gh release view "$TAG" --repo "$REPO" \
   --json tagName,isDraft,isPrerelease,url,assets \
-  > GITHUB_RELEASE_RESPONSE.json
+  > docs/history/root_handoff/GITHUB_RELEASE_RESPONSE.json
 python3 tools/finalize_github_release.py

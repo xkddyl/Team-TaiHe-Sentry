@@ -47,7 +47,7 @@ def main():
         ]
     )
     backup_text = "\n".join(backup_lines) + "\n"
-    (ROOT / "BACKUP_INDEX.md").write_text(backup_text, encoding="utf-8")
+    (ROOT / "docs/history/root_handoff/BACKUP_INDEX.md").write_text(backup_text, encoding="utf-8")
     (INDEX / "BACKUP_INDEX.md").write_text(backup_text, encoding="utf-8")
 
     artifact_paths = []
@@ -66,10 +66,10 @@ def main():
     for path in (
         ROOT / "STATUS.json",
         ROOT / "TEST_MATRIX.json",
-        ROOT / "HANDOFF.md",
+        ROOT / "docs/history/root_handoff/HANDOFF.md",
         ROOT / "BLOCKERS.md",
         ROOT / "README.md",
-        ROOT / "BACKUP_INDEX.md",
+        ROOT / "docs/history/root_handoff/BACKUP_INDEX.md",
         ROOT / "runs/final/RESULT.json",
         ROOT / "runs/final/SNAPSHOT.json",
     ):
@@ -99,11 +99,11 @@ def main():
     checksum_paths = [
         ROOT / "STATUS.json",
         ROOT / "TEST_MATRIX.json",
-        ROOT / "HANDOFF.md",
+        ROOT / "docs/history/root_handoff/HANDOFF.md",
         ROOT / "BLOCKERS.md",
         ROOT / "README.md",
         ROOT / "ARTIFACT_MANIFEST.json",
-        ROOT / "BACKUP_INDEX.md",
+        ROOT / "docs/history/root_handoff/BACKUP_INDEX.md",
         ROOT / "runs/final/RESULT.json",
         ROOT / "runs/final/SNAPSHOT.json",
     ]
@@ -133,6 +133,9 @@ def main():
         path = INDEX / name
         if not path.is_file():
             source = ROOT / name
+            if not source.exists():
+                migration = json.loads((ROOT / "manifests/FINAL_PATH_MIGRATION.json").read_text())
+                source = ROOT / next((r["new"] for r in migration["migrations"] if r["old"] == name), name)
             if source.is_file():
                 path.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
         if path.is_file():

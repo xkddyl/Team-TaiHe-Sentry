@@ -7,8 +7,8 @@ v0152_source_ros
 mkdir -p runs/camera_performance
 
 for index in 1 2 3; do
-  "$ROOT/STOP_V015_2_ALL.sh" >"runtime/cold_stop_${index}.log" 2>&1
-  "$ROOT/START_V015_2_HEADLESS_FUSION.sh" \
+  "$ROOT/scripts/legacy/STOP_V015_2_ALL.sh" >"runtime/cold_stop_${index}.log" 2>&1
+  "$ROOT/scripts/legacy/START_V015_2_HEADLESS_FUSION.sh" \
     >"runtime/cold_start_${index}.log" 2>&1
   python3 tools/run_v015_2_camera_throughput.py \
     --duration 20 --label "cold_start_${index}"

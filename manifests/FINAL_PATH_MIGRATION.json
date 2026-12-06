@@ -1,0 +1,500 @@
+{
+  "baseline": "880b7a65025e51ddbb789afa49be712428cf64da",
+  "root_files_before": 146,
+  "root_files_after": 76,
+  "migrations": [
+    {
+      "old": "01_START_V014_ISAAC.sh",
+      "new": "scripts/legacy/01_START_V014_ISAAC.sh",
+      "original_sha256": "5e5de1b1411d59bd364d951fe4c7d3f660eb798d38425854e3f3ca3906f3a361",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "02_START_V014_ROS2.sh",
+      "new": "scripts/legacy/02_START_V014_ROS2.sh",
+      "original_sha256": "a51886354c5f54e90e69a2f64ce5579a50479e56057a7911ac0929494aba579d",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "03_START_V014_RVIZ.sh",
+      "new": "scripts/legacy/03_START_V014_RVIZ.sh",
+      "original_sha256": "f4afdecc635fe2b500d8b75f523db453bd5afe46d5f92d8fcefe430d2af5296b",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "ARCHITECTURE.md",
+      "new": "docs/history/root_handoff/ARCHITECTURE.md",
+      "original_sha256": "4dc586a2a553375e0c5738fed55dcc9da7a9d816f4633d062ae55d569c302405",
+      "kind": "historical_document"
+    },
+    {
+      "old": "BACKUP_INDEX.md",
+      "new": "docs/history/root_handoff/BACKUP_INDEX.md",
+      "original_sha256": "ffee7a2f96c4aee4361ea943d4fb97b8f30e60ddc57298a53a35793c4e5ff449",
+      "kind": "historical_document"
+    },
+    {
+      "old": "CALIBRATION_INDEX.md",
+      "new": "docs/history/root_handoff/CALIBRATION_INDEX.md",
+      "original_sha256": "d2196969b903f1644e1c9e7d0fc213854a8447c668ae823e349a8e1fe9dd6806",
+      "kind": "historical_document"
+    },
+    {
+      "old": "CHANGELOG.md",
+      "new": "docs/history/root_handoff/CHANGELOG.md",
+      "original_sha256": "588d2643da668729301a9f8522677f14372a363a649b3dec60cba77658880170",
+      "kind": "historical_document"
+    },
+    {
+      "old": "CHECKPOINT_SYNC_STATUS.json",
+      "new": "docs/history/root_handoff/CHECKPOINT_SYNC_STATUS.json",
+      "original_sha256": "5a7bfe07622ce3765baa141ef736fff6de8a56414de4aaf2085ac19074abeb03",
+      "kind": "historical_document"
+    },
+    {
+      "old": "CHECK_V014_2_STATUS.sh",
+      "new": "scripts/legacy/CHECK_V014_2_STATUS.sh",
+      "original_sha256": "32c677320b8e0831df7899b091e3c13d54390377a910b0609e8dc10b592fbd95",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "CHECK_V014_3V3_STATUS.sh",
+      "new": "scripts/legacy/CHECK_V014_3V3_STATUS.sh",
+      "original_sha256": "32c677320b8e0831df7899b091e3c13d54390377a910b0609e8dc10b592fbd95",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "CHECK_V014_STATUS.sh",
+      "new": "scripts/legacy/CHECK_V014_STATUS.sh",
+      "original_sha256": "03b6d7e4ed03fd4652c2cc2fcebe674e35ed99de76637ca75bc5dc0b00ceff97",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "CHECK_V015_2_STATUS.sh",
+      "new": "scripts/legacy/CHECK_V015_2_STATUS.sh",
+      "original_sha256": "ea88a329f598772b627abe4ef74fd0ec66df2ccd3245f4f1a1ac617519869926",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "CLOSE_V015_2_CAMERA_MONITOR.sh",
+      "new": "scripts/legacy/CLOSE_V015_2_CAMERA_MONITOR.sh",
+      "original_sha256": "35bab1b4d4b47d108ee0a399f93de7864dce7ed7fc253f12cf7baf95c5a591b9",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "CLOSE_V015_2_RVIZ.sh",
+      "new": "scripts/legacy/CLOSE_V015_2_RVIZ.sh",
+      "original_sha256": "47b65f9d18a169c75355766ba1292ede65fa96c0c517963f1e553dacab43b565",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "CURRENT_STATE.json",
+      "new": "docs/history/root_handoff/CURRENT_STATE.json",
+      "original_sha256": "367dbf062e66d496d39bad1e50f2899d877f509a76e948911b9cd428efd6b928",
+      "kind": "historical_document"
+    },
+    {
+      "old": "ENVIRONMENT_REFERENCE.md",
+      "new": "docs/history/root_handoff/ENVIRONMENT_REFERENCE.md",
+      "original_sha256": "78af98bd389b0be8073cf85a1bfbf100b2d7486ccd155cfeb39905648bdbfc1f",
+      "kind": "historical_document"
+    },
+    {
+      "old": "FOLLOW_V015_2_LOGS.sh",
+      "new": "scripts/legacy/FOLLOW_V015_2_LOGS.sh",
+      "original_sha256": "dcba3671fcf8c470a9a6b2450df2598d92358890375aa5a69acf52610c93d608",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "GITHUB_HANDOFF3_ASSETS_REFERENCE.json",
+      "new": "docs/history/root_handoff/GITHUB_HANDOFF3_ASSETS_REFERENCE.json",
+      "original_sha256": "a1402aa44f00b65cc7a342caece0286c8dc507da585b0663c2539cc6f9a87602",
+      "kind": "historical_document"
+    },
+    {
+      "old": "GITHUB_HANDOFF_STATUS.json",
+      "new": "docs/history/root_handoff/GITHUB_HANDOFF_STATUS.json",
+      "original_sha256": "1b089841c5ebf1d8447c4fc768f45705e6ef1717aa7ecadeaf9a3705f693a9bc",
+      "kind": "historical_document"
+    },
+    {
+      "old": "GITHUB_RELEASE_RESPONSE.json",
+      "new": "docs/history/root_handoff/GITHUB_RELEASE_RESPONSE.json",
+      "original_sha256": "dcfaa655713af5bec0eed88868b66b6baee2e3e88d9a4d7a052d3dde376dc835",
+      "kind": "historical_document"
+    },
+    {
+      "old": "GITHUB_RELEASE_STATUS.json",
+      "new": "docs/history/root_handoff/GITHUB_RELEASE_STATUS.json",
+      "original_sha256": "91334a6608d9097b8e13c305b6108dbbe52ea37358b1c0830d33a7a04fb90b29",
+      "kind": "historical_document"
+    },
+    {
+      "old": "HANDOFF.md",
+      "new": "docs/history/root_handoff/HANDOFF.md",
+      "original_sha256": "0e08e80819082a69a41a98d06997b934662aa44beab37ab1dd53b2cfa77da453",
+      "kind": "historical_document"
+    },
+    {
+      "old": "HANDOFF3_RELEASE_STATUS.json",
+      "new": "docs/history/root_handoff/HANDOFF3_RELEASE_STATUS.json",
+      "original_sha256": "5cf1ffbc3cf7f87dbd26ccbbde63ab09d70fe0f2c226f7dd8c8c2d8aa0675322",
+      "kind": "historical_document"
+    },
+    {
+      "old": "HISTORICAL_ARTIFACTS.json",
+      "new": "docs/history/root_handoff/HISTORICAL_ARTIFACTS.json",
+      "original_sha256": "104f2cac3ce48c162e639154508078e7a4527cdbb883f92855f41426f9a8fc00",
+      "kind": "historical_document"
+    },
+    {
+      "old": "HISTORICAL_VERSION_INDEX.md",
+      "new": "docs/history/root_handoff/HISTORICAL_VERSION_INDEX.md",
+      "original_sha256": "fe3061ea2914c200a56515d911d032ecf3e970e39de77fd3430b026767e8bca5",
+      "kind": "historical_document"
+    },
+    {
+      "old": "LARGE_FILE_AUDIT.json",
+      "new": "docs/history/root_handoff/LARGE_FILE_AUDIT.json",
+      "original_sha256": "0eae1b5e162ba660010aaf6d28751852f8683138f4ee7060d0a0d186d117aa23",
+      "kind": "historical_document"
+    },
+    {
+      "old": "MAP_INDEX.md",
+      "new": "docs/history/root_handoff/MAP_INDEX.md",
+      "original_sha256": "72bf7ae38a058ac62a3a8d906c4d39c3dafa551da0cd3f3d283fa843b16afd5a",
+      "kind": "historical_document"
+    },
+    {
+      "old": "NEW_COMPUTER_CODEX_PROMPT.md",
+      "new": "docs/history/root_handoff/NEW_COMPUTER_CODEX_PROMPT.md",
+      "original_sha256": "c918c7a6dcf116a6d29834f64d7983b76dfdc2a8f3d8fa77c686690ccf4b1a08",
+      "kind": "historical_document"
+    },
+    {
+      "old": "NIGHT_RUN_PROGRESS.json",
+      "new": "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json",
+      "original_sha256": "95a460a9be544796b5f38d67ea0b585286ea24558979f467e3d16ed4799c3808",
+      "kind": "historical_document"
+    },
+    {
+      "old": "OPEN_V015_2_CAMERA_MONITOR.sh",
+      "new": "scripts/legacy/OPEN_V015_2_CAMERA_MONITOR.sh",
+      "original_sha256": "4aa4ef605a36118ccf1008c52100bd28a14a3cb4d0f50315d45f090d5c282433",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "OPEN_V015_2_RVIZ.sh",
+      "new": "scripts/legacy/OPEN_V015_2_RVIZ.sh",
+      "original_sha256": "45f9b94d1d9fd03b7483902072dc25f036486a37d53e1d63dde825d6e6a153a1",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "PROJECT_STATUS.json",
+      "new": "docs/history/root_handoff/PROJECT_STATUS.json",
+      "original_sha256": "84341592b5d0c55258d4691af9b6eb802f27e6a5081039b0ff3125eb6c632827",
+      "kind": "historical_document"
+    },
+    {
+      "old": "QUICK_START_CN.md",
+      "new": "docs/history/root_handoff/QUICK_START_CN.md",
+      "original_sha256": "6196a3c8c4b7a4e3f2ad6e5489d32782d0a92c46928d285ec91f4c60525125a3",
+      "kind": "historical_document"
+    },
+    {
+      "old": "RECORD_V014_2_BAG.sh",
+      "new": "scripts/legacy/RECORD_V014_2_BAG.sh",
+      "original_sha256": "03c597f82a0801c27491392f9a664dd50a090abe7328a3012cb20f312bf8a2bd",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RECORD_V015_2_ACCEPTANCE_VIDEOS.sh",
+      "new": "scripts/legacy/RECORD_V015_2_ACCEPTANCE_VIDEOS.sh",
+      "original_sha256": "168f0db752a7387a7dc21995bb6ae15676bb27ad7390a20299d4533b377e55d0",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RELEASE_NOTES.md",
+      "new": "docs/history/root_handoff/RELEASE_NOTES.md",
+      "original_sha256": "97f86bb874794fac19b7ba0e7c9b31b10be7ebfd5640ad6ecded11aed6347251",
+      "kind": "historical_document"
+    },
+    {
+      "old": "REMOTE_CHECKPOINT_INDEX.json",
+      "new": "docs/history/root_handoff/REMOTE_CHECKPOINT_INDEX.json",
+      "original_sha256": "8f208abbd8072f1db053e5318053e5be0c6b4f17d505e5c4259e470455b5a70e",
+      "kind": "historical_document"
+    },
+    {
+      "old": "REMOTE_RECOVERY_RESULT.json",
+      "new": "docs/history/root_handoff/REMOTE_RECOVERY_RESULT.json",
+      "original_sha256": "4b554fa25395161d556e81668b538d5ee11b4f2e0b18bad8377f689735aae295",
+      "kind": "historical_document"
+    },
+    {
+      "old": "REPORT_INDEX.json",
+      "new": "docs/history/root_handoff/REPORT_INDEX.json",
+      "original_sha256": "d76d3e73381628e4be7f18f1e51206d4ef95806127de71e8f64ce55eb6a884f1",
+      "kind": "historical_document"
+    },
+    {
+      "old": "REPORT_INDEX.md",
+      "new": "docs/history/root_handoff/REPORT_INDEX.md",
+      "original_sha256": "7551f763c912d299032eb54ae4a936c9292bdcae3f0fef834930ee347fd8258d",
+      "kind": "historical_document"
+    },
+    {
+      "old": "RUN_V014_2_BAG_REPLAY.sh",
+      "new": "scripts/legacy/RUN_V014_2_BAG_REPLAY.sh",
+      "original_sha256": "90faade3d3108bf26f71d87aef70ffdcf44fdc72ab5620bb1e5dbe2f151d6ac5",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_2_FULL_ACCEPTANCE.sh",
+      "new": "scripts/legacy/RUN_V014_2_FULL_ACCEPTANCE.sh",
+      "original_sha256": "b2ad281a8fb1797191a6479e4b60dba623539adfb5c91819cf645fb25c5114ce",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_2_FUSION_TEST.sh",
+      "new": "scripts/legacy/RUN_V014_2_FUSION_TEST.sh",
+      "original_sha256": "52f7cf5b8ded3ed7d08d37bbebad099251612dfdc0bb76f00fc0f0db800b1723",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_2_PROJECTION_TEST.sh",
+      "new": "scripts/legacy/RUN_V014_2_PROJECTION_TEST.sh",
+      "original_sha256": "14aa42d868f120bbba74359c64d49fd0c265eb253f8af5893fc09fc630e7b767",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_2_SPEED_TEST.sh",
+      "new": "scripts/legacy/RUN_V014_2_SPEED_TEST.sh",
+      "original_sha256": "4b6facaea9987276d5ea8d6af9e28fa7d92b2417d839e198f2b515c620398c47",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_3V3_BAG_REPLAY_ACCEPTANCE.sh",
+      "new": "scripts/legacy/RUN_V014_3V3_BAG_REPLAY_ACCEPTANCE.sh",
+      "original_sha256": "3f558760e64a487c7d3543c397e73fdb32e39b60911e2292fdf4c996593beb8a",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_3V3_CALIBRATION.sh",
+      "new": "scripts/legacy/RUN_V014_3V3_CALIBRATION.sh",
+      "original_sha256": "baacbbc4325b13ae3102dd65f4368d240d8a535c4d63313f9e8aabf7c059971e",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_3V3_DEMO.sh",
+      "new": "scripts/legacy/RUN_V014_3V3_DEMO.sh",
+      "original_sha256": "460aa438e333dad460975803b486cf81e9e57f109e58ff048de56f5bf2ae839f",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_3V3_FULL_ACCEPTANCE.sh",
+      "new": "scripts/legacy/RUN_V014_3V3_FULL_ACCEPTANCE.sh",
+      "original_sha256": "7cafe285c3d98fc5e7fd286bb97a320583fbaee8d9d0aa6e01bcd97afafa8037",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_3V3_PROJECTION_DEMO.sh",
+      "new": "scripts/legacy/RUN_V014_3V3_PROJECTION_DEMO.sh",
+      "original_sha256": "ee725cbeddb4cfcbbba3698e82230bf3806bef0cbc166f85c63d3b9a01efcaf3",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V014_DEMO.sh",
+      "new": "scripts/legacy/RUN_V014_DEMO.sh",
+      "original_sha256": "05132d74f5ef0dd0f68fc39072fa519b63139ea04e0520780444f9c7fbc0ad33",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V015_2_FULL_ACCEPTANCE.sh",
+      "new": "scripts/legacy/RUN_V015_2_FULL_ACCEPTANCE.sh",
+      "original_sha256": "edf3ba1b31e913669ce34f48b6d5b0032f258c6228d15b6b2f03072a8e21d331",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V015_2_MAPPING.sh",
+      "new": "scripts/legacy/RUN_V015_2_MAPPING.sh",
+      "original_sha256": "fc90b0038f356e10f2d93dab7e677230c0874c97c6e5c986de61a1b6ff02b24a",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V015_2_PROJECTION_TEST.sh",
+      "new": "scripts/legacy/RUN_V015_2_PROJECTION_TEST.sh",
+      "original_sha256": "95041a84a2e11159495c730d79211ab9948a088de89802bed99188531caf2ce4",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "RUN_V015_2_SLAM_MOTION_MATRIX.sh",
+      "new": "scripts/legacy/RUN_V015_2_SLAM_MOTION_MATRIX.sh",
+      "original_sha256": "2fb36d7d252e560c58cd65da7250606a1fe1f2d265d78cbb0983a5cf510dcb3f",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "SECRET_SCAN_RESULT.json",
+      "new": "docs/history/root_handoff/SECRET_SCAN_RESULT.json",
+      "original_sha256": "cea9cd88f07b2a91abb3ca97c7d857ecddba66909371be4dd4c178f90286176a",
+      "kind": "historical_document"
+    },
+    {
+      "old": "START_V014_2_ALL.sh",
+      "new": "scripts/legacy/START_V014_2_ALL.sh",
+      "original_sha256": "5bd2a40ade5b763a1e8301790df1eddcfed7d59ac7d94de0b6822a3765999df3",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "START_V014_3V3_ALL.sh",
+      "new": "scripts/legacy/START_V014_3V3_ALL.sh",
+      "original_sha256": "5bd2a40ade5b763a1e8301790df1eddcfed7d59ac7d94de0b6822a3765999df3",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "START_V014_ALL.sh",
+      "new": "scripts/legacy/START_V014_ALL.sh",
+      "original_sha256": "1a16e13582dca0e9ffd1155f7ba5716b3614c4f730a8f176c6838064a776805d",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "START_V015_2_GUI_INSPECTION.sh",
+      "new": "scripts/legacy/START_V015_2_GUI_INSPECTION.sh",
+      "original_sha256": "acf00e206b902c2e306299f2eb38231beeb6ac7b71fd0c519c396c06827ee117",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "START_V015_2_HEADLESS_ACCEPTANCE.sh",
+      "new": "scripts/legacy/START_V015_2_HEADLESS_ACCEPTANCE.sh",
+      "original_sha256": "b6d1cd42b6bf7d17bcf296a433c50e87cd85aabd23e5778293bf0c970930b1ed",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "START_V015_2_HEADLESS_FUSION.sh",
+      "new": "scripts/legacy/START_V015_2_HEADLESS_FUSION.sh",
+      "original_sha256": "ab4612b8d5e78ef8824e7710817a166b1c70e55bb84c46aa1816941377f5df7d",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "START_V015_2_HEADLESS_MAPPING.sh",
+      "new": "scripts/legacy/START_V015_2_HEADLESS_MAPPING.sh",
+      "original_sha256": "5b1826928d653fea7b56489cc4925cbc5fd0edb6524268c27351ef1fdc6f4281",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "START_V015_2_RECORDING.sh",
+      "new": "scripts/legacy/START_V015_2_RECORDING.sh",
+      "original_sha256": "64ffa679d5cac47a1a161ae2fb89791b440b14f72be28953159cf3fd8bab7ca5",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "STOP_V014_2_ALL.sh",
+      "new": "scripts/legacy/STOP_V014_2_ALL.sh",
+      "original_sha256": "eddb7c6536175b70db57e74ffabf439fd16e4b947da71b6d5f790bf768f8cff6",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "STOP_V014_3V3_ALL.sh",
+      "new": "scripts/legacy/STOP_V014_3V3_ALL.sh",
+      "original_sha256": "eddb7c6536175b70db57e74ffabf439fd16e4b947da71b6d5f790bf768f8cff6",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "STOP_V014_ALL.sh",
+      "new": "scripts/legacy/STOP_V014_ALL.sh",
+      "original_sha256": "8c004b3f9cc5bbf39ec6e9f655654dd3bcfa5248c912e585ebe6d801e82a49e3",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "STOP_V015_2_ALL.sh",
+      "new": "scripts/legacy/STOP_V015_2_ALL.sh",
+      "original_sha256": "7b647dde40bc7ca57dc202cbed68af0628f22ad374ca39b049739e21f3c25c3a",
+      "kind": "legacy_executable"
+    },
+    {
+      "old": "V015_4_STATUS.json",
+      "new": "docs/history/root_handoff/V015_4_STATUS.json",
+      "original_sha256": "7802b5cf3e3a1c371ebbe0457f43f0cf9ef07195316ddfe3436ee162fbdd36f5",
+      "kind": "historical_document"
+    },
+    {
+      "old": "VIDEO_INDEX.md",
+      "new": "docs/history/root_handoff/VIDEO_INDEX.md",
+      "original_sha256": "74a91fee2db9f571f48ad577b5712fc1c832c1e13e9514e1d6cacd5effd202f5",
+      "kind": "historical_document"
+    }
+  ],
+  "reference_updates": [
+    "SYNC_PROJECT.sh",
+    "CHECK_GITHUB_RELEASE.sh",
+    "RUN_V015_3_PROJECTION_TEST.sh",
+    "scripts/create_github_release.sh",
+    "scripts/legacy/RUN_V015_2_FULL_ACCEPTANCE.sh",
+    "scripts/legacy/CHECK_V015_2_STATUS.sh",
+    "scripts/legacy/RUN_V014_3V3_FULL_ACCEPTANCE.sh",
+    "scripts/legacy/RUN_V014_3V3_DEMO.sh",
+    "scripts/legacy/START_V015_2_RECORDING.sh",
+    "scripts/legacy/RUN_V014_2_FUSION_TEST.sh",
+    "scripts/legacy/RUN_V014_3V3_CALIBRATION.sh",
+    "scripts/legacy/START_V014_ALL.sh",
+    "scripts/legacy/RUN_V015_2_PROJECTION_TEST.sh",
+    "scripts/legacy/CHECK_V014_STATUS.sh",
+    "scripts/legacy/CLOSE_V015_2_RVIZ.sh",
+    "scripts/legacy/RUN_V014_2_FULL_ACCEPTANCE.sh",
+    "scripts/legacy/RUN_V014_2_PROJECTION_TEST.sh",
+    "scripts/legacy/RUN_V014_2_SPEED_TEST.sh",
+    "scripts/legacy/START_V014_2_ALL.sh",
+    "scripts/legacy/START_V015_2_HEADLESS_MAPPING.sh",
+    "scripts/legacy/OPEN_V015_2_RVIZ.sh",
+    "scripts/legacy/RUN_V014_DEMO.sh",
+    "scripts/legacy/CLOSE_V015_2_CAMERA_MONITOR.sh",
+    "scripts/legacy/RUN_V015_2_MAPPING.sh",
+    "scripts/legacy/CHECK_V014_2_STATUS.sh",
+    "scripts/legacy/RUN_V014_3V3_PROJECTION_DEMO.sh",
+    "scripts/legacy/RUN_V015_2_SLAM_MOTION_MATRIX.sh",
+    "scripts/legacy/START_V014_3V3_ALL.sh",
+    "scripts/legacy/RECORD_V014_2_BAG.sh",
+    "scripts/legacy/STOP_V014_3V3_ALL.sh",
+    "scripts/legacy/02_START_V014_ROS2.sh",
+    "scripts/legacy/START_V015_2_HEADLESS_FUSION.sh",
+    "scripts/legacy/RUN_V014_3V3_BAG_REPLAY_ACCEPTANCE.sh",
+    "scripts/legacy/OPEN_V015_2_CAMERA_MONITOR.sh",
+    "scripts/legacy/03_START_V014_RVIZ.sh",
+    "scripts/legacy/RUN_V014_2_BAG_REPLAY.sh",
+    "scripts/legacy/CHECK_V014_3V3_STATUS.sh",
+    "scripts/legacy/START_V015_2_GUI_INSPECTION.sh",
+    "scripts/legacy/RECORD_V015_2_ACCEPTANCE_VIDEOS.sh",
+    "scripts/legacy/FOLLOW_V015_2_LOGS.sh",
+    "scripts/legacy/STOP_V015_2_ALL.sh",
+    "scripts/legacy/01_START_V014_ISAAC.sh",
+    "scripts/legacy/STOP_V014_ALL.sh",
+    "scripts/legacy/STOP_V014_2_ALL.sh",
+    "scripts/legacy/START_V015_2_HEADLESS_ACCEPTANCE.sh",
+    "tools/verify_v015_2_backup.py",
+    "tools/run_v015_2_camera_regression.sh",
+    "tools/build_remote_release_assets.py",
+    "tools/generate_v015_3_delivery.py",
+    "tools/generate_night_acceptance.py",
+    "tools/generate_v015_2_task_reports.py",
+    "tools/generate_v015_4_delivery.py",
+    "tools/v015_2_manager.sh",
+    "tools/finalize_v015_acceptance.py",
+    "tools/validate_v015_2_shutdown.py",
+    "tools/update_night_acceptance_v015_3.py",
+    "tools/create_v015_2_backups.py",
+    "tools/check_v015_2_github_release.py",
+    "tools/v015_2_progress.py",
+    "tools/create_v015_3_backups.py",
+    "tools/finalize_v015_3_manifest.py",
+    "tools/finalize_v015_2_acceptance.py",
+    "tools/finalize_remote_recovery.py",
+    "tools/build_handoff_context.py",
+    "tools/finalize_github_release.py",
+    "tools/update_night_acceptance_index_v015_2.py",
+    "tools/generate_remote_recovery_report.py",
+    "tools/generate_v015_2_delivery.py",
+    "tools/seal_v015_2_delivery.py"
+  ],
+  "deleted": [],
+  "historical_receipts": "Not rewritten; historical paths refer to original commits. Use this mapping for current lookup."
+}

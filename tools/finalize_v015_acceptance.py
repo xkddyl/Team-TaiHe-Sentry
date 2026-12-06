@@ -544,7 +544,7 @@ cd {ROOT}
 ./CHECK_V015_STATUS.sh
 ```
 """
-    (ROOT / "HANDOFF.md").write_text(handoff, encoding="utf-8")
+    (ROOT / "docs/history/root_handoff/HANDOFF.md").write_text(handoff, encoding="utf-8")
     readme = f"""# S-ROS-FUSION-01 V015
 
 V015 is the isolated LiDAR-IMU-wheeled localization and mapping derivative of

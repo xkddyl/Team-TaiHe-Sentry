@@ -31,8 +31,8 @@ def write_json(path, payload):
 
 def main():
     now = datetime.now(timezone.utc).isoformat()
-    recovery = load(ROOT / "REMOTE_RECOVERY_RESULT.json")
-    handoff = load(ROOT / "HANDOFF3_RELEASE_STATUS.json")
+    recovery = load(ROOT / "docs/history/root_handoff/REMOTE_RECOVERY_RESULT.json")
+    handoff = load(ROOT / "docs/history/root_handoff/HANDOFF3_RELEASE_STATUS.json")
     timeout = load(ROOT / "runs/timeout_stop/REPEATABILITY.json")
     slam = load(ROOT / "runs/slam_realtime/RESULT.json")
     lidar = load(ROOT / "runs/lidar_observability/RESULT.json")
@@ -207,7 +207,7 @@ def main():
         "frozen_gates_preserved": True,
     }
     write_json(ROOT / "STATUS.json", status)
-    write_json(ROOT / "V015_4_STATUS.json", status)
+    write_json(ROOT / "docs/history/root_handoff/V015_4_STATUS.json", status)
     write_json(ROOT / "TEST_MATRIX.json", matrix)
     write_json(NIGHT / "STATUS.json", status)
     write_json(NIGHT / "TEST_MATRIX.json", matrix)

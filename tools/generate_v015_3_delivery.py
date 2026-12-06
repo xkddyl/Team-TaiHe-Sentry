@@ -55,7 +55,7 @@ def main():
     map_safety = load(RUNS / "map_save_safety/RESULT.json")
     shutdown = load(RUNS / "shutdown_validation/RESULT.json")
     migration = load(RUNS / "portable_migration/RESULT.json")
-    github_release = load(ROOT / "GITHUB_RELEASE_STATUS.json")
+    github_release = load(ROOT / "docs/history/root_handoff/GITHUB_RELEASE_STATUS.json")
     cleanup = load(ROOT / "maintenance/RESOURCE_BEFORE_AFTER.json")
     soak = load(RUNS / "v015_2_motion_soak/RESULT.json")
     if not soak:
@@ -204,7 +204,7 @@ def main():
         "14_final_acceptance": str(
             ROOT / "runs/v015_2_motion_soak/RESULT.json"
         ),
-        "15_github_release": str(ROOT / "GITHUB_RELEASE_STATUS.json"),
+        "15_github_release": str(ROOT / "docs/history/root_handoff/GITHUB_RELEASE_STATUS.json"),
     }
     summaries = {
         "01_robot_model": "11 links / 10 joints; inherited high and light URDF verification",
@@ -958,7 +958,7 @@ RPE 旋转 {before.get("rotation_rmse_rad")} -> {after.get("rotation_rmse_rad")}
     ]
     write(ROOT / "BLOCKERS.md", "\n".join(blocker_lines))
     write(
-        ROOT / "HANDOFF.md",
+        ROOT / "docs/history/root_handoff/HANDOFF.md",
         f"""# V015.3 Handoff
 
 Overall: `{overall}`.
@@ -1001,17 +1001,17 @@ the partial technical result into a stable release.
         (ROOT / "config").glob("*lidar*")
     )
     write(
-        ROOT / "VIDEO_INDEX.md",
+        ROOT / "docs/history/root_handoff/VIDEO_INDEX.md",
         "# V015.3 Video Index\n\n"
         + "\n".join(f"- `{path}`" for path in video_paths),
     )
     write(
-        ROOT / "MAP_INDEX.md",
+        ROOT / "docs/history/root_handoff/MAP_INDEX.md",
         "# V015.3 Map Index\n\n"
         + "\n".join(f"- `{path}`" for path in map_paths),
     )
     write(
-        ROOT / "CALIBRATION_INDEX.md",
+        ROOT / "docs/history/root_handoff/CALIBRATION_INDEX.md",
         "# V015.3 Calibration Index\n\n"
         + "\n".join(
             f"- `{path}`"
@@ -1020,12 +1020,12 @@ the partial technical result into a stable release.
     )
     report_index = sorted(REPORTS.glob("*.md"))
     write(
-        ROOT / "REPORT_INDEX.md",
+        ROOT / "docs/history/root_handoff/REPORT_INDEX.md",
         "# V015.3 Report Index\n\n"
         + "\n".join(f"- `{path}`" for path in report_index),
     )
     write_json(
-        ROOT / "REPORT_INDEX.json",
+        ROOT / "docs/history/root_handoff/REPORT_INDEX.json",
         {
             "schema": "S-ROS-FUSION-01-V015-3-REPORT-INDEX-001",
             "reports": [str(path) for path in report_index],

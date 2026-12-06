@@ -329,7 +329,7 @@ Stop:
 
 Final checked state: `STOPPED`, no project compute, GPU only Xorg.
 """
-    (ROOT / "HANDOFF.md").write_text(handoff, encoding="utf-8")
+    (ROOT / "docs/history/root_handoff/HANDOFF.md").write_text(handoff, encoding="utf-8")
     readme = f"""# S-ROS-FUSION-01 V015.2
 
 Headless-first derivative of V015.1 with strict temporal LiDAR-camera fusion,
@@ -420,10 +420,10 @@ See `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`, `REPORT_INDEX.md`, and
                 "sha256": sha256(path),
             }
         )
-    (ROOT / "REPORT_INDEX.md").write_text(
+    (ROOT / "docs/history/root_handoff/REPORT_INDEX.md").write_text(
         "\n".join(report_lines) + "\n", encoding="utf-8"
     )
-    (ROOT / "REPORT_INDEX.json").write_text(
+    (ROOT / "docs/history/root_handoff/REPORT_INDEX.json").write_text(
         json.dumps(
             {
                 "schema": "S-ROS-FUSION-01-V015-3-REPORT-INDEX-001",
@@ -448,7 +448,7 @@ See `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`, `REPORT_INDEX.md`, and
         video_lines.append(
             f"- `{path}` -> `{resolved}`; SHA-256 `{sha256(resolved)}`"
         )
-    (ROOT / "VIDEO_INDEX.md").write_text(
+    (ROOT / "docs/history/root_handoff/VIDEO_INDEX.md").write_text(
         "\n".join(video_lines) + "\n", encoding="utf-8"
     )
 
@@ -458,7 +458,7 @@ See `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`, `REPORT_INDEX.md`, and
         ROOT / "maps/pose_graph",
     ):
         map_files.extend(path for path in directory.rglob("*") if path.is_file())
-    (ROOT / "MAP_INDEX.md").write_text(
+    (ROOT / "docs/history/root_handoff/MAP_INDEX.md").write_text(
         "# V015.2 Map Index\n\n"
         + "\n".join(f"- `{path}`" for path in sorted(map_files))
         + "\n",
@@ -470,7 +470,7 @@ See `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`, `REPORT_INDEX.md`, and
         ROOT / "runs/opencalib_intrinsics/RESULT.json",
         ROOT / "runs/opencalib_extrinsics/RESULT.json",
     ]
-    (ROOT / "CALIBRATION_INDEX.md").write_text(
+    (ROOT / "docs/history/root_handoff/CALIBRATION_INDEX.md").write_text(
         "# V015.2 Calibration Index\n\n"
         + "\n".join(
             f"- `{path}`: {'PASS' if path.is_file() else 'MISSING'}"
@@ -488,7 +488,7 @@ See `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`, `REPORT_INDEX.md`, and
         "force_push_used": False,
         "repository_visibility_changed": False,
     }
-    (ROOT / "GITHUB_RELEASE_STATUS.json").write_text(
+    (ROOT / "docs/history/root_handoff/GITHUB_RELEASE_STATUS.json").write_text(
         json.dumps(github_status, indent=2) + "\n", encoding="utf-8"
     )
     (ROOT / "GITHUB_UPLOAD_MANIFEST.json").write_text(
@@ -516,7 +516,7 @@ See `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`, `REPORT_INDEX.md`, and
         + "\n",
         encoding="utf-8",
     )
-    (ROOT / "BACKUP_INDEX.md").write_text(
+    (ROOT / "docs/history/root_handoff/BACKUP_INDEX.md").write_text(
         "# V015.2 Backup Index\n\n"
         + "\n".join(
             f"- `{name}`: `{row.get('path')}` ({row.get('size_bytes')} bytes)"
@@ -605,6 +605,9 @@ cd {ROOT}
         "BLOCKERS.md",
     ):
         source = ROOT / name
+        if not source.exists():
+            migration = json.loads((ROOT / "manifests/FINAL_PATH_MIGRATION.json").read_text())
+            source = ROOT / next((r["new"] for r in migration["migrations"] if r["old"] == name), name)
         (INDEX / name).write_text(
             source.read_text(encoding="utf-8"), encoding="utf-8"
         )
@@ -644,7 +647,7 @@ Fusion:
     for path in (
         ROOT / "STATUS.json",
         ROOT / "TEST_MATRIX.json",
-        ROOT / "HANDOFF.md",
+        ROOT / "docs/history/root_handoff/HANDOFF.md",
         ROOT / "BLOCKERS.md",
         ROOT / "README.md",
         ROOT / "runs/final/RESULT.json",
@@ -739,7 +742,7 @@ Fusion:
             ),
         }
     )
-    (ROOT / "NIGHT_RUN_PROGRESS.json").write_text(
+    (ROOT / "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json").write_text(
         json.dumps(progress, indent=2) + "\n", encoding="utf-8"
     )
     (INDEX / "PROGRESS.json").write_text(
@@ -751,7 +754,7 @@ Fusion:
         for path in (
             ROOT / "STATUS.json",
             ROOT / "TEST_MATRIX.json",
-            ROOT / "HANDOFF.md",
+            ROOT / "docs/history/root_handoff/HANDOFF.md",
             ROOT / "BLOCKERS.md",
             ROOT / "README.md",
             ROOT / "ARTIFACT_MANIFEST.json",

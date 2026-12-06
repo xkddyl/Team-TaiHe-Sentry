@@ -175,11 +175,11 @@ start_mode() {
     printf '%s\n' "$!" > "$V0152_RUNTIME/recording.pid"
   fi
   if [[ "$mode" == "gui_inspection" ]]; then
-    "$ROOT/OPEN_V015_2_RVIZ.sh"
+    "$ROOT/scripts/legacy/OPEN_V015_2_RVIZ.sh"
   fi
   status_rc=1
   for _ in $(seq 1 30); do
-    if "$ROOT/CHECK_V015_2_STATUS.sh" \
+    if "$ROOT/scripts/legacy/CHECK_V015_2_STATUS.sh" \
       >"$V0152_RUNS/headless_validation/START_CHECK.txt" 2>&1; then
       status_rc=0
       break
@@ -205,7 +205,7 @@ case "${1:-}" in
     echo "V015.2 project-owned compute stopped"
     ;;
   status)
-    exec "$ROOT/CHECK_V015_2_STATUS.sh" --json
+    exec "$ROOT/scripts/legacy/CHECK_V015_2_STATUS.sh" --json
     ;;
   *)
     usage

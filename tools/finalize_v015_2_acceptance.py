@@ -778,7 +778,7 @@ For fusion:
 ./STOP_V015_2_ALL.sh
 ```
 """
-    (ROOT / "HANDOFF.md").write_text(handoff, encoding="utf-8")
+    (ROOT / "docs/history/root_handoff/HANDOFF.md").write_text(handoff, encoding="utf-8")
 
     progress = {
         "schema": "S-ROS-FUSION-01-V015-3-NIGHT-RUN-PROGRESS-001",
@@ -826,7 +826,7 @@ For fusion:
             ),
         },
     }
-    (ROOT / "NIGHT_RUN_PROGRESS.json").write_text(
+    (ROOT / "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json").write_text(
         json.dumps(progress, indent=2) + "\n", encoding="utf-8"
     )
 

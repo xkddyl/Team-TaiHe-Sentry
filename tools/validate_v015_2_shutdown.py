@@ -78,7 +78,7 @@ def main():
         "processes": project_processes(),
     }
     stop = subprocess.run(
-        [str(ROOT / "STOP_V015_2_ALL.sh")],
+        [str(ROOT / "scripts/legacy/STOP_V015_2_ALL.sh")],
         cwd=ROOT,
         text=True,
         capture_output=True,
@@ -87,7 +87,7 @@ def main():
     )
     time.sleep(8)
     status = subprocess.run(
-        [str(ROOT / "CHECK_V015_2_STATUS.sh"), "--json"],
+        [str(ROOT / "scripts/legacy/CHECK_V015_2_STATUS.sh"), "--json"],
         cwd=ROOT,
         text=True,
         capture_output=True,

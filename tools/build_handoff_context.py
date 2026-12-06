@@ -521,7 +521,7 @@ def main():
         ROOT / "STATUS.json",
         ROOT / "TEST_MATRIX.json",
         ROOT / "BLOCKERS.md",
-        ROOT / "HANDOFF.md",
+        ROOT / "docs/history/root_handoff/HANDOFF.md",
         ROOT / "reports/V015_3_FULL_ENGINEERING_REPORT.md",
         ROOT / "reports/V015_3_FULL_ENGINEERING_REPORT.pdf",
         ROOT / "maps/rmul2027_3v3_v015_3/keyframes/keyframes.json",
@@ -630,7 +630,7 @@ def main():
         "generated_at": now,
         "versions": versions,
     })
-    write_json(ROOT / "HISTORICAL_ARTIFACTS.json", {
+    write_json(ROOT / "docs/history/root_handoff/HISTORICAL_ARTIFACTS.json", {
         "schema": "TAIHE-SENTRY-HISTORICAL-ARTIFACTS-001",
         "generated_at": now,
         "policy": (
@@ -641,8 +641,8 @@ def main():
         "release_assets": backup_manifest.get("packages", {}),
         "reviewed_release_assets": remote_packages.get("assets", {}),
     })
-    write_json(ROOT / "SECRET_SCAN_RESULT.json", scan)
-    write_json(ROOT / "LARGE_FILE_AUDIT.json", {
+    write_json(ROOT / "docs/history/root_handoff/SECRET_SCAN_RESULT.json", scan)
+    write_json(ROOT / "docs/history/root_handoff/LARGE_FILE_AUDIT.json", {
         "schema": "TAIHE-SENTRY-LARGE-FILE-AUDIT-001",
         "generated_at": now,
         "repository_tracked_logical_bytes": sum(
@@ -666,7 +666,7 @@ def main():
             "ros2_ws/log/", "Engineering_Backups/",
         ],
     })
-    write_json(ROOT / "CURRENT_STATE.json", {
+    write_json(ROOT / "docs/history/root_handoff/CURRENT_STATE.json", {
         "schema": "TAIHE-SENTRY-CURRENT-STATE-001",
         "generated_at": now,
         "version": "V015.3",
@@ -692,7 +692,7 @@ def main():
             "cross-device verification absent",
         ],
     })
-    write_json(ROOT / "PROJECT_STATUS.json", {
+    write_json(ROOT / "docs/history/root_handoff/PROJECT_STATUS.json", {
         "schema": "TAIHE-SENTRY-PROJECT-STATUS-001",
         "generated_at": now,
         "state": status.get("overall_status"),
@@ -726,7 +726,7 @@ def main():
         "next_action": "Revise timeout-stop behavior and run the focused swerve matrix.",
         "unsynced": True,
     })
-    write_json(ROOT / "project_memory/CURRENT_STATE.json", load(ROOT / "CURRENT_STATE.json"))
+    write_json(ROOT / "project_memory/CURRENT_STATE.json", load(ROOT / "docs/history/root_handoff/CURRENT_STATE.json"))
     write(
         ROOT / "project_memory/PROJECT_CONTEXT.md",
         f"""# Project Context
@@ -984,7 +984,7 @@ licensing, GPU compatibility, and vendor hardware remain operator-supplied.
         (ROOT / "project_memory/PROJECT_CONTEXT.md").read_text(encoding="utf-8"),
     )
     write(
-        ROOT / "HISTORICAL_VERSION_INDEX.md",
+        ROOT / "docs/history/root_handoff/HISTORICAL_VERSION_INDEX.md",
         "# Historical Version Index\n\n"
         + "\n".join(
             f"- **{row['version']}**: `{row['directory']}`; status "
@@ -1008,7 +1008,7 @@ licensing, GPU compatibility, and vendor hardware remain operator-supplied.
         ),
     )
     write(
-        ROOT / "ARCHITECTURE.md",
+        ROOT / "docs/history/root_handoff/ARCHITECTURE.md",
         """# Architecture
 
 The current system is an Isaac Sim + ROS 2 simulation stack.
@@ -1028,7 +1028,7 @@ The current system is an Isaac Sim + ROS 2 simulation stack.
 """,
     )
     write(
-        ROOT / "CHANGELOG.md",
+        ROOT / "docs/history/root_handoff/CHANGELOG.md",
         """# Changelog
 
 ## V015.3 Development Handoff - 2026-11-28
@@ -1047,7 +1047,7 @@ The current system is an Isaac Sim + ROS 2 simulation stack.
 """,
     )
     write(
-        ROOT / "QUICK_START_CN.md",
+        ROOT / "docs/history/root_handoff/QUICK_START_CN.md",
         """# V015.3 快速启动
 
 首次恢复：
@@ -1177,7 +1177,7 @@ are not needed for algorithmic execution.
         ),
     )
     write(
-        ROOT / "ENVIRONMENT_REFERENCE.md",
+        ROOT / "docs/history/root_handoff/ENVIRONMENT_REFERENCE.md",
         """# Environment Reference
 
 Validated environment:

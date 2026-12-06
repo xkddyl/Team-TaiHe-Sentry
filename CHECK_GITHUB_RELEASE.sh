@@ -7,13 +7,13 @@ cd "$ROOT"
 
 gh release view "$TAG" --repo "$REPO" \
   --json tagName,isDraft,isPrerelease,url,targetCommitish,assets \
-  > GITHUB_RELEASE_RESPONSE.json
+  > docs/history/root_handoff/GITHUB_RELEASE_RESPONSE.json
 python3 tools/finalize_github_release.py
 python3 - <<'PY'
 import json
 from pathlib import Path
 
-status = json.loads(Path("GITHUB_RELEASE_STATUS.json").read_text())
+status = json.loads(Path("docs/history/root_handoff/GITHUB_RELEASE_STATUS.json").read_text())
 ok = (
     status.get("repository", {}).get("isPrivate") is True
     and status.get("is_prerelease") is True

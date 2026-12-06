@@ -60,7 +60,7 @@ def run_with_retries(command, attempts=3):
 
 def main():
     release = json.loads(
-        (ROOT / "GITHUB_RELEASE_RESPONSE.json").read_text(encoding="utf-8")
+        (ROOT / "docs/history/root_handoff/GITHUB_RELEASE_RESPONSE.json").read_text(encoding="utf-8")
     )
     manifest = json.loads(
         (ROOT / "RELEASE_MANIFEST.json").read_text(encoding="utf-8")
@@ -121,7 +121,7 @@ def main():
         "repository_visibility_changed": False,
         "stable_release_created": False,
     }
-    (ROOT / "GITHUB_RELEASE_STATUS.json").write_text(
+    (ROOT / "docs/history/root_handoff/GITHUB_RELEASE_STATUS.json").write_text(
         json.dumps(status, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(status))

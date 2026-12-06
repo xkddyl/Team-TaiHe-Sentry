@@ -19,7 +19,7 @@ import json,sys
 from datetime import datetime, timezone
 from pathlib import Path
 root=Path(sys.argv[1]); local=sys.argv[2]; remote=sys.argv[3]
-(root/'CHECKPOINT_SYNC_STATUS.json').write_text(json.dumps({
+(root/'docs/history/root_handoff/CHECKPOINT_SYNC_STATUS.json').write_text(json.dumps({
   "schema":"TAIHE-SENTRY-CHECKPOINT-SYNC-STATUS-001",
   "updated_at":datetime.now(timezone.utc).isoformat(),
   "local_commit":local,

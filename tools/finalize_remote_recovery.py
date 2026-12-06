@@ -249,7 +249,7 @@ def main():
         json.dumps(result, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )
-    (ROOT / "REMOTE_RECOVERY_RESULT.json").write_text(
+    (ROOT / "docs/history/root_handoff/REMOTE_RECOVERY_RESULT.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )
@@ -270,7 +270,7 @@ def main():
             "source and Release assets."
         ),
     }
-    (ROOT / "REMOTE_CHECKPOINT_INDEX.json").write_text(
+    (ROOT / "docs/history/root_handoff/REMOTE_CHECKPOINT_INDEX.json").write_text(
         json.dumps(checkpoint, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )

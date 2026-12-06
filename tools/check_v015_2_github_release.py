@@ -120,7 +120,7 @@ def main():
             )
         ),
     }
-    (ROOT / "GITHUB_RELEASE_STATUS.json").write_text(
+    (ROOT / "docs/history/root_handoff/GITHUB_RELEASE_STATUS.json").write_text(
         json.dumps(release, indent=2) + "\n", encoding="utf-8"
     )
     (ROOT.parent / "NIGHT_ACCEPTANCE_V015_2/GITHUB_RELEASE_STATUS.json").write_text(

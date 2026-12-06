@@ -13,7 +13,7 @@ import psutil
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROGRESS = ROOT / "NIGHT_RUN_PROGRESS.json"
+PROGRESS = ROOT / "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json"
 
 
 def main():

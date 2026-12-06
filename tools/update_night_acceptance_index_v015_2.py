@@ -54,7 +54,7 @@ def main():
     final = load(ROOT / "runs/final/RESULT.json", {})
     status = load(ROOT / "STATUS.json", {})
     matrix = load(ROOT / "TEST_MATRIX.json", {})
-    progress = load(ROOT / "NIGHT_RUN_PROGRESS.json", {})
+    progress = load(ROOT / "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json", {})
     video = load(ROOT / "runs/headless_validation/VIDEO_VALIDATION.json", {})
     v0142_status = load(V0142 / "STATUS.json", {})
     v015_status = load(V015 / "STATUS.json", {})

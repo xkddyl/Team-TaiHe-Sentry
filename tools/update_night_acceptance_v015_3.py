@@ -185,7 +185,7 @@ export ROS_DOMAIN_ID=57 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 ```
 
 详细状态见 `{ROOT / "STATUS.json"}`、`{ROOT / "TEST_MATRIX.json"}`、
-`{ROOT / "NIGHT_RUN_PROGRESS.json"}`。
+`{ROOT / "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json"}`。
 """
     write(INDEX / "MORNING_ACCEPTANCE.md", morning)
     write(
@@ -198,7 +198,7 @@ export ROS_DOMAIN_ID=57 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     )
     write(
         INDEX / "PROGRESS.json",
-        (ROOT / "NIGHT_RUN_PROGRESS.json").read_text(encoding="utf-8"),
+        (ROOT / "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json").read_text(encoding="utf-8"),
     )
     write(
         INDEX / "REPORT_INDEX.md",
@@ -218,7 +218,7 @@ export ROS_DOMAIN_ID=57 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     )
     write(
         INDEX / "GITHUB_RELEASE_STATUS.json",
-        json.dumps(load(ROOT / "GITHUB_RELEASE_STATUS.json"), indent=2),
+        json.dumps(load(ROOT / "docs/history/root_handoff/GITHUB_RELEASE_STATUS.json"), indent=2),
     )
     write(
         INDEX / "START_COMMANDS.md",

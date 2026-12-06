@@ -156,6 +156,9 @@ def main():
             "GITHUB_RELEASE_STATUS.json",
         ):
             source = ROOT / name
+            if not source.exists():
+                migration = json.loads((ROOT / "manifests/FINAL_PATH_MIGRATION.json").read_text())
+                source = ROOT / next((r["new"] for r in migration["migrations"] if r["old"] == name), name)
             if source.is_file():
                 shutil.copy2(source, acceptance / name)
         (acceptance / "FORMAL_RESULTS.md").write_text(

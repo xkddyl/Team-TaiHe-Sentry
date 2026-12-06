@@ -23,9 +23,9 @@ def main():
     checkpoint_tag = os.environ.get(
         "SENTRY_CHECKPOINT_TAG", "v015.3-handoff.3"
     )
-    release = load(ROOT / "GITHUB_RELEASE_STATUS.json")
-    recovery = load(ROOT / "REMOTE_RECOVERY_RESULT.json")
-    secret_scan_result = load(ROOT / "SECRET_SCAN_RESULT.json")
+    release = load(ROOT / "docs/history/root_handoff/GITHUB_RELEASE_STATUS.json")
+    recovery = load(ROOT / "docs/history/root_handoff/REMOTE_RECOVERY_RESULT.json")
+    secret_scan_result = load(ROOT / "docs/history/root_handoff/SECRET_SCAN_RESULT.json")
     path_graph = load(ROOT / "PROJECT_DEPENDENCY_GRAPH.json")
     queue = load(ROOT / "project_memory/TASK_QUEUE.json")
     manifest = load(ROOT / "RELEASE_MANIFEST.json")
@@ -299,7 +299,7 @@ export ISAAC_SIM_ROOT=/path/to/isaac-sim
         "stable_release": False,
         "technical_status": status.get("overall_status"),
     }
-    (ROOT / "GITHUB_HANDOFF_STATUS.json").write_text(
+    (ROOT / "docs/history/root_handoff/GITHUB_HANDOFF_STATUS.json").write_text(
         json.dumps(handoff, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(handoff))
