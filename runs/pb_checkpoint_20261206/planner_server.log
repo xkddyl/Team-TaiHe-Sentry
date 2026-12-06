@@ -1,0 +1,38 @@
+[INFO] [1796549542.324111080] [planner_server]: 
+	planner_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796549542.325396870] [planner_server]: Creating
+[INFO] [1796549542.346447065] [global_costmap.global_costmap]: 
+	global_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796549542.385757157] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [1796549543.296025755] [planner_server]: Configuring
+[INFO] [1796549543.296103731] [global_costmap.global_costmap]: Configuring
+[INFO] [1796549543.302656776] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[INFO] [1796549543.353453768] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796549543.363005785] [planner_server]: Created global planner plugin GridBased of type nav2_theta_star_planner::ThetaStarPlanner
+[INFO] [1796549543.363164854] [planner_server]: Planner Server has GridBased  planners available.
+[INFO] [1796549543.401035172] [planner_server]: Activating
+[INFO] [1796549543.401078566] [global_costmap.global_costmap]: Activating
+[INFO] [1796549543.401084043] [global_costmap.global_costmap]: Checking transform
+[INFO] [1796549543.401171749] [global_costmap.global_costmap]: start
+[INFO] [1796549543.451346755] [planner_server]: Activating plugin GridBased of type nav2_theta_star_planner
+[INFO] [1796549543.452581955] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[ERROR] [1796549543.652994719] [planner_server]: planner missing_plugin is not a valid planner. Planner names are: GridBased 
+[WARN] [1796549543.653102985] [planner_server]: missing_plugin plugin failed to plan from (0.00, 0.00) to (2.00, 0.00): "Planner id missing_plugin is invalid"
+[WARN] [1796549543.653120987] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[INFO] [1796549543.751647576] [planner_server]: Deactivating
+[INFO] [1796549543.751707998] [global_costmap.global_costmap]: Deactivating
+[INFO] [1796549543.801445966] [planner_server]: Deactivating plugin GridBased of type nav2_theta_star_planner
+[INFO] [1796549543.801506902] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1796549543.813758079] [planner_server]: Cleaning up
+[INFO] [1796549543.816038573] [global_costmap.global_costmap]: Cleaning up
+[INFO] [1796549543.817599053] [planner_server]: CleaningUp plugin GridBased of type nav2_theta_star_planner
+[INFO] [1796549543.820348674] [planner_server]: Shutting down
+[INFO] [1796549543.977303706] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796549543.977398816] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[INFO] [1796549543.977460620] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1796549543.979624070] [global_costmap.global_costmap]: Destroying
+[INFO] [1796549543.983270691] [planner_server]: Destroying

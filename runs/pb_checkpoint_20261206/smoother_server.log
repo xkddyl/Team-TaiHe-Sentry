@@ -1,0 +1,24 @@
+[INFO] [1796549542.281565514] [smoother_server]: 
+	smoother_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796549542.282349532] [smoother_server]: Creating smoother server
+[INFO] [1796549543.455081086] [smoother_server]: Configuring smoother server
+[INFO] [1796549543.469004237] [smoother_server]: Created smoother : SmoothPath of type nav2_smoother::SimpleSmoother
+[INFO] [1796549543.469113875] [smoother_server]: Smoother Server has SmoothPath  smoothers available.
+[INFO] [1796549543.473171939] [smoother_server]: Activating
+[INFO] [1796549543.473207708] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[INFO] [1796549543.650975581] [smoother_server]: Received a path to smooth.
+[INFO] [1796549543.652295027] [smoother_server]: Received a path to smooth.
+[WARN] [1796549543.652336573] [smoother_server]: No smoother was specified in action call. Server will use only plugin loaded SmoothPath . This warning will appear once.
+[WARN] [1796549543.652350902] [smoother_server]: Requested path to smooth is empty
+[ERROR] [1796549543.652395777] [smoother_server]: Requested path to smooth is invalid
+[WARN] [1796549543.652433345] [smoother_server]: [smooth_path] [ActionServer] Aborting handle.
+[INFO] [1796549543.653862379] [smoother_server]: Deactivating
+[INFO] [1796549543.653906074] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1796549543.666861698] [smoother_server]: Cleaning up
+[INFO] [1796549543.670434441] [smoother_server]: Shutting down
+[INFO] [1796549543.977303680] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796549543.977398899] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[INFO] [1796549543.977461686] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[INFO] [1796549543.978184995] [smoother_server]: Destroying
