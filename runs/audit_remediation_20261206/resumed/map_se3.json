@@ -1,0 +1,621 @@
+[
+  {
+    "file": "maps/rmul2027_3v3_v015_3/keyframes/keyframes.json",
+    "sha256": "c577e081d5664d683c5f16efd6a6b64bf65c32303cc22f39089e17835f137c75",
+    "checks": [
+      {
+        "path": "/0/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/1/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/2/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/3/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/4/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/5/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/6/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/7/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/8/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/9/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/10/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/11/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/12/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/13/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/14/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/15/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/16/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/17/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/18/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/19/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/20/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/21/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/22/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/23/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/24/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/25/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/26/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/27/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/28/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/29/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/30/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/31/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/32/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/33/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/34/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/35/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/36/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/37/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/38/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/39/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/40/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/41/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/42/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/43/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/44/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/45/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/46/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/47/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/48/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/49/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/50/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/51/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/52/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/53/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/54/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/55/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/56/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/57/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/58/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/59/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/60/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/61/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/62/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/63/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/64/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/65/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/66/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/67/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/68/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/69/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/70/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/71/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/72/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/73/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/74/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/75/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/76/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/77/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/78/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/79/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/80/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/81/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/82/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/83/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/84/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/85/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/86/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/87/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/88/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/89/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/90/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/91/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/92/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/93/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/94/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/95/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/96/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/97/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/98/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/99/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/100/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/101/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/102/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/103/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/104/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/105/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/106/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/107/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/108/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/109/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/110/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/111/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/112/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/113/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/114/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/115/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/116/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/117/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/118/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/119/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/120/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/121/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/122/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/123/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/124/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/125/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/126/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/127/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/128/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/129/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/130/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/131/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/132/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/133/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/134/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/135/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/136/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/137/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/138/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/139/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/140/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/141/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/142/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/143/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/144/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/145/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/146/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/147/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/148/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/149/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/150/pose",
+        "status": "VALID_SE3"
+      },
+      {
+        "path": "/151/pose",
+        "status": "VALID_SE3"
+      }
+    ]
+  },
+  {
+    "file": "maps/rmul2027_3v3_v015_3/pose_graph.json",
+    "sha256": "45d5fa97da21336559d8d8df9f5be01698293ad6f9f1b40f6ac858e05b50d839",
+    "checks": []
+  }
+]

@@ -1,0 +1,16 @@
+652:        self.latest_odom_matrix = None
+803:        self.latest_odom_matrix = None
+869:        self.latest_odom_matrix = matrix
+884:            self.latest_odom_matrix,
+968:        if self.latest_odom_matrix is None:
+1251:            if self.latest_odom_matrix is not None:
+1253:                    self.latest_odom_matrix
+1438:        if self.latest_odom_matrix is not None:
+1440:                self.latest_odom_matrix
+1783:        if self.latest_odom_matrix is None:
+1916:        current_pose = self.pose.copy()
+2096:        if self.latest_odom_matrix is not None:
+2100:                self.latest_odom_matrix,
+2503:        except Exception as exc:
+2513:        except Exception as exc:
+2547:            self.latest_odom_matrix

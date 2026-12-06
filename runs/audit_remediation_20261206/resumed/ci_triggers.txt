@@ -1,0 +1,6 @@
+.github/workflows/v0154-core-audit.yml:3:on:
+.github/workflows/v0154-core-audit.yml:4:  pull_request:
+.github/workflows/v0154-core-audit.yml:11:  push:
+.github/workflows/v0154-core-audit.yml:23:    runs-on: ubuntu-latest
+.github/workflows/v0154-core-audit.yml:29:          python-version: "3.12"
+.github/workflows/v0154-core-audit.yml:91:    runs-on: ubuntu-latest

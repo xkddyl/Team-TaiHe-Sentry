@@ -1,0 +1,29 @@
+[
+  {
+    "path": "runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+    "expected_sha256": "37988f268959417de85698e9b646efdcb02de9e7835d0b0ca2028cf92bf05101",
+    "matches": [
+      {
+        "source": "ARCHIVE",
+        "archive": "../Team-TaiHe-Sentry-usd-session-20261206-evidence.tar.gz",
+        "member": "runs/usd_session_20261206/assets/fusion_portable_tf_fixed/assets/1b3a7f2516f131ff890a04b5d2230fe50ce67f0909d12020df2df4b02d9d3e75/Sentry_V015_3_RMUL2027_3V3.usda",
+        "bytes": 1457,
+        "sha256": "37988f268959417de85698e9b646efdcb02de9e7835d0b0ca2028cf92bf05101",
+        "matches_expected": true
+      }
+    ],
+    "status": "HISTORICAL_CONTENT_LOCATED"
+  },
+  {
+    "path": "tools/unarmed_navigation_experiment.py",
+    "expected_sha256": "a3e5794d1984c6df7a2b3a01557336653183ca87b6aebbdb4c2f95a9470026d7",
+    "matches": [
+      {
+        "source": "GIT_HISTORY",
+        "commit": "009a4268ce0c00472439d22c59199896da7efcb0",
+        "bytes": 13628
+      }
+    ],
+    "status": "HISTORICAL_CONTENT_LOCATED"
+  }
+]

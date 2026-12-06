@@ -1,0 +1,1 @@
+{"complete": true, "scope": "explicit manifests only; deferred assets are NOT verified", "registrations": 1730, "unique_paths": 1720, "status_counts": {"VERIFIED": 1584, "MISMATCH_OR_INCOMPLETE_CONTRACT": 2, "DEFERRED_LARGE_OR_PRIVATE": 144}}

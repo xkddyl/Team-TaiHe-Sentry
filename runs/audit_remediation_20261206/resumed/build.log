@@ -1,0 +1,6 @@
+Starting >>> sentry_slam
+Finished <<< sentry_slam [8.11s]
+Starting >>> sentry_fusion
+Finished <<< sentry_fusion [0.88s]
+
+Summary: 2 packages finished [10.0s]

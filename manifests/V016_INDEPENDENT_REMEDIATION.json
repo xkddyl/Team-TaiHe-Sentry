@@ -700,7 +700,7 @@
         "N35\n恢复事务\nCONFIRMED / E1\n分步提升后修改\nN36"
       ],
       "closed": false,
-      "modification": null,
+      "modification": "Acceptance snapshot staged as one generation; no rsync merge into live maps. Existing exchange/rollback/link tests retained.",
       "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
@@ -710,12 +710,12 @@
       ],
       "remediation_status": "PARTIAL_EXISTING_TRANSACTION_REGRESSION",
       "new_evidence_level": "E2",
-      "source_version": "cbfdda6",
+      "source_version": "a37097d",
       "closure_conditions": "分步提升后修改",
       "unmet_conditions": [
-        "分步提升后修改"
+        "Full alias/config/relocation transaction and crash recovery not verified"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
+      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml"
     },
     {
       "id": "N36",
@@ -771,13 +771,14 @@
       "original_evidence_levels": [
         "E1"
       ],
-      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
-      "new_evidence_level": null,
-      "source_version": null,
+      "remediation_status": "CURRENT_AND_HISTORICAL_STATE_SEPARATED",
+      "new_evidence_level": "E1",
+      "source_version": "4a66bdb",
       "closure_conditions": "主检查点滞后",
       "unmet_conditions": [
-        "主检查点滞后"
-      ]
+        "Final archive and remote identity verification pending"
+      ],
+      "receipt": "manifests/AUDIT_PATH_MIGRATION.json"
     },
     {
       "id": "N39",
@@ -812,7 +813,7 @@
         "N40\n发布版本绑定\nCONFIRMED / E1\n目标与证据未强制同一\nN41"
       ],
       "closed": false,
-      "modification": null,
+      "modification": "Release target and existing tag must equal reviewed HEAD; asset/review/evidence binding helper remains standalone.",
       "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
@@ -822,7 +823,7 @@
       ],
       "remediation_status": "PARTIAL_TARGET_BINDING",
       "new_evidence_level": "E2",
-      "source_version": null,
+      "source_version": "c2fcc65",
       "closure_conditions": "目标与证据未强制同一",
       "unmet_conditions": [
         "Asset manifest and approval must bind the same source; complete release flow NOT_TESTED"
@@ -835,7 +836,7 @@
         "N41\n提升后链接失效\nPARTIAL\n相对链接整改，未整体验证\nN42"
       ],
       "closed": false,
-      "modification": null,
+      "modification": "Acceptance snapshot staged as one generation; no rsync merge into live maps. Existing exchange/rollback/link tests retained.",
       "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
@@ -843,12 +844,12 @@
       "original_evidence_levels": [],
       "remediation_status": "PARTIAL_EXISTING_TRANSACTION_REGRESSION",
       "new_evidence_level": "E2",
-      "source_version": "cbfdda6",
+      "source_version": "a37097d",
       "closure_conditions": "相对链接整改，未整体验证",
       "unmet_conditions": [
-        "相对链接整改，未整体验证"
+        "Full alias/config/relocation transaction and crash recovery not verified"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
+      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml"
     },
     {
       "id": "N42",
@@ -856,7 +857,7 @@
         "N42\n错误回滚\nPARTIAL\nexchanged 修复，历史故障测试\nN43"
       ],
       "closed": false,
-      "modification": null,
+      "modification": "Acceptance snapshot staged as one generation; no rsync merge into live maps. Existing exchange/rollback/link tests retained.",
       "remaining": "No new remediation acceptance receipt",
       "original_priority": null,
       "original_priority_note": "Explicit audit value only; absent values remain unspecified",
@@ -864,12 +865,12 @@
       "original_evidence_levels": [],
       "remediation_status": "PARTIAL_EXISTING_TRANSACTION_REGRESSION",
       "new_evidence_level": "E2",
-      "source_version": "cbfdda6",
+      "source_version": "a37097d",
       "closure_conditions": "exchanged 修复，历史故障测试",
       "unmet_conditions": [
-        "exchanged 修复，历史故障测试"
+        "Full alias/config/relocation transaction and crash recovery not verified"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
+      "receipt": "runs/audit_remediation_20261206/resumed/asset_transactions.xml"
     },
     {
       "id": "N43",
@@ -926,13 +927,14 @@
       "original_evidence_levels": [
         "E1"
       ],
-      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
-      "new_evidence_level": null,
-      "source_version": null,
+      "remediation_status": "NONMOTION_REGRESSION_VERIFIED",
+      "new_evidence_level": "E2",
+      "source_version": "4a66bdb",
       "closure_conditions": "固定当前提交运行授权的离线回归，保留命令、XML、退出码与环境。",
       "unmet_conditions": [
-        "固定当前提交运行授权的离线回归，保留命令、XML、退出码与环境。"
-      ]
+        "12 skipped tests not passed; no motion or full-system acceptance"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/final_overlay/junit.xml"
     },
     {
       "id": "N46",
@@ -949,13 +951,14 @@
       "original_evidence_levels": [
         "E1"
       ],
-      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
-      "new_evidence_level": null,
-      "source_version": null,
+      "remediation_status": "CURRENT_AND_HISTORICAL_STATE_SEPARATED",
+      "new_evidence_level": "E1",
+      "source_version": "4a66bdb",
       "closure_conditions": "分清历史与当前版本，恢复入口可确定唯一对象。",
       "unmet_conditions": [
-        "分清历史与当前版本，恢复入口可确定唯一对象。"
-      ]
+        "Final archive and remote identity verification pending"
+      ],
+      "receipt": "manifests/AUDIT_PATH_MIGRATION.json"
     },
     {
       "id": "N47",
@@ -973,13 +976,14 @@
         "E2",
         "E3"
       ],
-      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
-      "new_evidence_level": null,
-      "source_version": null,
+      "remediation_status": "HISTORICAL_DEGRADATION_RETAINED",
+      "new_evidence_level": "E2",
+      "source_version": "c2fcc65",
       "closure_conditions": "保存原始对照与指标定义，限制性能声明，独立复算实际数据。",
       "unmet_conditions": [
-        "保存原始对照与指标定义，限制性能声明，独立复算实际数据。"
-      ]
+        "Recalculation uses existing analysis implementation; independent physical cause remains unproven"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/feedback_recalculation/ODOMETRY.json"
     },
     {
       "id": "N48",
@@ -1017,13 +1021,14 @@
       "original_evidence_levels": [
         "E2"
       ],
-      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
-      "new_evidence_level": null,
-      "source_version": null,
+      "remediation_status": "RECORD_EQUALITY_CONFIRMED_ORIGIN_NOT_VERIFIED",
+      "new_evidence_level": "E2",
+      "source_version": "4a66bdb",
       "closure_conditions": "提交唯一运行标识及原始记录，核对差异和重复性。",
       "unmet_conditions": [
-        "提交唯一运行标识及原始记录，核对差异和重复性。"
-      ]
+        "Independent process/run provenance not established by equal sequence hashes"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/repetition_records.json"
     },
     {
       "id": "N50",
@@ -1061,13 +1066,14 @@
       "original_evidence_levels": [
         "E1"
       ],
-      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
-      "new_evidence_level": null,
-      "source_version": null,
+      "remediation_status": "PARTIAL_MANIFEST_VERIFICATION",
+      "new_evidence_level": "E2",
+      "source_version": "c2fcc65",
       "closure_conditions": "提供原试验版本的可访问归档和清单，逐字节核对。",
       "unmet_conditions": [
-        "提供原试验版本的可访问归档和清单，逐字节核对。"
-      ]
+        "144 large/private registrations deferred; remote raw-data access not established; archive member indices alone are not integrity verification"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/inventory/inventory.json"
     },
     {
       "id": "N52",
@@ -1091,7 +1097,8 @@
       "unmet_conditions": [
         "按 SE(3) 定义检查输入、失败保留旧状态、正常读写回归。"
       ],
-      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
+      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml",
+      "map_check": "runs/audit_remediation_20261206/resumed/map_se3.json; 152 keyframes valid; production map loader unchanged"
     },
     {
       "id": "N53",

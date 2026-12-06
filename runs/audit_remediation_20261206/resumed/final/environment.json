@@ -1,0 +1,7 @@
+{
+  "source_sha": "4a66bdbaee045980927d11c6540f360a799c6b12",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider --junitxml=runs/audit_remediation_20261206/resumed/final/junit.xml",
+  "scope": "pytest.ini non-motion suite, ROS Jazzy sourced; no Isaac execution"
+}

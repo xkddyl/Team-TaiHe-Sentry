@@ -1,0 +1,11 @@
+{
+  "command": "rsync -a --ignore-existing snapshot/ live/",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "result": {
+    "points": "generation-B",
+    "metadata": "generation-A"
+  },
+  "problem": "metadata and points now have different generations; original script pattern reproduced; no real assets touched"
+}

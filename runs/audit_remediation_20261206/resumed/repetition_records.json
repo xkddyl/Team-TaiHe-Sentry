@@ -1,0 +1,40 @@
+[
+  {
+    "path": "runs/physx_path_20261206/physical_01/samples.jsonl",
+    "sha256": "844bb4c5e5d996bfefc2c814c29cb5128ffcbb8a8af5fe3497fcf70cd8394995",
+    "trials": {
+      "0": {
+        "count": 2979,
+        "first_sim_s": 0.21666666666666667,
+        "last_sim_s": 49.9,
+        "physical_sequence_sha256": "e0d3c0c5583b51b1100c9966c7ebf4f37cdd7c279969f2d59a3cbb72de4d099f"
+      },
+      "1": {
+        "count": 2979,
+        "first_sim_s": 0.21666666666666667,
+        "last_sim_s": 49.9,
+        "physical_sequence_sha256": "e0d3c0c5583b51b1100c9966c7ebf4f37cdd7c279969f2d59a3cbb72de4d099f"
+      }
+    },
+    "limitation": "A sequence hash establishes equality/difference, not independent process provenance or absence of recording reuse."
+  },
+  {
+    "path": "runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/samples.jsonl",
+    "sha256": "7dd4c08f480df7bc33f4fe5b128c2eef4147094ba016e6a8ae7d0c91ebfe7c99",
+    "trials": {
+      "0": {
+        "count": 2979,
+        "first_sim_s": 0.21666666666666667,
+        "last_sim_s": 49.9,
+        "physical_sequence_sha256": "ad28c533d3870aab1fcecf9f2a87f63a524f003e256630d40536891a7ba7b70d"
+      },
+      "1": {
+        "count": 2979,
+        "first_sim_s": 0.21666666666666667,
+        "last_sim_s": 49.9,
+        "physical_sequence_sha256": "ad28c533d3870aab1fcecf9f2a87f63a524f003e256630d40536891a7ba7b70d"
+      }
+    },
+    "limitation": "A sequence hash establishes equality/difference, not independent process provenance or absence of recording reuse."
+  }
+]
