@@ -1,3 +1,9 @@
+# Team-TaiHe-Sentry 当前PB研究检查点
+
+当前分支 fix/v016-night-reliability-20261206。PB整体待验收，Nav2独立组件已取得Action接口回执。
+
+当前操作入口见 [PB检查点指南](docs/PB_CHECKPOINT_GUIDE.md)，阶段结论见 [本轮报告](reports/PB_CHECKPOINT_20261206.md)。下文保留历史R4基线说明。
+
 # S-ROS-FUSION-01 V016 Development Baseline
 
 Current remediation/architecture branch: `fix/v016-r4-foundation-contract`,

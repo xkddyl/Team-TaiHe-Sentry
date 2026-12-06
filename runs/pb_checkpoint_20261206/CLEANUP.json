@@ -1,0 +1,236 @@
+{
+  "deleted_regenerable_bytecode": [
+    {
+      "path": "runs/night_20261206/install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__pycache__/sync_monitor.cpython-312.pyc",
+      "bytes": 7988,
+      "allocated": 8192,
+      "sha256": "3df8beea0bd053b6bc6c56213522dd0d10808158004c96e54eea4b35e028a28d"
+    },
+    {
+      "path": "runs/night_20261206/install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__pycache__/__init__.cpython-312.pyc",
+      "bytes": 298,
+      "allocated": 4096,
+      "sha256": "5f5a3890d4ecac25fd1564bc4da41f9276d04c9d040f42aea613dccbaeb869d7"
+    },
+    {
+      "path": "runs/night_20261206/install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__pycache__/tf_timestamp_bridge.cpython-312.pyc",
+      "bytes": 17199,
+      "allocated": 20480,
+      "sha256": "775a9be568f05db93eee84d5750b58d21879b1d6452309dbfbaf8972ecf37d72"
+    },
+    {
+      "path": "runs/night_20261206/install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__pycache__/fusion_node.cpython-312.pyc",
+      "bytes": 69582,
+      "allocated": 69632,
+      "sha256": "a7a112c24f904895553ccb0fe8d01f72b2013342d932ea9e8cebc1e6e2412c35"
+    },
+    {
+      "path": "runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__pycache__/__init__.cpython-312.pyc",
+      "bytes": 285,
+      "allocated": 4096,
+      "sha256": "26b333f2fb7e3773c4efd38d414c6e9d047b0a1a6c1aeb262cec3f750e6cf532"
+    },
+    {
+      "path": "runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__pycache__/slam_node.cpython-312.pyc",
+      "bytes": 118855,
+      "allocated": 122880,
+      "sha256": "c6283c35bbc33a6972c4440db235d23db80e32731e8f347e790182626078d8ef"
+    },
+    {
+      "path": "runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__pycache__/preprocess.cpython-312.pyc",
+      "bytes": 16432,
+      "allocated": 20480,
+      "sha256": "86b963f0dff86e220cce3829b521f026fa2cb94dc3e74c1a3eece5d7a8315ca6"
+    },
+    {
+      "path": "runs/night_20261206/install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__pycache__/resource_paths.cpython-312.pyc",
+      "bytes": 695,
+      "allocated": 4096,
+      "sha256": "955562dbaff21e0ed1ce7e2325ce69cfeb5b0178715134e7d1456076c9d5f314"
+    },
+    {
+      "path": "runs/night_20261206/build/sentry_fusion/prefix_override/__pycache__/sitecustomize.cpython-312.pyc",
+      "bytes": 494,
+      "allocated": 4096,
+      "sha256": "d4e736f7a65bee7fc4560e772c7d50d54d5fe6b45e50c4b3c92fd68b071190f4"
+    },
+    {
+      "path": "runs/night_20261206/build/sentry_slam/prefix_override/__pycache__/sitecustomize.cpython-312.pyc",
+      "bytes": 490,
+      "allocated": 4096,
+      "sha256": "31c68f18dbe96b3387988e5fbdd9ee8070c915f52a5e096b90d1e9e0d10367c0"
+    },
+    {
+      "path": "runs/night_20261206/final-build/sentry_fusion/prefix_override/__pycache__/sitecustomize.cpython-312.pyc",
+      "bytes": 512,
+      "allocated": 4096,
+      "sha256": "aeec884fdfc52927c9878b606e9245264f722da50443be6a1376f2469461e828"
+    },
+    {
+      "path": "runs/night_20261206/final-build/sentry_slam/prefix_override/__pycache__/sitecustomize.cpython-312.pyc",
+      "bytes": 502,
+      "allocated": 4096,
+      "sha256": "96094f10a2ac85f18bd1843b035ed1a80233dced201606abfacda734b42351f1"
+    },
+    {
+      "path": "runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__pycache__/sync_monitor.cpython-312.pyc",
+      "bytes": 7994,
+      "allocated": 8192,
+      "sha256": "8a0341bfc9683448163cdd4aa18cd659b59459d5e0e37e4d3810714d31849055"
+    },
+    {
+      "path": "runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__pycache__/__init__.cpython-312.pyc",
+      "bytes": 304,
+      "allocated": 4096,
+      "sha256": "93ced657ca75c744314c5ae23ce451642933b4b1238ee8fcc8a1a27c9e4f965c"
+    },
+    {
+      "path": "runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__pycache__/tf_timestamp_bridge.cpython-312.pyc",
+      "bytes": 17205,
+      "allocated": 20480,
+      "sha256": "66299ab5aed4c0b5d3064b828c85c7b145ae2d7dd9a8cdd276d55c00e69b0fb3"
+    },
+    {
+      "path": "runs/night_20261206/final-install/sentry_fusion/lib/python3.12/site-packages/sentry_fusion/__pycache__/fusion_node.cpython-312.pyc",
+      "bytes": 70960,
+      "allocated": 73728,
+      "sha256": "0af184fa2b7c5b962ad94838783a2dc8c47fac2304cbadbd07055877d29b7204"
+    },
+    {
+      "path": "runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__pycache__/__init__.cpython-312.pyc",
+      "bytes": 291,
+      "allocated": 4096,
+      "sha256": "13ad66e19dad8b8fadb1fbb8c4fb666d2d1deff217de95bdb0f4b222becc153a"
+    },
+    {
+      "path": "runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__pycache__/slam_node.cpython-312.pyc",
+      "bytes": 123880,
+      "allocated": 126976,
+      "sha256": "da6971219e75c6155bd8d871fcb43c8e985b347e795b18a2474b041d5748830b"
+    },
+    {
+      "path": "runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__pycache__/preprocess.cpython-312.pyc",
+      "bytes": 19837,
+      "allocated": 20480,
+      "sha256": "23bfdb01dc5c9f906504c809f5bda9c814a1f7deca4ef19daccfcf3cf30456e4"
+    },
+    {
+      "path": "runs/night_20261206/final-install/sentry_slam/lib/python3.12/site-packages/sentry_slam/__pycache__/resource_paths.cpython-312.pyc",
+      "bytes": 701,
+      "allocated": 4096,
+      "sha256": "146c797147229029eeeaffe47e6c9200d63100d7226e18425f2ece6278fe69b4"
+    },
+    {
+      "path": "scripts/__pycache__/audit_slam_parameters.cpython-312.pyc",
+      "bytes": 6528,
+      "allocated": 8192,
+      "sha256": "52c36b5b48d2066a049b31bdb97fc15705e03d27c648cf7e359f8acd49bce5a9"
+    },
+    {
+      "path": "scripts/__pycache__/derive_portable_usd.cpython-312.pyc",
+      "bytes": 12264,
+      "allocated": 12288,
+      "sha256": "aea665581cf324c8faf199276ed34026715ae1b44bc0b6e10713ff53c15374a6"
+    },
+    {
+      "path": "tests/__pycache__/test_usd_scene_contract.cpython-312-pytest-7.4.4.pyc",
+      "bytes": 13508,
+      "allocated": 16384,
+      "sha256": "135df3000946a2aacdbb861376cac0381bb72f742cfb8c652c0f7bf48130b135"
+    },
+    {
+      "path": "tests/__pycache__/test_unarmed_swerve_fixture.cpython-312-pytest-7.4.4.pyc",
+      "bytes": 20431,
+      "allocated": 20480,
+      "sha256": "c56bad2d4154a56827284eb7d5673f50bfbb6138eba9040cf115ed7f72c2208a"
+    },
+    {
+      "path": "tests/__pycache__/test_usd_derivation.cpython-312-pytest-7.4.4.pyc",
+      "bytes": 22773,
+      "allocated": 24576,
+      "sha256": "d60c50a0430639deaed4d009e8171e31049c504445dd3a303c28ef4171d44432"
+    },
+    {
+      "path": "tests/__pycache__/test_continuous_trajectory.cpython-312-pytest-7.4.4.pyc",
+      "bytes": 14565,
+      "allocated": 16384,
+      "sha256": "3c421ea1269e1635d3972e3697e1aa3826a40a3a7aa237cbb3cb4d3ea9ecbc9b"
+    },
+    {
+      "path": "tests/__pycache__/test_physx_path_experiment.cpython-312-pytest-7.4.4.pyc",
+      "bytes": 15952,
+      "allocated": 16384,
+      "sha256": "a5b4bfd396b64dd9fa68713d8003d9c16d9c079087e529a48e4be3e9382a3f6f"
+    },
+    {
+      "path": "tools/__pycache__/unarmed_swerve_experiment.cpython-312.pyc",
+      "bytes": 33529,
+      "allocated": 36864,
+      "sha256": "c8d0cd7cd18acd7b4e5ba2fd2be7c8886b72eb7717b7c0d067460f9a180ab58b"
+    },
+    {
+      "path": "tools/__pycache__/chassis_feedback_analysis.cpython-312.pyc",
+      "bytes": 12840,
+      "allocated": 16384,
+      "sha256": "92603664ea2f2cdff3a1e84029e6e3041ba502f41a636b1a340cb220b9cf3030"
+    },
+    {
+      "path": "tools/__pycache__/continuous_trajectory.cpython-312.pyc",
+      "bytes": 9479,
+      "allocated": 12288,
+      "sha256": "a46707e95c611cecf2802eafc72638ed3be73eb7c96109188141b3baf59b9488"
+    },
+    {
+      "path": "tools/__pycache__/safety_state_machine.cpython-312.pyc",
+      "bytes": 10211,
+      "allocated": 12288,
+      "sha256": "f174a8682897828f1768994f965196035be0240da3f115ae4a42fcf91a79b963"
+    },
+    {
+      "path": "tools/__pycache__/ros_message_evidence.cpython-312.pyc",
+      "bytes": 3266,
+      "allocated": 4096,
+      "sha256": "5b5a26b39af9640cee7a3cc90b08fae25cddf08d4d71bd93232603f542720bb8"
+    },
+    {
+      "path": "tools/__pycache__/swerve_kinematics.cpython-312.pyc",
+      "bytes": 17516,
+      "allocated": 20480,
+      "sha256": "1ad45188007c4fb9501c75b9470dac57270cc61293afbb41471cfad97c3fd2e2"
+    },
+    {
+      "path": "tools/__pycache__/physx_path_experiment.cpython-312.pyc",
+      "bytes": 46890,
+      "allocated": 49152,
+      "sha256": "6f4ef0b580c7692eaa5bd3486b1f9bd752423f49b20dfc35e740e16391f3341e"
+    },
+    {
+      "path": "tools/__pycache__/trajectory_math_analysis.cpython-312.pyc",
+      "bytes": 8398,
+      "allocated": 12288,
+      "sha256": "0dc25ae3097a661e63c5ad5fae046a9bdb6d6b1577af3e59bf0b595bec33ae71"
+    },
+    {
+      "path": "tools/__pycache__/gui_link.cpython-312.pyc",
+      "bytes": 6309,
+      "allocated": 8192,
+      "sha256": "df0eb2e758bbbb5346eca9d30da580160aa7ecbbea658511d4c7cf5a04f12607"
+    },
+    {
+      "path": "tools/__pycache__/unarmed_navigation_experiment.cpython-312.pyc",
+      "bytes": 28914,
+      "allocated": 32768,
+      "sha256": "e97fc6cb489969ca9b47e5ed4da4529400573e93583b7bb63f5cb72803540696"
+    },
+    {
+      "path": "tools/__pycache__/motion_stop_guard.cpython-312.pyc",
+      "bytes": 6710,
+      "allocated": 8192,
+      "sha256": "432fd1c1cce5fe7a5eaa7ad5372363cf76079b4c3c8b80ea3f97e3fc77e25eb5"
+    }
+  ],
+  "freed_allocated_bytes": 860160,
+  "recovery": "../PB_CACHE_RECOVERY.tar.gz",
+  "moved_tracked_files": [],
+  "unknown_and_overlays": "retained"
+}

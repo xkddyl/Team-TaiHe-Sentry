@@ -4,7 +4,7 @@
   "version": "V016-R4-FOUNDATION-CONTRACT",
   "branch": "fix/v016-night-reliability-20261206",
   "audit_baseline_commit": "28111f41dc6aa8cfade3832e3653c2dcae45a761",
-  "overall_status": "CHASSIS_CONTINUOUS_PASS_WITH_LIMITS_TRACKING_DEGRADATION_RETAINED",
+  "overall_status": "PB_PENDING_REVIEW",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "cross_device_recovery": "NOT_TESTED",
   "handoff_checkpoint": "v015.3-handoff.3",
@@ -219,5 +219,16 @@
     "trials": 2,
     "samples": 5958,
     "next": "synchronized physical-substep velocity/pose/contact measurement diagnosis; do not retune kinematics without evidence"
+  },
+  "pb_checkpoint": {
+    "kinematics": "PASS_WITH_LIMITS",
+    "continuous_trajectory": "COMPLETED_WITH_TRACKING_DEGRADATION",
+    "PB_maps": "VERIFIED",
+    "Nav2_components": "DIRECT_AND_ACTION_VERIFIED_SCOPED",
+    "PB_controller": "NOT_TESTED_RUNTIME",
+    "PB_overall": "PENDING_REVIEW",
+    "BIT": "NOT_STARTED",
+    "perception": "OTHER_TEAM_MEMBER",
+    "report": "reports/PB_CHECKPOINT_20261206.md"
   }
 }

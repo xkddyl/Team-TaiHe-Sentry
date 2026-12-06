@@ -1,0 +1,381 @@
+[
+  {
+    "delivery": "../DELIVERY.json",
+    "sha256": "031161844f50e0a22a714cb9c654ca224c28bd0040efb66966f55f42352794f6",
+    "record": {
+      "generated_at": "2026-12-05T17:43:22.386437+00:00",
+      "repository": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+      "remote": "https://github.com/xkddyl/Team-TaiHe-Sentry.git",
+      "branch": "fix/v016-night-reliability-20261206",
+      "starting_commit": "e2597d7c3e300137267b28c2f182d85ebce732af",
+      "tested_code_commit": "7816a81db835fb408aa8a05c7f6c76a7833b5292",
+      "final_commit": "d4cb49c254d6985adbc548596687826fa5743d5c",
+      "worktree": "CLEAN",
+      "bundle": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-night-20261206.bundle",
+      "bundle_sha256": "07272a0f11c817abe8d934d574e0420d05b38511d62fe6a1a206d06da8287675",
+      "bundle_bytes": 15104254,
+      "bundle_verify_exit_code": 0,
+      "evidence_sha256_exit_code": 0,
+      "build_packages": 2,
+      "tests": {
+        "passed": 165,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "isaac": "BLOCKED_HOST_SOCKET_ACCESS",
+      "full_assets": "BLOCKED_TRANSITIVE_REFERENCES",
+      "human_review": "PENDING_HUMAN_REVIEW",
+      "remote_push": false,
+      "report": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+      "resume": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/project_memory/NEXT_ACTION.md",
+      "commits": [
+        "d4cb49c docs: clarify isolated install recovery for legacy scripts",
+        "7b95f55 docs: preserve night remediation evidence and recovery checkpoint",
+        "7816a81 fix: separate parameter YAML from diagnostics and preserve failure receipts",
+        "1de6ed1 fix: preserve point cloud strides byte order and input bytes",
+        "bbbb579 fix: confine relocation to active runtime resources",
+        "75a83bd build: declare direct launch and package index dependencies",
+        "c24b95f fix: include all launch-required nodes in runtime health",
+        "1750e76 fix: validate complete map generations before replacing live state",
+        "1c6ac7d fix: reject malformed image layouts before fusion queueing",
+        "1f8d30b fix: discover existing Isaac launchers consistently",
+        "74aebc6 fix: preserve asset roots across promotion and failed exchange",
+        "d9bca47 fix: require nodes and mode checks for running status",
+        "f46cdce fix: require traceable input artifacts before creating runs",
+        "6dd2cfe fix: reject negative stop evidence magnitudes and ages"
+      ]
+    }
+  },
+  {
+    "delivery": "../DELIVERY_CHASSIS_CONTINUOUS_20261206.json",
+    "sha256": "2c17728ab5850402c89e3ff3797ec5014b2405685d18d1aa8d2cd06e67101cc0",
+    "record": {
+      "repository": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+      "branch": "fix/v016-night-reliability-20261206",
+      "starting_commit": "618232c15930bd1ca537446947b8b18dfe33b8e2",
+      "final_commit": "38569eee60a35b872aa28550209eb6d089ae94e3",
+      "worktree": "clean",
+      "runtime_commit": "5be2f9946ddf46d949bb128b50d15bfbe53760f8",
+      "status": "PASS_WITH_LIMITS; physical tracking degraded versus inherited baseline",
+      "report": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/reports/CHASSIS_CONTINUOUS_20261206_REPORT.md",
+      "theory": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/reports/CONTINUOUS_TRAJECTORY_THEORY_20261206.md",
+      "comparison_plot": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/continuous_trajectory_20261206/comparison/feedback_comparison.png",
+      "math_plot": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/continuous_trajectory_20261206/math/trajectory_derivatives.png",
+      "trajectory_csv": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/continuous_trajectory_20261206/physical_20261206T085722401587Z/analysis/trajectory.csv",
+      "bundle": {
+        "path": "/home/xkddyl/RoboMaster/Taihe-sentry/CHASSIS_CONTINUOUS_20261206.bundle",
+        "sha256": "7e24b1f763181eedefbc57c6b2ae3f3ee942fa2d01ba096a24cfcdc0c0812a9f",
+        "verify_exit_code": 0
+      },
+      "data_archive": {
+        "path": "/home/xkddyl/RoboMaster/Taihe-sentry/CHASSIS_CONTINUOUS_20261206_DATA.tar.gz",
+        "sha256": "acaa200604e1be00a37769dc9a374a822feacc1e9301dfb3548d76588212af8c",
+        "verified_files": 73,
+        "includes": "new evidence plus required inherited baseline data; excludes private original layer snapshots"
+      },
+      "restore_commands": [
+        "git clone -b fix/v016-night-reliability-20261206 CHASSIS_CONTINUOUS_20261206.bundle sentry-restored",
+        "tar -xzf CHASSIS_CONTINUOUS_20261206_DATA.tar.gz -C sentry-restored",
+        "cd sentry-restored && sha256sum -c runs/continuous_trajectory_20261206/SHA256SUMS"
+      ],
+      "physical_result": {
+        "trials": 2,
+        "samples": 5958,
+        "tracking_rms_m": 0.03812568471459891,
+        "terminal_error_m": 0.06379835598956446,
+        "stop_hold_s": 1.9833333333333343
+      },
+      "next": "Diagnose synchronized physical substep velocity/pose/contact data; preserve model until cause supported"
+    }
+  },
+  {
+    "delivery": "../DELIVERY_KINEMATICS_NAV_20261206.json",
+    "sha256": "2da087e270a1597e71e5f184cc895e32984b88b35579533b0b6aa65dd2c43b20",
+    "record": {
+      "created_at": "2026-12-06T07:31:24.459323+00:00",
+      "repository": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+      "remote": "https://github.com/xkddyl/Team-TaiHe-Sentry.git",
+      "branch": "fix/v016-night-reliability-20261206",
+      "starting_commit": "80f2692200e3c824567d5ee378ca0fc1e90ae875",
+      "final_commit": "6f701039aec90dcdf9fb2a87da51536aceeab6f4",
+      "worktree_clean": true,
+      "pushed": false,
+      "bundle_verified": true,
+      "artifacts": [
+        {
+          "path": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-kinematics-nav-20261206.bundle",
+          "size_bytes": 15529578,
+          "sha256": "fc251d880a94c823997e395c186d1acec84f9998a059f7e44243cf6290aefaa4"
+        },
+        {
+          "path": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-kinematics-nav-20261206-evidence.tar.gz",
+          "size_bytes": 18900100,
+          "sha256": "e191a67f357d1cb32003756805e820da7224cd34cb42ebd69ad2b36b76b5c89a"
+        }
+      ],
+      "archive_scope": {
+        "path": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-kinematics-nav-20261206-evidence.tar.gz",
+        "included_files": 321,
+        "excluded_clean_inherited_layer_snapshots_retained_locally": [
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/baseline_01/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/baseline_02/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_01/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/cleanup_smoke_02/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/contact_smoke_01/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/convex_smoke_01/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/plane_smoke_01/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/smoke_01/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/smoke_02/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/smoke_03/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/smoke_04/original_layer_9.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_10.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_2.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_3.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_4.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_5.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_6.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_7.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_8.usda",
+          "runs/kinematics_nav_20261206/smoke_05/original_layer_9.usda"
+        ],
+        "reason": "Clean inherited CAD/arena layers remain in original asset archives and local run snapshots; current root/session backups and all experiment raw data are included.",
+        "stream_verified_files": 321
+      },
+      "manifest_validation": {
+        "initial_all_files_verified": 438,
+        "post_read_format_change_rehashed": [
+          {
+            "path": "reports/UNARMED_NAV_RESEARCH_20261206.md",
+            "previous_sha256": "173e3f4bf3fafcf0fe283296bd07b7dc93be6b348fd8b45771855497cef2925e",
+            "final_sha256": "92f69ee42c1ad81744e50ab195fefd7e894f5801516f3f36b1dbcca5a2edee8d",
+            "reason": "remove trailing blank line after initial manifest read"
+          }
+        ],
+        "all_other_inputs_unchanged": true
+      },
+      "report": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md",
+      "result": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/kinematics_nav_20261206/RESULT.json",
+      "resume": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/project_memory/NEXT_ACTION.md",
+      "recover_source": "git clone -b fix/v016-night-reliability-20261206 /home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-kinematics-nav-20261206.bundle <new-directory>",
+      "evidence_recovery": "Extract evidence archive into recovered repository; clean inherited asset snapshots are retained in original local runs and earlier authorized asset archives, not repeated in this archive. No original files were deleted."
+    }
+  },
+  {
+    "delivery": "../DELIVERY_NAVIGATION_STUDY_20261206.json",
+    "sha256": "82ccf7244db88a717998d86399fd5f218fe52430cb7f750d6bb623722429a5c8",
+    "record": {
+      "created_at": "2026-12-06T07:59:44.480370+00:00",
+      "repository": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+      "remote": "https://github.com/xkddyl/Team-TaiHe-Sentry.git",
+      "branch": "fix/v016-night-reliability-20261206",
+      "starting_commit": "6f701039aec90dcdf9fb2a87da51536aceeab6f4",
+      "final_commit": "03b84928e6308434a18d417825ae88af70765a91",
+      "worktree_clean": true,
+      "pushed": false,
+      "bundle_verified_complete_history": true,
+      "archive_validation": {
+        "archive": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-navigation-study-20261206-evidence.tar.gz",
+        "stream_verified_files": 588,
+        "manifest_files_checked": 595
+      },
+      "artifacts": [
+        {
+          "path": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-navigation-study-20261206.bundle",
+          "bytes": 15635998,
+          "sha256": "76310c5129d4855d6b3f30d510071485aaf033148c98f718607fff402b95166d"
+        },
+        {
+          "path": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-navigation-study-20261206-evidence.tar.gz",
+          "bytes": 36444180,
+          "sha256": "959e39f97c05acae4f6ce48cdea411941f9bea9a17d21ca1a1b6bedcd44fbed1"
+        }
+      ],
+      "report": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/reports/NAVIGATION_STUDY_20261206_REPORT.md",
+      "result": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/navigation_study_20261206/RESULT.json",
+      "resume": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/project_memory/NEXT_ACTION.md",
+      "recovery": [
+        "git clone -b fix/v016-night-reliability-20261206 /home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-navigation-study-20261206.bundle <new-directory>",
+        "tar -xzf /home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-navigation-study-20261206-evidence.tar.gz -C <new-directory>",
+        "cd <new-directory> && python3 tools/navigation_study.py --verify-traces runs/navigation_study_20261206/experiment_02"
+      ],
+      "limits": [
+        "Controller failures retained; no universal algorithm superiority claim",
+        "PB/TDT/BIT source and paper research only",
+        "No changes to frozen kinematics, ROS, perception or Isaac scene"
+      ],
+      "canonical_trials": {
+        "matrix": [
+          75,
+          15
+        ],
+        "ablation": [
+          40,
+          10
+        ],
+        "overlapping_matrix_ablation_trials": 20
+      }
+    }
+  },
+  {
+    "delivery": "../DELIVERY_PHYSX_PATH_20261206.json",
+    "sha256": "7741e7cdf05cdfef93bebbf485b2da053cf82b2dfe56a3541e4fb02c76153638",
+    "record": {
+      "repository": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+      "branch": "fix/v016-night-reliability-20261206",
+      "starting_commit": "03b84928e6308434a18d417825ae88af70765a91",
+      "final_commit": "618232c15930bd1ca537446947b8b18dfe33b8e2",
+      "worktree": "clean",
+      "new_physx_results": true,
+      "status": "PASS_WITH_LIMITS",
+      "report": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/reports/PHYSX_PATH_20261206_REPORT.md",
+      "curve": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/physx_path_20261206/physical_01/analysis/physical_tracking.png",
+      "trajectory": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/runs/physx_path_20261206/physical_01/analysis/trajectory.csv",
+      "bundle": {
+        "path": "/home/xkddyl/RoboMaster/Taihe-sentry/PHYSX_PATH_20261206.bundle",
+        "sha256": "be65d093baf8f0319dd6e3d5ee8b76542e265bc6159ab27ab318faa5ba965953",
+        "git_bundle_verify_exit_code": 0
+      },
+      "data_archive": {
+        "path": "/home/xkddyl/RoboMaster/Taihe-sentry/PHYSX_PATH_20261206_DATA.tar.gz",
+        "sha256": "e2fc44843fa1c1a006cabc7c73bb24affffbf3a76b294009616b23f8110f7959",
+        "verified_files": 38
+      },
+      "restore_commands": [
+        "git clone -b fix/v016-night-reliability-20261206 PHYSX_PATH_20261206.bundle sentry-restored",
+        "tar -xzf PHYSX_PATH_20261206_DATA.tar.gz -C sentry-restored",
+        "cd sentry-restored && sha256sum -c runs/physx_path_20261206/SHA256SUMS"
+      ],
+      "limits": [
+        "Synthetic static course, not RMUL field or hardware acceptance",
+        "Original private scene snapshots retained locally and excluded from data archive",
+        "No ROS, perception or autonomous Sentry execution chain",
+        "Two deterministic identical-condition trials, not broad robustness evidence"
+      ]
+    }
+  },
+  {
+    "delivery": "../DELIVERY_USD_SESSION_20261206.json",
+    "sha256": "e66fd376818011040ef95111c68583954e90ce7f4621afda25ca9c8ec239ce94",
+    "record": {
+      "repository": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry",
+      "branch": "fix/v016-night-reliability-20261206",
+      "starting_commit": "d4cb49c254d6985adbc548596687826fa5743d5c",
+      "tested_code_commit": "b532a6f4c8e61947fac8bf7cfeb8b3325ea75b56",
+      "final_commit": "80f2692200e3c824567d5ee378ca0fc1e90ae875",
+      "tracked_worktree_clean": true,
+      "report": "/home/xkddyl/RoboMaster/Taihe-sentry/sentry/reports/USD_SESSION_20261206_ENGINEERING_REPORT.md",
+      "bundle_verified": true,
+      "archive_verified_artifacts": 303,
+      "artifacts": [
+        {
+          "path": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-usd-session-20261206.bundle",
+          "bytes": 15425169,
+          "sha256": "8072634e28e7fab7c35f82bc1c9ec5fc03e774b2f7c161e8e140f0ab90a19125"
+        },
+        {
+          "path": "/home/xkddyl/RoboMaster/Taihe-sentry/Team-TaiHe-Sentry-usd-session-20261206-evidence.tar.gz",
+          "bytes": 116362163,
+          "sha256": "b7cfd8341f83f1b9e61b1a7b673346f7b9b55dd89f3b11e49f11922657af8685"
+        }
+      ],
+      "isaac": {
+        "original_pid": 30940,
+        "replacement_pid": 61938,
+        "replacement_authorized": true,
+        "timeline": "STOPPED",
+        "domain": 57,
+        "authenticated_loopback": true
+      },
+      "scope": "181 distinct tests passed across ROS/Isaac Python; static seven-stream observations. No whole-project performance or physical safety approval."
+    }
+  }
+]

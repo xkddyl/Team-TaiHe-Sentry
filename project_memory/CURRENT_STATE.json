@@ -9,7 +9,7 @@
   "prior_r1_remote_evidence_commit": "06d6b3c",
   "r1_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
   "r2_remote_tested_commit": "7dec314460cd485e9be3ae96e56bbe36f0ef060e",
-  "overall_status": "CHASSIS_CONTINUOUS_PASS_WITH_LIMITS_TRACKING_DEGRADATION_RETAINED",
+  "overall_status": "PB_PENDING_REVIEW",
   "classification": "DEVELOPMENT_SELF_CHECK_ONLY_NOT_MENTOR_ACCEPTED",
   "v016_baseline": "docs/v016/01_ENGINEERING_BASELINE.md",
   "v016_architecture": "docs/v016/05_ARCHITECTURE_DESIGN.md",
@@ -222,5 +222,16 @@
     "trials": 2,
     "samples": 5958,
     "next": "synchronized physical-substep velocity/pose/contact measurement diagnosis; do not retune kinematics without evidence"
+  },
+  "pb_checkpoint": {
+    "kinematics": "PASS_WITH_LIMITS",
+    "continuous_trajectory": "COMPLETED_WITH_TRACKING_DEGRADATION",
+    "PB_maps": "VERIFIED",
+    "Nav2_components": "DIRECT_AND_ACTION_VERIFIED_SCOPED",
+    "PB_controller": "NOT_TESTED_RUNTIME",
+    "PB_overall": "PENDING_REVIEW",
+    "BIT": "NOT_STARTED",
+    "perception": "OTHER_TEAM_MEMBER",
+    "report": "reports/PB_CHECKPOINT_20261206.md"
   }
 }

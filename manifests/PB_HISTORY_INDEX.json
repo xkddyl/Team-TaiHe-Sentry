@@ -1,0 +1,79 @@
+[
+  {
+    "stage": "V015.3",
+    "report": "reports/V015_3_GITHUB_DISASTER_RECOVERY_REPORT.md",
+    "exists": true,
+    "last_report_commit": "3d26ace17a8330408d9cae699900222098b5e505",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "V015.4",
+    "report": "reports/V015_4_R1_REMEDIATION_REPORT.md",
+    "exists": true,
+    "last_report_commit": "7c8c33a3ded7c2cfa7633ec362b3c10e86cdd071",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "V016 R4",
+    "report": "reports/V016_R4_REMEDIATION_REPORT.md",
+    "exists": true,
+    "last_report_commit": "b402dbacff50e56cbe1dc79198c296d12868ac4e",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "night",
+    "report": "reports/NIGHT_20261206_ENGINEERING_REPORT.md",
+    "exists": true,
+    "last_report_commit": "7b95f550813d18aa20031c93daf9c668c4de3ca5",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "USD",
+    "report": "reports/USD_SESSION_20261206_ENGINEERING_REPORT.md",
+    "exists": true,
+    "last_report_commit": "80f2692200e3c824567d5ee378ca0fc1e90ae875",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "kinematics",
+    "report": "reports/KINEMATICS_NAV_20261206_REPORT.md",
+    "exists": false,
+    "last_report_commit": "",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "navigation",
+    "report": "reports/NAVIGATION_STUDY_20261206_REPORT.md",
+    "exists": true,
+    "last_report_commit": "03b84928e6308434a18d417825ae88af70765a91",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "physical",
+    "report": "reports/PHYSX_PATH_20261206_REPORT.md",
+    "exists": true,
+    "last_report_commit": "618232c15930bd1ca537446947b8b18dfe33b8e2",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "continuous",
+    "report": "reports/CHASSIS_CONTINUOUS_20261206_REPORT.md",
+    "exists": true,
+    "last_report_commit": "38569eee60a35b872aa28550209eb6d089ae94e3",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "PB maps",
+    "report": "runs/pb_map_transport/README.md",
+    "exists": true,
+    "last_report_commit": "18009307aed78468bbc7198ce0f6f5d7f90c94a5",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  },
+  {
+    "stage": "Nav2 contracts",
+    "report": "runs/nav_contract_01/README.md",
+    "exists": true,
+    "last_report_commit": "36b01a0c33954a6d694e7eb8e8cb1baa0891daf9",
+    "provenance": "Read source report and DELIVERY records for starting/tested/final SHA; absent fields remain NOT_IDENTIFIED, never inferred"
+  }
+]

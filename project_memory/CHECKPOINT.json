@@ -72,5 +72,16 @@
     "trials": 2,
     "samples": 5958,
     "next": "synchronized physical-substep velocity/pose/contact measurement diagnosis; do not retune kinematics without evidence"
+  },
+  "pb_checkpoint": {
+    "kinematics": "PASS_WITH_LIMITS",
+    "continuous_trajectory": "COMPLETED_WITH_TRACKING_DEGRADATION",
+    "PB_maps": "VERIFIED",
+    "Nav2_components": "DIRECT_AND_ACTION_VERIFIED_SCOPED",
+    "PB_controller": "NOT_TESTED_RUNTIME",
+    "PB_overall": "PENDING_REVIEW",
+    "BIT": "NOT_STARTED",
+    "perception": "OTHER_TEAM_MEMBER",
+    "report": "reports/PB_CHECKPOINT_20261206.md"
   }
 }
