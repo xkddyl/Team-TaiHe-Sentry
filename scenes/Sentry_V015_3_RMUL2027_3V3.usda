@@ -7,6 +7,8 @@ string protectedScene = "../assets/external/upstream/S-ROS-FUSION-01-V015/scenes
         string modificationPolicy = "V015.3_OVERLAYS_ONLY"
     }
     defaultPrim = "World"
+    startTimeCode = 0
+    endTimeCode = 3600
     framesPerSecond = 60
     metersPerUnit = 1
     subLayers = [
@@ -20,6 +22,24 @@ over "World"
 {
     over "SRosFusion01"
     {
+        over "ROS2TransformTree"
+        {
+            def OmniGraphNode "ReadSimulationTime"
+            {
+                custom uint64 inputs:referenceTimeDenominator
+                custom int64 inputs:referenceTimeNumerator
+                custom bool inputs:resetOnStop = 1
+                token node:type = "isaacsim.core.nodes.IsaacReadSimulationTime"
+                int node:typeVersion = 1
+                custom double outputs:simulationTime
+            }
+
+            over "TransformPublisher"
+            {
+                double inputs:timeStamp.connect = </World/SRosFusion01/ROS2TransformTree/ReadSimulationTime.outputs:simulationTime>
+            }
+        }
+
         over "ROS2Camera" (
             active = true
         )
