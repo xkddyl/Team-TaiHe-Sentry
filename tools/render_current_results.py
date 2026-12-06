@@ -20,6 +20,12 @@ def render(output):
              '<style>body{max-width:1100px;margin:2em auto;font:16px sans-serif;line-height:1.6}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;overflow-wrap:anywhere}th:nth-child(3),th:nth-child(5){min-width:75px}td,th{border:1px solid #aaa;padding:.4em}.missing{color:#a00}</style>',
              '<h1>V016 实证与整改</h1><p>当前源码 '+sha+'</p><p>历史结果不代表当前系统验收。PB控制器 NOT_TESTED；无运动、无自动播放。</p>']
     resources = [
+        ('PHYSICS_EXPERIMENT · 力、摩擦、接触、转动与重复性', 'runs/dynamics_04/comparison.png'),
+        ('PHYSICS_EXPERIMENT · 60 Hz 转动超限及完整结果', 'runs/dynamics_04/analysis.json'),
+        ('物理协议', 'runs/dynamics_04/protocol.json'),
+        ('原始 PhysX 数据', 'runs/dynamics_04/samples.jsonl'),
+        ('首次力模式错误的失败记录', 'runs/dynamics_03/analysis.json'),
+        ('强制中断恢复回执', 'runs/dynamics_03/restore.xml'),
         ('PHYSICS_EXPERIMENT · 独立刚体自由落体', 'runs/accel_review_02/physics_comparison.png'),
         ('物理实验协议及预定门限', 'runs/accel_review_02/protocol.json'),
         ('物理原始反馈', 'runs/accel_review_02/physical.json'),
@@ -29,7 +35,7 @@ def render(output):
         ('加速度推导和复现', 'reports/ACCELERATION_REVIEW.md'),
         ('解析和数值加速度', 'runs/accel_review_01/math/sampling.png'),
         ('HISTORICAL_REPLAY · 物理速度积分复算', 'runs/accel_review_01/integration.json'),
-        ('PHYSICS_EXPERIMENT · 本轮切场受阻，现场回执', 'runs/accel_review_01/live.json'),
+        ('历史切场阻塞回执（已由独立内存 Stage 方案解除）', 'runs/accel_review_01/live.json'),
         ('PhysX 轨迹与误差', 'runs/physx_path_20261206/physical_01/analysis/physical_tracking.png'),
         ('连续轨迹对照', 'runs/continuous_trajectory_20261206/comparison/feedback_comparison.png'),
         ('历史静止截图', 'runs/physx_path_20261206/physical_01/trial_0_stopped.png'),
