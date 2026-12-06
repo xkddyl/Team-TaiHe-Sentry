@@ -141,22 +141,50 @@ class Reference:
         return self.path[k]+h*delta,dh*delta
 
 
+class MPCSolveError(RuntimeError):
+    """A solver outcome, not a claim that every numerical failure is infeasible."""
+    def __init__(self, diagnostics):
+        self.diagnostics = diagnostics
+        super().__init__('MPC: '+diagnostics['reason']+': '+diagnostics.get('message',''))
+
+
 class MPC:
     def __init__(self,config):
         self.c=config;n=config['mpc_horizon'];dt=config['dt_s']
         self.B=np.kron(np.tril(np.ones((n,n)))*dt,np.eye(2))
         self.D=np.eye(2*n)-np.eye(2*n,k=-2)
         self.warm=np.zeros(2*n)
+        self.last_diagnostics=None
     def command(self,position,previous,reference,t):
-        c=self.c;n=c['mpc_horizon'];dt=c['dt_s'];target=np.concatenate([reference.at(t+(k+1)*dt)[0] for k in range(n)])
+        c=self.c;n=c['mpc_horizon'];dt=c['dt_s']
+        def reject(reason, **details):
+            self.last_diagnostics=dict(reason=reason, **details)
+            raise MPCSolveError(self.last_diagnostics)
+        position=np.asarray(position,float);previous=np.asarray(previous,float)
+        if position.shape!=(2,) or previous.shape!=(2,) or not np.isfinite(np.r_[position,previous,t]).all() or t<0:
+            reject('INVALID_INPUT',message='finite 2D position/previous and nonnegative time required')
+        bound=c['control_component_bound_m_s'];rate=c['control_acceleration_bound_m_s2']*dt
+        if np.any(np.maximum(-bound,previous-rate)>np.minimum(bound,previous+rate)):
+            reject('INFEASIBLE_FIRST_STEP',message='velocity bounds and first acceleration interval do not intersect')
+        target=np.concatenate([reference.at(t+(k+1)*dt)[0] for k in range(n)])
+        if target.shape!=(2*n,) or not np.isfinite(target).all():
+            reject('INVALID_REFERENCE',message='finite horizon reference required')
         base=np.tile(position,n)-target;offset=np.r_[previous,np.zeros(2*n-2)];rate=c['control_acceleration_bound_m_s2']*dt
         B=self.B;D=self.D
         def objective(u):
             e=base+B@u;du=D@u-offset
             return 40*np.dot(e,e)+.02*np.dot(u,u)+.1*np.dot(du,du)
         def jac(u):return 80*B.T@(base+B@u)+.04*u+.2*D.T@(D@u-offset)
-        result=minimize(objective,self.warm,jac=jac,method='SLSQP',bounds=Bounds(-c['control_component_bound_m_s'],c['control_component_bound_m_s']),constraints=LinearConstraint(D,offset-rate,offset+rate),options={'ftol':1e-7,'maxiter':40})
-        if not result.success:raise RuntimeError('MPC optimization failed: '+result.message)
+        result=minimize(objective,self.warm,jac=jac,method='SLSQP',bounds=Bounds(-c['control_component_bound_m_s'],c['control_component_bound_m_s']),constraints=LinearConstraint(D,offset-rate,offset+rate),options={'ftol':1e-7,'maxiter':c.get('mpc_max_iterations',40)})
+        details={'solver_status':int(result.status),'iterations':int(result.nit),'message':str(result.message)}
+        if not result.success:
+            reject('ITERATION_LIMIT' if result.status==9 else 'SOLVER_FAILURE',**details)
+        if np.shape(result.x)!=(2*n,) or not np.isfinite(result.x).all():
+            reject('INVALID_SOLUTION',**details)
+        violation=float(max(0.,np.max(np.abs(result.x))-bound,np.max(np.abs(D@result.x-offset))-rate))
+        if violation>1e-6:
+            reject('CONSTRAINT_VIOLATION',max_constraint_violation=violation,**details)
+        self.last_diagnostics=dict(reason='SOLVED',max_constraint_violation=violation,**details)
         self.warm=np.r_[result.x[2:],result.x[-2:]]
         return result.x[:2],int(result.nit)
 
