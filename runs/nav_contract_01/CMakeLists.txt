@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(smooth_lesson)
+find_package(ament_cmake REQUIRED)
+find_package(nav2_smoother REQUIRED)
+add_executable(smooth_lesson smooth.cpp)
+ament_target_dependencies(smooth_lesson nav2_smoother)

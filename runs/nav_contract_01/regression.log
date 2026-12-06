@@ -1,0 +1,16 @@
+result 1
+budget 1 returned, points 12 endpoints 1
+0,1,1
+1,1.03,1.00479
+2,1,1.00844
+3,1.03,1.01121
+4,1,1.01298
+5,1.03,1.01444
+6,1,1.01556
+7,1.03,1.01702
+8,1,1.01879
+9,1.03,1.02156
+10,1,1.02521
+11,1.03,1.03
+[WARN] [1796548965.391419495] [smooth_lesson]: Smoothing time exceeded allowed duration of -1.00.
+budget -1 exception Smoothing time exceed allowed duration

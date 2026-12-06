@@ -1,0 +1,8 @@
+result 1
+budget 1 returned, points 2 endpoints 1
+0,1,1
+1,1.03,1.03
+result 1
+budget -1 returned, points 2 endpoints 1
+0,1,1
+1,1.03,1.03
