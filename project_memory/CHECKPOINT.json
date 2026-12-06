@@ -83,5 +83,13 @@
     "BIT": "NOT_STARTED",
     "perception": "OTHER_TEAM_MEMBER",
     "report": "reports/PB_CHECKPOINT_20261206.md"
+  },
+  "pb_freeze": {
+    "engineering_baseline": "c293d7a4bb6674bca571f2ea4e8586daca56efbd",
+    "status": "FROZEN_PENDING_HUMAN_TECHNICAL_REVIEW",
+    "matrix": "manifests/PB_FINAL_ACCEPTANCE_MATRIX.json",
+    "student_review": "docs/PB_STUDENT_REVIEW.md",
+    "operation_index": "docs/PB_REVIEW_OPERATION_INDEX.md",
+    "approval": null
   }
 }

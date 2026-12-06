@@ -1,3 +1,5 @@
+当前阶段已冻结，等待人工技术评审。验收矩阵见 manifests/PB_FINAL_ACCEPTANCE_MATRIX.json，答辩及正式清单见 docs/PB_STUDENT_REVIEW.md，恢复入口见 docs/PB_REVIEW_OPERATION_INDEX.md。
+
 # Team-TaiHe-Sentry 当前PB研究检查点
 
 当前分支 fix/v016-night-reliability-20261206。PB整体待验收，Nav2独立组件已取得Action接口回执。

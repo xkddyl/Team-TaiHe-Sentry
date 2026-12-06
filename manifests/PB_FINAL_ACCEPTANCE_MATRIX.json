@@ -1,0 +1,82 @@
+{
+  "frozen_engineering_sha": "c293d7a4bb6674bca571f2ea4e8586daca56efbd",
+  "PB_overall": "PENDING_HUMAN_TECHNICAL_REVIEW",
+  "meaning": "VERIFIED means specified evidence only; no overall system acceptance",
+  "items": [
+    {
+      "id": "swerve",
+      "status": "PASS_WITH_LIMITS",
+      "scope": "49阶段、8704条PhysX观测和三次重复的历史限定工况",
+      "evidence": "reports/KINEMATICS_NAV_20261206_ENGINEERING_REPORT.md"
+    },
+    {
+      "id": "physical_path",
+      "status": "PASS_WITH_LIMITS",
+      "scope": "两次短程静态绕障，5958条物理状态",
+      "evidence": "runs/physx_path_20261206/physical_01/analysis/RESULT.json"
+    },
+    {
+      "id": "continuous",
+      "status": "PASS_WITH_LIMITS",
+      "scope": "数学验证完成；物理RMS从0.011790升至0.038126m，误差恶化保留",
+      "evidence": "runs/continuous_trajectory_20261206/comparison/ODOMETRY.json"
+    },
+    {
+      "id": "mpc_delay",
+      "status": "FAIL",
+      "scope": "0.4s观测延迟失效历史基准",
+      "evidence": "reports/NAVIGATION_STUDY_20261206_REPORT.md"
+    },
+    {
+      "id": "PB_maps",
+      "status": "VERIFIED",
+      "scope": "资源安装、GetMap与话题一致性及QoS对照",
+      "evidence": "runs/pb_map_transport/README.md"
+    },
+    {
+      "id": "theta",
+      "status": "VERIFIED",
+      "scope": "标准插件构造、独立空栅格算法输出及服务器Action",
+      "evidence": "runs/pb_checkpoint_20261206/action_results.log"
+    },
+    {
+      "id": "smoother",
+      "status": "VERIFIED",
+      "scope": "标准插件直接平滑及服务器Action正常/非法请求",
+      "evidence": "runs/pb_checkpoint_20261206/action_results.log"
+    },
+    {
+      "id": "empty_raw_plugin",
+      "status": "FAIL",
+      "scope": "直接插件空输入退出139；教学入口有拒绝检查；服务器返回505",
+      "evidence": "runs/nav_contract_01/exits.txt"
+    },
+    {
+      "id": "PB_controller",
+      "status": "NOT_TESTED",
+      "scope": "固定源码静态审计完成；Jazzy构建、加载、运行验收缺失",
+      "evidence": "runs/nav_contract_01/README.md"
+    },
+    {
+      "id": "physical_feedback_semantics",
+      "status": "NOT_TESTED",
+      "scope": "参考点与120Hz子步同步根因尚未验证",
+      "evidence": "reports/CHASSIS_CONTINUOUS_20261206_REPORT.md"
+    },
+    {
+      "id": "restore",
+      "status": "VERIFIED",
+      "scope": "本机解包/逐文件哈希/Git恢复/离线复算；系统Python USD测试跳过",
+      "evidence": "../DELIVERY_PB_CHECKPOINT.json"
+    },
+    {
+      "id": "hardware",
+      "status": "NOT_TESTED",
+      "scope": "真实机械、标定、停车与实机安全需人工",
+      "evidence": "docs/audit/HUMAN_REVIEW_REQUIRED.md"
+    }
+  ],
+  "reviewer": null,
+  "review_date": null,
+  "approval": null
+}
