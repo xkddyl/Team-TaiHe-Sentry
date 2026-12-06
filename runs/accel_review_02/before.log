@@ -1,0 +1,3 @@
+(array([], shape=(1, 0), dtype=float64), array([], shape=(1, 0), dtype=float64))
+(array([2.]), array([2.]))
+(array([2.e+300]), array([inf]))

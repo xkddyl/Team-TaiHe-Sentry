@@ -1,0 +1,30 @@
+[
+  {
+    "mass": 1,
+    "step": 0.016666666666666666,
+    "position_error_m": 0.04087524890899652,
+    "velocity_error_m_s": 1.2168884273577874e-06,
+    "passed": true
+  },
+  {
+    "mass": 1,
+    "step": 0.008333333333333333,
+    "position_error_m": 0.020437352657318053,
+    "velocity_error_m_s": 2.17437744165494e-06,
+    "passed": true
+  },
+  {
+    "mass": 2,
+    "step": 0.016666666666666666,
+    "position_error_m": 0.04087524890899652,
+    "velocity_error_m_s": 1.2168884273577874e-06,
+    "passed": true
+  },
+  {
+    "mass": 2,
+    "step": 0.008333333333333333,
+    "position_error_m": 0.020437352657318053,
+    "velocity_error_m_s": 2.17437744165494e-06,
+    "passed": true
+  }
+]

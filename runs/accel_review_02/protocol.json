@@ -1,0 +1,24 @@
+{
+  "scope": "isolated passive cube free fall, no GUI stage switch",
+  "gravity": 9.81,
+  "mass_kg": [
+    1,
+    2
+  ],
+  "dt_s": [
+    0.016666666666666666,
+    0.008333333333333333
+  ],
+  "duration_s": 0.5,
+  "initial_height_m": 2,
+  "initial_velocity": "default zero",
+  "acceptance_position_error_m": 0.05,
+  "acceptance_velocity_error_m_s": 0.02,
+  "contact": "absent",
+  "sample": "after simulate and fetch_results",
+  "solver": "PhysX",
+  "limitations": [
+    "no friction/contact/torque validation",
+    "one run per mass and step"
+  ]
+}

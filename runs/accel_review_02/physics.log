@@ -1,0 +1,6 @@
+session: /home/xkddyl/RoboMaster/Taihe-sentry/sentry/gui_runs/20261206_145924_69426
+{
+  "status": "ok",
+  "output": "{'original_stage_same': True, 'original_content_same': True, 'timeline_stopped': True, 'physx_stopped': True, 'records': 180}",
+  "result": null
+}

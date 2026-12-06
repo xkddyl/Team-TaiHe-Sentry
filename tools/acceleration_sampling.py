@@ -9,12 +9,23 @@ import numpy as np
 
 def derivatives(samples, step):
     samples = np.asarray(samples, dtype=float)
-    if len(samples) < 3 or not np.isfinite(samples).all():
-        raise ValueError("three finite samples required")
-    if not np.isfinite(step) or step <= 0:
-        raise ValueError("step must be positive and finite")
-    return ((samples[2:] - samples[:-2]) / (2 * step),
-            (samples[2:] - 2 * samples[1:-1] + samples[:-2]) / step**2)
+    if samples.ndim not in (1, 2) or samples.shape[0] < 3 or samples.size == 0:
+        raise ValueError("three or more scalar/vector samples required")
+    if not np.isfinite(samples).all():
+        raise ValueError("samples must be finite")
+    interval = np.asarray(step, dtype=float)
+    if interval.ndim != 0 or not np.isfinite(interval) or interval <= 0:
+        raise ValueError("step must be a positive finite scalar")
+    step = float(interval)
+    try:
+        with np.errstate(over="raise", divide="raise", invalid="raise", under="raise"):
+            velocity = (samples[2:] - samples[:-2]) / (2 * step)
+            acceleration = (samples[2:] - 2 * samples[1:-1] + samples[:-2]) / np.square(interval)
+    except FloatingPointError as error:
+        raise ValueError("sample scale cannot produce reliable finite derivatives") from error
+    if not np.isfinite(velocity).all() or not np.isfinite(acceleration).all():
+        raise ValueError("non-finite derivatives")
+    return velocity, acceleration
 
 
 def experiment(output):

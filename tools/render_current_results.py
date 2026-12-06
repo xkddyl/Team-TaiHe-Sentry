@@ -20,6 +20,10 @@ def render(output):
              '<style>body{max-width:1100px;margin:2em auto;font:16px sans-serif;line-height:1.6}img{max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;overflow-wrap:anywhere}th:nth-child(3),th:nth-child(5){min-width:75px}td,th{border:1px solid #aaa;padding:.4em}.missing{color:#a00}</style>',
              '<h1>V016 实证与整改</h1><p>当前源码 '+sha+'</p><p>历史结果不代表当前系统验收。PB控制器 NOT_TESTED；无运动、无自动播放。</p>']
     resources = [
+        ('PHYSICS_EXPERIMENT · 独立刚体自由落体', 'runs/accel_review_02/physics_comparison.png'),
+        ('物理实验协议及预定门限', 'runs/accel_review_02/protocol.json'),
+        ('物理原始反馈', 'runs/accel_review_02/physical.json'),
+        ('当前场景保护回执', 'runs/accel_review_02/protection.json'),
         ('LIVE_STATIC · RMUL 最近一次现场截图', 'runs/skill_usage_20261207/viewport.png'),
         ('静态工程评审及 Skill 使用记录', 'runs/skill_usage_20261207/RESULT.md'),
         ('加速度推导和复现', 'reports/ACCELERATION_REVIEW.md'),
