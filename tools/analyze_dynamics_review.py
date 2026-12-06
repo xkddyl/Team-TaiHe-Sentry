@@ -9,6 +9,24 @@ import matplotlib.pyplot as plt
 def analyze(directory):
     protocol = json.loads((directory / "protocol.json").read_text())
     raw = [json.loads(line) for line in (directory / "samples.jsonl").read_text().splitlines()]
+    if not protocol["cases"] or not raw:
+        raise ValueError("empty protocol or data")
+    for case in protocol["cases"]:
+        numeric = [case[k] for k in ("dt","repeat","mass","duration","side","force","torque","mu")]
+        if not np.isfinite(numeric).all() or min(case["dt"],case["mass"],case["duration"],case["side"]) <= 0:
+            raise ValueError("invalid case parameters")
+        paired = [c["repeat"] for c in protocol["cases"] if all(c[k]==case[k] for k in ("kind","dt","mass"))]
+        if sorted(paired) != [0,1]:
+            raise ValueError("complete review requires two independent repetitions")
+    for row in raw:
+        if any(len(row[k]) != 3 for k in ("position","velocity","angular_rad_s")):
+            raise ValueError("three-component state required")
+        matches = [c for c in protocol["cases"] if all(row.get(k)==c[k] for k in ("kind","dt","repeat","mass"))]
+        if len(matches)!=1 or any(row.get(k)!=value for k,value in matches[0].items()):
+            raise ValueError("record parameters differ from protocol")
+    gravity = float(protocol["gravity"])
+    if not np.isfinite(gravity) or gravity < 0:
+        raise ValueError("invalid gravity")
     limits = protocol["thresholds"]
     keys = ("kind", "dt", "repeat", "mass")
     identifiers = [tuple(c[k] for k in keys) for c in protocol["cases"]]
@@ -36,10 +54,10 @@ def analyze(directory):
             p, v, w = array[:, 1:4], array[:, 4:7], array[:, 7:10]
             result = {k: case[k] for k in ("kind", "dt", "repeat", "mass")}
             if kind == "fall":
-                error = p[:, 2] - (2 - 9.81*t*t/2)
+                error = p[:, 2] - (2 - gravity*t*t/2)
                 metric = np.max(abs(error))
                 result.update(position_max_error_m=float(metric), worst_time_s=float(t[np.argmax(abs(error))]),
-                              velocity_error_m_s=float(np.max(abs(v[:, 2]+9.81*t))))
+                              velocity_error_m_s=float(np.max(abs(v[:, 2]+gravity*t))))
                 result["within_limits"] = metric <= limits["free_position_m"] and result["velocity_error_m_s"] <= limits["free_velocity_m_s"]
                 y = error
                 axis.set_ylabel("z error (m)")
@@ -59,15 +77,15 @@ def analyze(directory):
                 acceleration = float(np.polyfit(t[len(t)//4:], v[len(t)//4:, 0], 1)[0])
                 reference = max(0, case["force"]/case["mass"]-case["mu"]*protocol["gravity"])
                 result.update(acceleration_m_s2=acceleration, coulomb_reference_m_s2=reference,
-                              displacement_m=float(p[-1, 0]), kinetic_energy_final_J=float(.5*np.dot(v[-1], v[-1])))
+                              displacement_m=float(p[-1, 0]), kinetic_energy_final_J=float(.5*case["mass"]*np.dot(v[-1], v[-1])))
                 result["within_limits"] = (abs(p[-1, 0]) <= limits["static_travel_m"] if kind=="friction_static" else abs(acceleration-reference)<=limits["friction_accel_m_s2"])
                 y = v[:, 0]
                 axis.set_ylabel("vx (m/s)")
             else:
                 result.update(final_height_m=float(p[-1, 2]), final_speed_m_s=float(np.linalg.norm(v[-1])),
                               minimum_height_m=float(p[:, 2].min()),
-                              energy_initial_J=9.81*.5,
-                              energy_final_J=float(9.81*p[-1, 2]+.5*np.dot(v[-1],v[-1])))
+                              energy_initial_J=case["mass"]*gravity*.5,
+                              energy_final_J=float(case["mass"]*(gravity*p[-1, 2]+.5*np.dot(v[-1],v[-1]))))
                 result["within_limits"] = abs(p[-1,2]-case["side"]/2)<=limits["contact_final_height_error_m"] and result["final_speed_m_s"]<=limits["contact_final_speed_m_s"]
                 y=p[:,2]
                 axis.set_ylabel("z (m)")

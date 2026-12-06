@@ -35,3 +35,24 @@ def test_shifted_or_unregistered_series_rejected(tmp_path, mode):
     (tmp_path/"samples.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
     with pytest.raises((ValueError,AssertionError)):
         analyze(tmp_path)
+
+
+@pytest.mark.parametrize("mode", ["empty", "missing_repeat", "vector", "metadata"])
+def test_auditor_counterexamples(tmp_path, mode):
+    source=ROOT/"runs/dynamics_03"
+    protocol=json.loads((source/"protocol.json").read_text())
+    rows=[json.loads(line) for line in (source/"samples.jsonl").read_text().splitlines()]
+    if mode=="empty":
+        protocol["cases"]=[]
+        rows=[]
+    elif mode=="missing_repeat":
+        protocol["cases"]=[c for c in protocol["cases"] if c["repeat"]==0]
+        rows=[r for r in rows if r["repeat"]==0]
+    elif mode=="vector":
+        rows[0]["angular_rad_s"]=[]
+    else:
+        rows[0]["force"]=float("nan")
+    (tmp_path/"protocol.json").write_text(json.dumps(protocol))
+    (tmp_path/"samples.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+    with pytest.raises(ValueError):
+        analyze(tmp_path)

@@ -34,7 +34,7 @@ def experiment(output):
     errors = []
     with (output / "samples.csv").open("x") as stream:
         writer = csv.writer(stream)
-        writer.writerow(["step_s", "time_s", "x_m", "vx_m_s", "ax_m_s2", "vx_difference", "ax_difference"])
+        writer.writerow(["step_s", "time_s", "x_m", "vx_m_s", "ax_m_s2", "vx_numeric_m_s", "ax_numeric_m_s2", "y_m", "vy_m_s", "ay_m_s2", "vy_numeric_m_s", "ay_numeric_m_s2"])
         for hz in (10, 20, 40, 80):
             dt = 1 / hz
             t = np.arange(2 * hz + 1) * dt
@@ -48,7 +48,7 @@ def experiment(output):
             v, a = derivatives(position, dt)
             interior = slice(1, -1)
             errors.append(np.max(np.linalg.norm(a - acceleration[interior], axis=1)))
-            for row in zip(t[interior], position[interior, 0], velocity[interior, 0], acceleration[interior, 0], v[:, 0], a[:, 0]):
+            for row in zip(t[interior], position[interior, 0], velocity[interior, 0], acceleration[interior, 0], v[:, 0], a[:, 0], position[interior, 1], velocity[interior, 1], acceleration[interior, 1], v[:, 1], a[:, 1]):
                 writer.writerow((dt, *row))
             if hz == 10:
                 for axis, values, label in zip(axes, [position, velocity, acceleration], ["x (m)", "vx (m/s)", "ax (m/s²)"]):
