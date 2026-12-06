@@ -64,10 +64,10 @@ def main():
             if path.is_file() and "failures" not in path.parts
         )
     for path in (
-        ROOT / "STATUS.json",
-        ROOT / "TEST_MATRIX.json",
+        ROOT / "docs/history/root_handoff/STATUS.json",
+        ROOT / "docs/history/root_handoff/TEST_MATRIX.json",
         ROOT / "docs/history/root_handoff/HANDOFF.md",
-        ROOT / "BLOCKERS.md",
+        ROOT / "docs/history/root_handoff/BLOCKERS.md",
         ROOT / "README.md",
         ROOT / "docs/history/root_handoff/BACKUP_INDEX.md",
         ROOT / "runs/final/RESULT.json",
@@ -97,10 +97,10 @@ def main():
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
     checksum_paths = [
-        ROOT / "STATUS.json",
-        ROOT / "TEST_MATRIX.json",
+        ROOT / "docs/history/root_handoff/STATUS.json",
+        ROOT / "docs/history/root_handoff/TEST_MATRIX.json",
         ROOT / "docs/history/root_handoff/HANDOFF.md",
-        ROOT / "BLOCKERS.md",
+        ROOT / "docs/history/root_handoff/BLOCKERS.md",
         ROOT / "README.md",
         ROOT / "ARTIFACT_MANIFEST.json",
         ROOT / "docs/history/root_handoff/BACKUP_INDEX.md",

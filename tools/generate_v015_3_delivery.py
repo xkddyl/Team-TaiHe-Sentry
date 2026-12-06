@@ -312,7 +312,7 @@ def main():
         "portable_migration": migration.get("status"),
         "github": github_release,
     }
-    write_json(ROOT / "STATUS.json", status)
+    write_json(ROOT / "docs/history/root_handoff/STATUS.json", status)
     write(
         ROOT / "README.md",
         f"""# S-ROS-FUSION-01 V015.3
@@ -349,7 +349,7 @@ Review `STATUS.json`, `TEST_MATRIX.json`, `BLOCKERS.md`,
 """,
     )
     write_json(
-        ROOT / "TEST_MATRIX.json",
+        ROOT / "docs/history/root_handoff/TEST_MATRIX.json",
         {
             "schema": "S-ROS-FUSION-01-V015-3-TEST-MATRIX-001",
             "generated_at": status["generated_at"],
@@ -956,7 +956,7 @@ RPE 旋转 {before.get("rotation_rmse_rad")} -> {after.get("rotation_rmse_rad")}
         "- Cross-device migration; only same-host alternate-path validation can be claimed.",
         "- Ramp/tunnel regions beyond the physically accepted route.",
     ]
-    write(ROOT / "BLOCKERS.md", "\n".join(blocker_lines))
+    write(ROOT / "docs/history/root_handoff/BLOCKERS.md", "\n".join(blocker_lines))
     write(
         ROOT / "docs/history/root_handoff/HANDOFF.md",
         f"""# V015.3 Handoff

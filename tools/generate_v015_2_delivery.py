@@ -233,7 +233,7 @@ def main():
             ),
         },
     }
-    (ROOT / "STATUS.json").write_text(
+    (ROOT / "docs/history/root_handoff/STATUS.json").write_text(
         json.dumps(status, indent=2) + "\n", encoding="utf-8"
     )
     matrix = {
@@ -242,7 +242,7 @@ def main():
         "overall": overall,
         "tasks": tasks,
     }
-    (ROOT / "TEST_MATRIX.json").write_text(
+    (ROOT / "docs/history/root_handoff/TEST_MATRIX.json").write_text(
         json.dumps(matrix, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -279,7 +279,7 @@ def main():
 - Tight-coupled FAST-LIO2 or Point-LIO.
 - Ground-truth use by mapping, loop closure, pose graph or relocalization.
 """
-    (ROOT / "BLOCKERS.md").write_text(blockers, encoding="utf-8")
+    (ROOT / "docs/history/root_handoff/BLOCKERS.md").write_text(blockers, encoding="utf-8")
     (ROOT / "ENGINEERING_ASSUMPTIONS.json").write_text(
         json.dumps(
             {
@@ -645,10 +645,10 @@ Fusion:
             if path.is_file() and "failures" not in path.parts
         )
     for path in (
-        ROOT / "STATUS.json",
-        ROOT / "TEST_MATRIX.json",
+        ROOT / "docs/history/root_handoff/STATUS.json",
+        ROOT / "docs/history/root_handoff/TEST_MATRIX.json",
         ROOT / "docs/history/root_handoff/HANDOFF.md",
-        ROOT / "BLOCKERS.md",
+        ROOT / "docs/history/root_handoff/BLOCKERS.md",
         ROOT / "README.md",
         ROOT / "runs/final/RESULT.json",
     ):
@@ -752,10 +752,10 @@ Fusion:
     checksum_files = [
         path
         for path in (
-            ROOT / "STATUS.json",
-            ROOT / "TEST_MATRIX.json",
+            ROOT / "docs/history/root_handoff/STATUS.json",
+            ROOT / "docs/history/root_handoff/TEST_MATRIX.json",
             ROOT / "docs/history/root_handoff/HANDOFF.md",
-            ROOT / "BLOCKERS.md",
+            ROOT / "docs/history/root_handoff/BLOCKERS.md",
             ROOT / "README.md",
             ROOT / "ARTIFACT_MANIFEST.json",
             ROOT / "runs/final/RESULT.json",

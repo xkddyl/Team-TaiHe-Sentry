@@ -25,7 +25,7 @@ def write(path, text):
 
 def main():
     INDEX.mkdir(parents=True, exist_ok=True)
-    status = load(ROOT / "STATUS.json")
+    status = load(ROOT / "docs/history/root_handoff/STATUS.json")
     final = load(ROOT / "runs/final/RESULT.json")
     mapping = load(ROOT / "runs/full_field_mapping/RESULT.json")
     occupancy = load(ROOT / "runs/occupancy_mapping/RESULT.json")
@@ -184,7 +184,7 @@ export ROS_DOMAIN_ID=57 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 ./START_V015_3_HEADLESS_MAPPING.sh
 ```
 
-详细状态见 `{ROOT / "STATUS.json"}`、`{ROOT / "TEST_MATRIX.json"}`、
+详细状态见 `{ROOT / "docs/history/root_handoff/STATUS.json"}`、`{ROOT / "docs/history/root_handoff/TEST_MATRIX.json"}`、
 `{ROOT / "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json"}`。
 """
     write(INDEX / "MORNING_ACCEPTANCE.md", morning)
@@ -194,7 +194,7 @@ export ROS_DOMAIN_ID=57 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
     )
     write(
         INDEX / "TEST_MATRIX.json",
-        (ROOT / "TEST_MATRIX.json").read_text(encoding="utf-8"),
+        (ROOT / "docs/history/root_handoff/TEST_MATRIX.json").read_text(encoding="utf-8"),
     )
     write(
         INDEX / "PROGRESS.json",
@@ -236,7 +236,7 @@ cd {ROOT}
     )
     write(
         INDEX / "BLOCKERS.md",
-        (ROOT / "BLOCKERS.md").read_text(encoding="utf-8"),
+        (ROOT / "docs/history/root_handoff/BLOCKERS.md").read_text(encoding="utf-8"),
     )
     entries = [
         path

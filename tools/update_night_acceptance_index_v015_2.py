@@ -52,8 +52,8 @@ def main():
             shutil.copy2(source, target)
 
     final = load(ROOT / "runs/final/RESULT.json", {})
-    status = load(ROOT / "STATUS.json", {})
-    matrix = load(ROOT / "TEST_MATRIX.json", {})
+    status = load(ROOT / "docs/history/root_handoff/STATUS.json", {})
+    matrix = load(ROOT / "docs/history/root_handoff/TEST_MATRIX.json", {})
     progress = load(ROOT / "docs/history/root_handoff/NIGHT_RUN_PROGRESS.json", {})
     video = load(ROOT / "runs/headless_validation/VIDEO_VALIDATION.json", {})
     v0142_status = load(V0142 / "STATUS.json", {})
@@ -282,7 +282,7 @@ RPE 平移 RMSE `{slam.get("rpe_translation_rmse_m")} m`。
 
 ## 二十四、遗留 FAIL、BLOCKED、NOT_TESTED
 
-见 `BLOCKERS.md` 和 `{ROOT / "TEST_MATRIX.json"}`。
+见 `BLOCKERS.md` 和 `{ROOT / "docs/history/root_handoff/TEST_MATRIX.json"}`。
 
 ## 二十五、中断恢复
 
@@ -336,7 +336,7 @@ Simulation calibration gates passed. Real hardware calibration is `BLOCKED`.
         encoding="utf-8",
     )
     (INDEX / "BLOCKERS.md").write_text(
-        (ROOT / "BLOCKERS.md").read_text(encoding="utf-8")
+        (ROOT / "docs/history/root_handoff/BLOCKERS.md").read_text(encoding="utf-8")
         + "\n- Video container FPS and real sensor frame rate are reported separately.\n",
         encoding="utf-8",
     )

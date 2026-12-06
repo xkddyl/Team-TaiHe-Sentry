@@ -31,21 +31,26 @@ for file in \
   fi
 done
 
-python3 - <<'PY'
+if ! python3 - <<'PY'
 import json
 from pathlib import Path
 state=json.loads(Path('project_memory/CURRENT_STATE.json').read_text())
 checkpoint=json.loads(Path('project_memory/CHECKPOINT.json').read_text())
 queue=json.loads(Path('project_memory/TASK_QUEUE.json').read_text())
-print(f"project_state={state.get('overall_status')}")
-print(f"checkpoint_task={checkpoint.get('task_id')}")
-print(f"next_task={queue.get('priority_order',['UNKNOWN'])[0]}")
+if not state.get('status') or not state.get('phase') or not (state['phase']==checkpoint.get('phase')==queue.get('phase')):
+    raise SystemExit('FAIL inconsistent or empty current project state')
+print(f"project_state={state.get('status')}")
+print(f"checkpoint_task={checkpoint.get('phase')}")
+print(f"next_task={queue.get('phase')}")
 map_dir=Path('maps/rmul2027_3v3_v015_3')
 if map_dir.is_dir():
     print('formal_map_keyframes=' + str(len(json.loads((map_dir/'keyframes/keyframes.json').read_text()))))
     graph=json.loads((map_dir/'pose_graph.json').read_text())
     print('formal_map_edges=' + str(len(graph.get('edges',[]))))
 PY
+then
+  fail=1
+fi
 
 if command -v python3 >/dev/null \
   && python3 -c 'import numpy, scipy, yaml, cv2' >/dev/null 2>&1; then

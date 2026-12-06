@@ -206,9 +206,9 @@ def main():
         "tasks": tasks,
         "frozen_gates_preserved": True,
     }
-    write_json(ROOT / "STATUS.json", status)
+    write_json(ROOT / "docs/history/root_handoff/STATUS.json", status)
     write_json(ROOT / "docs/history/root_handoff/V015_4_STATUS.json", status)
-    write_json(ROOT / "TEST_MATRIX.json", matrix)
+    write_json(ROOT / "docs/history/root_handoff/TEST_MATRIX.json", matrix)
     write_json(NIGHT / "STATUS.json", status)
     write_json(NIGHT / "TEST_MATRIX.json", matrix)
     write_json(NIGHT / "PROGRESS.json", {
@@ -237,7 +237,7 @@ def main():
 - Native SolidWorks SLDASM/SLDPRT source files remain NOT_PRESENT.
 - This branch has not passed a fresh 600-second full-system motion soak.
 """
-    write(ROOT / "BLOCKERS.md", blockers)
+    write(ROOT / "docs/history/root_handoff/BLOCKERS.md", blockers)
     write(NIGHT / "BLOCKERS.md", blockers)
     write(NIGHT / "START_COMMANDS.md", """# V015.4 Start Commands
 

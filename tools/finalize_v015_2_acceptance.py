@@ -476,7 +476,7 @@ def main():
             "map": "maps/rmul2027_3v3_v015_3_loop/map_metadata.yaml",
         },
     }
-    (ROOT / "STATUS.json").write_text(
+    (ROOT / "docs/history/root_handoff/STATUS.json").write_text(
         json.dumps(status, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -598,7 +598,7 @@ def main():
             },
         },
     }
-    (ROOT / "TEST_MATRIX.json").write_text(
+    (ROOT / "docs/history/root_handoff/TEST_MATRIX.json").write_text(
         json.dumps(test_matrix, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -733,7 +733,7 @@ def main():
 - Ray-based free-space proof in the 2D occupancy map.
 - Historical pose-graph reoptimization after loop closure.
 """
-    (ROOT / "BLOCKERS.md").write_text(blockers, encoding="utf-8")
+    (ROOT / "docs/history/root_handoff/BLOCKERS.md").write_text(blockers, encoding="utf-8")
 
     handoff = f"""# V015.2 Handoff
 

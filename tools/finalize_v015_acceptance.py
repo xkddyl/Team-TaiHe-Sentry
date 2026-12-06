@@ -428,7 +428,7 @@ def main():
             "bag_replay": "runs/final/BAG_REPLAY_RESULT.json",
         },
     }
-    (ROOT / "STATUS.json").write_text(
+    (ROOT / "docs/history/root_handoff/STATUS.json").write_text(
         json.dumps(status, indent=2) + "\n", encoding="utf-8"
     )
     matrix = {
@@ -436,7 +436,7 @@ def main():
         "generated_at": now,
         "tests": tests,
     }
-    (ROOT / "TEST_MATRIX.json").write_text(
+    (ROOT / "docs/history/root_handoff/TEST_MATRIX.json").write_text(
         json.dumps(matrix, indent=2) + "\n", encoding="utf-8"
     )
     assumptions = {
@@ -494,7 +494,7 @@ def main():
 - The 2D occupancy map marks observed occupied cells. It does not integrate
   ray-based free-space evidence.
 """
-    (ROOT / "BLOCKERS.md").write_text(blockers, encoding="utf-8")
+    (ROOT / "docs/history/root_handoff/BLOCKERS.md").write_text(blockers, encoding="utf-8")
     handoff = f"""# V015 Handoff
 
 ## Result

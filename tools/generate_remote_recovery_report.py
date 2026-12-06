@@ -29,7 +29,7 @@ def main():
     path_graph = load(ROOT / "PROJECT_DEPENDENCY_GRAPH.json")
     queue = load(ROOT / "project_memory/TASK_QUEUE.json")
     manifest = load(ROOT / "RELEASE_MANIFEST.json")
-    status = load(ROOT / "STATUS.json")
+    status = load(ROOT / "docs/history/root_handoff/STATUS.json")
     recovery_checks = recovery.get("checks", {})
     mapped_status = {
         "G01": (

@@ -502,7 +502,7 @@ def task_queue(status):
 
 
 def main():
-    status = load(ROOT / "STATUS.json")
+    status = load(ROOT / "docs/history/root_handoff/STATUS.json")
     final = load(ROOT / "runs/final/RESULT.json")
     cad = load(ROOT / "runs/cad_inventory/RESULT.json")
     backup_manifest = load(BACKUPS / "BACKUP_MANIFEST.json")
@@ -518,9 +518,9 @@ def main():
     required_paths = [
         ROOT / "README.md",
         ROOT / "AGENTS.md",
-        ROOT / "STATUS.json",
-        ROOT / "TEST_MATRIX.json",
-        ROOT / "BLOCKERS.md",
+        ROOT / "docs/history/root_handoff/STATUS.json",
+        ROOT / "docs/history/root_handoff/TEST_MATRIX.json",
+        ROOT / "docs/history/root_handoff/BLOCKERS.md",
         ROOT / "docs/history/root_handoff/HANDOFF.md",
         ROOT / "reports/V015_3_FULL_ENGINEERING_REPORT.md",
         ROOT / "reports/V015_3_FULL_ENGINEERING_REPORT.pdf",
@@ -994,7 +994,7 @@ licensing, GPU compatibility, and vendor hardware remain operator-supplied.
         ),
     )
     write(
-        ROOT / "TASKS.md",
+        ROOT / "docs/history/root_handoff/TASKS.md",
         "\n".join(
             f"| {task['id']} | {task['title']} | {task['priority']} | "
             f"{task['status']} | {task['acceptance']} |"

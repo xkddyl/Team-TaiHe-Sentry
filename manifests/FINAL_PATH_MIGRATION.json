@@ -1,7 +1,7 @@
 {
   "baseline": "880b7a65025e51ddbb789afa49be712428cf64da",
   "root_files_before": 146,
-  "root_files_after": 76,
+  "root_files_after": 72,
   "migrations": [
     {
       "old": "01_START_V014_ISAAC.sh",
@@ -421,6 +421,30 @@
       "old": "VIDEO_INDEX.md",
       "new": "docs/history/root_handoff/VIDEO_INDEX.md",
       "original_sha256": "74a91fee2db9f571f48ad577b5712fc1c832c1e13e9514e1d6cacd5effd202f5",
+      "kind": "historical_document"
+    },
+    {
+      "old": "STATUS.json",
+      "new": "docs/history/root_handoff/STATUS.json",
+      "original_sha256": "0eeb5313cd0d5bbd05a4550e7930a815d8836dd3b249463c2a958dd307eebcdb",
+      "kind": "historical_document"
+    },
+    {
+      "old": "TASKS.md",
+      "new": "docs/history/root_handoff/TASKS.md",
+      "original_sha256": "95ca049a9749bd4ccd34cd8616289a3b8247ab54b8a3bb73d7c487c9facf267d",
+      "kind": "historical_document"
+    },
+    {
+      "old": "TEST_MATRIX.json",
+      "new": "docs/history/root_handoff/TEST_MATRIX.json",
+      "original_sha256": "de5435c5948eee92127431c09f85e9d4cf6d3308d7ceb2c5b94c52e1b49eb94a",
+      "kind": "historical_document"
+    },
+    {
+      "old": "BLOCKERS.md",
+      "new": "docs/history/root_handoff/BLOCKERS.md",
+      "original_sha256": "d22cd1b574f0656a481a58c3144dd7a0c5a6d43f7662cabcfaa8fdedb693b86d",
       "kind": "historical_document"
     }
   ],

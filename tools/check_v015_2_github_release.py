@@ -41,7 +41,7 @@ def git(*args):
 
 def main():
     status = json.loads(
-        (ROOT / "STATUS.json").read_text(encoding="utf-8")
+        (ROOT / "docs/history/root_handoff/STATUS.json").read_text(encoding="utf-8")
     )
     remotes = git("remote", "-v").stdout.strip()
     tracked = git("ls-files").stdout.splitlines()
