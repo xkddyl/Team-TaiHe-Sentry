@@ -320,7 +320,11 @@ def observe_only(domain, duration, output, tf_topic=None):
     initial_graph = None
     try:
         for key, (message_type, _) in types.items():
-            qos = QoSProfile(depth=10, reliability=QoSReliabilityPolicy.BEST_EFFORT,
+            # Match tf2 TransformListener's reliable transient-local static
+            # subscription so a late observer requests retained TF samples.
+            qos = QoSProfile(depth=10,
+                             reliability=(QoSReliabilityPolicy.RELIABLE if key == "tf_static"
+                                          else QoSReliabilityPolicy.BEST_EFFORT),
                              durability=(QoSDurabilityPolicy.TRANSIENT_LOCAL if key == "tf_static"
                                          else QoSDurabilityPolicy.VOLATILE))
             node.create_subscription(message_type, topics[key],

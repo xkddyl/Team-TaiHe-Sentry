@@ -63,9 +63,9 @@ def test_malformed_message_is_fail_even_with_valid_receipts():
 
 
 def test_observe_only_never_creates_control_publishers_and_fails_empty_graph(tmp_path, monkeypatch):
-    calls, subscriptions = [], []
+    calls, subscriptions = [], {}
     node = SimpleNamespace(
-        create_subscription=lambda message_type, topic, callback, qos: subscriptions.append(topic),
+        create_subscription=lambda message_type, topic, callback, qos: subscriptions.update({topic: qos}),
         get_topic_names_and_types=lambda: [],
         get_publishers_info_by_topic=lambda topic: [],
         get_subscriptions_info_by_topic=lambda topic: [],
@@ -84,6 +84,11 @@ def test_observe_only_never_creates_control_publishers_and_fails_empty_graph(tmp
     assert len(subscriptions) == 7
     assert '/tf' in subscriptions
     assert result['topic_overrides'] == {}
+    static = subscriptions['/tf_static']
+    assert static.reliability == observer.QoSReliabilityPolicy.RELIABLE
+    assert static.durability == observer.QoSDurabilityPolicy.TRANSIENT_LOCAL
+    assert all(qos.reliability == observer.QoSReliabilityPolicy.BEST_EFFORT
+               for topic, qos in subscriptions.items() if topic != '/tf_static')
     assert not any('cmd' in topic for topic in subscriptions)
     assert calls[0]['domain_id'] == 57
     with pytest.raises(FileExistsError):
