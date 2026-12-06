@@ -55,10 +55,16 @@ async def restore_original(ctx, timeline, app, output, result, original_path, or
         if not ok:
             raise RuntimeError(f'Original stage reopen failed: {message}')
         restored = ctx.get_stage()
+        # Let Kit finish stage-open callbacks before restoring unsaved edits.
+        for _ in range(10):
+            await app.next_update_async()
+        timeline.set_start_time(original_timing[0]); timeline.set_end_time(original_timing[1]); timeline.set_looping(original_timing[2])
         if not restored.GetSessionLayer().ImportFromString(original_layers[0][1]):
             raise RuntimeError('Session layer restoration rejected')
         if not restored.GetRootLayer().ImportFromString(original_layers[1][1]):
             raise RuntimeError('Root layer restoration rejected')
+        for _ in range(10):
+            await app.next_update_async()
         result['original_stage_restored'] = restored.GetRootLayer().realPath == original_path
         result['original_layer_content_unchanged'] = (restored.GetSessionLayer().ExportToString() == original_layers[0][1] and restored.GetRootLayer().ExportToString() == original_layers[1][1])
         result['original_root_session_content_unchanged'] = result['original_layer_content_unchanged']
@@ -76,7 +82,6 @@ async def restore_original(ctx, timeline, app, output, result, original_path, or
     except Exception as exc:
         failed('original stage restoration', exc)
     attempt('after reopen event', lambda: event('after_original_reopen'))
-    attempt('restore timeline settings', lambda: (timeline.set_start_time(original_timing[0]), timeline.set_end_time(original_timing[1]), timeline.set_looping(original_timing[2])))
     attempt('execution receipt', lambda: (output/'EXECUTION.json').write_text(json.dumps(result,indent=2)+'\n'))
 
 
