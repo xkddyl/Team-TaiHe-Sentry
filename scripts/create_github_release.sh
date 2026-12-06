@@ -7,6 +7,7 @@ TAG="${SENTRY_RELEASE_TAG:-v015.3-handoff.2}"
 TARGET="${1:-main}"
 cd "$ROOT"
 
+TARGET_SHA="$(python3 "$ROOT/tools/check_release_target.py" "$TARGET" "$TAG")"
 "$ROOT/RELEASE_READINESS_GATE.sh"
 
 if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
@@ -34,7 +35,7 @@ fi
 if git rev-parse --verify --quiet "refs/tags/$TAG" >/dev/null; then
   tag_args=(--verify-tag)
 else
-  tag_args=(--target "$TARGET")
+  tag_args=(--target "$TARGET_SHA")
 fi
 gh release create "$TAG" \
   --repo "$REPO" \

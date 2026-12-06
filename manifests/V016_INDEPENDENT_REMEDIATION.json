@@ -1,7 +1,7 @@
 {
   "audit_file": "/home/xkddyl/下载/Team_TaiHe_V016_20261206_独立技术审计与验收报告.docx",
   "audit_sha256": "8bb925929e124fc5895f5d8fdd66e7b54b28f98a2da102ec4282e135c071c811",
-  "requested_suffix_1_file": "NOT_FOUND; available unsuffixed report used provisionally",
+  "requested_suffix_1_file": "IDENTICAL_CONTENT_CONFIRMED_BY_MAINTAINER_SHA256",
   "baseline": "ad575078993935e934cc433bed1fe74093c10266",
   "historical_score": "54/80 unchanged",
   "defects": [
@@ -10,13 +10,20 @@
       "original_audit_excerpts": [
         "N01\n机械与平面坐标\nBLOCKED\n实际几何依据不足\nN02"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "BLOCKED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "实际几何依据不足",
+      "unmet_conditions": [
+        "实际几何依据不足"
+      ]
     },
     {
       "id": "N02",
@@ -25,481 +32,752 @@
         "N02\n扫描时间与最新 odom\nSUSPECTED / E1\n最新矩阵路径仍在\nN03",
         "N02、N03、N07、N18、N52、N53 数据契约核验\n静态和离线验证对照明确；不符契约的输入拒绝或明确标记；保留失败证据。\nC / P1\nN45、N49、N51 全量测试与原始证据交付\n原始记录、运行标识、固定SHA及文件摘要；不累加重复测试。"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "SUSPECTED / E1",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "最新矩阵路径仍在",
+      "unmet_conditions": [
+        "最新矩阵路径仍在"
+      ]
     },
     {
       "id": "N03",
       "original_audit_excerpts": [
         "N03\n回环前后射线位姿\nSUSPECTED / E1\nL1916–1936 仍分用位姿\nN04"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "SUSPECTED / E1",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "L1916–1936 仍分用位姿",
+      "unmet_conditions": [
+        "L1916–1936 仍分用位姿"
+      ]
     },
     {
       "id": "N04",
       "original_audit_excerpts": [
         "N04\n不连续停车证据\nCONFIRMED / E3\n墙钟中断未拒绝\nN05"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "CONFIRMED / E3",
+      "original_evidence_levels": [
+        "E3"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "墙钟中断未拒绝",
+      "unmet_conditions": [
+        "墙钟中断未拒绝"
+      ]
     },
     {
       "id": "N05",
       "original_audit_excerpts": [
         "N05\n测量异常填零\nNOT_VERIFIED\n未复验生产源\nN06"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
-      "modification": null,
+      "modification": "tools/offline_data_contracts.py; production consumer integration NOT_VERIFIED",
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_VERIFIED",
+      "original_evidence_levels": [],
+      "remediation_status": "PARTIAL_OFFLINE_VALIDATOR",
+      "new_evidence_level": "E2",
+      "source_version": "cbfdda6",
+      "closure_conditions": "未复验生产源",
+      "unmet_conditions": [
+        "未复验生产源"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
     },
     {
       "id": "N06",
       "original_audit_excerpts": [
         "N06\n安全覆盖不足\nNOT_VERIFIED\n未复验完整调用链\nN07"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_VERIFIED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "未复验完整调用链",
+      "unmet_conditions": [
+        "未复验完整调用链"
+      ]
     },
     {
       "id": "N07",
       "original_audit_excerpts": [
         "N07\n地图加载状态污染\nPARTIAL\n候选及回滚改善；N52\nN08"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "候选及回滚改善；N52",
+      "unmet_conditions": [
+        "候选及回滚改善；N52"
+      ]
     },
     {
       "id": "N08",
       "original_audit_excerpts": [
         "N08\n旧地图代际混入\n历史限定通过\n旧代清理回归记录\nN09"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "历史限定通过",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "旧代清理回归记录",
+      "unmet_conditions": [
+        "旧代清理回归记录"
+      ]
     },
     {
       "id": "N09",
       "original_audit_excerpts": [
         "N09\nIMU轴向、云台耦合\nBLOCKED\n实际坐标未闭合\nN10"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "BLOCKED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "实际坐标未闭合",
+      "unmet_conditions": [
+        "实际坐标未闭合"
+      ]
     },
     {
       "id": "N10",
       "original_audit_excerpts": [
         "N10\nICP退化度量\nNOT_VERIFIED\n无新实际算法证据\nN11"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_VERIFIED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "无新实际算法证据",
+      "unmet_conditions": [
+        "无新实际算法证据"
+      ]
     },
     {
       "id": "N11",
       "original_audit_excerpts": [
         "N11\n后端优化提交\nNOT_VERIFIED\n无新完整验证\nN12"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_VERIFIED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "无新完整验证",
+      "unmet_conditions": [
+        "无新完整验证"
+      ]
     },
     {
       "id": "N12",
       "original_audit_excerpts": [
         "N12\nFREE/OCC统计口径\nNOT_VERIFIED\n无同口径新验证\nN13"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_VERIFIED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "无同口径新验证",
+      "unmet_conditions": [
+        "无同口径新验证"
+      ]
     },
     {
       "id": "N13",
       "original_audit_excerpts": [
         "N13\n失败退出和部分回执\nPARTIAL\n部分参数回执改善\nN14"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "部分参数回执改善",
+      "unmet_conditions": [
+        "部分参数回执改善"
+      ]
     },
     {
       "id": "N14",
       "original_audit_excerpts": [
         "N14\nepoch/乱序\nPARTIAL\n局部测试不替代全链路\nN15"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "局部测试不替代全链路",
+      "unmet_conditions": [
+        "局部测试不替代全链路"
+      ]
     },
     {
       "id": "N15",
       "original_audit_excerpts": [
         "N15\n重复进程\nNOT_VERIFIED\n运行状态修改非同义\nN16"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_VERIFIED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "运行状态修改非同义",
+      "unmet_conditions": [
+        "运行状态修改非同义"
+      ]
     },
     {
       "id": "N16",
       "original_audit_excerpts": [
         "N16\n配置资产追溯\nPARTIAL\n清单与外部材料缺口\nN17"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "清单与外部材料缺口",
+      "unmet_conditions": [
+        "清单与外部材料缺口"
+      ]
     },
     {
       "id": "N17",
       "original_audit_excerpts": [
         "N17\n断电恢复\nNOT_TESTED\n未执行故障恢复\nN18"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_TESTED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "未执行故障恢复",
+      "unmet_conditions": [
+        "未执行故障恢复"
+      ]
     },
     {
       "id": "N18",
       "original_audit_excerpts": [
         "N18\n图像消费者契约\nPARTIAL\n布局拒绝改善\nN19"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "布局拒绝改善",
+      "unmet_conditions": [
+        "布局拒绝改善"
+      ]
     },
     {
       "id": "N19",
       "original_audit_excerpts": [
         "N19\nCI与环境\nPARTIAL\n最新 HEAD 未查到CI\nN20"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "最新 HEAD 未查到CI",
+      "unmet_conditions": [
+        "最新 HEAD 未查到CI"
+      ]
     },
     {
       "id": "N20",
       "original_audit_excerpts": [
         "N20\n核心节点职责过重\nNOT_VERIFIED\n仍为大型节点\nN21"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_VERIFIED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "仍为大型节点",
+      "unmet_conditions": [
+        "仍为大型节点"
+      ]
     },
     {
       "id": "N21",
       "original_audit_excerpts": [
         "N21\n队列与性能\nNOT_TESTED\n无最新整机负载证据\nN22"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "NOT_TESTED",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "无最新整机负载证据",
+      "unmet_conditions": [
+        "无最新整机负载证据"
+      ]
     },
     {
       "id": "N22",
       "original_audit_excerpts": [
         "N22\n非有限及断裂停车\nPARTIAL\n负值修复；墙钟未修复\n"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "负值修复；墙钟未修复",
+      "unmet_conditions": [
+        "负值修复；墙钟未修复"
+      ]
     },
     {
       "id": "N23",
       "original_audit_excerpts": [
         "N23\n资产退出码\n历史限定通过\n原 R4 结论保留\nN24"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "历史限定通过",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "原 R4 结论保留",
+      "unmet_conditions": [
+        "原 R4 结论保留"
+      ]
     },
     {
       "id": "N24",
       "original_audit_excerpts": [
         "N24\n辅助资产版本锁\nPARTIAL\n未实际完整下载\nN25"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "未实际完整下载",
+      "unmet_conditions": [
+        "未实际完整下载"
+      ]
     },
     {
       "id": "N25",
       "original_audit_excerpts": [
         "N25\nROS资源与安装\nPARTIAL\n依赖/历史安装有证据\nN26"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "依赖/历史安装有证据",
+      "unmet_conditions": [
+        "依赖/历史安装有证据"
+      ]
     },
     {
       "id": "N26",
       "original_audit_excerpts": [
         "N26\n依赖统一管理\nPARTIAL\n最新整机环境未重建\nN27"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "最新整机环境未重建",
+      "unmet_conditions": [
+        "最新整机环境未重建"
+      ]
     },
     {
       "id": "N27",
       "original_audit_excerpts": [
         "N27\n既有审批强制约束\n暂缓行政任务\n不据此开放运行\nN28"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "暂缓行政任务",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "不据此开放运行",
+      "unmet_conditions": [
+        "不据此开放运行"
+      ]
     },
     {
       "id": "N28",
       "original_audit_excerpts": [
         "N28\n参数快照\nPARTIAL\n历史57参数，非整机\nN29"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "历史57参数，非整机",
+      "unmet_conditions": [
+        "历史57参数，非整机"
+      ]
     },
     {
       "id": "N29",
       "original_audit_excerpts": [
         "N29\n停车修复对象错位\n历史限定通过\n本轮真实 guard 复验\nN30"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "历史限定通过",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "本轮真实 guard 复验",
+      "unmet_conditions": [
+        "本轮真实 guard 复验"
+      ]
     },
     {
       "id": "N30",
       "original_audit_excerpts": [
         "N30\n审批解析\n历史限定通过\n无新运行验证\nN31"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "历史限定通过",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "无新运行验证",
+      "unmet_conditions": [
+        "无新运行验证"
+      ]
     },
     {
       "id": "N31",
       "original_audit_excerpts": [
         "N31\n运行/发布门禁\nPARTIAL\n发布版本绑定仍缺\nN32"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "发布版本绑定仍缺",
+      "unmet_conditions": [
+        "发布版本绑定仍缺"
+      ]
     },
     {
       "id": "N32",
       "original_audit_excerpts": [
         "N32\n资产清单结构\n历史限定通过\n不等于依赖闭包\nN33"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "历史限定通过",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "不等于依赖闭包",
+      "unmet_conditions": [
+        "不等于依赖闭包"
+      ]
     },
     {
       "id": "N33",
       "original_audit_excerpts": [
         "N33\n配置契约\nPARTIAL\n整机消费未验证\nN34"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "整机消费未验证",
+      "unmet_conditions": [
+        "整机消费未验证"
+      ]
     },
     {
       "id": "N34",
       "original_audit_excerpts": [
         "N34\n回执覆盖\nPARTIAL\n部分捕获改善\nN35"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "部分捕获改善",
+      "unmet_conditions": [
+        "部分捕获改善"
+      ]
     },
     {
       "id": "N35",
       "original_audit_excerpts": [
         "N35\n恢复事务\nCONFIRMED / E1\n分步提升后修改\nN36"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "CONFIRMED / E1",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "PARTIAL_EXISTING_TRANSACTION_REGRESSION",
+      "new_evidence_level": "E2",
+      "source_version": "cbfdda6",
+      "closure_conditions": "分步提升后修改",
+      "unmet_conditions": [
+        "分步提升后修改"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
     },
     {
       "id": "N36",
       "original_audit_excerpts": [
         "N36\n依赖锁执行\nPARTIAL\n无最新完整回归\nN37"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "无最新完整回归",
+      "unmet_conditions": [
+        "无最新完整回归"
+      ]
     },
     {
       "id": "N37",
       "original_audit_excerpts": [
         "N37\n许可证简化\nPARTIAL\n四份文件验证，范围有限\nN38"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "四份文件验证，范围有限",
+      "unmet_conditions": [
+        "四份文件验证，范围有限"
+      ]
     },
     {
       "id": "N38",
       "original_audit_excerpts": [
         "N38\n检查点\nCONFIRMED / E1\n主检查点滞后\nN39"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "CONFIRMED / E1",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "主检查点滞后",
+      "unmet_conditions": [
+        "主检查点滞后"
+      ]
     },
     {
       "id": "N39",
@@ -509,80 +787,129 @@
         "N39\n墙钟证据\nCONFIRMED / E3\n独立纯函数仍接受中断\nN40",
         "N39、N05、N35、N40等关键可靠性与数据完整性问题\n隔离复验原失败类别；异常无假通过、状态/文件代际一致。\nB / P1\nN02、N03、N07、N18、N52、N53 数据契约核验\n静态和离线验证对照明确；不符契约的输入拒绝或明确标记；保留失败证据。"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "PARTIALLY_FIXED",
-      "evidence_grade": "E2",
       "closed": false,
       "modification": "Reject wall gaps, partial/nonfinite/backward wall records; require explicit final wall age before PASS; confirmation caller supplies monotonic final time.",
       "remaining": "Audit (1) version identity unresolved; duplicate filtering and full collection path not independently exercised. Physical stop NOT_VERIFIED.",
-      "test_source": "9049491",
       "after_receipt": "runs/audit_remediation_20261206/stop_regression.xml",
-      "before_counterexample": "runs/audit_remediation_20261206/stop_red.log"
+      "before_counterexample": "runs/audit_remediation_20261206/stop_red.log",
+      "original_priority": "P0",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "CONFIRMED / E3",
+      "original_evidence_levels": [
+        "E3"
+      ],
+      "remediation_status": "PARTIALLY_FIXED",
+      "new_evidence_level": "E2",
+      "source_version": "9049491",
+      "closure_conditions": "独立纯函数仍接受中断",
+      "unmet_conditions": [
+        "独立纯函数仍接受中断"
+      ]
     },
     {
       "id": "N40",
       "original_audit_excerpts": [
         "N40\n发布版本绑定\nCONFIRMED / E1\n目标与证据未强制同一\nN41"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "CONFIRMED / E1",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "PARTIAL_TARGET_BINDING",
+      "new_evidence_level": "E2",
+      "source_version": null,
+      "closure_conditions": "目标与证据未强制同一",
+      "unmet_conditions": [
+        "Asset manifest and approval must bind the same source; complete release flow NOT_TESTED"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/release_target.xml"
     },
     {
       "id": "N41",
       "original_audit_excerpts": [
         "N41\n提升后链接失效\nPARTIAL\n相对链接整改，未整体验证\nN42"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "PARTIAL_EXISTING_TRANSACTION_REGRESSION",
+      "new_evidence_level": "E2",
+      "source_version": "cbfdda6",
+      "closure_conditions": "相对链接整改，未整体验证",
+      "unmet_conditions": [
+        "相对链接整改，未整体验证"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
     },
     {
       "id": "N42",
       "original_audit_excerpts": [
         "N42\n错误回滚\nPARTIAL\nexchanged 修复，历史故障测试\nN43"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "PARTIAL_EXISTING_TRANSACTION_REGRESSION",
+      "new_evidence_level": "E2",
+      "source_version": "cbfdda6",
+      "closure_conditions": "exchanged 修复，历史故障测试",
+      "unmet_conditions": [
+        "exchanged 修复，历史故障测试"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
     },
     {
       "id": "N43",
       "original_audit_excerpts": [
         "N43\n直接依赖声明\nPARTIAL\n声明修改，最新构建未测\nN44"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "声明修改，最新构建未测",
+      "unmet_conditions": [
+        "声明修改，最新构建未测"
+      ]
     },
     {
       "id": "N44",
       "original_audit_excerpts": [
         "N44\nDDS隔离/回执\nPARTIAL\n同机一条合成消息\n"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": null,
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "PARTIAL",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "同机一条合成消息",
+      "unmet_conditions": [
+        "同机一条合成消息"
+      ]
     },
     {
       "id": "N45",
@@ -590,13 +917,22 @@
         "N45 / P1 / E1CONFIRMED\n最新HEAD未查到Push CI；旧测试可与后来未改模块一致，但不能代替全量验证。\n固定当前提交运行授权的离线回归，保留命令、XML、退出码与环境。\nN46 / P1 / E1CONFIRMED\nCHECKPOINT 主SHA与远程HEAD不同；可能是合法历史检查点，但恢复入口有歧义。",
         "N45、N49、N51 全量测试与原始证据交付\n原始记录、运行标识、固定SHA及文件摘要；不累加重复测试。\nD / P1\nN47、N48、N50 研究结果收敛\n区分局部组件与系统功能；不宣称未经证实的性能改善，不为研究而扩架构。"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N45 / P1 / E1CONFIRMED",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "固定当前提交运行授权的离线回归，保留命令、XML、退出码与环境。",
+      "unmet_conditions": [
+        "固定当前提交运行授权的离线回归，保留命令、XML、退出码与环境。"
+      ]
     },
     {
       "id": "N46",
@@ -604,13 +940,22 @@
         "N46 / P1 / E1CONFIRMED\nCHECKPOINT 主SHA与远程HEAD不同；可能是合法历史检查点，但恢复入口有歧义。\n分清历史与当前版本，恢复入口可确定唯一对象。\nN47 / P1 / E2+E3CONFIRMED（相对退化）\n连续方案物理误差上升；不证明绝对判据失败，原因未证实。",
         "N46、N38及依赖、许可、版本归档\n恢复入口明确，文件级来源和许可可追溯，旧数据不可覆盖。\n工作限于源码、证据和已授权离线验证；本报告不安排新增动态运动、实机运行或部署。没有必要为技术整改另建人工验收管理系统。\n\n十六、技术评分与最终验收意见"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N46 / P1 / E1CONFIRMED",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "分清历史与当前版本，恢复入口可确定唯一对象。",
+      "unmet_conditions": [
+        "分清历史与当前版本，恢复入口可确定唯一对象。"
+      ]
     },
     {
       "id": "N47",
@@ -618,65 +963,111 @@
         "N47 / P1 / E2+E3CONFIRMED（相对退化）\n连续方案物理误差上升；不证明绝对判据失败，原因未证实。\n保存原始对照与指标定义，限制性能声明，独立复算实际数据。\nN48 / P1 / E2历史失败\nnav_contract_01/exits.txt：空输入139；可能有调用前置条件，外围已有拒绝。",
         "N47、N48、N50 研究结果收敛\n区分局部组件与系统功能；不宣称未经证实的性能改善，不为研究而扩架构。\nE / P2\nN46、N38及依赖、许可、版本归档\n恢复入口明确，文件级来源和许可可追溯，旧数据不可覆盖。"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N47 / P1 / E2+E3CONFIRMED（相对退化）",
+      "original_evidence_levels": [
+        "E2",
+        "E3"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "保存原始对照与指标定义，限制性能声明，独立复算实际数据。",
+      "unmet_conditions": [
+        "保存原始对照与指标定义，限制性能声明，独立复算实际数据。"
+      ]
     },
     {
       "id": "N48",
       "original_audit_excerpts": [
         "N48 / P1 / E2历史失败\nnav_contract_01/exits.txt：空输入139；可能有调用前置条件，外围已有拒绝。\n区分插件/外围契约，限定复现、错误传播和失败记录。\nN49 / P1 / E2NOT_VERIFIED\n两次重复的若干统计相同；仿真确定性或记录复用均可能。"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N48 / P1 / E2历史失败",
+      "original_evidence_levels": [
+        "E2"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "区分插件/外围契约，限定复现、错误传播和失败记录。",
+      "unmet_conditions": [
+        "区分插件/外围契约，限定复现、错误传播和失败记录。"
+      ]
     },
     {
       "id": "N49",
       "original_audit_excerpts": [
         "N49 / P1 / E2NOT_VERIFIED\n两次重复的若干统计相同；仿真确定性或记录复用均可能。\n提交唯一运行标识及原始记录，核对差异和重复性。\nN50 / P1 / E1NOT_VERIFIED\nPB Controller 仅静态来源证据；不能计作系统功能。"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N49 / P1 / E2NOT_VERIFIED",
+      "original_evidence_levels": [
+        "E2"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "提交唯一运行标识及原始记录，核对差异和重复性。",
+      "unmet_conditions": [
+        "提交唯一运行标识及原始记录，核对差异和重复性。"
+      ]
     },
     {
       "id": "N50",
       "original_audit_excerpts": [
         "N50 / P1 / E1NOT_VERIFIED\nPB Controller 仅静态来源证据；不能计作系统功能。\n按实际需求决定是否保留；未运行不称通过。\nN51 / P1 / E1CONFIRMED（远程缺口）\n六组清单1136项未在远程树定位；可能保存于本地交付包。"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N50 / P1 / E1NOT_VERIFIED",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "按实际需求决定是否保留；未运行不称通过。",
+      "unmet_conditions": [
+        "按实际需求决定是否保留；未运行不称通过。"
+      ]
     },
     {
       "id": "N51",
       "original_audit_excerpts": [
         "N51 / P1 / E1CONFIRMED（远程缺口）\n六组清单1136项未在远程树定位；可能保存于本地交付包。\n提供原试验版本的可访问归档和清单，逐字节核对。\n严重程度用于确定技术风险与整改优先级，不代表已发生实际运行事故。N47 是实验结果的相对退化，N49、N50 是未验证状态而非已确认算法缺陷。\n"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N51 / P1 / E1CONFIRMED（远程缺口）",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "提供原试验版本的可访问归档和清单，逐字节核对。",
+      "unmet_conditions": [
+        "提供原试验版本的可访问归档和清单，逐字节核对。"
+      ]
     },
     {
       "id": "N52",
@@ -684,13 +1075,23 @@
         "N52：地图刚体语义检查不足（P1，CONFIRMED 静态范围，E1）\n预期：关键帧位姿必须符合约定的刚体变换，而不只是有限数值矩阵。反例模型：包含尺度变化的有限齐次矩阵也满足现有形状和有限性检查；尚未调用真实 ROS load 服务复现其后续行为。关闭条件：依据既定刚体契约增加非法姿态、奇异旋转、错误末行的离线反例与正常代际回归。\n历史时间与坐标问题\nL1901–1916 使用预测时刻 odom 计算当前位姿；L1916 复制位姿，再执行 register_keyframe，之后 L1927–1936 对点与射线原点分别采用 self.pose 与 current_pose。R4 的回环前后状态混用风险仍有源码依据，是否在特定场景触发需离线验证。L1251–1253、1438–1440、2096–2100、2547 仍涉及 latest_odom_matrix。\nN02、N03、N01、N09 不得因本次持久化和消息布局修改而关闭。没有新地图或独立坐标验证可以替代既有失败结果。",
         "N52 / P1 / E1\n地图位姿仅检查有限4×4矩阵（slam_node.py L2449–2459）；语义缺口确认，实际后续行为未复现。\n按 SE(3) 定义检查输入、失败保留旧状态、正常读写回归。\nN53 / P1 / E2\nUSD只读传感器记录未证明采集、源时间、接收与归一化TF的关联；NOT_VERIFIED。"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
-      "modification": null,
+      "modification": "tools/offline_data_contracts.py; production consumer integration NOT_VERIFIED",
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N52 / P1 / E1",
+      "original_evidence_levels": [
+        "E1"
+      ],
+      "remediation_status": "PARTIAL_OFFLINE_VALIDATOR",
+      "new_evidence_level": "E2",
+      "source_version": "cbfdda6",
+      "closure_conditions": "按 SE(3) 定义检查输入、失败保留旧状态、正常读写回归。",
+      "unmet_conditions": [
+        "按 SE(3) 定义检查输入、失败保留旧状态、正常读写回归。"
+      ],
+      "receipt": "runs/audit_remediation_20261206/resumed/contracts.xml"
     },
     {
       "id": "N53",
@@ -698,81 +1099,222 @@
         "N53（P1，NOT_VERIFIED）：源时间、订阅接收及真实采集之间的语义对应未闭合。应保留原始时基、消息来源与采样定义，并在已授权的离线验证范围内按一致指标评价。\n证据定位：runs/usd_session_20261206/RESULT.json；sensors/project_observation_03/RESULT.json（source_sha=b532a6f4）。\n\n八、独立研究结果及实验归因\n运动学夹具的历史证据",
         "N53 / P1 / E2\nUSD只读传感器记录未证明采集、源时间、接收与归一化TF的关联；NOT_VERIFIED。\n建立可追溯时基定义及对应原始证据，不扩大历史静态观察结论。\n分批整改顺序（不增加人工流程）\n批次 / 优先级"
       ],
-      "priority": "SEE_AUDIT_EXCERPT",
-      "status": "NOT_VERIFIED_THIS_ROUND",
-      "evidence_grade": "E0",
       "closed": false,
       "modification": null,
       "remaining": "No new remediation acceptance receipt",
-      "test_source": null
+      "original_priority": "P1",
+      "original_priority_note": "Explicit audit value only; absent values remain unspecified",
+      "original_defect_status": "N53 / P1 / E2",
+      "original_evidence_levels": [
+        "E2"
+      ],
+      "remediation_status": "NOT_VERIFIED_THIS_ROUND",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "建立可追溯时基定义及对应原始证据，不扩大历史静态观察结论。",
+      "unmet_conditions": [
+        "建立可追溯时基定义及对应原始证据，不扩大历史静态观察结论。"
+      ]
     }
   ],
   "acceptance": [
     {
       "id": "C01",
       "audit_text": "C01\n物理坐标及射线\nBLOCKED；同一姿态与实际安装仍缺依据",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "BLOCKED；同一姿态与实际安装仍缺依据",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "BLOCKED；同一姿态与实际安装仍缺依据"
+      ]
     },
     {
       "id": "C02",
       "audit_text": "C02\n关键参数契约\n历史静态证据；当前运行消费未闭合",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "历史静态证据；当前运行消费未闭合",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "历史静态证据；当前运行消费未闭合"
+      ]
     },
     {
       "id": "C03",
       "audit_text": "C03\n前端与TF后端\nPARTIAL；时间一致性风险",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "PARTIAL；时间一致性风险",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "PARTIAL；时间一致性风险"
+      ]
     },
     {
       "id": "C04",
       "audit_text": "C04\n地面/自车过滤\nBLOCKED；几何与正式实验未重验",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "BLOCKED；几何与正式实验未重验",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "BLOCKED；几何与正式实验未重验"
+      ]
     },
     {
       "id": "C05",
       "audit_text": "C05\n退化与回环\nNOT_VERIFIED；无同口径生产算法新证据",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "NOT_VERIFIED；无同口径生产算法新证据",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "NOT_VERIFIED；无同口径生产算法新证据"
+      ]
     },
     {
       "id": "C06",
       "audit_text": "C06\n在线与历史重建\nPARTIAL；地图加载改进，状态语义待验",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "PARTIAL；地图加载改进，状态语义待验",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "PARTIAL；地图加载改进，状态语义待验"
+      ]
     },
     {
       "id": "C07",
       "audit_text": "C07\n采集时间语义\nPARTIAL；新增静态观测，实际采集语义仍缺",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "PARTIAL；新增静态观测，实际采集语义仍缺",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "PARTIAL；新增静态观测，实际采集语义仍缺"
+      ]
     },
     {
       "id": "C08",
       "audit_text": "C08\n有界队列及负载\nNOT_TESTED；局部测试非整机性能",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "NOT_TESTED；局部测试非整机性能",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "NOT_TESTED；局部测试非整机性能"
+      ]
     },
     {
       "id": "C09",
       "audit_text": "C09\n图像布局\n局部历史通过与新增检查；未扩大到完整消费者",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "局部历史通过与新增检查；未扩大到完整消费者",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "局部历史通过与新增检查；未扩大到完整消费者"
+      ]
     },
     {
       "id": "C10",
       "audit_text": "C10\n运行安全覆盖\nNOT_VERIFIED；保持现有限制",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "NOT_VERIFIED；保持现有限制",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "NOT_VERIFIED；保持现有限制"
+      ]
     },
     {
       "id": "C11",
       "audit_text": "C11\n停车证据\nPARTIAL；N39未关闭",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "PARTIAL；N39未关闭",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "PARTIAL；N39未关闭"
+      ]
     },
     {
       "id": "C12",
       "audit_text": "C12\n地图保存加载\nPARTIAL；N52及发布事务待验证",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "PARTIAL；N52及发布事务待验证",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "PARTIAL；N52及发布事务待验证"
+      ]
     },
     {
       "id": "C13",
       "audit_text": "C13\n运行、地图及资产追溯\nPARTIAL；清单证据缺口与检查点滞后",
-      "closed": false
+      "closed": false,
+      "original_priority": null,
+      "original_defect_status": "PARTIAL；清单证据缺口与检查点滞后",
+      "original_evidence_levels": [],
+      "remediation_status": "NOT_REACCEPTED",
+      "new_evidence_level": null,
+      "source_version": null,
+      "closure_conditions": "Corresponding system contract requires independent evidence",
+      "unmet_conditions": [
+        "PARTIAL；清单证据缺口与检查点滞后"
+      ]
     }
   ],
-  "evidence_inventory_status": "INCOMPLETE: initial hash scan cancelled while rereading large private original-layer backups; no completeness count claimed"
+  "evidence_inventory_status": "runs/audit_remediation_20261206/resumed/inventory/inventory.json; scope-limited verification with explicit deferred records",
+  "schema": "V016_REMEDIATION_2",
+  "evidence_policy": "Original evidence and new evidence are independent; null means unspecified, never E0 by default."
 }
